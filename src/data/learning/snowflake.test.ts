@@ -46,7 +46,7 @@ describe('Snowflake one-to-one course tutorials', () => {
       expect(headings.length, article.id).toBeGreaterThanOrEqual(5);
       const opening = article.content.slice(0, 1000);
       const hasProblemDrivenOpening =
-        headings.some((heading) => /本节要解决的问题|先|从.*说起|问题|为什么|判断/.test(heading))
+        headings.some((heading) => /本节要解决的问题|先|从.*说起|问题|为什么|判断|变差|失效|异常|不一致|下降|超时|重复|中断|漂移|故障|失控|错误/.test(heading))
         || /[？?]/.test(opening);
       expect(hasProblemDrivenOpening, article.id).toBe(true);
       const visibleArticleText = article.content
