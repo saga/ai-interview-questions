@@ -68,8 +68,7 @@ flowchart TD
 
 ## 参考资料
 
-- [Snowflake Query Profile](https://docs.snowflake.com/en/user-guide/ui-query-profile)
+- [Exploring execution times](https://docs.snowflake.com/en/user-guide/performance-query-exploring)
 - [Warehouse Cost Controls](https://docs.snowflake.com/en/user-guide/cost-controlling-controls)
 - [PostgreSQL EXPLAIN](https://www.postgresql.org/docs/current/sql-explain.html)
 
-参考链接已登记为官方文档入口，来源状态保留为“待核验”，没有把链接登记等同于已逐项复核。
