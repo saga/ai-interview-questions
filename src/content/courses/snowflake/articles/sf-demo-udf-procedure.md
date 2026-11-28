@@ -97,7 +97,7 @@ UDF 的职责是计算和返回值，不适合执行 INSERT、UPDATE、DELETE、
 
 Stored Procedure 可以组合 SQL 语句、变量、条件判断、循环、异常处理和过程状态。它通常由 CALL 启动，而不是作为普通标量表达式嵌入 SELECT。
 
-例如检查结算日订单并写入汇总表：
+例如，检查一批支付记录的金额与币种字段，将异常批次隔离，并在全部校验通过后登记可处理状态：
 
 ~~~sql
 CREATE OR REPLACE PROCEDURE validate_payment_batch(batch_id VARCHAR)
@@ -105,7 +105,7 @@ RETURNS VARCHAR
 LANGUAGE SQL
 EXECUTE AS CALLER
 AS
-$
+$$
 DECLARE
   invalid_count NUMBER;
 BEGIN
@@ -137,7 +137,7 @@ BEGIN
 
   RETURN 'VALIDATED';
 END;
-$;
+$$;
 
 CALL validate_payment_batch('payment-batch-2026-11-27');
 ~~~
