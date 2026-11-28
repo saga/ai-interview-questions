@@ -262,9 +262,22 @@ for (const doc of docs) {
     const genericReference = doc.refs.some((reference) =>
       /核对.+涉及的产品行为、配置边界和工程机制|用于核对本综合教程涉及的产品行为、配置边界和工程机制|用于核对本教程涉及的产品行为、配置边界和工程机制/.test(reference.relevance ?? ''),
     );
-    const codeBlockCount = countMatches(doc.markdown, /~~~[a-z0-9_-]*\s+[\s\S]*?~~~/gi);
+    const codeBlockCount = countMatches(
+      doc.markdown,
+      /(?:~~~|\x60{3})[a-z0-9_-]*\s+[\s\S]*?(?:~~~|\x60{3})/gi,
+    );
     const tableRowCount = countMatches(doc.markdown, /^\|.*\|$/gm);
+    const scenarioVisible = scenario
+      .replace(/~~~[\s\S]*?~~~/g, ' ')
+      .replace(/\x60{3}[\s\S]*?\x60{3}/g, ' ')
+      .trim();
+    const scenarioHasInspectableDetail =
+      scenarioVisible.length >= 160
+      && /订单|客户|文件|批次|角色|权限|Catalog|Warehouse|Task|Snapshot|Manifest|表|字段|指标|模型|报告|分区/i.test(scenarioVisible)
+      && /查询|写入|更新|删除|提交|切换|匹配|过滤|Join|加载|刷新|重试|聚合|对账|比较|验证|检查|恢复|隔离|迁移|告警/i.test(scenarioVisible)
+      && /检查|验证|对账|比较|观察|记录|确认|区分|排查|测试|保留|回滚|修复|切换/i.test(scenarioVisible);
     const hasInspectableExample = codeBlockCount > 0 || tableRowCount >= 3
+      || scenarioHasInspectableDetail
       || /例如|假设|样例|一笔订单|一条记录|输入为|输出为|案例/.test(sectionText);
     const visibleText = sectionText
       .replace(/~~~[\s\S]*?~~~/g, ' ')
