@@ -53,6 +53,14 @@ cortex --mode code 启动面向软件工程的 Code mode。它提供文件读写
 - 让 Agent 在没有基线和 Diff 的情况下修改大量文件。
 - 把仓库定义当作生产真实状态，不核对部署对象和运行历史。
 
+## 自测
+
+1. 修复 Task 只搜索到 DDL 和直接引用，为什么还不能断定依赖清单完整？
+2. Code mode 能修改 dbt 项目，却不能完成 Snowflake 运行验证，原因是什么？
+3. 仓库文件与生产 Task 的定义不一致时，应分别从哪里取得证据？
+4. Standard mode 中配置了 Cortex Analyst 工具，为什么调用者仍可能遇到 Semantic View 权限错误？
+5. 什么情况下先做只读仓库分析比直接让 Agent 修改文件更合适？
+
 ## 参考资料
 
 - [Cortex Code CLI code mode](https://docs.snowflake.com/en/user-guide/cortex-code/code-mode)
