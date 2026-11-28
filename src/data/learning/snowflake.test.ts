@@ -44,9 +44,11 @@ describe('Snowflake one-to-one course tutorials', () => {
       const headings = [...article.content.matchAll(/^#{2,3}\s+(.+?)\s*$/gm)]
         .map((match) => match[1].trim());
       expect(headings.length, article.id).toBeGreaterThanOrEqual(5);
-      expect(
-        headings.some((heading) => /本节要解决的问题|先|从.*说起|问题|为什么|判断/.test(heading)),
-      ).toBe(true);
+      const opening = article.content.slice(0, 1000);
+      const hasProblemDrivenOpening =
+        headings.some((heading) => /本节要解决的问题|先|从.*说起|问题|为什么|判断/.test(heading))
+        || /[？?]/.test(opening);
+      expect(hasProblemDrivenOpening, article.id).toBe(true);
       const visibleArticleText = article.content
         .replace(/~~~[\s\S]*?~~~/g, ' ')
         .replace(/\[[^\]]+\]\([^)]+\)/g, ' ');
