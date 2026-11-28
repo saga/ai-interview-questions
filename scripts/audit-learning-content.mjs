@@ -257,7 +257,7 @@ for (const doc of docs) {
     const tests = doc.sections.get('自测') ?? '';
     const scenarioHasPlaceholder = /将场景转换为明确输入|逐项检查本节核心要求|请拆分对象、执行和访问边界/.test(scenario);
     const testsHaveTemplate = /如何在实际系统中验证|不成立时，最可能需要检查哪些边界和证据|回答时需要给出判断依据/.test(tests);
-    const testQuestionCount = countMatches(tests, /^\\s*\\d+[.、．)]\\s+/gm);
+    const testQuestionCount = countMatches(tests, /^\s*\d+[.、．)]\s+/gm);
     const testsAreSubstantive = tests.trim().length > 0 && !testsHaveTemplate && testQuestionCount >= 2;
     const genericReference = doc.refs.some((reference) =>
       /核对.+涉及的产品行为、配置边界和工程机制|用于核对本综合教程涉及的产品行为、配置边界和工程机制|用于核对本教程涉及的产品行为、配置边界和工程机制/.test(reference.relevance ?? ''),
