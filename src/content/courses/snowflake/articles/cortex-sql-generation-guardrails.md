@@ -56,6 +56,14 @@ Cortex Agent 的工具权限默认行为并不是“一项权限不足就全部�
 
 使用三组测试：合法查询、超范围查询和恶意/越权请求。分别验证 SQL AST 检查、Role 权限、工具拒绝模式、Warehouse 预算、结果 Schema、业务指标以及审计日志。测试应包含用户请求和模型生成的 SQL，确保权限控制并非只存在于提示词中。
 
+## 自测
+
+1. 只允许 SELECT，却允许查询调用者有权读取的任何表，为什么仍可能违反数据最小权限原则？
+2. WITH 语句可能包含写操作，静态 SQL 检查为什么必须解析完整语法树，而不能只看开头是否为 SELECT？
+3. 限制 LIMIT 100 为什么不能保证查询成本较低？
+4. Cortex Agent 缺少某个工具权限时继续使用其他工具，什么时候应该把默认的部分降级改成整次拒绝？
+5. 生成 SQL 返回正确结果后，为什么仍需核对指标分子、分母和时间口径？
+
 ## 参考资料
 
 - [Cortex Agents access control and authentication](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-setup)

@@ -8541,13 +8541,49 @@
       "summary": "关联任务运行、查询、批次、新鲜度和数据质量，形成可行动的生产告警与运行证据。",
       "references": [
         {
-          "id": "sf-demo-pipeline-observability-ref-1",
+          "id": "sf-demo-pipeline-observability-verified-1",
           "type": "official",
-          "title": "Introduction to data pipelines",
-          "url": "https://docs.snowflake.com/en/user-guide/data-pipelines-intro",
+          "title": "TASK_HISTORY table function",
+          "url": "https://docs.snowflake.com/en/sql-reference/functions/task_history",
           "publisher": "Snowflake Documentation",
-          "relevance": "核对“数据管道可观测性与告警”涉及的产品行为、配置边界或工程机制。",
-          "verifiedAt": "待核验"
+          "relevance": "核对近期任务历史函数的时间范围、结果限制、图运行组/重试字段及 QUERY_ID 输出。",
+          "verifiedAt": "2026-11-29"
+        },
+        {
+          "id": "sf-demo-pipeline-observability-verified-2",
+          "type": "official",
+          "title": "Monitor events for task executions",
+          "url": "https://docs.snowflake.com/en/user-guide/tasks-events",
+          "publisher": "Snowflake Documentation",
+          "relevance": "核对 LOG_EVENT_LEVEL、Event Table 中的任务状态事件、失败通知和 Task Event 采集费用。",
+          "verifiedAt": "2026-11-29"
+        },
+        {
+          "id": "sf-demo-pipeline-observability-verified-3",
+          "type": "official",
+          "title": "Setting up alerts based on data in Snowflake",
+          "url": "https://docs.snowflake.com/en/user-guide/alerts",
+          "publisher": "Snowflake Documentation",
+          "relevance": "核对 schedule 与 on-new-data Alert 的语义、Event Table 条件限制和资源计费。",
+          "verifiedAt": "2026-11-29"
+        },
+        {
+          "id": "sf-demo-pipeline-observability-verified-4",
+          "type": "official",
+          "title": "Introduction to data quality checks",
+          "url": "https://docs.snowflake.com/en/user-guide/data-quality-intro",
+          "publisher": "Snowflake Documentation",
+          "relevance": "核对 DMF、Expectation 和默认调度频率，区分测量值与质量判定。",
+          "verifiedAt": "2026-11-29"
+        },
+        {
+          "id": "sf-demo-pipeline-observability-verified-5",
+          "type": "official",
+          "title": "QUERY_HISTORY Account Usage view",
+          "url": "https://docs.snowflake.com/en/sql-reference/account-usage/query_history",
+          "publisher": "Snowflake Documentation",
+          "relevance": "核对 QUERY_ID、执行时间、扫描字节、微分区与 DML 计数等查询审计字段。",
+          "verifiedAt": "2026-11-29"
         }
       ]
     },
@@ -9684,22 +9720,49 @@
       "summary": "在目标托管运行环境验证包、资源、设备和版本，确保 Notebook/ML 作业可复现。",
       "references": [
         {
-          "id": "sf-demo-container-runtime-ref-1",
+          "id": "sf-demo-container-runtime-verified-1",
           "type": "official",
-          "title": "Cortex Agents",
-          "url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents",
+          "title": "Notebooks on Container Runtime",
+          "url": "https://docs.snowflake.com/en/developer-guide/snowflake-ml/notebooks-on-spcs",
           "publisher": "Snowflake Documentation",
-          "relevance": "核对“Snowflake Container Runtime 与依赖管理”涉及的产品行为、配置边界或工程机制。",
-          "verifiedAt": "待核验"
+          "relevance": "核对 CPU/GPU Runtime、Compute Pool、Warehouse、包安装、Notebook Owner 限制及七天 Session 中断边界。",
+          "verifiedAt": "2026-11-29"
         },
         {
-          "id": "sf-demo-container-runtime-ref-2",
+          "id": "sf-demo-container-runtime-verified-2",
           "type": "official",
-          "title": "Snowflake ML overview",
-          "url": "https://docs.snowflake.com/en/developer-guide/snowflake-ml/overview",
+          "title": "Snowpark Container Services overview",
+          "url": "https://docs.snowflake.com/en/developer-guide/snowpark-container-services/overview",
           "publisher": "Snowflake Documentation",
-          "relevance": "核对“Snowflake Container Runtime 与依赖管理”涉及的产品行为、配置边界或工程机制。",
-          "verifiedAt": "待核验"
+          "relevance": "核对 OCI 容器、受管运行平台、CPU/GPU 与容器化应用适用场景。",
+          "verifiedAt": "2026-11-29"
+        },
+        {
+          "id": "sf-demo-container-runtime-verified-3",
+          "type": "official",
+          "title": "Working with compute pools",
+          "url": "https://docs.snowflake.com/en/developer-guide/snowpark-container-services/working-with-compute-pool",
+          "publisher": "Snowflake Documentation",
+          "relevance": "核对 Compute Pool 节点、容量、生命周期、并发和权限配置。",
+          "verifiedAt": "2026-11-29"
+        },
+        {
+          "id": "sf-demo-container-runtime-verified-4",
+          "type": "official",
+          "title": "Snowpark Container Services costs",
+          "url": "https://docs.snowflake.com/en/developer-guide/snowpark-container-services/accounts-orgs-usage-views",
+          "publisher": "Snowflake Documentation",
+          "relevance": "核对 Compute Pool 各状态的计费方式、仓库/镜像存储与资源用量视图。",
+          "verifiedAt": "2026-11-29"
+        },
+        {
+          "id": "sf-demo-container-runtime-verified-5",
+          "type": "official",
+          "title": "Set up external access for Snowflake Notebooks",
+          "url": "https://docs.snowflake.com/en/user-guide/ui-snowsight/notebooks-external-access",
+          "publisher": "Snowflake Documentation",
+          "relevance": "核对安装公共/私有 Python 包所需的 Network Rule、External Access Integration 和凭据范围。",
+          "verifiedAt": "2026-11-29"
         }
       ]
     },
@@ -9828,22 +9891,40 @@
       "summary": "利用 ML 函数识别时间序列或业务数据异常，同时处理季节性、输入质量和错误成本。",
       "references": [
         {
-          "id": "sf-demo-anomaly-detection-ref-1",
+          "id": "sf-demo-anomaly-detection-verified-1",
           "type": "official",
-          "title": "Cortex AI functions",
-          "url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/llm-functions",
+          "title": "Anomaly Detection with Snowflake ML Functions",
+          "url": "https://docs.snowflake.com/en/user-guide/ml-functions/anomaly-detection",
           "publisher": "Snowflake Documentation",
-          "relevance": "核对“异常检测与 Cortex ML Functions”涉及的产品行为、配置边界或工程机制。",
-          "verifiedAt": "待核验"
+          "relevance": "核对输入数据、单/多序列、训练限制、外生变量、预测区间、不可变模型及不能检测训练集的行为。",
+          "verifiedAt": "2026-11-29"
         },
         {
-          "id": "sf-demo-anomaly-detection-ref-2",
+          "id": "sf-demo-anomaly-detection-verified-2",
           "type": "official",
-          "title": "Cortex Search overview",
-          "url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-search/cortex-search-overview",
+          "title": "CREATE SNOWFLAKE.ML.ANOMALY_DETECTION",
+          "url": "https://docs.snowflake.com/en/sql-reference/classes/anomaly-detection/commands/create-anomaly-detection",
           "publisher": "Snowflake Documentation",
-          "relevance": "核对“异常检测与 Cortex ML Functions”涉及的产品行为、配置边界或工程机制。",
-          "verifiedAt": "待核验"
+          "relevance": "核对建模 SQL、时间/目标/标签列、SERIES_COLNAME、训练配置和 AUTOCOMMIT 前提。",
+          "verifiedAt": "2026-11-29"
+        },
+        {
+          "id": "sf-demo-anomaly-detection-verified-3",
+          "type": "official",
+          "title": "DETECT_ANOMALIES method",
+          "url": "https://docs.snowflake.com/en/sql-reference/classes/anomaly-detection/methods/detect-anomalies",
+          "publisher": "Snowflake Documentation",
+          "relevance": "核对检测方法参数、prediction_interval 语义、输出列和多序列错误处理。",
+          "verifiedAt": "2026-11-29"
+        },
+        {
+          "id": "sf-demo-anomaly-detection-verified-4",
+          "type": "official",
+          "title": "Time-series preprocessing",
+          "url": "https://docs.snowflake.com/en/user-guide/ml-functions/preprocessing",
+          "publisher": "Snowflake Documentation",
+          "relevance": "核对缺失、重复及未对齐时间点对训练数据的处理边界。",
+          "verifiedAt": "2026-11-29"
         }
       ]
     },
@@ -10164,22 +10245,58 @@
       "summary": "根据实际筛选和排序模式选择微分区裁剪、聚簇、Search Optimization、物化视图或查询重写，避免盲目照搬传统索引思路。",
       "references": [
         {
-          "id": "snowflake-layout-performance-patterns-ref-1",
+          "id": "snowflake-layout-performance-patterns-verified-1",
           "type": "official",
-          "title": "Cortex AI functions",
-          "url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/llm-functions",
+          "title": "Micro-partitions and data clustering",
+          "url": "https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions",
           "publisher": "Snowflake Documentation",
-          "relevance": "核对“表布局、微分区与性能优化选择”涉及的产品行为、配置边界或工程机制。",
-          "verifiedAt": "待核验"
+          "relevance": "核对自动微分区、列式存储、元数据剪枝以及谓词不可剪枝的情况。",
+          "verifiedAt": "2026-11-29"
         },
         {
-          "id": "snowflake-layout-performance-patterns-ref-2",
+          "id": "snowflake-layout-performance-patterns-verified-2",
           "type": "official",
-          "title": "Cortex Search overview",
-          "url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-search/cortex-search-overview",
+          "title": "Clustering keys and clustered tables",
+          "url": "https://docs.snowflake.com/en/user-guide/tables-clustering-keys",
           "publisher": "Snowflake Documentation",
-          "relevance": "核对“表布局、微分区与性能优化选择”涉及的产品行为、配置边界或工程机制。",
-          "verifiedAt": "待核验"
+          "relevance": "核对聚簇键的适用表规模、查询形态、维护条件和成本。",
+          "verifiedAt": "2026-11-29"
+        },
+        {
+          "id": "snowflake-layout-performance-patterns-verified-3",
+          "type": "official",
+          "title": "Optimizing query performance",
+          "url": "https://docs.snowflake.com/en/user-guide/performance-query-options",
+          "publisher": "Snowflake Documentation",
+          "relevance": "比较 Search Optimization、Query Acceleration、Materialized View 和 Clustering 的支持查询及存储/计算成本。",
+          "verifiedAt": "2026-11-29"
+        },
+        {
+          "id": "snowflake-layout-performance-patterns-verified-4",
+          "type": "official",
+          "title": "Search optimization service",
+          "url": "https://docs.snowflake.com/en/user-guide/search-optimization-service",
+          "publisher": "Snowflake Documentation",
+          "relevance": "核对等值、子串、正则、半结构化与空间谓词的搜索优化能力。",
+          "verifiedAt": "2026-11-29"
+        },
+        {
+          "id": "snowflake-layout-performance-patterns-verified-5",
+          "type": "official",
+          "title": "Secondary indexes",
+          "url": "https://docs.snowflake.com/en/user-guide/search-optimization/secondary-indexes",
+          "publisher": "Snowflake Documentation",
+          "relevance": "核对标准表二级索引的 CREATE INDEX、INCLUDE、查询优化器、表类型限制与计费。",
+          "verifiedAt": "2026-11-29"
+        },
+        {
+          "id": "snowflake-layout-performance-patterns-verified-6",
+          "type": "official",
+          "title": "Query Acceleration Service",
+          "url": "https://docs.snowflake.com/en/user-guide/query-acceleration-service",
+          "publisher": "Snowflake Documentation",
+          "relevance": "核对大扫描/选择性过滤适用性、候选识别、Scale Factor 成本控制与服务可用性。",
+          "verifiedAt": "2026-11-29"
         }
       ]
     }
