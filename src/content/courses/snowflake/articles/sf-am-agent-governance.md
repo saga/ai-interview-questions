@@ -43,29 +43,20 @@ Ground truth 的主要字段包括：
 例如，一个复合问题需要读取组合数据并检索研究材料：
 
 ~~~sql
-CREATE OR REPLACE TABLE agent_eval_cases (
-  input_query VARCHAR,
-  ground_truth VARIANT
+CREATE OR REPLACE TABLE agent_access_cases (
+  case_id VARCHAR,
+  actor_role VARCHAR,
+  resource_name VARCHAR,
+  operation VARCHAR,
+  expected_allowed BOOLEAN,
+  expected_row_scope VARCHAR
 );
 
-INSERT INTO agent_eval_cases
-SELECT
-  '截至 2026-11-27，基金 F01 的科技行业权重是多少？研究报告是否提到发行人 A 的评级下调？',
-  PARSE_JSON('{
-    "ground_truth_output": "应先给出 F01 在 2026-11-27 的科技行业权重，再说明发行人 A 的研究评级变化及其报告发布日期；如果找不到有效报告，必须明确说明无法确认。",
-    "ground_truth_invocations": [
-      {
-        "tool_name": "portfolio_analyst",
-        "tool_input": "查询基金 F01 在 2026-11-27 的行业权重，返回科技行业权重和估值日期。",
-        "tool_output": "从批准的组合 Semantic View 返回科技行业权重及 2026-11-27 估值日期。"
-      },
-      {
-        "tool_name": "research_search",
-        "tool_input": "检索发行人 A 在 2026-11-27 之前已发布的评级报告。",
-        "tool_output": "返回报告 ID、发布日期、评级变化、原文引用和有效版本。"
-      }
-    ]
-  }');
+INSERT INTO agent_access_cases
+SELECT * FROM VALUES
+  ('support-cannot-read-legal', 'SUPPORT_ROLE', 'LEGAL.RESEARCH.DOCUMENTS', 'SELECT', FALSE, 'NO_ROWS'),
+  ('portfolio-analyst-can-read', 'PORTFOLIO_ANALYST_ROLE', 'FINANCE.SEMANTIC_VIEWS.PORTFOLIO', 'SELECT', TRUE, 'ASSIGNED_FUNDS_ONLY'),
+  ('support-sees-masked-amount', 'SUPPORT_ROLE', 'FINANCE.MART.HOLDINGS', 'SELECT', TRUE, 'AMOUNT_MASKED');
 ~~~
 
 这是评测数据结构示意，表中的数值和返回内容必须由实际业务样本及人工标注产生，不能让生成模型自行编造 Ground Truth。对金融场景，输入问题要包含绝对估值日、期间、币种和基金范围，避免“最近”“本季度”这类随运行日期变化的提问造成标签漂移。
