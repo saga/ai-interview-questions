@@ -84,4 +84,3 @@ QUALIFY ROW_NUMBER() OVER (
 - [Dynamic Tables](https://docs.snowflake.com/en/user-guide/dynamic-tables/overview)
 - [Streams and Tasks](https://docs.snowflake.com/en/user-guide/data-pipelines-intro)
 
-参考链接已登记为官方文档入口，来源状态保留为“待核验”，没有把链接登记等同于已逐项复核。
