@@ -100,42 +100,46 @@ Stored Procedure 可以组合 SQL 语句、变量、条件判断、循环、异�
 例如检查结算日订单并写入汇总表：
 
 ~~~sql
-CREATE OR REPLACE PROCEDURE close_order_batch(batch_date DATE)
+CREATE OR REPLACE PROCEDURE validate_payment_batch(batch_id VARCHAR)
 RETURNS VARCHAR
 LANGUAGE SQL
 EXECUTE AS CALLER
 AS
-$$
+$
 DECLARE
-  order_count NUMBER;
+  invalid_count NUMBER;
 BEGIN
-  SELECT COUNT(*)
-    INTO :order_count
-  FROM curated_orders
-  WHERE business_date = :batch_date;
+  SELECT COUNT_IF(amount < 0 OR currency IS NULL)
+    INTO :invalid_count
+  FROM staged_payments
+  WHERE source_batch_id = :batch_id;
 
-  IF (order_count = 0) THEN
-    RETURN 'NO_ORDERS';
+  IF (invalid_count > 0) THEN
+    INSERT INTO rejected_payment_batches (
+      source_batch_id, rejected_rows, recorded_at
+    )
+    SELECT
+      :batch_id,
+      COUNT_IF(amount < 0 OR currency IS NULL),
+      CURRENT_TIMESTAMP()
+    FROM staged_payments
+    WHERE source_batch_id = :batch_id;
+
+    RETURN 'REJECTED:' || invalid_count;
   END IF;
 
-  INSERT INTO daily_order_summary (
-    business_date,
-    order_count,
-    total_amount
+  INSERT INTO validated_payment_batches (
+    source_batch_id, accepted_rows, recorded_at
   )
-  SELECT
-    business_date,
-    COUNT(*),
-    SUM(order_amount)
-  FROM curated_orders
-  WHERE business_date = :batch_date
-  GROUP BY business_date;
+  SELECT :batch_id, COUNT(*), CURRENT_TIMESTAMP()
+  FROM staged_payments
+  WHERE source_batch_id = :batch_id;
 
-  RETURN 'CLOSED:' || order_count;
+  RETURN 'VALIDATED';
 END;
-$$;
+$;
 
-CALL close_order_batch('2026-11-27');
+CALL validate_payment_batch('payment-batch-2026-11-27');
 ~~~
 
 Procedure 可以执行 DML、部分 DDL 和控制逻辑，但要明确它不是通用消息队列或自动事务工作流。代码中哪些语句已提交、失败后哪些数据仍然存在，必须按事务范围判断。对于长流程或外部 API，最好把每个阶段的状态和幂等键写入控制表，而不是依赖过程内变量记住进度。
