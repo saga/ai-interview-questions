@@ -64,6 +64,14 @@ Snowflake Datasets 与普通 Snowpark DataFrame 也不同。Dataset 会物化训
 - 随机切分导致同一实体和相邻时间的信息泄漏。
 - 训练和推理分别实现特征逻辑，导致口径漂移。
 
+## 自测
+
+1. 客户在 11 月 10 日 00:00 被预测风险，11 月 10 日下午才入库的一笔交易为什么不能进入这次预测的历史特征？
+2. Feature View 的 timestamp_col 表示特征计算完成时间，而不是业务有效时间，会给 point-in-time lookup 带来什么错误？
+3. 同一客户的训练样本与验证样本随机分散到两组，为什么可能高估模型的泛化能力？
+4. Feature View 刷新成功，但在线服务仍返回旧值。应该分别检查哪两个刷新/同步环节？
+5. 为什么要固定 Feature View、训练 Dataset 和代码版本，而不只记录模型参数？
+
 ## 参考资料
 
 - [Snowflake Feature Store feature views](https://docs.snowflake.com/en/developer-guide/snowflake-ml/feature-store/feature-views)
