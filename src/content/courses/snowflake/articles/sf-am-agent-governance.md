@@ -59,7 +59,7 @@ SELECT * FROM VALUES
   ('support-sees-masked-amount', 'SUPPORT_ROLE', 'FINANCE.MART.HOLDINGS', 'SELECT', TRUE, 'AMOUNT_MASKED');
 ~~~
 
-这是评测数据结构示意，表中的数值和返回内容必须由实际业务样本及人工标注产生，不能让生成模型自行编造 Ground Truth。对金融场景，输入问题要包含绝对估值日、期间、币种和基金范围，避免“最近”“本季度”这类随运行日期变化的提问造成标签漂移。
+这是权限回归矩阵示例。每一行应由数据 Owner 根据实际 Role Grants、行访问策略和业务数据范围确认；发布前分别用允许访问的角色和必须被拒绝的角色执行测试，并记录实际可见行数、脱敏结果和拒绝原因。不要用 Agent Owner 账号的一次成功查询代替多角色的负向验证。
 
 ### 不同评测指标检查不同错误，不能只看一个总分
 
