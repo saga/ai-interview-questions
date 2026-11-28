@@ -55,6 +55,14 @@ Snowflake 支持事务，但许多 DDL 语句具有隐式提交或独立事务�
 - 只保留最终文件，不记录批准、执行和验证证据。
 - 在提示或日志中复制秘密和生产数据。
 
+## 自测
+
+1. Agent 生成 CREATE OR REPLACE TABLE，为什么语法通过和测试通过仍不能说明它可以直接部署？
+2. 在开发 Role 下测试通过，生产部署前为什么还要比较目标环境的对象定义和授权？
+3. DDL 执行失败后，为什么不能默认用 ROLLBACK 恢复原表？
+4. Git 回滚已经恢复旧 SQL 文件，为什么不能恢复已被替换或删除的生产数据？
+5. 哪些变更可以自动合并，哪些必须由对象 owner 明确授权？
+
 ## 参考资料
 
 - [Snowflake access control overview](https://docs.snowflake.com/en/user-guide/security-access-control-overview)
