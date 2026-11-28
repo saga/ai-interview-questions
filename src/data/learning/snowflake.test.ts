@@ -63,8 +63,8 @@ describe('Snowflake one-to-one course tutorials', () => {
       const numberedQuestions = article.content
         .split('\n')
         .filter((line) => /^\s*\d+[.、．]\s+/.test(line) && /[？?]/.test(line));
-      if (!hasPracticeSection && numberedQuestions.length < 2) {
-        contentIssues.push(`${article.id}: self-test or two numbered questions`);
+      if (!hasPracticeSection || numberedQuestions.length < 2) {
+        contentIssues.push(`${article.id}: self-test section with at least two questions`);
       }
       const genericHeadings = new Set([
         '本节要解决的问题', '核心知识', '工程实施步骤', '场景分析',

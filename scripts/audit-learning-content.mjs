@@ -257,6 +257,8 @@ for (const doc of docs) {
     const tests = doc.sections.get('自测') ?? '';
     const scenarioHasPlaceholder = /将场景转换为明确输入|逐项检查本节核心要求|请拆分对象、执行和访问边界/.test(scenario);
     const testsHaveTemplate = /如何在实际系统中验证|不成立时，最可能需要检查哪些边界和证据|回答时需要给出判断依据/.test(tests);
+    const testQuestionCount = countMatches(tests, /^\\s*\\d+[.、．)]\\s+/gm);
+    const testsAreSubstantive = tests.trim().length > 0 && !testsHaveTemplate && testQuestionCount >= 2;
     const genericReference = doc.refs.some((reference) =>
       /核对.+涉及的产品行为、配置边界和工程机制|用于核对本综合教程涉及的产品行为、配置边界和工程机制|用于核对本教程涉及的产品行为、配置边界和工程机制/.test(reference.relevance ?? ''),
     );
@@ -273,7 +275,7 @@ for (const doc of docs) {
       [visibleText.length > 0, '文章没有可读的实质正文'],
       [!problem.trim() || !/围绕 Snowflake 的.+掌握.+在真实数据源、结构化分析、非结构化证据和生产治理方面的应用/.test(problem), '问题定义仍是课程元说明，没有具体读者问题'],
       [!scenario.trim() || !scenarioHasPlaceholder, '场景分析仍是模板句式'],
-      [!tests.trim() || !testsHaveTemplate, '自测仍是模板句式'],
+      [testsAreSubstantive, '自测缺失、题目不足两道或仍是模板句式'],
       [doc.refs.length >= 1 && doc.refs.every((reference) => reference.verifiedAt !== '待核验'), '缺少已核验来源引用'],
       [!genericReference, '参考资料说明仍是通用模板，未说明与本篇的具体关系'],
     ];
