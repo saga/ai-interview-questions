@@ -35,6 +35,7 @@ describe('Snowflake one-to-one course tutorials', () => {
 
   it('binds article id, node id and KnowledgeNode id one-to-one', () => {
     const nodeById = new Map(courseNodes.map((node) => [node.id, node]));
+    const contentIssues: string[] = [];
     for (const article of SNOWFLAKE_LEARNING_ARTICLES) {
       expect(article.id).toBe(article.nodeId);
       expect(nodeById.has(article.nodeId), article.nodeId).toBe(true);
@@ -48,27 +49,32 @@ describe('Snowflake one-to-one course tutorials', () => {
       const hasProblemDrivenOpening =
         headings.some((heading) => /本节要解决的问题|先|从.*说起|问题|为什么|判断|变差|失效|异常|不一致|下降|超时|重复|中断|漂移|故障|失控|错误/.test(heading))
         || /[？?]/.test(opening);
-      expect(hasProblemDrivenOpening, article.id).toBe(true);
+      if (!hasProblemDrivenOpening) contentIssues.push(`${article.id}: problem-led opening`);
       const visibleArticleText = article.content
         .replace(/~~~[\s\S]*?~~~/g, ' ')
         .replace(/\[[^\]]+\]\([^)]+\)/g, ' ');
       const hasBoundaryDiscussion =
         headings.some((heading) => /常见误区|限制|故障|取舍|失败|适用边界|风险/.test(heading))
         || /不能|不应|不会|否则|取决于|限制|失败|风险|边界|前提|需要先|必须先/.test(visibleArticleText);
-      expect(hasBoundaryDiscussion, article.id).toBe(true);
+      if (!hasBoundaryDiscussion) contentIssues.push(`${article.id}: boundary discussion`);
       const hasPracticeSection = headings.some((heading) =>
         /自测|练习|思考|回顾|演练|检查理解|实践任务|挑战|复习题|习题/.test(heading),
       );
       const numberedQuestions = article.content
         .split('\n')
         .filter((line) => /^\s*\d+[.、．]\s+/.test(line) && /[？?]/.test(line));
-      expect(hasPracticeSection || numberedQuestions.length >= 2, article.id).toBe(true);
+      if (!hasPracticeSection && numberedQuestions.length < 2) {
+        contentIssues.push(`${article.id}: self-test or two numbered questions`);
+      }
       const genericHeadings = new Set([
         '本节要解决的问题', '核心知识', '工程实施步骤', '场景分析',
         '常见误区', '完成标准', '自测', '参考资料',
       ]);
-      expect(headings.some((heading) => !genericHeadings.has(heading))).toBe(true);
+      if (!headings.some((heading) => !genericHeadings.has(heading))) {
+        contentIssues.push(`${article.id}: topic-specific heading`);
+      }
     }
+    expect(contentIssues, 'Snowflake article content requirements').toEqual([]);
   });
 
   it('creates exactly one article in each KnowledgeNode learning pack', () => {

@@ -61,6 +61,14 @@ Table Scan 要看读了多少分区、多少字节，以及过滤掉多少行。
 
 让 Agent 每次只提出一个主要假设，并明确建议属于 SQL 重写、数据布局、Warehouse 资源还是任务调度。任何可能改变成本、权限或生产对象的操作先生成 Diff 或命令草案，不要直接执行。对照实验应使用隔离 Warehouse 和受控数据范围。
 
+## 自测
+
+1. 报表查询总耗时四分钟，其中三分钟是 QUEUED_OVERLOAD_TIME。为什么先扩大 Warehouse 不一定是正确的第一步？
+2. 刚发生的查询在 ACCOUNT_USAGE.QUERY_HISTORY 中还没有记录。应改用什么方式取得近期运行证据？
+3. Query Profile 显示客户维表 Join 后从 2,000 万行变成 8,000 万行。你会先检查哪些键唯一性和历史有效期条件？
+4. 远程 Spill 上升但扫描量变化不大。应结合哪些算子和资源指标判断内存压力，而不是直接升仓？
+5. 为什么 SQL 变快后仍要先核对行数、金额和客户口径，再宣布优化成功？
+
 ## 参考资料
 
 - [Exploring query execution times](https://docs.snowflake.com/en/user-guide/performance-query-exploring)
