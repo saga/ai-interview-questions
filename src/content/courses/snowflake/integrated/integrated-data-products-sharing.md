@@ -65,7 +65,6 @@ flowchart TD
 ## 参考资料
 
 - [Secure Data Sharing](https://docs.snowflake.com/en/user-guide/data-sharing-intro)
-- [Semantic Views](https://docs.snowflake.com/en/user-guide/views-semantic)
-- [Snowflake Native Apps](https://docs.snowflake.com/en/developer-guide/native-apps/about-native-apps)
+- [Overview of semantic views](https://docs.snowflake.com/en/user-guide/views-semantic/overview)
+- [About the Snowflake Native App Framework](https://docs.snowflake.com/en/developer-guide/native-apps/native-apps-about)
 
-参考链接已登记为官方文档入口，来源状态保留为“待核验”，没有把链接登记等同于已逐项复核。
