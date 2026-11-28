@@ -55,6 +55,14 @@ Snowflake 支持事务，但许多 DDL 语句具有隐式提交或独立事务�
 - 只保留最终文件，不记录批准、执行和验证证据。
 - 在提示或日志中复制秘密和生产数据。
 
+## 场景分析
+
+一次生产发布中，CoCo 根据需求生成了 CREATE OR REPLACE TABLE，并顺手修改同一张表的 GRANT。开发环境测试通过，但目标账户存在一个未纳入 Git 的列级 Masking Policy，原对象还被另一个 Task 引用。
+
+审查时应把变更拆成三项：对象是否被替换、原有授权/策略是否保留、下游依赖是否仍能解析。先在目标环境读取 SHOW CREATE TABLE、SHOW GRANTS 和对象依赖；再用开发 Role 在克隆环境执行候选 DDL，对比列定义、Policy、Grants 和下游查询。若 CREATE OR REPLACE 会丢失需要保留的 Policy 或授权，应改成受控 ALTER，或显式重建依赖对象。
+
+上线前把实际 DDL、执行 Role、Query ID、验证结果和恢复点关联到同一 Commit。Git 恢复旧文件不能恢复已经被替换的生产数据，因此回退必须包含对象和数据恢复方案。
+
 ## 自测
 
 1. Agent 生成 CREATE OR REPLACE TABLE，为什么语法通过和测试通过仍不能说明它可以直接部署？
