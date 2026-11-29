@@ -28,3 +28,7 @@ Query History 可以查看总耗时、排队和执行时间；Query Profile 展�
 
 - [Query Profile](https://docs.snowflake.com/en/user-guide/ui-query-profile)
 - [Query History](https://docs.snowflake.com/en/user-guide/ui-query-history)
+
+## 优化决策记录
+
+每次优化都应保存查询 ID、SQL 版本、参数、数据规模、Warehouse 规格、缓存状态、扫描分区和运行成本。若扫描量下降但结果集发生变化，应先验证语义是否一致；若延迟下降但 Credits 大幅增加，应比较单位业务成本。只有在结果正确、性能稳定且成本收益可接受时，才将优化固化到生产模型。
