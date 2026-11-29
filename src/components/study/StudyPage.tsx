@@ -133,9 +133,9 @@ export default function StudyPage({ trackId, nodes, questions, onGoTrain, onAskT
     : isSap ? SAP_LEARNING_OVERVIEW : undefined;
   const courseContent = isSnowflake
     ? SNOWFLAKE_LEARNING_CONTENT
-    : isSap ? SAP_LEARNING_CONTENT : [];
+    : isSap ? SAP_LEARNING_CONTENT : undefined;
   const contentByNode = useMemo(
-    () => new Map(courseContent.map((pack) => [pack.nodeId, pack])),
+    () => new Map((courseContent ?? []).map((pack) => [pack.nodeId, pack])),
     [courseContent],
   );
   const progressByNode = useMemo(
