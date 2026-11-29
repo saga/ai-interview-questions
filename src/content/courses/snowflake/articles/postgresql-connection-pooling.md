@@ -20,7 +20,7 @@ PgBouncer 接受应用连接，并从服务器连接池分配 PostgreSQL Backend
 - **Transaction pooling**：事务结束后释放服务端连接，其他客户端可继续使用；适合短事务高并发，但跨事务 Session 状态不保证保留。
 - **Statement pooling**：每条语句完成后释放服务端连接，不允许跨多条语句的事务；适用范围最窄。
 
-Transaction pooling 下，应用不能假定同一客户端下一笔事务仍使用相同 Backend。SET SESSION、临时表、LISTEN、会话级 Advisory Lock、未受支持的 Server-side Prepared Statements 等功能可能失效或需要额外配置。PgBouncer 1.21+ 可在 Transaction pooling 中跟踪部分 prepared statements，但需启用 max_prepared_statements 并按驱动版本验证。
+Transaction pooling 下，每次事务结束后，PgBouncer 就可能把刚释放的 Backend 分配给另一个客户端。因此，同一个应用连接在下一笔事务中不保证连到同一个 PostgreSQL 进程。SET SESSION、临时表、LISTEN、会话级 Advisory Lock，以及 Server-side Prepared Statements（由数据库服务器保存、供后续语句复用的预处理语句）等功能，可能失效或需要额外配置。PgBouncer 1.21+ 可在 Transaction pooling 中跟踪部分 prepared statements，但需启用 max_prepared_statements 并按驱动版本验证。
 
 ### 连接池配置同时影响容量、等待和故障传播
 
