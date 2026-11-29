@@ -293,8 +293,18 @@ for (const doc of docs) {
       && /订单|客户|文件|批次|角色|权限|Catalog|Warehouse|Task|Snapshot|Manifest|表|字段|指标|模型|报告|分区/i.test(scenarioVisible)
       && /查询|写入|更新|删除|提交|切换|匹配|过滤|Join|加载|刷新|重试|聚合|对账|比较|验证|检查|恢复|隔离|迁移|告警|分析|共享|分发|协作|安装|授予|审查|权限|治理|撤销|发布/i.test(scenarioVisible)
       && /检查|验证|对账|比较|观察|记录|确认|区分|排查|测试|保留|回滚|修复|切换|审查|授予|评估|审核|选择|选型|适合|采用|定义|限制|计划|迁移|决定|授权|分发/i.test(scenarioVisible);
+    const proseExampleSections = [...doc.sections.entries()]
+      .filter(([heading]) => /场景|案例|示例|为什么|如何|怎样|什么时候|何时/.test(heading))
+      .map(([, body]) => body
+        .replace(/~~~[\\s\\S]*?~~~/g, ' ')
+        .replace(/\\x60{3}[\\s\\S]*?\\x60{3}/g, ' ')
+        .replace(/^\\|.*\\|$/gm, ' ')
+        .trim())
+      .filter((body) => body.length >= 160
+        && /查询|写入|读取|更新|删除|切换|检查|验证|对账|刷新|重试|提交|恢复|扫描|聚合|授权|执行|模型|表|文件|订单|客户|Warehouse|Catalog|Agent/i.test(body));
     const hasInspectableExample = codeBlockCount > 0 || tableRowCount >= 3
       || scenarioHasInspectableDetail
+      || proseExampleSections.length > 0
       || /例如|假设|样例|一笔订单|一条记录|输入为|输出为|案例/.test(sectionText);
     const visibleText = sectionText
       .replace(/~~~[\s\S]*?~~~/g, ' ')
