@@ -1,12 +1,12 @@
 # Query Profile 与弹性计算取舍
 
-## 本节要解决的问题
+## 查询从 40 秒变成 9 分钟，应该先扩仓还是找执行瓶颈？
 
 月末财务报表从 40 秒变成 9 分钟。团队有人建议把 Warehouse 从 Large 升到 4XL；另一个人建议直接启用 Multi-cluster；还有人认为只要开 Query Acceleration Service 就能解决。
 
 这三个方案处理的瓶颈并不一样。Warehouse 变大可能给单条查询更多计算和内存资源；Multi-cluster 主要增加并发承载能力，减少查询排队；Query Acceleration 只对符合条件的部分查询有效。先找出时间花在哪里，再决定改 SQL、调 Warehouse、增加集群还是启用加速服务。
 
-## 核心知识
+## Warehouse Size、Multi-cluster 与 Query Acceleration 的分工
 
 ### 先把总耗时拆开，不要一看到慢就扩容
 
@@ -97,7 +97,7 @@ QAS 可以把部分符合条件的查询处理工作分流到共享计算资源�
 
 是否 eligible 取决于查询形态、算子和过滤选择性。先在 Query Profile/Query Insights 中检查资格和实际加速情况，再比较启用前后的执行时间、扫描量和 Credits。即使某查询能够使用 QAS，也要确认加速收益是否大于额外计算成本。
 
-## 工程实施步骤
+## 从 Query History 和 Profile 证据选择优化动作
 
 1. 从用户反馈或 SLO 选出受影响的 Query ID，记录 SQL、参数、Role、Warehouse、数据快照和开始时间。
 2. 将总耗时拆成编译、排队、Provisioning、执行和结果传输，确定主要耗时阶段。
@@ -110,7 +110,7 @@ QAS 可以把部分符合条件的查询处理工作分流到共享计算资源�
 9. 为高成本查询设置回退条件，例如延迟没有改善、Credits 超过预算或其他工作负载受到影响。
 10. 将诊断 SQL、Query Profile、改动、测试数据和结论纳入运行记录，后续回归时使用相同基线。
 
-## 场景分析
+## 排队时间不变，但查询执行时间持续增加
 
 FINANCE_WH 上 8 条报表同时启动，8:00 时出现大量 Queued Overload；其中一条报表即使排到执行，也因为大规模 Join 发生 Remote Spill。
 
@@ -118,7 +118,7 @@ FINANCE_WH 上 8 条报表同时启动，8:00 时出现大量 Queued Overload；
 
 对并发问题，可评估 Multi-cluster Warehouse 或错峰调度；对单条重查询，先修复重复 Join、减少输入，再测试更大 Warehouse。若剩余查询属于 QAS 支持的选择性扫描模式，再独立评估 QAS。验收要同时看用户等待时间、查询执行时间、Credits 和其他工作负载的排队变化，而不只是确认某条查询变快。
 
-## 常见误区
+## 增加并发容量不会自动加速单条查询
 
 - **用 Warehouse 变大解决所有慢查询。** 排队、扫描、Join 扩行、溢写和编译是不同瓶颈。
 - **把 Multi-cluster 当成单查询并行加速。** 它主要增加并发容量，单条查询的执行计划不会因此分摊到多个集群。
@@ -128,7 +128,7 @@ FINANCE_WH 上 8 条报表同时启动，8:00 时出现大量 Queued Overload；
 - **只比较一次冷缓存与热缓存结果。** 性能对比要固定数据、缓存状态、Warehouse、参数和并发条件。
 - **只看延迟不看 Credits。** 成本和对其他工作负载的影响也属于优化结果。
 
-## 完成标准
+## 性能问题归因与资源优化验收
 
 - [ ] 能从 Query History 区分编译、排队、Provisioning 和执行时间。
 - [ ] 能从 Query Profile 定位扫描、Join、聚合、排序和 Spill。
