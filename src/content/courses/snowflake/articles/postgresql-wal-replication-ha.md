@@ -1,10 +1,10 @@
 # PostgreSQL WAL、流复制与高可用
 
-## 本节要解决的问题
+## 主库突然宕机，备用节点能否接管而不丢数据？
 
 理解 WAL 如何提供崩溃恢复和复制数据源，并根据数据丢失容忍度选择异步或同步复制。复制负责把变化传到另一个实例；真正的高可用还需要健康检测、故障判断、主备提升、旧主隔离和客户端重连，不能把“有 Standby”当作已经完成自动故障切换。
 
-## 核心知识
+## WAL、复制确认与主备切换的边界
 
 ### WAL 保证数据页写入前先持久化变更记录
 
@@ -14,26 +14,26 @@ WAL 也用于归档、物理流复制和 PITR。WAL 目录本身不是永久备�
 
 ### 物理复制与逻辑复制解决不同目标
 
-物理流复制传输 WAL，Standby 重放与 Primary 一致的整个 Cluster 变化，适合热备、只读查询和整实例故障切换。Standby 可处于 Hot Standby 状态，允许只读连接，但不能执行普通写事务。
+物理流复制传输 WAL（预写日志），备用库按日志顺序重放主库的变化，因此同步的是整个 PostgreSQL Cluster，而不是挑选几张表。它适合热备、只读查询和整实例故障切换。备用库处于 Hot Standby 状态时可以接受只读连接，但不能执行普通写事务。
 
 逻辑复制通过 Publication/Subscription 传输表级逻辑变更，适合选择性表同步、跨版本迁移和部分数据分发。它不会自动复制全部 DDL、Role、权限和序列状态；Schema 变更与序列同步需要单独管理。
 
 ### 异步与同步复制在 RPO 和延迟之间取舍
 
-PostgreSQL 物理流复制默认异步。Primary 提交后，Standby 可能尚未收到或重放 WAL；若立即故障切换，可能丢失尚未复制的已提交事务。需要监控 write、flush、replay 等 LSN 差距与时间延迟。
+PostgreSQL 的物理流复制默认采用异步方式。Primary（主库）提交事务后，不会等待 Standby（备用库）确认，就可以向客户端报告提交成功。因此主库故障时，备用库可能还没收到或重放这部分 WAL（预写日志），切换过去就可能丢失最近已确认的事务。需要监控 write、flush、replay 等 LSN 差距与时间延迟。
 
 同步复制通过 synchronous_standby_names 和 synchronous_commit 控制提交等待 Standby 的确认。更强的确认等级会增加事务延迟，并依赖网络往返和 Standby 可用性。同步确认也不替代备份；多个副本或存储故障仍可能造成数据丢失。
 
 ### Failover 还需要避免双主和旧主回归
 
-PostgreSQL 自带复制，但自动选主和流量切换通常由 Patroni、repmgr、云服务或其它 HA 管理组件完成。必须提供仲裁/租约或 fencing，确保旧 Primary 确实停止写入后才提升新主。否则网络分区可能出现两个节点都接受写入的 Split Brain。
+PostgreSQL 自带复制，但自动选主和流量切换通常由 Patroni、repmgr、云服务或其它 HA 管理组件完成。必须提供仲裁、租约或 fencing（隔离旧主的措施），确保旧 Primary 已停止对外写入后才提升新主。否则网络分区时，旧主可能只是与监控系统失联，却仍能接收应用写入；新主也开始接收写入，就会出现 Split Brain（双主分裂），两边的数据随后可能无法自动合并。
 
 故障切换后要决定旧主如何重新加入：通常需要重新同步或从新主恢复，而不是直接启动旧数据目录并让它继续写入。客户端连接池和 DNS/代理切换也需要有重连和故障恢复策略。
 
-## 工程实施步骤
+## 配置复制、监控延迟并演练故障切换
 
-1. 明确 RPO、RTO、读写拓扑、是否允许只读 Standby、故障域和复制网络延迟。
-2. 采用物理复制时建立 Base Backup、复制用户、pg_hba.conf 规则、wal_level、max_wal_senders 和 primary_conninfo。
+1. 明确 RPO（恢复点目标：故障时最多能接受丢失多少数据）、RTO（恢复时间目标：最多能接受服务中断多久）、读写拓扑、是否允许只读 Standby、故障域和复制网络延迟。
+2. 采用物理复制时建立 Base Backup（用于初始化备用库的一致性基础备份）、复制用户、pg_hba.conf 规则、wal_level、max_wal_senders 和 primary_conninfo。
 3. 配置 Standby 的 standby.signal、primary_conninfo 与恢复/归档策略，验证能够连接 Primary 并持续接收 WAL。
 4. 选择是否启用复制槽；监控 replication slot 的 restart_lsn、confirmed_flush_lsn 与保留 WAL 量，避免副本离线导致主库磁盘被占满。
 5. 监控 Primary 上的 pg_stat_replication，以及 Standby 上的 pg_stat_wal_receiver、pg_last_wal_receive_lsn 和 pg_last_wal_replay_lsn。
@@ -61,7 +61,7 @@ SELECT
 FROM pg_stat_replication;
 ~~~
 
-## 场景分析
+## 异步备用节点落后时如何决定是否提升
 
 订单系统有一台 Primary 和一台异步 Standby。Primary 突然断电，Standby 的 replay LSN 落后于 Primary 已确认提交的一段 WAL。团队希望立即提升 Standby。
 
@@ -69,7 +69,7 @@ FROM pg_stat_replication;
 
 如果 RPO 不允许丢失已确认提交，需评估同步复制和确认等级，但也要接受更高写入延迟以及同步 Standby 故障时的可用性影响。验收必须演练网络分区和旧主恢复，而不是只测试 Primary 正常时 Standby 能追平。
 
-## 常见误区
+## 有备用节点不等于已经具备高可用
 
 - **认为复制等于备份。** 误删和逻辑错误也会复制到 Standby，必须独立备份。
 - **把异步复制理解为零数据丢失。** 故障切换时可能丢失尚未复制的提交。
@@ -78,7 +78,7 @@ FROM pg_stat_replication;
 - **忽略 replication slot。** 长期离线的副本可能让 Primary 保留大量 WAL，导致磁盘耗尽。
 - **直接启动旧 Primary 让它恢复服务。** 需要确认新主角色并执行一致性恢复，避免双主。
 
-## 完成标准
+## 主备切换和旧主恢复验收
 
 - [ ] 能说明 WAL 的提交持久化、崩溃恢复和复制用途。
 - [ ] 能区分物理复制与逻辑复制的同步范围。
