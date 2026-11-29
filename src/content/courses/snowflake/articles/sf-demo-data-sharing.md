@@ -1,10 +1,10 @@
 # 数据共享与应用交付
 
-## 本节要解决的问题
+## 给合作伙伴共享数据，为什么不一定要复制一份数据库？
 
 把 Snowflake 数据共享设计成一个有明确发布者、消费者、对象范围、版本和撤销机制的数据产品。需要先判断消费者只需要读取数据，还是需要在其账户中安装运行一套应用；两者的交付机制和运维责任不同。
 
-## 核心知识
+## Share、Database Role、Listing 和 Native App 各自负责什么
 
 ### Secure Data Sharing 通过 Share 暴露选定对象，不复制数据
 
@@ -24,7 +24,7 @@ Direct Share 面向明确指定的 Snowflake 账户；Listing 可以提供产品
 
 Native App 的 Application Package 可连同代码、数据和 Setup Script 交付应用能力。消费者安装后可以配置应用角色和授予所需权限。如果只是读取数据，直接 Share 往往更简单；若交付可运行逻辑、界面和应用对象，再评估 Native App。
 
-## 工程实施步骤
+## 从创建 Share 到消费者验证数据访问
 
 1. 定义 Provider、Consumer、数据 owner、目标账户和消费者使用场景，明确读取、二次分享和撤销要求。
 2. 只共享消费者需要的数据库对象；敏感字段先通过 Secure View、Masking Policy 或 Row Access Policy 形成适当的数据产品接口。
@@ -52,7 +52,7 @@ ALTER SHARE SALES_SHARE
 
 消费者随后执行 CREATE DATABASE SHARED_SALES FROM SHARE <provider_account>.SALES_SHARE，再将共享数据库访问权限授予本地角色。
 
-## 场景分析
+## 向合作伙伴发布受限的销售数据集
 
 总部要把区域销售汇总提供给日本和新加坡两个子公司。两个消费者都需要读取汇总数据，但日本财务只能访问收入指标，新加坡运营还需要产品分类和订单数量。
 
@@ -60,7 +60,7 @@ ALTER SHARE SALES_SHARE
 
 若未来将一套销售规划应用安装到消费者账户，则转为评估 Native App，而不是把数据共享对象与应用部署能力混为一谈。
 
-## 常见误区
+## 共享授权和应用交付中容易混淆的边界
 
 - 认为 Secure Data Sharing 会复制数据到消费者账户。共享数据通过 Snowflake 服务层暴露，消费者查询使用自己的计算资源。
 - 把 Share 视为消费者角色。Share 是 Provider 创建的共享对象容器，消费者本地仍需设置 Role 和 Grants。
@@ -69,7 +69,7 @@ ALTER SHARE SALES_SHARE
 - 把 Listing 当成 Native App。Listing 是发现/分发入口；Native App 才是安装应用包并运行逻辑。
 - 不验证撤销和版本变更。数据产品要有消费者通知、兼容策略和撤销演练。
 
-## 完成标准
+## 数据共享产品发布验收
 
 - [ ] 能说明 Share、Provider、Consumer 和导入数据库的关系。
 - [ ] 能解释数据共享不复制数据及消费者计算费用。
