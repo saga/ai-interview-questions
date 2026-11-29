@@ -215,7 +215,7 @@ Cortex Search Service 的 Primary Key（主键，即每条索引记录的唯一�
 
 检索测试需要和源数据对账。对于每个问题，保存预期 document_id、version、页码、有效期和查询过滤。Recall@K（前 K 条结果的召回率）只说明相关文档是否被找回，不证明用户有权读它，也不证明它在业务日期内有效。
 
-## 工程实施步骤
+## 从源表刷新到用户权限的排查顺序
 
 1. 为源文档和 Chunk 保存稳定主键、版本、地区、授权域、生效时间和撤销状态。
 2. 设计只包含必要字段的 Source Query，保持 Owner Role 对索引范围的权限明确。
@@ -228,7 +228,7 @@ Cortex Search Service 的 Primary Key（主键，即每条索引记录的唯一�
 9. 对每次刷新后的代表性问题执行召回、过滤、版本和引用回归。
 10. 保存 Query ID、Refresh History、DATA_TIMESTAMP、文档版本、调用 Role 和引用信息，支持事故复盘。
 
-## 常见误区
+## 索引状态正常仍可能返回旧版本或越权内容
 
 - **把 TARGET_LAG 当作实际新鲜度或 SLA。** 要检查 DATA_TIMESTAMP 和刷新历史。
 - **只看 SERVING_STATE=RUNNING。** Indexing 可能已暂停，服务仍然返回旧索引。
@@ -241,7 +241,7 @@ Cortex Search Service 的 Primary Key（主键，即每条索引记录的唯一�
 - **用 Masking Policy 遮罩 Primary Key 或搜索列。** 这可能导致结果丢失或查询被拒绝。
 - **将 Recall@K 当作授权和引用正确性的证明。** 召回、权限、适用日期和来源引用是不同验收项。
 
-## 完成标准
+## Search 新鲜度和租户隔离验收
 
 - [ ] 能解释 TARGET_LAG、DATA_TIMESTAMP 和刷新完成时间的差别。
 - [ ] 能通过 DESCRIBE 和 CORTEX_SEARCH_REFRESH_HISTORY 定位刷新失败与滞后。
