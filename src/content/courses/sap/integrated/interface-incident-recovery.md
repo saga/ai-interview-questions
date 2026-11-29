@@ -52,3 +52,23 @@
 - [SAP Integration Suite 文档](https://help.sap.com/docs/integration-suite)
 - [SAP API Business Hub](https://api.sap.com/)
 - [Technical Implementation and Operation I](https://learning.sap.com/courses/technical-implementation-and-operation-i-of-sap-s-4hana-and-sap-business-suite)
+
+## 7. 故障处理决策表
+
+| 观察结果 | 可能层次 | 推荐处理 |
+| --- | --- | --- |
+| 源端没有消息 | 业务触发或发送端 | 检查源业务状态和发送日志 |
+| 平台未收到消息 | 网络或认证 | 检查连接、证书和调用方身份 |
+| 平台收到但映射失败 | 数据契约 | 修复字段映射并验证样本 |
+| SAP 拒绝消息 | 业务校验 | 检查主数据、组织和业务规则 |
+| SAP 已创建对象但源端超时 | 回传路径 | 对账对象并补发确认 |
+| 消息重复 | 重试/幂等 | 按业务键去重和补偿 |
+
+## 8. 恢复前的安全门槛
+
+重放前必须确认目标端业务对象是否存在、是否已经执行下游动作、是否有人工补录、是否存在并发消费者。对付款、发货或客户通知等外部副作用，要额外确认外部系统状态。无法确认时应暂停批量重放并升级。
+
+## 9. 复盘行动项
+
+复盘至少回答：为何失败没有被更早发现？重试策略是否放大了故障？是否有幂等键？消息和业务对象能否关联？错误分类是否清晰？人工补偿是否可审计？每项改进都要有责任人、测试场景和上线验证。
+
