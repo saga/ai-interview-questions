@@ -59,7 +59,7 @@
 | `coco-data-exploration-basics` | [CoCo 辅助数据探索基础](../src/content/courses/snowflake/articles/coco-data-exploration-basics.md) | 待逐篇审查 |
 | `coco-sql-review-basics` | [CoCo 生成 SQL 的审查](../src/content/courses/snowflake/articles/coco-sql-review-basics.md) | 待逐篇审查 |
 | `coco-workflow-basics` | [CoCo 辅助开发的基本工作流](../src/content/courses/snowflake/articles/coco-workflow-basics.md) | 待逐篇审查 |
-| `postgresql-basics-connection` | [PostgreSQL 基础架构、连接与 psql](../src/content/courses/snowflake/articles/postgresql-basics-connection.md) | 待逐篇审查 |
+| `postgresql-basics-connection` | [PostgreSQL 基础架构、连接与 psql](../src/content/courses/snowflake/articles/postgresql-basics-connection.md) | 已修订，待最终复核 |
 | `postgresql-schemas-search-path` | [PostgreSQL Schema、对象命名与 search_path](../src/content/courses/snowflake/articles/postgresql-schemas-search-path.md) | 待逐篇审查 |
 | `postgresql-types-constraints` | [PostgreSQL 数据类型、时间与完整性约束](../src/content/courses/snowflake/articles/postgresql-types-constraints.md) | 待逐篇审查 |
 | `postgresql-roles-privileges` | [PostgreSQL Roles、权限与最小权限](../src/content/courses/snowflake/articles/postgresql-roles-privileges.md) | 待逐篇审查 |
@@ -67,17 +67,17 @@
 | `postgresql-joins-aggregation` | [PostgreSQL JOIN、聚合与结果粒度](../src/content/courses/snowflake/articles/postgresql-joins-aggregation.md) | 待逐篇审查 |
 | `postgresql-arrays-jsonb` | [PostgreSQL Arrays、JSON 与 JSONB](../src/content/courses/snowflake/articles/postgresql-arrays-jsonb.md) | 待逐篇审查 |
 | `postgresql-window-ctes-plpgsql` | [PostgreSQL 窗口函数、CTE 与 PL/pgSQL](../src/content/courses/snowflake/articles/postgresql-window-ctes-plpgsql.md) | 待逐篇审查 |
-| `postgresql-transactions-mvcc` | [PostgreSQL 事务、MVCC 与隔离级别](../src/content/courses/snowflake/articles/postgresql-transactions-mvcc.md) | 待逐篇审查 |
-| `postgresql-locks-concurrency` | [PostgreSQL 锁、死锁与并发故障处理](../src/content/courses/snowflake/articles/postgresql-locks-concurrency.md) | 待逐篇审查 |
+| `postgresql-transactions-mvcc` | [PostgreSQL 事务、MVCC 与隔离级别](../src/content/courses/snowflake/articles/postgresql-transactions-mvcc.md) | 已修订，待最终复核 |
+| `postgresql-locks-concurrency` | [PostgreSQL 锁、死锁与并发故障处理](../src/content/courses/snowflake/articles/postgresql-locks-concurrency.md) | 首轮审查无明显表达阻断，待技术终审 |
 | `postgresql-backup-restore-pitr` | [PostgreSQL 备份、恢复与 PITR](../src/content/courses/snowflake/articles/postgresql-backup-restore-pitr.md) | 待逐篇审查 |
-| `postgresql-wal-replication-ha` | [PostgreSQL WAL、流复制与高可用](../src/content/courses/snowflake/articles/postgresql-wal-replication-ha.md) | 待逐篇审查 |
-| `postgresql-connection-pooling` | [PostgreSQL 连接管理与 PgBouncer](../src/content/courses/snowflake/articles/postgresql-connection-pooling.md) | 待逐篇审查 |
-| `postgresql-vacuum-bloat` | [PostgreSQL VACUUM、Autovacuum 与膨胀](../src/content/courses/snowflake/articles/postgresql-vacuum-bloat.md) | 待逐篇审查 |
+| `postgresql-wal-replication-ha` | [PostgreSQL WAL、流复制与高可用](../src/content/courses/snowflake/articles/postgresql-wal-replication-ha.md) | 已修订，待最终复核 |
+| `postgresql-connection-pooling` | [PostgreSQL 连接管理与 PgBouncer](../src/content/courses/snowflake/articles/postgresql-connection-pooling.md) | 已修订，待最终复核 |
+| `postgresql-vacuum-bloat` | [PostgreSQL VACUUM、Autovacuum 与膨胀](../src/content/courses/snowflake/articles/postgresql-vacuum-bloat.md) | 已修订，待最终复核 |
 | `postgresql-partitioning` | [PostgreSQL 分区表与生命周期管理](../src/content/courses/snowflake/articles/postgresql-partitioning.md) | 待逐篇审查 |
 | `postgresql-catalogs-logging-monitoring` | [PostgreSQL 系统目录、日志与监控](../src/content/courses/snowflake/articles/postgresql-catalogs-logging-monitoring.md) | 待逐篇审查 |
 | `postgresql-memory-parallelism` | [PostgreSQL 内存配置、I/O 与并行查询](../src/content/courses/snowflake/articles/postgresql-memory-parallelism.md) | 待逐篇审查 |
-| `postgresql-explain-plans-statistics` | [PostgreSQL EXPLAIN、统计信息与计划诊断](../src/content/courses/snowflake/articles/postgresql-explain-plans-statistics.md) | 待逐篇审查 |
-| `postgresql-index-strategies` | [PostgreSQL 索引类型与设计策略](../src/content/courses/snowflake/articles/postgresql-index-strategies.md) | 待逐篇审查 |
+| `postgresql-explain-plans-statistics` | [PostgreSQL EXPLAIN、统计信息与计划诊断](../src/content/courses/snowflake/articles/postgresql-explain-plans-statistics.md) | 已修订，待最终复核 |
+| `postgresql-index-strategies` | [PostgreSQL 索引类型与设计策略](../src/content/courses/snowflake/articles/postgresql-index-strategies.md) | 已修订，待最终复核 |
 | `postgresql-query-patterns-extensions` | [PostgreSQL 查询模式、全文搜索与扩展](../src/content/courses/snowflake/articles/postgresql-query-patterns-extensions.md) | 待逐篇审查 |
 | `enterprise-data-zones` | [Raw、Conformed 与 Curated 数据分层](../src/content/courses/snowflake/articles/enterprise-data-zones.md) | 待逐篇审查 |
 | `dimensional-modeling` | [事实粒度、维度建模与连接基数](../src/content/courses/snowflake/articles/dimensional-modeling.md) | 已调整章节标题，待终审 |
