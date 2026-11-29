@@ -1,6 +1,6 @@
 # Agent 评测、审计、权限与生产治理
 
-## 本节要解决的问题
+## Agent 演示时回答正确，为什么上线后仍可能给出错误结论？
 
 投资研究 Agent 在演示环境里能正确回答“基金前十大持仓是什么”，但进入生产后出现三类问题：
 
@@ -10,7 +10,7 @@
 
 生产治理要把权限、回答质量、工具执行、版本、运行轨迹和成本放在一起检查。Agent 演示成功、回答流畅或单次评测得分高，都不足以证明它已经达到生产要求。
 
-## 核心知识
+## 创建权限、调用权限、评测集、Trace 和成本记录
 
 ### 创建权限与运行权限应该分开
 
@@ -109,7 +109,7 @@ Agent 运行日志包含对话历史、每轮 Trace、工具输入/输出、SQL 
 
 上线前可以比较候选版本和当前生产版本的固定评测集；上线后观察实际用户反馈、工具调用失败、SQL/检索延迟、异常退出和成本。若修改 Prompt、Tool、Semantic View 或 Search Service，应该重新评测相关问题集，而不是只确认 Agent 还能正常运行。
 
-## 工程实施步骤
+## 将 Agent 版本、权限、评测和线上监控关联起来
 
 1. 建立独立的 Agent Builder Role 和 Runtime Role；不要让普通调用用户拥有 CREATE AGENT 或 MODIFY 权限。
 2. 为运行角色授予必要的 Cortex 数据库角色、Agent USAGE、Database/Schema USAGE、工具对象和 Warehouse 权限。
@@ -124,7 +124,7 @@ Agent 运行日志包含对话历史、每轮 Trace、工具输入/输出、SQL 
 11. 发布时记录 Agent Version、Alias 指向、工具配置、评测结果和回滚版本；更新 alias 后复测实际生产入口。
 12. 发生越权、错误数字或引用失真时，先撤回有问题的版本或禁用相关工具，再保存 Trace、源数据快照和请求 ID 供复盘。
 
-## 场景分析
+## 工具不可用、估值日错误和配置变更造成的三类问题
 
 Portfolio Research Agent v3 在演示环境表现正常。生产发布后，东京客服用户收到了一条包含法务争议档案的引用；与此同时，另一个用户问 F01 的 11 月 27 日持仓时，Agent 返回了 11 月 26 日的估值结果。
 
@@ -139,7 +139,7 @@ Portfolio Research Agent v3 在演示环境表现正常。生产发布后，东�
 
 如果 Evaluation 因 Session Attribute 限制没有覆盖 Row Access Policy，不能把“评测通过”当成安全证明；必须在真实的东京客服 Role 下执行负向访问测试。修复后固定 Agent 版本重跑评测，再将 Production Alias 切到通过验收的版本。
 
-## 常见误区
+## 评测分数高不代表权限和工具调用安全
 
 - **把 Agent Builder Role 直接授予日常调用者。** 创建/修改权限与运行权限应该分开，避免运行身份可以改写自己依赖的工具配置。
 - **把 CORTEX_AGENT_USER 当成 Analyst 权限。** 使用 Cortex Analyst 工具还需要 CORTEX_ANALYST_USER。
@@ -151,7 +151,7 @@ Portfolio Research Agent v3 在演示环境表现正常。生产发布后，东�
 - **把 Observability 当成成本报表。** Trace 用于解释执行路径；Token 与 Credit 消耗还要结合 Usage History。
 - **只在发布前做一次评测。** 工具、数据、策略和模型变化后，固定测试集与生产监控都要持续运行。
 
-## 完成标准
+## Agent 上线治理验收
 
 - [ ] 能划分 Agent Builder Role 与 Runtime Role。
 - [ ] 能列出 Agent、Analyst、Search、Custom Tool 和 Warehouse 所需权限。
