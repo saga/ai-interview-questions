@@ -22,9 +22,9 @@
 
 ## 在执行前做独立 SQL 检查
 
-应用侧应先解析 SQL，再检查语句类型、对象引用、函数和查询范围。生产读分析入口可以拒绝 INSERT、UPDATE、DELETE、MERGE、DDL、CALL、USE ROLE 等不符合策略的语句；对于 WITH，要检查完整 AST 中是否含有写操作，而不是只看第一个 token 是否为 SELECT。
+应用侧应先解析 SQL，再检查语句类型、对象引用、函数和查询范围。解析器会把 SQL 转成 AST（抽象语法树：表示语句结构和操作关系的树形对象），检查完整语法结构比搜索第一个关键字可靠。生产读分析入口可以拒绝 INSERT、UPDATE、DELETE、MERGE、DDL、CALL、USE ROLE 等不符合策略的语句；对于 WITH，也要检查完整 AST 中是否含有写操作，而不是只看第一个 token 是否为 SELECT。
 
-对象 allowlist 应解析 Database、Schema 和对象名，拒绝未批准对象及未限定引用。多语句请求、外部函数、阶段文件访问和高风险系统函数需要单独处理。语法检查只是第一道门，真正的数据访问还由 Snowflake Role 再次约束。
+对象 allowlist（允许访问的对象清单）应解析 Database、Schema 和对象名，拒绝未批准对象及未限定引用。多语句请求、外部函数、阶段文件访问和高风险系统函数需要单独处理。语法检查只是第一道门，真正的数据访问还由 Snowflake Role 再次约束。
 
 ## 用 Warehouse 与查询限制控制费用
 
