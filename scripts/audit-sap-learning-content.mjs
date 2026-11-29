@@ -67,7 +67,7 @@ for (const item of integrated.tutorials ?? []) {
   const markdown = readFileSync(path, 'utf8');
   check(markdown.length >= 2000, `${item.id}: 综合教程正文深度不足 2000 字符`);
   check(markdown.includes('## 自测') && markdown.includes('## 关联知识点') && markdown.includes('## 参考资料'), `${item.id}: 缺少自测、关联知识点或参考资料`);
-  check([...markdown.matchAll(/^##\\s+.+$/gm)].length >= 8, `${item.id}: 综合教程至少需要 8 个二级章节`);
+  check([...markdown.matchAll(/^##\s+.+$/gm)].length >= 8, `${item.id}: 综合教程至少需要 8 个二级章节`);
   for (const nodeId of item.linkedKnowledgeNodeIds ?? []) check(nodeById.has(nodeId), `${item.id}: 关联了不存在的知识点 ${nodeId}`);
   for (const ref of item.references ?? []) check(markdown.includes(`](${ref.url})`), `${item.id}: 正文未包含来源 ${ref.url}`);
 }
