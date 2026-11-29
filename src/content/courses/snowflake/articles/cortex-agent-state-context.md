@@ -1,6 +1,6 @@
 # Agent 状态、上下文压缩与可恢复执行
 
-## 本节要解决的问题
+## 客户端断开后，怎样从已完成的步骤继续？
 
 投资运营人员让 Agent 核对一笔交易：先查持仓和结算状态，再找对应的托管文件，确认差异后创建一条待复核记录。Agent 已完成数据查询，也调用了工单工具，但客户端连接断开，没有收到最终回答。
 
@@ -12,7 +12,7 @@
 
 Cortex Agent Thread 管理对话消息链；应用自己的业务状态表管理可恢复任务；外部系统的幂等键和操作记录防止重复副作用。三者不能互相代替。
 
-## 核心知识
+## Thread、业务任务状态和外部副作用是三份不同记录
 
 ### Thread 保存对话历史，parent_message_id 决定从哪里继续
 
@@ -165,7 +165,7 @@ Thread API 需要适用的 Cortex Agent 数据库角色；读取和压缩 Thread
 
 恢复时可能跨越 Agent Version、工具版本、政策版本或数据快照。不能仅使用旧 Thread 的文本继续执行当前任务，而不检查当前权限和业务规则。若任务创建后用户权限被撤销，恢复服务也不能借 Thread 继续读取当前已禁止访问的数据。
 
-## 工程实施步骤
+## 实现可恢复任务：标识、检查点与幂等
 
 1. 为需要跨轮或跨进程恢复的业务动作建立独立 TASK_ID 和 BUSINESS_KEY；普通闲聊不必创建业务任务记录。
 2. 在创建 Thread 时记录 origin_application，并保存 thread_id；每次成功运行保存 User/Assistant message_id、request_id 和 Agent Version。
@@ -180,7 +180,7 @@ Thread API 需要适用的 Cortex Agent 数据库角色；读取和压缩 Thread
 11. 定期测试断线、重复提交、写入成功但回包丢失、压缩失败和权限撤销场景。
 12. 记录 Agent Run 与 Compact 的 Token/credit 使用、状态表更新和恢复结果，区分对话成本与业务任务成本。
 
-## 场景分析
+## 工单已创建但客户端没收到响应时怎么恢复
 
 运营人员要求 Agent 检查交易 T9001 的结算差异并创建待复核事项。Agent 查询内部持仓、检索托管文件后，调用 Custom Tool 创建复核记录。工单系统已经创建成功，但客户端在接收最终响应前断线。
 
@@ -194,7 +194,7 @@ Thread API 需要适用的 Cortex Agent 数据库角色；读取和压缩 Thread
 
 如果 Thread 变长，应用可以执行 Thread 模式 compact。原始消息保留在 Thread 中，COMPACTION 摘要被纳入后续上下文。即使摘要没有保留工单 ID，任务表和工单系统仍然可以提供确定事实。若应用只依赖摘要，就可能因为一次压缩遗漏而重复创建案件。
 
-## 常见误区
+## 恢复流程中不能依赖的假设
 
 - **把 Thread 当成任务状态数据库。** Thread 记录对话和消息关系，不保证业务步骤、审批或外部副作用已完成。
 - **只保存 thread_id，不保存 message_id。** 续聊和分支需要正确的 parent_message_id；丢失游标时应从 Thread API 恢复。
@@ -206,7 +206,7 @@ Thread API 需要适用的 Cortex Agent 数据库角色；读取和压缩 Thread
 - **恢复时不检查当前权限和政策版本。** 旧对话上下文不能赋予用户已被撤销的访问能力。
 - **把 Compact 的成本当作普通免费上下文操作。** 它会消耗模型 Token，并出现在 Agent Usage History 中。
 
-## 完成标准
+## 恢复机制验收
 
 - [ ] 能说明 Thread、message_id、parent_message_id 与 Agent Run 的关系。
 - [ ] 能从最新 Assistant message_id 继续对话，并能从较早消息分叉。
