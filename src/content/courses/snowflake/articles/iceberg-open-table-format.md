@@ -6,17 +6,21 @@
 
 ## 核心知识
 
-### Iceberg 以快照和元数据描述表状态
+### Snapshot 记录表在某个时点包含哪些数据文件
 
-Iceberg 数据通常以 Parquet 等列式文件保存。表的当前状态由 metadata JSON、Manifest List、Manifest 和数据文件共同描述。Metadata 指向当前 Snapshot；Snapshot 引用 Manifest List；Manifest 记录数据文件及其统计和分区信息。查询引擎先读取元数据确定本次扫描的数据文件，再读取相应列式文件。
+Iceberg 的数据通常保存在 Parquet 等列式文件中。要知道一张表当前应该读哪些文件，查询引擎不能只看对象存储目录里有哪些文件；它要先读取 Iceberg 的元数据。
 
-这与直接扫描一个对象存储目录的 Hive 风格发现方式不同。Iceberg 不依靠目录名来唯一决定表的当前状态，而是通过元数据快照描述哪些文件属于当前表。新增、删除或更新通常通过提交新的元数据版本表达，旧快照可在保留策略允许时继续读取。
+可以把 Snapshot 理解成一张表在某个时点的“版本记录”：它说明当时哪些数据文件属于这张表。Snapshot 会引用 Manifest List（清单目录），Manifest List 再引用一个或多个 Manifest（文件清单）。每份 Manifest 记录数据文件的位置，并保存分区值和统计信息，帮助引擎判断哪些文件可能包含查询需要的数据。
 
-### Catalog 是表名到当前元数据位置的协调入口
+查一张 Iceberg 表时，查询引擎先从元数据找到当前 Snapshot，再沿着清单找到需要扫描的数据文件，最后才读取 Parquet 内容。写入新数据或删除数据时，通常会生成新的文件和新的元数据版本，再通过提交让新 Snapshot 成为当前版本；旧 Snapshot 在保留期间仍可能用于历史查询或回滚。
 
-Catalog 负责命名空间、表标识和当前 metadata location。S3/GCS/Azure 等对象存储保存数据和元数据文件；Spark、Trino、Snowflake 等引擎通过 Catalog 找到表，并读取对应文件。Catalog 不是数据文件本身，也不是查询计算引擎。
+这与只按目录名发现文件的传统 Hive 风格表不同。目录里可能同时存在新旧文件、孤儿文件或已经不属于当前表状态的文件，不能仅凭“目录里有这个 Parquet 文件”就认定当前查询会读它。
 
-多个引擎要安全读写同一张表，必须遵循 Catalog 的提交协议。并发写入时，不能让不同引擎各自直接覆盖元数据指针；提交者需要检测冲突并基于最新 snapshot 重试或合并。
+### Catalog 负责告诉引擎“这张表现在对应哪份元数据”
+
+Catalog 保存表的名称、命名空间，以及当前生效的 metadata location（元数据文件位置）。查询引擎先向 Catalog 查找表，再从对象存储读取这份元数据和它引用的数据文件。S3、GCS 或 Azure Blob Storage 保存 Parquet、Manifest 和 Metadata 文件；Catalog 负责定位表的当前版本；Spark、Trino 或 Snowflake 才负责执行查询和计算。这三者不是同一种东西。
+
+可以把 Catalog 想成一本可更新的目录：它告诉引擎“订单表当前使用哪一份表定义和快照”。如果 Spark 和 Snowflake 同时写同一张表，两边都可能基于旧 Snapshot 生成新的元数据。提交时必须通过 Catalog 支持的协议检测当前版本有没有变化；若另一个写入者已经先提交，后提交的一方要重新检查并按规则重试，不能直接覆盖对方更新后的元数据位置。
 
 ### 开放格式并不自动等于多引擎任意写入
 
