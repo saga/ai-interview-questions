@@ -65,3 +65,22 @@ Hypercare 不应无限期延长。退出条件可包括关键流程稳定、严�
 - [Discovering SAP Activate - Implementation Tools and Methodology](https://learning.sap.com/courses/discovering-sap-activate-implementation-tools-and-methodology)
 - [SAP Cloud ALM 文档](https://help.sap.com/docs/cloud-alm)
 - [SAP Cloud ALM Operations](https://support.sap.com/en/alm/sap-cloud-alm/operations.html)
+
+## 8. Cutover Runbook 的组织方式
+
+每条切换任务应包括任务编号、前置条件、计划开始/结束时间、执行人、验证人、操作步骤、预期结果、失败处理和回退条件。任务顺序应体现依赖关系，例如先冻结来源交易，再执行最终增量抽取，完成加载和对账后才能启用生产接口。
+
+Runbook 应经过演练并记录实际耗时。若任务依赖外部银行、身份平台或供应商支持，应明确联系人和响应窗口。
+
+## 9. Go/No-Go 的决策记录
+
+会议记录应列出未完成事项、业务影响、风险接受人、缓解措施和停止条件。技术团队可以提供证据和建议，但是否接受财务、合规或客户交付风险，应由有权业务负责人决定。若关键控制未验证，应明确记录为阻断项或经授权的风险接受，而不是在会议纪要中模糊带过。
+
+## 10. Hypercare 退出指标
+
+退出评估可以结合关键业务交易成功率、严重事件数量、重复事件率、接口积压、未解决缺陷、用户支持量和运行团队接管情况。阈值应根据项目基线和业务目标设定。即使工单量下降，如果关键接口仍有人工绕行或运行团队无法独立恢复，也不应仅凭数量宣布 Hypercare 结束。
+
+## 11. 上线后知识转移
+
+运行团队应能独立查找系统拓扑、接口清单、告警含义、常见故障、升级联系人和恢复手册。项目团队应通过演练验证知识转移，而不是只发送一份文档链接。未完成的技术债务和已知问题必须有明确接收人。
+
