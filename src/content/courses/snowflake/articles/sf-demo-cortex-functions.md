@@ -232,3 +232,6 @@ AI Functions 会产生模型推理费用。成本通常与输入/输出 Token、
 - [AI_SUMMARIZE](https://docs.snowflake.com/en/sql-reference/functions/ai_summarize)
 - [AI_SUMMARIZE_AGG](https://docs.snowflake.com/en/sql-reference/functions/ai_summarize_agg)
 - [AI_SIMILARITY](https://docs.snowflake.com/en/sql-reference/functions/ai_similarity)
+- [Cortex AI Functions regional availability](https://docs.snowflake.com/en/user-guide/snowflake-cortex/aisql-regional-availability)
+- [AI_PARSE_DOCUMENT](https://docs.snowflake.com/en/sql-reference/functions/ai_parse_document)
+- [AI_EMBED](https://docs.snowflake.com/en/sql-reference/functions/ai_embed)
