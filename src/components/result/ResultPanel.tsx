@@ -340,7 +340,7 @@ export default function ResultPanel({
   const delta = prevOverall == null ? null : percent - prevOverall;
 
   return (
-    <div style={{ maxWidth: 820, margin: '0 auto' }}>
+    <div style={{ width: '100%' }}>
       <Card style={{ marginBottom: 16, textAlign: 'center' }}>
         <Progress type="dashboard" percent={percent} />
         <Typography.Title level={4} style={{ marginTop: 8 }}>
