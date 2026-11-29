@@ -26,3 +26,7 @@ AUTO_SUSPEND 控制空闲一段时间后暂停，AUTO_RESUME 控制有查询到�
 
 - [Working with Warehouses](https://docs.snowflake.com/en/user-guide/warehouses-tasks)
 - [Warehouse Considerations](https://docs.snowflake.com/en/user-guide/warehouses-considerations)
+
+## 连接池与自动暂停的配合
+
+某些驱动或应用连接池会定期发送心跳或轻量查询，使 Warehouse 长时间保持活跃。若发现自动暂停没有达到预期，先检查真实查询活动和连接池行为，而不是不断缩短暂停时间。对于批处理，编排系统可以在任务开始前启动 Warehouse，完成后确认没有下游任务再暂停；对交互式服务，则需要用首次响应延迟和空闲成本共同决定窗口。
