@@ -1,6 +1,7 @@
-import { isValidElement, useMemo, useState, type ReactNode } from 'react';
-import { BookOutlined, LeftOutlined, ReadOutlined } from '@ant-design/icons';
-import { Button, Divider, List, Modal, Space, Tag, Typography } from 'antd';
+import { isValidElement, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { BookOutlined, CopyOutlined, LeftOutlined, ReadOutlined } from '@ant-design/icons';
+import { App as AntdApp, Button, Divider, List, Modal, Space, Tag, Typography } from 'antd';
 import { Mermaid } from '@ant-design/x';
 import { XMarkdown, type ComponentProps as MarkdownComponentProps } from '@ant-design/x-markdown';
 import '@ant-design/x-markdown/themes/light.css';
@@ -31,14 +32,53 @@ function levelLabel(level: string): string {
 }
 
 export function IntegratedTutorialsSection({ nodes, onSelectNode }: Props) {
+  const { message } = AntdApp.useApp();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const requestedTutorialId = searchParams.get('tutorial');
   const [open, setOpen] = useState(false);
   const [activeId, setActiveId] = useState<string>();
   const activeTutorial = SNOWFLAKE_INTEGRATED_TUTORIALS.find((item) => item.id === activeId);
   const nodeById = useMemo(() => new Map(nodes.map((node) => [node.id, node])), [nodes]);
 
+  useEffect(() => {
+    if (!requestedTutorialId) {
+      setActiveId(undefined);
+      return;
+    }
+    if (SNOWFLAKE_INTEGRATED_TUTORIALS.some((item) => item.id === requestedTutorialId)) {
+      setActiveId(requestedTutorialId);
+      setOpen(true);
+    }
+  }, [requestedTutorialId]);
+
+  const updateTutorialUrl = (tutorialId?: string, replace = false) => {
+    setSearchParams((current) => {
+      const next = new URLSearchParams(current);
+      if (tutorialId) next.set('tutorial', tutorialId);
+      else next.delete('tutorial');
+      return next;
+    }, { replace });
+  };
+
+  const openTutorial = (tutorialId: string) => {
+    setActiveId(tutorialId);
+    setOpen(true);
+    updateTutorialUrl(tutorialId);
+  };
+
   const close = () => {
     setOpen(false);
     setActiveId(undefined);
+    updateTutorialUrl(undefined, true);
+  };
+
+  const copyTutorialLink = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      message.success('教程链接已复制');
+    } catch {
+      message.error('复制失败，请直接复制浏览器地址栏中的链接');
+    }
   };
 
   return (
@@ -65,7 +105,7 @@ export function IntegratedTutorialsSection({ nodes, onSelectNode }: Props) {
             <Button
               type="link"
               icon={<LeftOutlined />}
-              onClick={() => setActiveId(undefined)}
+              onClick={() => { setActiveId(undefined); updateTutorialUrl(undefined); }}
               style={{ paddingInline: 0, marginBottom: 12 }}
             >
               返回教程目录
@@ -74,6 +114,9 @@ export function IntegratedTutorialsSection({ nodes, onSelectNode }: Props) {
               <Tag color="blue">{levelLabel(activeTutorial.level)}</Tag>
               <Tag>{activeTutorial.estimatedMinutes} 分钟</Tag>
               <Tag>{activeTutorial.linkedKnowledgeNodeIds.length} 个关联知识点</Tag>
+              <Button size="small" icon={<CopyOutlined />} onClick={() => void copyTutorialLink()}>
+                复制教程链接
+              </Button>
             </Space>
             <Typography.Paragraph className="study-tutorial-intro">
               {activeTutorial.description}
@@ -95,7 +138,7 @@ export function IntegratedTutorialsSection({ nodes, onSelectNode }: Props) {
                     key={nodeId}
                     type="link"
                     size="small"
-                    onClick={() => { onSelectNode(nodeId); close(); }}
+                    onClick={() => { onSelectNode(nodeId); setOpen(false); setActiveId(undefined); }}
                   >
                     {node.name}
                   </Button>
@@ -136,7 +179,7 @@ export function IntegratedTutorialsSection({ nodes, onSelectNode }: Props) {
                       key="read"
                       type="link"
                       icon={<ReadOutlined />}
-                      onClick={() => setActiveId(tutorial.id)}
+                      onClick={() => openTutorial(tutorial.id)}
                     >
                       阅读教程
                     </Button>,
