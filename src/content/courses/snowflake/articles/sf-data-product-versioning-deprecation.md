@@ -26,3 +26,7 @@
 
 - [Object Dependencies](https://docs.snowflake.com/en/user-guide/object-dependencies)
 - [Access History](https://docs.snowflake.com/en/user-guide/access-history)
+
+## 弃用通知应包含什么
+
+通知至少列出旧对象、新对象、字段和指标差异、生效日期、迁移示例、回滚窗口和支持联系人。对月结、季度风险和监管报送等低频消费者，迁移窗口必须覆盖其实际运行周期。若只根据最近七天没有查询就删除旧对象，可能破坏月度任务。
