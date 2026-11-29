@@ -26,3 +26,7 @@
 
 - [Time Travel](https://docs.snowflake.com/en/user-guide/data-time-travel)
 - [CREATE TABLE CLONE](https://docs.snowflake.com/en/sql-reference/sql/create-clone)
+
+## 恢复演练中的数据一致性
+
+在隔离 Schema 创建历史版本后，不要只检查受影响行是否恢复，还要验证事故后新增的合法交易仍然存在。对财务表应比较关键币种金额、交易数量和批次控制总额；对维度表应检查有效时间区间是否连续。若恢复需要覆盖生产对象，先安排写入冻结窗口并通知下游消费者，避免恢复期间新数据再次被覆盖。
