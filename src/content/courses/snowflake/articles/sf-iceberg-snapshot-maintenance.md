@@ -26,3 +26,7 @@ Snapshot 支持时间旅行和一致性读取。维护时要考虑消费者是�
 
 - [Iceberg Table Maintenance](https://docs.snowflake.com/en/user-guide/tables-iceberg-maintenance)
 - [Iceberg Tables](https://docs.snowflake.com/en/user-guide/tables-iceberg)
+
+## 维护窗口与保留策略
+
+Snapshot 过期前要确认是否有长时间运行的查询、下游引擎或审计任务仍依赖旧版本。孤儿文件清理也要考虑失败写入和提交延迟，避免删除尚未被 Catalog 正式引用的文件。维护策略应按表的重要性、更新频率和历史查询需求制定，并在执行后验证当前 Snapshot 和保留窗口内的历史读取。
