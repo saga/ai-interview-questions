@@ -44,3 +44,16 @@
 
 - [SAP HANA - Monitoring and Performance Tuning](https://learning.sap.com/courses/sap-hana-monitoring-and-performance-tuning)：官方课程涵盖紧急分析、根因分析和主动监控。
 - [Locating Databases in SAP HANA Cockpit](https://learning.sap.com/courses/installing-and-administering-sap-hana/locating-databases-in-sap-hana-cockpit_cd7acbcf-49b7-45e3-a020-0134cb33535e)：了解数据库状态、告警和资源观察。
+
+## 读懂性能数据的时间维度
+
+平均响应时间可能掩盖少量极慢请求，应同时观察中位数和高分位值。吞吐量增加而响应时间不变，可能表示系统扩展有效；吞吐量下降且队列增加，则可能说明瓶颈或依赖故障。应把技术指标与交易量、并发和业务时间窗口一起解释。
+
+## 资源扩容前的判断
+
+扩容前确认瓶颈是否真的在该资源层。若数据库查询低效，增加 CPU 可能只能暂时缓解；若存储延迟高，增加应用实例可能放大数据库压力；若接口外部依赖慢，扩容 SAP 主机不会缩短外部响应。每次调整应设定可验证假设、变更范围和回退条件。
+
+## 容量风险报告
+
+向客户报告容量风险时，说明当前基线、趋势、预计触发时间、业务增长假设、可选方案、成本和风险。区分已观察事实与预测。建议扩容并不等于已批准采购或变更，TSM 应把技术建议交给有权决策者。
+
