@@ -4,13 +4,13 @@
 
 日本地区的分析师可以查看基金 F01 和 F02 的持仓，但不能查看法务争议档案；风险经理可以查看全部基金；Agent Builder 负责维护 Agent 配置，不应自动拥有日常业务查询权限。
 
-如果 Agent 只靠 Prompt 写着“不要返回无权数据”，并不能形成安全边界。真正决定一次运行能访问什么的是 Snowflake 请求身份、当前激活的 Role/Secondary Roles、Agent 对象权限、工具对象权限和各工具自己的执行权限模型。模型可以选择调用哪个工具，但不能创建一个更高权限的 Snowflake 身份。
+Snowflake 用 Role（角色）集中管理对象和数据权限。用户或服务发起请求时，会使用一个当前角色；会话还可以启用 Secondary Roles（辅助角色），这些角色的授权也可能参与权限判断。Agent 只靠 Prompt 写着“不要返回无权数据”，并不能形成安全边界。真正决定一次运行能访问什么的，是请求身份、当前角色、Agent 对象权限、工具对象权限以及每种工具自己的执行权限。模型可以选择调用哪个工具，但不能因此获得更高权限。
 
 ## Cortex Agent 使用调用者的 Snowflake 权限上下文
 
-### REST API 的身份来自 Token，授权角色来自请求上下文
+### REST API 如何确认调用者身份和使用哪个角色
 
-调用者通过 PAT、OAuth、Key Pair/JWT 或 Session Token 等方式认证。对 REST API，授权请求默认使用用户的 Default Role；若传入 X-Snowflake-Role，则使用 Header 中指定的主角色。若请求会话激活了 Secondary Roles，这些角色也参与对象权限和数据保护策略判断。
+调用者可以通过 PAT、OAuth、密钥对生成的 JWT 或会话 Token 证明自己是谁。身份认证通过后，Snowflake 还要确定这次请求使用哪些权限。REST API 默认采用用户的 Default Role（默认角色）；请求中如果提供 X-Snowflake-Role，就使用该请求头指定的角色。会话中启用的 Secondary Roles（辅助角色）也可能参与对象权限和数据保护策略的判断。
 
 Snowsight 或 CoWork 则使用界面选择的 Role；未选择时使用用户默认 Role。
 
@@ -85,9 +85,9 @@ GRANT DATABASE ROLE SNOWFLAKE.CORTEX_ANALYST_USER
 
 以上是对象授权结构示意；Semantic View 引用的所有底层对象权限仍要按实际定义授予并进行测试。不要为了让一个 Agent “能跑起来”就将整个 Database 的 SELECT 授给宽泛角色。
 
-### Search Tool 需要服务权限，且要理解服务的 Owner’s Rights
+### Search 工具使用服务所有者的权限，需要单独检查数据范围
 
-调用 Cortex Search Service 需要 Search Service 的 USAGE，以及包含该 Service 的 Database/Schema USAGE。Search 的权限模型与普通 SELECT 表不同：默认 Cortex Search Service 以服务 Owner 的权限构建和提供索引，调用者通过 Service USAGE 查询索引内容，不会自动把底层表上的 Row Access Policy 按调用者身份重新执行。
+调用 Cortex Search Service 需要 Search Service 的 USAGE，以及包含该 Service 的 Database/Schema USAGE。Search 的权限模型与普通 SELECT 表不同。默认情况下，Cortex Search Service 会按服务 Owner（所有者）的权限建立和提供索引；调用者获得 Service USAGE 后可以查询这个索引，但 Snowflake 不会因此自动以调用者身份重新执行底层表上的 Row Access Policy（行访问策略）。
 
 因此，服务 Owner 能读取全公司文档，而 Agent 调用者只能查看日本地区记录时，不能因为底层表有 Row Access Policy 就假设 Search 结果也会按调用者过滤。对敏感文档应按授权域拆分服务，或在满足条件时评估 Data Governance Policy Inheritance Preview。后者要求 Primary Key，并且使用受支持的 SQL 查询函数；不能把 REST/Python Search API 和 Preview 策略继承混为一谈。
 
