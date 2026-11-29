@@ -47,3 +47,16 @@
 
 - [SAP Integration Suite 文档](https://help.sap.com/docs/integration-suite)：查阅集成流程和监控能力。
 - [Technical Implementation and Operation I](https://learning.sap.com/courses/technical-implementation-and-operation-i-of-sap-s-4hana-and-sap-business-suite)：了解 SAP 通信与运行基础。
+
+## 消息状态不等于业务状态
+
+接口平台中的“已发送”“已交付”“已确认”可能代表不同处理阶段。团队应确认状态定义和目标系统实际业务结果。对于 IDoc、RFC、OData 或 REST 等不同机制，状态工具和日志位置各不相同；应按实际技术方式选择诊断路径，不要把一种机制的状态码套用到另一种机制。
+
+## 处理失败消息的安全规则
+
+失败消息应保留原始载荷、错误原因和业务键。修复前先判断错误是临时性、认证、映射还是业务校验；修复后先在测试或受控范围验证，再按批次重放。重放后检查重复、漏单和状态顺序，并保留操作审批记录。
+
+## 数据隐私与日志
+
+接口载荷可能包含个人信息、银行账户或商业敏感字段。日志应优先记录关联 ID 和必要字段，避免长期保留完整敏感载荷。需要共享样本时应脱敏，并遵循访问和保留策略。
+
