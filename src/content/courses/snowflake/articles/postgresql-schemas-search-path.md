@@ -1,10 +1,10 @@
 # PostgreSQL Schema、对象命名与 search_path
 
-## 本节要解决的问题
+## SQL 没写 Schema，PostgreSQL 为什么访问了另一张同名表？
 
 理解 PostgreSQL Database 内部的 Schema 命名空间，以及未限定对象名如何通过 search_path 解析。生产 SQL 若依赖隐式 Schema 顺序，可能在开发、测试和生产访问不同对象；search_path 还具有安全意义，允许不可信角色在搜索路径中的 Schema 创建对象，可能改变其他用户 SQL 的解析结果。
 
-## 核心知识
+## Schema 命名空间、search_path 解析顺序和安全风险
 
 ### Schema 是 Database 内部的对象命名空间
 
@@ -26,7 +26,7 @@ PostgreSQL 默认将 pg_catalog 放在隐式搜索位置；如果显式把 pg_ca
 
 生产应用通常应将业务 Schema 和用户可写 Schema 分开；可对关键对象使用全限定名称，并限制不可信用户在应用 search_path 中的 CREATE 权限。不要把 public 或临时 Schema 的可写权限当成无风险默认值。
 
-## 工程实施步骤
+## 为应用连接明确设置对象解析路径
 
 1. 使用 \dn 查看 Database 中的 Schema；使用 \dt schema.* 查看特定 Schema 的表。
 2. 执行 SHOW search_path，记录显式配置；再查询 current_schema() 和 current_schemas(true) 获取实际有效路径。
@@ -53,7 +53,7 @@ ALTER ROLE app_reader IN DATABASE orders
 
 该示例的权限应按应用需要配置；若 app_reader 还需访问其他 Schema，应显式加入并审查其信任边界。
 
-## 场景分析
+## 测试和生产都有 orders 表时如何避免访问错误对象
 
 应用在开发环境访问 orders 表正常，生产环境却访问了 archive.orders。两个 Schema 都包含同名表，而应用 SQL 使用未限定名称。生产连接池还会复用 Session，某次请求将 search_path 改成 archive 后没有复原。
 
@@ -61,7 +61,7 @@ ALTER ROLE app_reader IN DATABASE orders
 
 验收包含多个同名对象、连接池复用、不同 Role、临时 Schema 和用户可写 Schema 等情况，确保解析结果始终符合预期。
 
-## 常见误区
+## search_path 不只是省略对象名前缀的便利设置
 
 - **把 Schema 当成独立 Database。** Schema 是 Database 内部的命名空间。
 - **认为同名对象一定是同一张表。** 不同 Schema 可以存在同名关系对象。
@@ -70,7 +70,7 @@ ALTER ROLE app_reader IN DATABASE orders
 - **认为创建对象一定落到 public。** 未限定创建位置取决于当前有效 Schema。
 - **连接池只管理 socket，不需管理 Session 参数。** search_path 可以跨请求残留。
 
-## 完成标准
+## Schema 解析和权限验收
 
 - [ ] 能解释 Database 与 Schema 的层级关系。
 - [ ] 能使用全限定名和 search_path 解析对象。
