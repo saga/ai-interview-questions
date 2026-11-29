@@ -1,10 +1,10 @@
 # PostgreSQL 锁、死锁与并发故障处理
 
-## 本节要解决的问题
+## 一条 UPDATE 卡住了，怎样找到持锁事务和等待链？
 
 定位事务为什么等待、哪些操作互相阻塞以及如何安全解除阻塞。PostgreSQL 通过 MVCC 降低普通读写之间的冲突，但 UPDATE、DELETE、SELECT FOR UPDATE、DDL 和显式 LOCK 仍会取得锁。排障时必须找到持锁事务、等待事务和业务操作，不应直接重启数据库或杀掉所有慢查询。
 
-## 核心知识
+## 表锁、行锁和死锁各自保护什么
 
 ### 表锁和行锁保护不同对象与操作
 
@@ -24,7 +24,7 @@ pg_stat_activity 展示会话状态、运行 SQL、事务开始时间和等待�
 
 lock_timeout 限制单次锁等待时间；statement_timeout 限制语句运行总时间；deadlock_timeout 控制死锁检测等待时机。log_lock_waits 可记录较长锁等待。参数应按 workload 和运维目标设置，不要一味调大超时时间掩盖阻塞问题。
 
-## 工程实施步骤
+## 从 pg_stat_activity 和 pg_locks 找出阻塞源
 
 1. 出现等待时先查看 pg_stat_activity，记录 pid、usename、application_name、state、wait_event_type、wait_event、xact_start 和 query_start。
 2. 使用 pg_blocking_pids(pid) 找到阻塞当前进程的会话，并递归检查阻塞链中最早的未提交事务。
@@ -55,7 +55,7 @@ WHERE cardinality(pg_blocking_pids(a.pid)) > 0
 ORDER BY a.xact_start NULLS LAST;
 ~~~
 
-## 场景分析
+## 两个事务按相反顺序更新账户导致死锁
 
 订单结算作业持续等待，API 请求也出现超时。团队准备重启 PostgreSQL 实例。
 
@@ -63,7 +63,7 @@ ORDER BY a.xact_start NULLS LAST;
 
 处理时先确认 ETL 是否已经完成前序写入，再由作业负责人提交或回滚；如果事务长期失联，可在业务评估后取消语句或终止 Session。随后修复应用，确保异常路径始终 COMMIT/ROLLBACK，并且不在事务内等待外部服务。验收要验证 API 超时下降、阻塞事务消失、订单状态与账务记录一致。
 
-## 常见误区
+## 杀掉等待会话不一定能解除真正的阻塞
 
 - **认为 MVCC 代表没有锁。** 普通读写冲突较少，但写写、DDL 和显式锁仍会等待。
 - **看到 wait_event 就直接杀会话。** 应先识别阻塞链、Owner 和事务业务影响。
@@ -72,7 +72,7 @@ ORDER BY a.xact_start NULLS LAST;
 - **把 lock_timeout 调大当作修复。** 这只是让请求等待更久，阻塞根因仍然存在。
 - **取消语句和终止 Session 不作区分。** cancel 结束当前语句；terminate 会断开整个连接并回滚未提交事务。
 
-## 完成标准
+## 锁等待和死锁排查验收
 
 - [ ] 能区分表锁、行锁和 MVCC 读可见性。
 - [ ] 能解释死锁形成条件与 SQLSTATE 40P01。
