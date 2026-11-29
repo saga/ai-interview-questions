@@ -72,15 +72,15 @@ export const SAP_LEARNING_CONTENT: KnowledgeLearningPack[] = courseNodes.map(nod
 
 const typedIntegrated = integratedManifest as IntegratedManifest;
 if (typedIntegrated.schemaVersion !== 1 || typedIntegrated.kind !== 'integrated-engineering-tutorials' ||
-    typedIntegrated.count !== 5 || typedIntegrated.tutorials.length !== 5) {
-  throw new Error('SAP 综合教程索引必须包含 5 篇教程');
+    typedIntegrated.count !== 8 || typedIntegrated.tutorials.length !== 8) {
+  throw new Error('SAP 综合教程索引必须包含 8 篇教程');
 }
 const integratedModules = import.meta.glob('../../content/courses/sap/integrated/*.md', {
   eager: true, query: '?raw', import: 'default',
 }) as Record<string, string>;
 const knownIds = new Set(courseNodes.map(node => node.id));
 const integratedIds = new Set(typedIntegrated.tutorials.map(item => item.id));
-if (integratedIds.size !== 5) throw new Error('SAP 综合教程 ID 重复');
+if (integratedIds.size !== 8) throw new Error('SAP 综合教程必须包含 8 个唯一 ID');
 export const SAP_INTEGRATED_TUTORIALS: IntegratedLearningTutorial[] =
   typedIntegrated.tutorials.map(entry => {
     if (!entry.id.startsWith('integrated-sap-') || !entry.title || !entry.description ||
