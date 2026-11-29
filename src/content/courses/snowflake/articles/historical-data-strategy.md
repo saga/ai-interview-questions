@@ -127,9 +127,9 @@ Zero-copy Clone 可以在某个时间点创建逻辑副本，常用于测试修�
 
 ### Stream 的 Change Tracking 也有保留边界
 
-Stream 依赖源对象的 Change Tracking 历史。若 Stream offset 超出源表可用的历史保留窗口，Stream 会变成 stale，未消费变更不再可读，必须重新创建并通过其他方式补回变更。
+Stream 依赖源表保留的变更追踪历史。可以把 Stream 的 offset（读取位置）理解为一本书签：消费者要从书签处继续读取后面的变化。如果任务长期没有成功处理，源表可能已经清理了书签所需的旧历史；这时 Stream 会变成 stale，之前还没处理的变更也就无法再从它读出来。
 
-Snowflake 可以基于 DATA_RETENTION_TIME_IN_DAYS 和 MAX_DATA_EXTENSION_TIME_IN_DAYS 临时延长未消费 Stream 的源表历史保留。SHOW STREAMS 或 DESCRIBE STREAM 中的 STALE_AFTER 可用于检查预计何时过期。不能把 Stream 当成永久事件队列；如果需要多年保留事件，应在消费时将变更写入独立、持久化的 Event History 表或外部归档。
+Snowflake 可以根据 DATA_RETENTION_TIME_IN_DAYS 和 MAX_DATA_EXTENSION_TIME_IN_DAYS，在一定范围内延长未消费 Stream 所需的源表历史。可以通过 SHOW STREAMS 或 DESCRIBE STREAM 查看 STALE_AFTER，判断还剩多少时间。这个延长期有上限，不能当成永久队列。需要多年保存的业务事件，应在消费时写入独立的历史表或外部归档，并设计批次对账和恢复流程。
 
 ### 回补需要业务键、有效时间、来源版本和可对账范围
 
