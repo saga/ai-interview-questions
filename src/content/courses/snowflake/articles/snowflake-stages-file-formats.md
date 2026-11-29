@@ -1,10 +1,10 @@
 # Stage 与 File Format 基础
 
-## 本节要解决的问题
+## 文件已经上传，为什么 COPY INTO 仍然无法正确加载？
 
 将文件存放位置、格式解析规则和目标表加载动作分开设计。Stage 解决文件在哪里以及谁可以访问；File Format 描述 CSV、JSON、Parquet 等内容如何解析；COPY INTO 才负责将文件数据写入表。
 
-## 核心知识
+## Stage、File Format、PUT、LIST 和 COPY 各自做什么
 
 ### Stage 是数据文件的存放入口
 
@@ -24,7 +24,7 @@ File Format 不会检查业务主键是否重复，也不能替代目标表约�
 
 COPY 的 ON_ERROR 决定遇到文件错误时如何继续或终止；VALIDATION_MODE 可在不加载数据的情况下返回文件解析或转换错误。已加载文件的去重行为与 COPY 的文件加载历史有关；需要重复加载时不能不加判断地使用 FORCE=TRUE。
 
-## 工程实施步骤
+## 从文件暂存到目标表加载
 
 1. 明确数据提供方、文件命名规则、存储位置、文件大小、到达频率和保留周期，判断使用 Internal Stage 还是 External Stage。
 2. 对多用户、多表的常规接入创建 Named Stage，并通过角色授权控制 USAGE；只供单用户临时上传的文件可考虑 User Stage。
@@ -52,7 +52,7 @@ FILE_FORMAT = (FORMAT_NAME = RAW.CSV_ORDERS)
 ON_ERROR = 'ABORT_STATEMENT';
 ~~~
 
-## 场景分析
+## CSV 表头和金额格式变化导致加载异常
 
 供应商每天上传一批订单 CSV，文件包含 UTF-8 编码、表头、双引号字段和偶发的空列。最初流程只配置 Stage，直接 COPY 后出现列错位和部分记录被拒绝。
 
@@ -60,7 +60,7 @@ ON_ERROR = 'ABORT_STATEMENT';
 
 若同一文件要被多个团队处理，应使用有明确 Owner 和权限的 Named Stage，而不是依赖某个工程师的个人 User Stage。
 
-## 常见误区
+## 上传成功不代表文件解析和目标写入成功
 
 - **认为 Stage 会自动校验文件内容。** Stage 只负责文件位置和访问，解析由 File Format 与 COPY 负责。
 - **用 File Format 解决业务数据质量。** 文件解析通过不代表业务键、金额、日期范围或跨行约束正确。
@@ -68,7 +68,7 @@ ON_ERROR = 'ABORT_STATEMENT';
 - **失败后不检查历史就使用 FORCE=TRUE。** 这可能导致重复写入；先判断原文件是否已经部分或全部加载。
 - **所有场景都用个人 User Stage。** 多用户和长期生产流程应选择可管理授权的 Named Stage 或 External Stage。
 
-## 完成标准
+## 文件加载前后的核对项
 
 - [ ] 能区分 User、Table、Named 和 External Stage 的用途。
 - [ ] 能说明 File Format 对文件解析的作用及其边界。
