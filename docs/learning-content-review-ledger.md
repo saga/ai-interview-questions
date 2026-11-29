@@ -11,15 +11,15 @@
 
 | KnowledgeNode | 文章 | 状态 |
 |---|---|---|
-| `snowflake-architecture` | [Snowflake 平台分层与计算存储分离](../src/content/courses/snowflake/articles/snowflake-architecture.md) | 待逐篇审查 |
-| `virtual-warehouse` | [虚拟仓库隔离、并发与成本控制](../src/content/courses/snowflake/articles/virtual-warehouse.md) | 待逐篇审查 |
+| `snowflake-architecture` | [Snowflake 平台分层与计算存储分离](../src/content/courses/snowflake/articles/snowflake-architecture.md) | 首轮审查无明显表达阻断，待技术终审 |
+| `virtual-warehouse` | [虚拟仓库隔离、并发与成本控制](../src/content/courses/snowflake/articles/virtual-warehouse.md) | 首轮审查无明显表达阻断，待技术终审 |
 | `snowflake-data-loading` | [批量与持续数据摄取](../src/content/courses/snowflake/articles/snowflake-data-loading.md) | 待逐篇审查 |
 | `change-capture-processing` | [Streams、Tasks 与 CDC 事务语义](../src/content/courses/snowflake/articles/change-capture-processing.md) | 已修订，待最终复核 |
-| `dynamic-tables` | [Dynamic Tables 与刷新新鲜度目标](../src/content/courses/snowflake/articles/dynamic-tables.md) | 待逐篇审查 |
-| `snowflake-core-objects` | [Snowflake 核心对象与会话执行边界](../src/content/courses/snowflake/articles/snowflake-core-objects.md) | 待逐篇审查 |
-| `semi-structured-data` | [VARIANT、对象路径与半结构化数据处理](../src/content/courses/snowflake/articles/semi-structured-data.md) | 待逐篇审查 |
-| `time-travel-cloning` | [Time Travel、零拷贝克隆与数据恢复窗口](../src/content/courses/snowflake/articles/time-travel-cloning.md) | 待逐篇审查 |
-| `snowpipe-file-ingestion` | [批量加载与 Snowpipe 文件摄取](../src/content/courses/snowflake/articles/snowpipe-file-ingestion.md) | 待逐篇审查 |
+| `dynamic-tables` | [Dynamic Tables 与刷新新鲜度目标](../src/content/courses/snowflake/articles/dynamic-tables.md) | 首轮审查无明显表达阻断，待技术终审 |
+| `snowflake-core-objects` | [Snowflake 核心对象与会话执行边界](../src/content/courses/snowflake/articles/snowflake-core-objects.md) | 首轮审查无明显表达阻断，待技术终审 |
+| `semi-structured-data` | [VARIANT、对象路径与半结构化数据处理](../src/content/courses/snowflake/articles/semi-structured-data.md) | 首轮审查无明显表达阻断，待技术终审 |
+| `time-travel-cloning` | [Time Travel、零拷贝克隆与数据恢复窗口](../src/content/courses/snowflake/articles/time-travel-cloning.md) | 首轮审查无明显表达阻断，待技术终审 |
+| `snowpipe-file-ingestion` | [批量加载与 Snowpipe 文件摄取](../src/content/courses/snowflake/articles/snowpipe-file-ingestion.md) | 首轮审查无明显表达阻断，待技术终审 |
 | `snowpipe-streaming` | [Snowpipe Streaming 行级摄取与交付语义](../src/content/courses/snowflake/articles/snowpipe-streaming.md) | 已修订，待最终复核 |
 | `snowpark-udf-procedures` | [SQL、Snowpark、UDF 与存储过程职责边界](../src/content/courses/snowflake/articles/snowpark-udf-procedures.md) | 待逐篇审查 |
 | `snowflake-data-products` | [Marketplace、数据共享与应用交付](../src/content/courses/snowflake/articles/snowflake-data-products.md) | 待逐篇审查 |
@@ -38,13 +38,13 @@
 | `snowflake-coco-assisted-development` | [Snowflake CoCo 的 AI 辅助探索、编码与优化](../src/content/courses/snowflake/articles/snowflake-coco-assisted-development.md) | 待逐篇审查 |
 | `cortex-document-functions` | [Cortex 文档解析、分类与结构化抽取](../src/content/courses/snowflake/articles/cortex-document-functions.md) | 待逐篇审查 |
 | `semantic-metric-governance` | [业务语义与统一指标治理](../src/content/courses/snowflake/articles/semantic-metric-governance.md) | 待逐篇审查 |
-| `object-access-governance` | [对象权限、RBAC 与数据访问治理](../src/content/courses/snowflake/articles/object-access-governance.md) | 待逐篇审查 |
+| `object-access-governance` | [对象权限、RBAC 与数据访问治理](../src/content/courses/snowflake/articles/object-access-governance.md) | 首轮审查无明显表达阻断，待技术终审 |
 | `warehouse-query-diagnostics` | [Warehouse、Query Profile 与成本根因诊断](../src/content/courses/snowflake/articles/warehouse-query-diagnostics.md) | 待逐篇审查 |
 | `snowflake-stages-file-formats` | [Stage 与 File Format 基础](../src/content/courses/snowflake/articles/snowflake-stages-file-formats.md) | 待逐篇审查 |
-| `snowflake-micro-partitions` | [微分区与分区裁剪基础](../src/content/courses/snowflake/articles/snowflake-micro-partitions.md) | 待逐篇审查 |
+| `snowflake-micro-partitions` | [微分区与分区裁剪基础](../src/content/courses/snowflake/articles/snowflake-micro-partitions.md) | 首轮审查无明显表达阻断，待技术终审 |
 | `copy-into-file-format-validation` | [COPY INTO 文件匹配与加载校验](../src/content/courses/snowflake/articles/copy-into-file-format-validation.md) | 待逐篇审查 |
-| `sql-transformations-basics` | [SQL 过滤、连接与聚合基础](../src/content/courses/snowflake/articles/sql-transformations-basics.md) | 待逐篇审查 |
-| `snowflake-query-history` | [查询历史与运行状态](../src/content/courses/snowflake/articles/snowflake-query-history.md) | 待逐篇审查 |
+| `sql-transformations-basics` | [SQL 过滤、连接与聚合基础](../src/content/courses/snowflake/articles/sql-transformations-basics.md) | 首轮审查无明显表达阻断，待技术终审 |
+| `snowflake-query-history` | [查询历史与运行状态](../src/content/courses/snowflake/articles/snowflake-query-history.md) | 首轮审查无明显表达阻断，待技术终审 |
 | `snowflake-cli-deploy-basics` | [Snowflake CLI 连接与部署基础](../src/content/courses/snowflake/articles/snowflake-cli-deploy-basics.md) | 待逐篇审查 |
 | `iceberg-managed-external-basics` | [Snowflake-managed 与 external Iceberg 表](../src/content/courses/snowflake/articles/iceberg-managed-external-basics.md) | 待逐篇审查 |
 | `iceberg-metadata-refresh-basics` | [外部 Iceberg 表的元数据刷新](../src/content/courses/snowflake/articles/iceberg-metadata-refresh-basics.md) | 待逐篇审查 |
@@ -80,13 +80,13 @@
 | `postgresql-index-strategies` | [PostgreSQL 索引类型与设计策略](../src/content/courses/snowflake/articles/postgresql-index-strategies.md) | 待逐篇审查 |
 | `postgresql-query-patterns-extensions` | [PostgreSQL 查询模式、全文搜索与扩展](../src/content/courses/snowflake/articles/postgresql-query-patterns-extensions.md) | 待逐篇审查 |
 | `enterprise-data-zones` | [Raw、Conformed 与 Curated 数据分层](../src/content/courses/snowflake/articles/enterprise-data-zones.md) | 待逐篇审查 |
-| `dimensional-modeling` | [事实粒度、维度建模与连接基数](../src/content/courses/snowflake/articles/dimensional-modeling.md) | 待逐篇审查 |
+| `dimensional-modeling` | [事实粒度、维度建模与连接基数](../src/content/courses/snowflake/articles/dimensional-modeling.md) | 首轮审查无明显表达阻断，待技术终审 |
 | `historical-data-strategy` | [长期业务历史、恢复窗口与回补](../src/content/courses/snowflake/articles/historical-data-strategy.md) | 已修订，待最终复核 |
 | `semantic-layer-design` | [Snowflake 语义层与统一业务指标](../src/content/courses/snowflake/articles/semantic-layer-design.md) | 待逐篇审查 |
-| `data-governance-access-control` | [数据平台 RBAC、脱敏与行级治理](../src/content/courses/snowflake/articles/data-governance-access-control.md) | 待逐篇审查 |
+| `data-governance-access-control` | [数据平台 RBAC、脱敏与行级治理](../src/content/courses/snowflake/articles/data-governance-access-control.md) | 首轮审查无明显表达阻断，待技术终审 |
 | `sql-release-engineering` | [SQL 定义版本控制与环境发布](../src/content/courses/snowflake/articles/sql-release-engineering.md) | 待逐篇审查 |
 | `incremental-pipeline-reliability` | [增量管道幂等、去重与迟到数据](../src/content/courses/snowflake/articles/incremental-pipeline-reliability.md) | 已修订，待最终复核 |
-| `data-quality-testing` | [分层数据质量门禁与批次对账](../src/content/courses/snowflake/articles/data-quality-testing.md) | 待逐篇审查 |
+| `data-quality-testing` | [分层数据质量门禁与批次对账](../src/content/courses/snowflake/articles/data-quality-testing.md) | 首轮审查无明显表达阻断，待技术终审 |
 | `warehouse-cost-optimization` | [仓库成本诊断与运行约束](../src/content/courses/snowflake/articles/warehouse-cost-optimization.md) | 待逐篇审查 |
 | `data-observability-lineage` | [数据新鲜度、执行证据与血缘](../src/content/courses/snowflake/articles/data-observability-lineage.md) | 待逐篇审查 |
 | `iceberg-external-catalog-integration` | [Iceberg Catalog、外部引擎与权限边界](../src/content/courses/snowflake/articles/iceberg-external-catalog-integration.md) | 待逐篇审查 |
@@ -158,8 +158,8 @@
 | `snowflake-application-ai-features` | [Snowpark、Notebooks、Streamlit、Cortex 与 ML](../src/content/courses/snowflake/articles/snowflake-application-ai-features.md) | 待逐篇审查 |
 | `snowflake-object-functions-procedures-pipes` | [UDF、Stored Procedure 与 Pipe 的用途](../src/content/courses/snowflake/articles/snowflake-object-functions-procedures-pipes.md) | 待逐篇审查 |
 | `snowflake-coco-development-assistance` | [CoCo 辅助开发的基本工作流](../src/content/courses/snowflake/articles/snowflake-coco-development-assistance.md) | 待逐篇审查 |
-| `snowflake-authentication-methods` | [MFA、SSO、OAuth 与 Key-pair 认证](../src/content/courses/snowflake/articles/snowflake-authentication-methods.md) | 待逐篇审查 |
-| `snowflake-role-hierarchy-grants` | [系统角色、自定义角色与授权层级](../src/content/courses/snowflake/articles/snowflake-role-hierarchy-grants.md) | 待逐篇审查 |
+| `snowflake-authentication-methods` | [MFA、SSO、OAuth 与 Key-pair 认证](../src/content/courses/snowflake/articles/snowflake-authentication-methods.md) | 首轮审查无明显表达阻断，待技术终审 |
+| `snowflake-role-hierarchy-grants` | [系统角色、自定义角色与授权层级](../src/content/courses/snowflake/articles/snowflake-role-hierarchy-grants.md) | 首轮审查无明显表达阻断，待技术终审 |
 | `snowflake-masking-tagging-policies` | [掩码策略、对象标签与数据分类](../src/content/courses/snowflake/articles/snowflake-masking-tagging-policies.md) | 待逐篇审查 |
 | `snowflake-resource-monitoring-account-usage` | [Resource Monitor 与 ACCOUNT_USAGE](../src/content/courses/snowflake/articles/snowflake-resource-monitoring-account-usage.md) | 待逐篇审查 |
 | `snowflake-connectors-integrations` | [Snowflake 驱动、Connector 与 Integration](../src/content/courses/snowflake/articles/snowflake-connectors-integrations.md) | 待逐篇审查 |
@@ -221,7 +221,7 @@
 
 ## 本轮已修订范围
 
-本轮实质修订了 15 篇节点教程，并完成 8 篇综合教程的首轮改写：
+本轮实质修订了 16 篇节点教程；另有 16 篇完成首轮阅读，未发现需要为表达而改写的问题；8 篇综合教程完成首轮改写：
 - `change-capture-processing.md`：已修订正文；待最终构建和独立复核。
 - `snowpipe-streaming.md`：已修订正文；待最终构建和独立复核。
 - `iceberg-open-table-format.md`：已修订正文；待最终构建和独立复核。
@@ -247,4 +247,4 @@
 - `integrated-data-products-sharing.md`：解释数据产品、Semantic View、SLI/SLO 和跨账户共享。
 - `integrated-enterprise-ai-data-app.md`：解释 Text-to-SQL、RAG、Semantic View、Cortex 工具和 Trace。
 
-**进度口径：** 当前不能将剩余文章计为已审。台账保留逐篇状态，后续每篇完成全文审查后再更新状态，并记录需要核实的事实或来源缺口。
+**进度口径：** 目前 194 篇节点教程中，16 篇已实质修订、16 篇完成首轮审读无明显表达阻断，另有 162 篇待全文审查；8 篇综合教程已完成首轮改写但仍待终审。未读过的文章仍标记待审，不能以关键词扫描或结构审计代替人工阅读。
