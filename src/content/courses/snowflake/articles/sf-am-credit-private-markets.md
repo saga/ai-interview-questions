@@ -10,7 +10,7 @@
 
 ### 先按 Borrower、Facility、Tranche 和 Valuation Date 建立数据粒度
 
-同一借款人可能同时有 Term Loan A、Term Loan B、Revolver 和 PIK Notes；每种工具的优先级、利率、到期日、担保和提款状态可能不同。建议至少保留以下对象：
+同一借款人可能同时有 Term Loan A、Term Loan B、Revolver（循环信贷额度，可在额度内反复提款和偿还）和 PIK Notes（Payment-in-Kind 债务，利息按协议计入本金而不是当期支付现金）；每种工具的优先级、利率、到期日、担保和提款状态可能不同。建议至少保留以下对象：
 
 | 对象 | 一行代表什么 | 关键字段 |
 |---|---|---|
@@ -27,13 +27,13 @@ Borrower、Facility 和 Tranche 不能混成一个键。一个借款人集团内
 
 ### 契约监控要计算余量，而不只是标记是否违约
 
-常见财务契约包括：
+贷款协议中的 Covenant（财务契约）是借款人必须持续满足的财务或经营条件；违反后可能触发补救期、豁免协商或违约条款。常见财务契约包括：
 - Total Net Leverage：净债务 / Covenant EBITDA；
 - Interest Coverage：契约定义的 EBITDA 或现金流指标 / 利息费用；
 - Fixed Charge Coverage：可用于偿付的现金流 / 固定偿付义务；
 - Minimum Liquidity：可用现金和符合条件的未提款额度下限。
 
-每份 Credit Agreement 对定义可能不同。例如 Covenant EBITDA 可能允许某些一次性费用和协同效应加回；净债务可能允许扣除受限制程度不同的现金；利息支出也可能包括或排除 PIK 利息。不能拿财务报表 EBITDA 直接替代契约 EBITDA。
+每份 Credit Agreement（贷款协议）对这些指标的定义可能不同。例如 Covenant EBITDA 可能允许某些一次性费用和协同效应加回；净债务可能允许扣除受限制程度不同的现金；利息支出也可能包括或排除 PIK 利息。不能拿财务报表 EBITDA 直接替代契约 EBITDA。
 
 假设贷款契约规定 Total Net Leverage 不得超过 5.5x，最近测试日净债务为 4.8 亿美元，契约 EBITDA 为 1 亿美元：
 
@@ -49,9 +49,9 @@ MaximumNetDebt = 5.5 \times 100 = 550
 DebtHeadroom = 550 - 480 = 70\text{ million}
 \]
 
-当前余量是 0.7x 或 7,000 万美元的净债务空间。若 EBITDA 下滑至 8,500 万美元而净债务不变，杠杆会上升到约 5.65x，超过该示例的 5.5x 上限。
+当前余量是 0.7x，换算为净债务约有 7,000 万美元空间。若 EBITDA（息税折旧摊销前利润）下滑至 8,500 万美元而净债务不变，杠杆会上升到约 5.65x，超过该示例的 5.5x 上限。
 
-这只是教学数据。生产模型必须保存契约条款版本、定义、加回项目、测试周期、豁免和计算来源。接近限额不等于已违约；是否触发 covenant breach 还要按协议中的 cure period、测试日、豁免条款和法律判断确认。
+这只是教学数据。生产模型必须保存契约条款版本、定义、加回项目、测试周期、豁免和计算来源。接近限额不等于已违约；是否触发 covenant breach（违反财务契约）还要按协议中的 Cure Period（允许借款人纠正问题的补救期限）、测试日、豁免条款和法律判断确认。
 
 ### 现金利息、PIK 利息和可用额度会改变实际现金风险
 
@@ -63,7 +63,7 @@ DebtHeadroom = 550 - 480 = 70\text{ million}
 - Undrawn Commitment：尚未提款但可能在压力情景下变成 EAD 的额度；
 - Amortization / Maturity：本金摊还计划和最终到期集中偿还。
 
-例如一笔 3,000 万美元 Term Loan，现金利息为 SOFR + 550bp，另有 200bp PIK。借款人当前的现金利息负担与合同总收益率不是一回事。PIK 会增加到期本金，也可能使未来违约时的 EAD 增大。循环额度的已提款金额之外，还要根据适用风险模型判断未提款部分的信用转换和潜在提款。
+例如一笔 3,000 万美元 Term Loan（定期贷款），现金利息为 SOFR（有担保隔夜融资利率）+ 550bp，另有 200bp PIK。借款人当前的现金利息负担与合同总收益率不是一回事。PIK 利息会资本化并增加未偿本金，因此即使当前没有支付这部分现金，也可能使到期债务和未来违约时的 EAD 增大。循环额度的已提款金额之外，还要根据适用风险模型判断未提款部分的信用转换和潜在提款。
 
 ### PD、LGD 和 EAD 是不同风险参数，不能彼此替代
 
@@ -111,7 +111,7 @@ LTV、Recovery Rate 和 LGD 的分母与资产口径必须一致。企业价值�
 | IRR | Internal Rate of Return | 按现金流金额和日期计算的年化回报 |
 | MOIC | Multiple on Invested Capital | 已实现/未实现价值相对投资成本的倍数 |
 
-不能只看 TVPI 或 IRR。未实现资产的公允价值可能受估值模型影响；IRR 还会受到资本调用、分配时点以及 Subscription Facility 的影响。比较基金时应同时看 gross/net、基金层面/投资组合层面、realized/unrealized，以及是否受 Subscription Facility 影响。
+不能只看 TVPI 或 IRR。未实现资产的公允价值可能受估值模型影响；IRR 还会受到资本调用、分配时点以及 Subscription Facility（基金以未缴资本承诺作支持、在投资人缴款前先行借款的短期融资工具）的影响。比较基金时应同时看 gross/net、基金层面/投资组合层面、realized/unrealized，以及是否受 Subscription Facility 影响。
 
 ILPA Performance Template 适用于 2026 年 1 月 1 日或以后开始运营的基金；其模板对不同 GP 现金流处理方法提供不同版本。历史基金和不同报告模板之间的比较要保留口径差异，不能把一个基金的 gross portfolio IRR 与另一个基金的 net LP IRR直接排名。
 
@@ -131,7 +131,7 @@ Agent 可以提取契约数字、比较前后期变化并列出异常，但不�
 
 1. 建立 Borrower、Legal Entity、Facility、Tranche、Fund Position 和 Collateral 的稳定标识及关系。
 2. 将贷款条款、修订协议、财报、合规证书、担保品报告和交易记录分别登记版本、日期、来源和访问范围。
-3. 对每个 Tranche 明确利率结构、现金/PIK 利息、基准利率 Floor、未提款承诺、摊还和到期日。
+3. 对每个 Tranche 明确利率结构、现金/PIK 利息、利率下限（Floor）、利率上限（Cap）、重设日期（Reset Date）、未提款承诺、摊还和到期日。
 4. 按合同定义计算 EBITDA、净债务、利息保障倍数、契约限额和余量；保存每项加回、调整和来源页码。
 5. 将 Covenant Test、Waiver 和 Default Event 作为有状态、有生效日期的记录保存，不覆盖历史判断。
 6. 对 PD、LGD、EAD 分别保存模型版本、时间窗口、回收假设和未提款额度处理，并独立验证 Expected Loss 计算。
