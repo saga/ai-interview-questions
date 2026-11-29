@@ -47,7 +47,9 @@ RETURNS VARCHAR
 LANGUAGE SQL
 EXECUTE AS OWNER
 AS
-$$
+$
+DECLARE
+  updated_rows NUMBER;
 BEGIN
   IF (P_STATUS NOT IN ('APPROVED', 'REJECTED')) THEN
     RETURN 'INVALID_STATUS';
@@ -58,15 +60,20 @@ BEGIN
     WHERE ORDER_ID = :P_ORDER_ID
       AND STATUS = 'PENDING';
 
-  RETURN 'REQUEST_PROCESSED';
+  updated_rows := SQLROWCOUNT;
+  IF (updated_rows = 0) THEN
+    RETURN 'ORDER_NOT_UPDATED';
+  END IF;
+
+  RETURN 'ORDER_UPDATED';
 END;
-$$;
+$;
 
 GRANT USAGE ON PROCEDURE APP_API.SET_ORDER_STATUS(NUMBER, VARCHAR)
   TO ROLE ORDER_PROCESSOR_ROLE;
 ~~~
 
-这个入口仍要验证调用者是否能操作这笔订单、是否存在跨租户访问、更新行数是否符合预期、如何记录请求 ID，以及重复请求是否幂等。Owner's Rights 只改变过程内 SQL 的权限上下文，不代表调用者输入可信。不要接受任意表名或拼接 SQL，否则有限业务接口可能变成任意 SQL 执行入口。
+这个例子用 SQLROWCOUNT 检查实际更新了几行，避免“没有匹配到订单”仍返回成功。但它仍是最小示意：生产过程还必须从可信会话上下文确认调用者所属租户，并在 UPDATE 条件中限制 tenant_id；不能信任客户端自行传入的租户值。还要验证订单是否允许当前操作者处理、记录请求 ID，并处理重复请求幂等。Owner's Rights 只改变过程内 SQL 的权限上下文，不代表调用者输入可信。不要接受任意表名或拼接 SQL，否则有限业务接口可能变成任意 SQL 执行入口。
 
 ## Caller's Rights 与 Owner's Rights 的取舍
 
