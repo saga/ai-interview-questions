@@ -124,7 +124,7 @@ WHEN NOT MATCHED THEN INSERT (
 ALTER TASK merge_order_changes RESUME;
 ~~~
 
-Task 会在满足调度和 WHEN 条件时执行。Stream 的消费位置与事务提交相关；如果任务事务提交，Stream offset 会随之推进。设计时必须让写入逻辑具备幂等性，并明确重试失败、重复事件、迟到事件和源版本冲突的处理规则。event_version 应来自业务系统，不能用随机 ID 或到达时间替代。
+Task 会在满足调度和 WHEN 条件时执行。Stream 会记住这个消费者已经处理到源表变更历史的哪个位置，这个位置通常称为 offset（读取位置）。如果任务在 DML 中读取 Stream，并且事务成功提交，Snowflake 才会把读取位置向前移动；如果事务回滚，这批变更仍可再次读取。写入逻辑还要具备幂等性，并明确失败重试、重复事件、迟到事件和源版本冲突的处理规则。event_version 应来自业务系统，不能用随机 ID 或到达时间替代。
 
 ### 选型取决于转换逻辑，而不是团队偏好
 
