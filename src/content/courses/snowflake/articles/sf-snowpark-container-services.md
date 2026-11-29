@@ -26,3 +26,7 @@
 
 - [Snowpark Container Services Overview](https://docs.snowflake.com/en/developer-guide/snowpark-container-services/overview)
 - [Compute Pools](https://docs.snowflake.com/en/developer-guide/snowpark-container-services/working-with-compute-pool)
+
+## 容器服务的生产运维要求
+
+除镜像能启动外，还要设置健康检查、资源请求与上限、日志输出、服务间认证、网络访问范围和滚动升级策略。镜像应使用固定 Tag 或 Digest，避免同名 Tag 被覆盖后无法复现。上线前扫描依赖漏洞，发布后监控 Compute Pool 利用率、重启次数和请求延迟。
