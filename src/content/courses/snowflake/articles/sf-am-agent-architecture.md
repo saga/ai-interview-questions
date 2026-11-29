@@ -1,6 +1,6 @@
 # 资产管理多 Agent 架构与工具选型
 
-## 本节要解决的问题
+## 同时查持仓、政策和评级资料时，应该使用一个 Agent 还是多个？
 
 投资运营人员每天会问三类问题。这里的 NAV（Net Asset Value，基金净资产价值）和行业敞口分别回答“基金资产价值是多少”和“资产有多少配置在某个行业”：
 
@@ -12,7 +12,7 @@
 
 设计重点不是 Agent 数量，而是区分任务边界、工具复用和请求路由：什么时候一个 Agent 加多个工具就够了，什么时候值得建立专用 Agent，什么时候需要 Router 或 Toolset。
 
-## 核心知识
+## Analyst、Search、工具集和路由器的职责边界
 
 ### 先判断任务需要组合工具，还是在不同专家之间择一
 
@@ -130,7 +130,7 @@ Cortex Agent 的调用权限来自请求中的 Snowflake 用户/Role 上下文�
 
 Cortex Analyst 还需要单独的 SNOWFLAKE.CORTEX_ANALYST_USER；CORTEX_AGENT_USER 本身不包含 Analyst 权限。若采用 Router，调用者还需要对可能被选择的子 Agent 具备 USAGE。所有专业 Agent 都要在真实业务 Role 下做正向与负向测试。
 
-## 工程实施步骤
+## 从一个可验证工作流开始拆分 Agent
 
 1. 收集典型问题，按“需要组合多个工具”“只需一个专业能力”“需要路由到不同业务”分组。
 2. 为每种任务定义输入、必需证据、输出字段、业务日期和无法回答的条件。
@@ -143,7 +143,7 @@ Cortex Analyst 还需要单独的 SNOWFLAKE.CORTEX_ANALYST_USER；CORTEX_AGENT_U
 9. 使用固定问题集测试路由是否选对 Agent、复合任务是否拿全证据、无权工具是否正确失败，以及缺失证据是否被如实报告。
 10. 保存 Agent 版本、工具配置、路由结果、请求 ID、Thread/Turn 和数据查询证据，支持回放和独立评测。
 
-## 场景分析
+## 发行人评级下调后核对持仓和投资政策
 
 投资委员会提出两个请求：
 
@@ -154,7 +154,7 @@ Cortex Analyst 还需要单独的 SNOWFLAKE.CORTEX_ANALYST_USER；CORTEX_AGENT_U
 
 如果只有不同类别的独立问题，Router 可以减少应用层路由代码；如果多个 Agent 共享同一组证券和持仓查询工具，Toolset 可以减少重复配置。它们解决的是不同问题，不能因为名字里都有 Agent 就混为一谈。
 
-## 常见误区
+## 增加 Agent 数量不会自动提升分析质量
 
 - **把所有问题交给一个没有边界的 Agent。** 工具描述、输入/输出和数据来源不清楚时，很难判断错误发生在规划、查询还是证据关联。
 - **把每个工具或每张表都拆成一个 Agent。** 会增加调用、授权、版本和排障成本，并不自动提升准确性。
@@ -164,7 +164,7 @@ Cortex Analyst 还需要单独的 SNOWFLAKE.CORTEX_ANALYST_USER；CORTEX_AGENT_U
 - **认为 Agent 层级可以绕过 Snowflake 权限。** 每个调用者都需要对 Agent、被引用 Agent 和实际工具对象具备相应权限。
 - **为多 Agent 架构重新复制 Semantic View 和 Verified Queries。** 专业 Agent 应复用已治理的结构化定义，除非模型边界或业务语义确实不同。
 
-## 完成标准
+## 资产管理 Agent 分工、权限和证据验收
 
 - [ ] 能判断一个问题需要单 Agent 多工具、Agent Router、Agent toolset 还是应用层编排。
 - [ ] 能说明 Router 每次选择一个子 Agent，且只路由一层。
