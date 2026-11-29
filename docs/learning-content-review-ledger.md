@@ -210,18 +210,18 @@
 
 | 教程 ID | 文章 | 状态 |
 |---|---|---|
-| `integrated-enterprise-data-platform` | [从业务系统到分析平台：企业数据平台端到端架构](../src/content/courses/snowflake/integrated/integrated-enterprise-data-platform.md) | 待逐篇审查 |
-| `integrated-reliable-elt-pipeline` | [构建可靠的 ELT 数据管道：从文件接入到可验证的数据集](../src/content/courses/snowflake/integrated/integrated-reliable-elt-pipeline.md) | 待逐篇审查 |
+| `integrated-enterprise-data-platform` | [从业务系统到分析平台：企业数据平台端到端架构](../src/content/courses/snowflake/integrated/integrated-enterprise-data-platform.md) | 已修订，待最终复核 |
+| `integrated-reliable-elt-pipeline` | [构建可靠的 ELT 数据管道：从文件接入到可验证的数据集](../src/content/courses/snowflake/integrated/integrated-reliable-elt-pipeline.md) | 已修订，待最终复核 |
 | `integrated-cdc-real-time-pipeline` | [构建 CDC 实时数据链路：PostgreSQL 到 Snowflake](../src/content/courses/snowflake/integrated/integrated-cdc-real-time-pipeline.md) | 已修订，待最终复核 |
-| `integrated-data-governance-security` | [企业数据治理与访问控制：从数据库权限到数据消费契约](../src/content/courses/snowflake/integrated/integrated-data-governance-security.md) | 待逐篇审查 |
-| `integrated-performance-finops` | [分析平台性能与 FinOps：从查询诊断到容量和成本治理](../src/content/courses/snowflake/integrated/integrated-performance-finops.md) | 待逐篇审查 |
-| `integrated-lakehouse-iceberg` | [Lakehouse 生产实践：围绕 Apache Iceberg 设计开放数据架构](../src/content/courses/snowflake/integrated/integrated-lakehouse-iceberg.md) | 待逐篇审查 |
-| `integrated-data-products-sharing` | [把数据做成产品：语义指标、共享、应用和消费契约](../src/content/courses/snowflake/integrated/integrated-data-products-sharing.md) | 待逐篇审查 |
-| `integrated-enterprise-ai-data-app` | [构建企业 AI 数据应用：RAG、Text-to-SQL 与 Agent 的组合架构](../src/content/courses/snowflake/integrated/integrated-enterprise-ai-data-app.md) | 待逐篇审查 |
+| `integrated-data-governance-security` | [企业数据治理与访问控制：从数据库权限到数据消费契约](../src/content/courses/snowflake/integrated/integrated-data-governance-security.md) | 已修订，待最终复核 |
+| `integrated-performance-finops` | [分析平台性能与 FinOps：从查询诊断到容量和成本治理](../src/content/courses/snowflake/integrated/integrated-performance-finops.md) | 已修订，待最终复核 |
+| `integrated-lakehouse-iceberg` | [Lakehouse 生产实践：围绕 Apache Iceberg 设计开放数据架构](../src/content/courses/snowflake/integrated/integrated-lakehouse-iceberg.md) | 已修订，待最终复核 |
+| `integrated-data-products-sharing` | [把数据做成产品：语义指标、共享、应用和消费契约](../src/content/courses/snowflake/integrated/integrated-data-products-sharing.md) | 已修订，待最终复核 |
+| `integrated-enterprise-ai-data-app` | [构建企业 AI 数据应用：RAG、Text-to-SQL 与 Agent 的组合架构](../src/content/courses/snowflake/integrated/integrated-enterprise-ai-data-app.md) | 已修订，待最终复核 |
 
 ## 本轮已修订范围
 
-本轮实质修订了 12 篇节点教程，并修改了 1 篇综合教程：
+本轮实质修订了 12 篇节点教程，并完成 8 篇综合教程的首轮改写：
 - `change-capture-processing.md`：已修订正文；待最终构建和独立复核。
 - `snowpipe-streaming.md`：已修订正文；待最终构建和独立复核。
 - `iceberg-open-table-format.md`：已修订正文；待最终构建和独立复核。
@@ -236,5 +236,12 @@
 - `snowflake-guide-itd.md`：解释 Stream 处理位置与事务提交的关系。
 - `snowflake-coco-dynamic-tables.md`：用直白中文解释 Dynamic Tables 不需要手工维护每层转换的处理进度。
 - `integrated-cdc-real-time-pipeline.md`：区分 PostgreSQL LSN、Connector offset 和 Snowflake Channel offset token。
+- `integrated-enterprise-data-platform.md`：解释 CDC、WAL、读取位置和 Raw/Standardized/Curated 各层的职责。
+- `integrated-reliable-elt-pipeline.md`：解释 ELT、Stage、File Format、COPY INTO、Snowpipe 和 Streams/Tasks。
+- `integrated-data-governance-security.md`：解释数据消费契约、列脱敏和行级访问控制。
+- `integrated-performance-finops.md`：解释 FinOps、Query Profile、微分区、spill 和 credits。
+- `integrated-lakehouse-iceberg.md`：解释 Iceberg、Catalog、Snapshot 和孤儿文件清理。
+- `integrated-data-products-sharing.md`：解释数据产品、Semantic View、SLI/SLO 和跨账户共享。
+- `integrated-enterprise-ai-data-app.md`：解释 Text-to-SQL、RAG、Semantic View、Cortex 工具和 Trace。
 
 **进度口径：** 当前不能将剩余文章计为已审。台账保留逐篇状态，后续每篇完成全文审查后再更新状态，并记录需要核实的事实或来源缺口。
