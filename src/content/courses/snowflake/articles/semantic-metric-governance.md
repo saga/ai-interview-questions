@@ -1,10 +1,10 @@
 # 业务语义与统一指标治理
 
-## 本节要解决的问题
+## 财务和销售都说“收入”，为什么报表数字不一样？
 
 把业务指标从个人 SQL 和报表公式中提升为由业务 owner 管理的定义，确保不同团队、BI 和 AI 应用对同一指标使用一致的粒度、过滤、时间和计算口径。语义治理不只是给指标取统一名称；它需要明确指标契约、关系约束、访问范围、版本变更和验证证据。
 
-## 核心知识
+## 指标口径、Semantic View 和责任人如何关联
 
 ### 指标必须先定义业务口径，再选择语义对象
 
@@ -26,7 +26,7 @@ Facts 描述逻辑表中的行级业务事实；Metrics 描述聚合或派生计
 
 Snowflake 可通过 SEMANTIC_METRICS Information Schema View 检查语义视图内的 Metric 名称、表达式、同义词、注释和数据类型。视图只向不同角色暴露其可见范围；private metrics 只在拥有 REFERENCES 或 OWNERSHIP 的角色上下文中显示。它可以辅助盘点和审计，但不能替代业务 owner 的口径确认。
 
-## 工程实施步骤
+## 从业务定义到统一指标发布
 
 1. 建立指标目录，记录名称、定义、业务 owner、公式、时间口径、粒度、单位、可加性、敏感等级和使用方。
 2. 将同名异义指标拆开命名；对定义相同但技术表达不同的指标建立统一标准，并明确历史兼容关系。
@@ -57,7 +57,7 @@ ORDER BY SEMANTIC_VIEW_SCHEMA, SEMANTIC_VIEW_NAME, TABLE_NAME, METRIC_NAME;
 
 需要注意当前 Role 对私有 Metric 的可见性；查询结果不完整时，不能直接断定语义对象没有定义该指标。
 
-## 场景分析
+## 付款收入、下单收入和净收入应该怎样区分
 
 财务、销售和客服都在报表中使用“收入”。财务按已付款金额统计，销售按已下单金额统计，客服排除退款订单。三个报表结果不同，团队准备统一成一个 Metric 以减少重复公式。
 
@@ -65,7 +65,7 @@ ORDER BY SEMANTIC_VIEW_SCHEMA, SEMANTIC_VIEW_NAME, TABLE_NAME, METRIC_NAME;
 
 发布后，Cortex Analyst 和 BI 使用同一套定义，但消费者仍需按 Role 获得相应对象权限。若净收入定义发生变化，应记录版本和影响范围，避免历史报表在无说明的情况下改变含义。
 
-## 常见误区
+## 指标名称统一后仍可能重复计数的原因
 
 - **认为统一指标名称就能统一业务口径。** 公式、粒度、时间、过滤与单位必须一起定义。
 - **把 Metric 当成简单列别名。** Metric 通常包含聚合或派生逻辑，其可加性和过滤范围需要明确。
@@ -74,7 +74,7 @@ ORDER BY SEMANTIC_VIEW_SCHEMA, SEMANTIC_VIEW_NAME, TABLE_NAME, METRIC_NAME;
 - **认为 PRIVATE metric 就是对底层数据的完整安全控制。** 仍需 Role、对象权限和数据策略保护底层对象。
 - **仅依赖 SEMANTIC_METRICS 自动审计正确性。** 它能列出定义与元数据，不能判断业务公式是否符合实际政策。
 
-## 完成标准
+## 语义指标治理验收
 
 - [ ] 能为一个业务指标写出公式、粒度、过滤、时间和可加性契约。
 - [ ] 能说明 Semantic View 的 Facts、Dimensions、Metrics 与 Relationships。
