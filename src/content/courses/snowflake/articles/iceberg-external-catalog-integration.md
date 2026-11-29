@@ -8,9 +8,9 @@
 
 ### Catalog Integration 连接的是表元数据服务
 
-外部 Iceberg Catalog 维护 Namespace、Table Identifier 和当前 metadata location。Snowflake 通过 Catalog Integration 与支持的 REST Catalog 通信。部分 Catalog 可提供短期存储凭证（vended credentials）；若 Catalog 不提供凭证下发，则需要配置 External Volume 访问实际对象存储。
+外部 Iceberg Catalog 维护 Namespace（表所在的命名空间）、Table Identifier（表标识）和当前 metadata location（描述表状态的元数据文件位置）。Snowflake 通过 Catalog Integration 与支持的 REST Catalog 通信。部分 Catalog 可在授权后临时签发对象存储凭证（credential vending，凭证下发），让 Snowflake 按当前表的授权范围读取或写入文件；若 Catalog 不提供这类凭证，则需要配置 External Volume，由 Snowflake 通过预先配置的云身份访问对象存储。
 
-Catalog URI、认证方式、OAuth/Token 或云角色信任关系都应由平台管理员管理。不能把 Catalog endpoint 当作数据文件 URL，也不能仅开放 HTTPS 域名就认为 Snowflake 已有读取 Parquet 的权限。
+Catalog URI 是元数据服务的访问地址，不是 Parquet 文件路径。Catalog 的认证方式、OAuth/Token 或云角色信任关系都应由平台管理员管理。不能把 Catalog endpoint 当作数据文件 URL，也不能仅开放 HTTPS 域名就认为 Snowflake 已有读取 Parquet 的权限。
 
 ### 存储访问、Catalog 授权和 Snowflake 对象授权是三层边界
 
@@ -22,7 +22,7 @@ Catalog URI、认证方式、OAuth/Token 或云角色信任关系都应由平台
 
 ### 外部写入需要 Catalog 提交协议和范围限制
 
-Snowflake 当前支持向符合 REST 协议的部分 External Catalog Iceberg 表写入。Catalog Integration 和存储凭证必须支持所需写操作。写入采用 autocommit 事务，不支持多语句事务；特定 Catalog 与云存储组合的能力还有差异。
+Snowflake 当前支持向符合 REST 协议的部分 External Catalog Iceberg 表写入。Catalog Integration 和存储凭证必须支持所需写操作。写入采用 autocommit（每条写入语句单独提交）事务，不支持把多条语句放进同一个显式事务一起提交；特定 Catalog 与云存储组合的能力还有差异。
 
 Snowflake 外部写入冲突时会报告提交失败；客户端应重新读取当前 Snapshot、确认上次提交是否成功，再决定重新计算或幂等重试。不要绕过 Catalog 直接更新 metadata location。
 
