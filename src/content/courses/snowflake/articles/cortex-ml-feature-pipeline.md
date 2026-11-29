@@ -8,13 +8,13 @@
 
 ## 用实体、Feature View 和时间戳定义特征
 
-Entity 用来表示客户、账户或设备等业务实体，并指定实体键。Feature View 封装原始数据到特征列的转换，一个 Feature View 中的特征按同一刷新计划更新。Snowflake-managed Feature View 由 Snowflake 根据 refresh_freq 管理刷新；External Feature View 的底层特征表则由使用者自行维护。
+Entity（实体）代表客户、账户或设备等业务对象，并指定用于识别它的键。Feature View（特征视图）把原始数据转换成模型可使用的特征列，并记录这些特征的来源和刷新方式；一个 Feature View 中的特征按同一刷新计划更新。Snowflake-managed Feature View 由 Snowflake 根据 refresh_freq 管理刷新；External Feature View 的底层特征表则由使用者自行维护。
 
 时间序列特征需要保留 timestamp_col。这个时间戳应表示特征值在业务上何时有效或可用，不能用训练任务跑批时间冒充事件发生时间。迟到数据也要区分 event time 和 arrival/availability time，否则“当时已经知道什么”会被错误重建。
 
 ## 用训练样本的时间点生成正确的特征快照
 
-训练数据的 spine 通常包含实体键、样本时间和标签。调用 generate_training_set 时传入 spine_timestamp_col，Feature Store 会按样本时间进行 point-in-time feature lookup，使用该时点或之前可用的最新特征值，避免将未来特征带入历史样本。
+训练数据的 spine（样本索引表）通常每行代表一次模型预测样本，包含实体键、样本时间和标签。调用 generate_training_set 时传入 spine_timestamp_col，Feature Store 会进行 point-in-time feature lookup（按样本时点回查特征）：只取该时点已经可用的最新特征值，避免把预测时点之后才产生或才到达的资料带入历史样本。
 
 ~~~python
 training_set = fs.generate_training_set(
@@ -27,11 +27,11 @@ training_set = fs.generate_training_set(
 
 如果特征视图只保留最新快照，那么无法重建任意历史时点的值。对于需要完整时间历史的训练场景，应评估 append-only batch Feature View 或保存历史快照。其关键不是保留更多数据，而是让训练时能恢复预测时点真实可见的版本。
 
-Snowflake Datasets 与普通 Snowpark DataFrame 也不同。Dataset 会物化训练数据并支持版本化，更适合要求可复现的模型训练；普通 generate_training_set 结果默认是临时 DataFrame，不应把它当成永久冻结的数据集。
+Snowflake Dataset 与普通 Snowpark DataFrame 也不同。Dataset 会物化（实际保存）训练数据并支持版本化，更适合要求可复现的模型训练；普通 generate_training_set 结果默认是临时 DataFrame，不应把它当成永久冻结的数据集。
 
 ## 训练与在线推理的特征口径必须对齐
 
-若模型训练使用一个 SQL 表达式，线上推理又由另一份 Python 代码重算，很容易出现 training-serving skew。将相同 Feature View 用于离线训练和在线读取，可以减少重复实现，但还要核对在线服务类型、同步延迟和读数据时的时区。
+若模型训练使用一个 SQL 表达式，线上推理又由另一份 Python 代码重算，就容易出现 training-serving skew（训练与线上特征不一致）：同一笔业务数据在训练时和预测时被计算成不同的特征值。将相同 Feature View 用于离线训练和在线读取，可以减少重复实现，但还要核对在线服务类型、同步延迟和读数据时的时区。
 
 对于 batch Feature View，refresh_freq 控制离线特征表刷新周期；启用 Online Serving 时，OnlineConfig.target_lag 控制离线值同步到在线存储的目标。这两个设置独立生效，源数据到在线可用的总延迟通常受两段链路影响。只监控 Feature View 刷新成功，不等于在线值已经同步。
 
