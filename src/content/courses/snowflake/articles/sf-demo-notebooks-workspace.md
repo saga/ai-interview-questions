@@ -1,12 +1,12 @@
 # Snowflake Notebooks in Workspaces 工作区与交互执行
 
-## 本节要解决的问题
+## 改了 Python 参数，为什么 Notebook 下游单元格仍显示旧结果？
 
 数据分析师在 Notebook 中先用 SQL 筛选订单，再用 Python 画图，最后把 Python 计算结果传回 SQL 做二次分析。单独运行几个单元格时结果看起来正常，但修改了前面的 Python 变量后，下面的图表仍显示旧结果；同事打开分享的 Notebook，也无法判断结果是刚刚运行的，还是上次会话留下的。
 
 Notebook 是交互式开发环境，不是自动按依赖关系执行的 DAG。它允许 SQL 和 Python 单元格共享数据，但单元格的执行顺序、会话上下文和输出状态必须明确。要把 Notebook 作为团队资产交付，首先要确保所有结果能从当前代码重新生成。
 
-## 核心知识
+## Workspaces Notebook 的执行状态、数据对象和资源边界
 
 ### 新 Notebook 工作流应以 Workspaces 中的 Notebooks 为主
 
@@ -74,7 +74,7 @@ Workspaces Notebook 可以选择用于 SQL 与 Snowpark pushdown 的 Role、Ware
 
 不要把所有 Python 操作都理解成在 Warehouse 内运行。对 Snowpark DataFrame 的转换，计算可下推到 Snowflake；对 pandas DataFrame 的操作，数据已经在 Python 进程中。需要本地包或容器能力时，检查 Notebook 的 Runtime 设置和依赖，而不是只更换 Warehouse。
 
-## 工程实施步骤
+## 从选择 Runtime 到重新生成可复现结果
 
 1. 新项目创建 Workspaces Notebook，旧 Notebook 迁移时先确认功能差异和 Runtime 要求，不要照搬 Legacy 操作步骤。
 2. 为 Notebook 选择最小权限 Role、专用 Warehouse 和明确 Runtime；记录数据库、Schema 和包版本。
@@ -87,7 +87,7 @@ Workspaces Notebook 可以选择用于 SQL 与 Snowpark pushdown 的 Role、Ware
 9. 对计划运行的 Notebook 另行检查调度身份、执行权限、Warehouse 和日志；交互成功不代表任务身份也有同样权限。
 10. 为数据样本、输出和 Query ID 留存足够信息，方便他人复现分析。
 
-## 场景分析
+## 上游参数从 10,000 改为 15,000，为什么报表仍显示旧阈值？
 
 分析师先用 SQL 单元格统计 11 月订单，再用 Python 计算高销售客户阈值，最后用 SQL 单元格筛选这些客户。最初运行时 cutoff 为 10,000，得到 240 个客户。后来分析师把 cutoff 改成 15,000，只运行最后一个 SQL 单元格，Notebook 仍然显示 240 个客户。
 
@@ -95,7 +95,7 @@ Workspaces Notebook 可以选择用于 SQL 与 Snowpark pushdown 的 Role、Ware
 
 若要把结果交给其他分析师，必须 Run all 并确认所有输出来自当前代码。保留旧的 240 行表格，却在 Markdown 中写“阈值 15,000”，会让读者无法判断报告究竟使用了哪组参数。
 
-## 常见误区
+## Notebook 交互成功不代表代码和结果一致
 
 - **继续按 Legacy Notebook 说明指导新账户。** 新项目应优先使用 Workspaces 中的 Notebooks；旧 Notebook 已进入 Legacy。
 - **把单元格显示顺序当作执行顺序。** 单独运行一个单元格不会自动保证所有上游依赖都是最新的。
@@ -104,7 +104,7 @@ Workspaces Notebook 可以选择用于 SQL 与 Snowpark pushdown 的 Role、Ware
 - **把 Notebook 中的旧输出当作代码验收。** 要检查修改状态、当前执行状态和 Query ID。
 - **认为切换 Warehouse 就能改变 Python Runtime。** Warehouse 负责 SQL/Snowpark 计算；Python 包和解释器由 Notebook Runtime 管理。
 
-## 完成标准
+## Notebook 分享与发布前的复现检查
 
 - [ ] 能说明 Workspaces Notebook 与 Legacy Notebook 的产品边界。
 - [ ] 能在 SQL 与 Python 单元格之间双向引用 DataFrame。
