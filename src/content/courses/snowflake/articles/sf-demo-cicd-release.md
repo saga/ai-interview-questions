@@ -1,10 +1,10 @@
 # Snowflake CLI、CI/CD 与发布门禁
 
-## 本节要解决的问题
+## SQL 已经提交到 Git，怎样避免部署到错误环境？
 
 把 Snowflake SQL、Schema 对象和应用部署从手工 Snowsight 操作改为版本化、可审查、可重复执行的交付流程。流水线应覆盖变更计划、执行身份、环境隔离、部署、结果验证和恢复，而不只是把 SQL 文件上传后执行。
 
-## 核心知识
+## Validate、Deploy、Verify 和执行身份各自负责什么
 
 ### Snowflake CLI 是新的开发与自动化命令行入口
 
@@ -24,7 +24,7 @@ CI 服务用户应与个人用户分离，按开发、测试和生产环境设�
 
 流水线 Role 只应获得所需对象的 CREATE/ALTER/OWNERSHIP 或 DCM 部署权限。生产部署应从审查过的 Commit 生成，不能直接使用开发者本机未提交的 SQL 文件。
 
-## 工程实施步骤
+## 用 Snowflake CLI 建立可重复的发布流程
 
 1. 按对象类型盘点 SQL、表、视图、Warehouse、Task、Procedure、Stream、Semantic View 和应用文件，明确依赖顺序。
 2. 选择管理方式：简单 SQL 变更可使用版本化 SQL migration；声明式对象集合评估 DCM Project；Snowpark/Native App/Streamlit 使用对应 CLI project。
@@ -50,7 +50,7 @@ snow sql -c prod --filename migrations/2026_11_28_add_order_status.sql
 
 在支持的 GitHub Actions 等平台，优先采用 Snowflake Workload Identity Federation 集成；不要把上述简化命令误作完整发布流水线。
 
-## 场景分析
+## 将开发环境的 Schema 变更发布到生产
 
 一次 Schema 变更需要新增订单状态列、回填历史值、更新视图和修改下游 Task。开发人员在 Snowsight 手工执行时，先更新了视图，却忘了先发布新列，导致生产作业失败。
 
@@ -58,7 +58,7 @@ snow sql -c prod --filename migrations/2026_11_28_add_order_status.sql
 
 如果某一步失败，需要明确是继续向前修复、回滚应用版本还是恢复数据。对不可逆 DDL，不能假设执行 ROLLBACK 会恢复原状。
 
-## 常见误区
+## 部署命令返回成功不代表业务验证通过
 
 - 把 Snowflake Git Repository 当成 CI/CD 必需条件。CI runner 通常直接 checkout Git 仓库并部署；Snowflake Repository 更适合 Snowsight Workspaces 或 Snowflake 代码引用仓库文件。
 - 只在主分支运行 SQL，不做 Pull Request 变更计划。破坏性 DDL 和依赖顺序应在合并前可审查。
@@ -67,7 +67,7 @@ snow sql -c prod --filename migrations/2026_11_28_add_order_status.sql
 - 只检查流水线退出码。还要验证数据质量、权限、派生对象和业务结果。
 - 把所有项目都写成单个 SQL 文件。DCM、Snowpark、Native App 等项目有各自定义和部署能力。
 
-## 完成标准
+## CI/CD 发布门禁验收
 
 - [ ] 能说明 Snowflake CLI 与旧 SnowSQL 的定位差异。
 - [ ] 能按项目类型选择 SQL migration、DCM Project 或 CLI Project。
