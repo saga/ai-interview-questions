@@ -1,6 +1,6 @@
 # 查询结果缓存与 Warehouse Cache 的性能验证
 
-## 本节要解决的问题
+## BI 看板第二次查询变快，究竟复用了哪一种缓存？
 
 一个 BI 看板每五分钟运行一次相同的销售汇总 SQL。第一次执行要 18 秒，随后几次只有 0.3 秒。团队据此认为 Warehouse 太小，准备升到 2XL；但 Query History 显示，后几次请求根本没有重新计算查询结果。
 
@@ -11,7 +11,7 @@ Snowflake 中至少要区分两种容易混淆的缓存：
 
 两者对延迟的影响很不一样。一个查询用了结果缓存，不代表 Warehouse 扫描很快；一个查询从 Warehouse Cache 读数据，也不表示它跳过了整个 SQL 执行过程。
 
-## 核心知识
+## 查询结果缓存和 Warehouse 本地数据缓存的区别
 
 ### Persisted Query Result Cache 复用的是完整查询结果
 
@@ -67,7 +67,7 @@ PERCENTAGE_SCANNED_FROM_CACHE 用于判断数据扫描有多少来自 Warehouse 
 
 如果结果缓存已经直接返回查询结果，SQL 执行阶段被跳过，扫描字节数可能为零。分析时应查看 Query History 中的结果复用信息和 Query Profile，而不是只盯 cache_scan_ratio。对 Warehouse Cache，则结合扫描总量、扫描缓存比例和执行时间判断。
 
-## 工程实施步骤
+## 用 Query History 比较缓存命中前后的执行
 
 1. 选择固定查询，保留 Query ID、SQL 文本、Role、Warehouse、会话参数、查询时间和数据更新时间。
 2. 先执行一次查询，再原样执行第二次；检查第二次是否直接复用结果，并记录两次耗时。
@@ -78,7 +78,7 @@ PERCENTAGE_SCANNED_FROM_CACHE 用于判断数据扫描有多少来自 Warehouse 
 7. 按真实负载评估 Auto Suspend。把缓存带来的延迟收益与空闲 Warehouse Credits 一起比较，不要只追求最高缓存比例。
 8. 扩大测试样本，覆盖不同并发、查询形态和数据更新时间；不要用单个热查询的结果代表整个 Warehouse 工作负载。
 
-## 场景分析
+## Warehouse 不变，查询延迟从 18 秒降到 0.3 秒
 
 BI 看板每五分钟按地区汇总当天订单金额。订单表在每个整点批量更新。
 
@@ -88,7 +88,7 @@ BI 看板每五分钟按地区汇总当天订单金额。订单表在每个整�
 
 如果 Warehouse 每五分钟就有一次相同看板查询，延长 Auto Suspend 可能减少反复冷启动；但如果每 30 分钟才运行一次，设置 10 分钟 Auto Suspend 会让 Warehouse 空转 20 分钟后仍然丢掉缓存。此时节省的计算费用可能更重要。最终需要用真实查询周期和 Credits 计算，而不是简单设定一个更长的 Suspend 时间。
 
-## 常见误区
+## Warehouse Cache 命中仍然需要执行 SQL
 
 - **把结果缓存和 Warehouse Cache 当成同一种缓存。** 一个返回完整查询结果，一个缓存表数据供后续查询扫描。
 - **把 cache_scan_ratio 当作结果缓存命中率。** 它描述扫描数据来自 Warehouse Cache 的比例，不描述完整结果是否被复用。
@@ -97,7 +97,7 @@ BI 看板每五分钟按地区汇总当天订单金额。订单表在每个整�
 - **为了缓存命中而无限延长 Auto Suspend。** 空闲 Warehouse 仍消耗 Credits，必须按查询频率和业务时延权衡。
 - **把单条查询的热缓存成绩当作整个工作负载基线。** 需要覆盖查询类型、并发、数据更新和冷启动。
 
-## 完成标准
+## 缓存性能验证验收
 
 - [ ] 能说明 Persisted Query Result Cache 与 Warehouse Cache 保存的对象不同。
 - [ ] 能列出影响结果缓存复用的主要条件。
