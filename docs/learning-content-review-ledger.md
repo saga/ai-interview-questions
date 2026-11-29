@@ -141,15 +141,15 @@
 | `sf-am-credit-private-markets` | [私募信贷、私募股权与信用风险分析](../src/content/courses/snowflake/articles/sf-am-credit-private-markets.md) | 待逐篇审查 |
 | `sf-am-agent-governance` | [Agent 评测、审计、权限与生产治理](../src/content/courses/snowflake/articles/sf-am-agent-governance.md) | 待逐篇审查 |
 | `snowflake-coco-semantic-patterns` | [Semantic View 高级建模与诊断](../src/content/courses/snowflake/articles/snowflake-coco-semantic-patterns.md) | 待逐篇审查 |
-| `snowflake-coco-analyst-chat` | [Cortex Analyst 与数据问答应用](../src/content/courses/snowflake/articles/snowflake-coco-analyst-chat.md) | 待逐篇审查 |
+| `snowflake-coco-analyst-chat` | [Cortex Analyst 与数据问答应用](../src/content/courses/snowflake/articles/snowflake-coco-analyst-chat.md) | 已调整章节标题，待终审 |
 | `snowflake-coco-ontology-stack` | [Ontology-on-Snowflake 分层设计](../src/content/courses/snowflake/articles/snowflake-coco-ontology-stack.md) | 待逐篇审查 |
 | `snowflake-coco-dynamic-tables` | [Dynamic Tables 生产选型与诊断](../src/content/courses/snowflake/articles/snowflake-coco-dynamic-tables.md) | 已修订，待最终复核 |
 | `snowflake-coco-dbt-modeling` | [dbt 自动化建模与验证](../src/content/courses/snowflake/articles/snowflake-coco-dbt-modeling.md) | 待逐篇审查 |
-| `snowflake-coco-rbac` | [Snowflake RBAC 分层与最小权限](../src/content/courses/snowflake/articles/snowflake-coco-rbac.md) | 待逐篇审查 |
+| `snowflake-coco-rbac` | [Snowflake RBAC 分层与最小权限](../src/content/courses/snowflake/articles/snowflake-coco-rbac.md) | 首轮审查无明显表达阻断，待技术终审 |
 | `snowflake-coco-snowpipe-bcdr` | [Snowpipe 业务连续性与灾难恢复](../src/content/courses/snowflake/articles/snowflake-coco-snowpipe-bcdr.md) | 待逐篇审查 |
 | `snowflake-coco-openflow-private-link` | [OpenFlow on SPCS 的私网连接](../src/content/courses/snowflake/articles/snowflake-coco-openflow-private-link.md) | 待逐篇审查 |
-| `snowflake-coco-sap-bdc` | [SAP BDC Zero-Copy Connector 生命周期](../src/content/courses/snowflake/articles/snowflake-coco-sap-bdc.md) | 待逐篇审查 |
-| `snowflake-coco-model-availability` | [Cortex 模型可用性与 CoCo 技能执行边界](../src/content/courses/snowflake/articles/snowflake-coco-model-availability.md) | 待逐篇审查 |
+| `snowflake-coco-sap-bdc` | [SAP BDC Zero-Copy Connector 生命周期](../src/content/courses/snowflake/articles/snowflake-coco-sap-bdc.md) | 已调整章节标题，待终审 |
+| `snowflake-coco-model-availability` | [Cortex 模型可用性与 CoCo 技能执行边界](../src/content/courses/snowflake/articles/snowflake-coco-model-availability.md) | 已调整章节标题，待终审 |
 | `snowflake-editions-basics` | [Snowflake Edition 与功能可用性](../src/content/courses/snowflake/articles/snowflake-editions-basics.md) | 待逐篇审查 |
 | `snowflake-warehouse-configurations` | [仓库规模、扩缩容与自动暂停](../src/content/courses/snowflake/articles/snowflake-warehouse-configurations.md) | 待逐篇审查 |
 | `snowflake-table-types` | [Permanent、Temporary、Transient 与 Iceberg 表](../src/content/courses/snowflake/articles/snowflake-table-types.md) | 待逐篇审查 |
@@ -157,7 +157,7 @@
 | `snowflake-session-context-parameters` | [Session、Context 与参数优先级](../src/content/courses/snowflake/articles/snowflake-session-context-parameters.md) | 待逐篇审查 |
 | `snowflake-application-ai-features` | [Snowpark、Notebooks、Streamlit、Cortex 与 ML](../src/content/courses/snowflake/articles/snowflake-application-ai-features.md) | 待逐篇审查 |
 | `snowflake-object-functions-procedures-pipes` | [UDF、Stored Procedure 与 Pipe 的用途](../src/content/courses/snowflake/articles/snowflake-object-functions-procedures-pipes.md) | 待逐篇审查 |
-| `snowflake-coco-development-assistance` | [CoCo 辅助开发的基本工作流](../src/content/courses/snowflake/articles/snowflake-coco-development-assistance.md) | 待逐篇审查 |
+| `snowflake-coco-development-assistance` | [CoCo 辅助开发的基本工作流](../src/content/courses/snowflake/articles/snowflake-coco-development-assistance.md) | 首轮审查无明显表达阻断，待技术终审 |
 | `snowflake-authentication-methods` | [MFA、SSO、OAuth 与 Key-pair 认证](../src/content/courses/snowflake/articles/snowflake-authentication-methods.md) | 已调整章节标题，待终审 |
 | `snowflake-role-hierarchy-grants` | [系统角色、自定义角色与授权层级](../src/content/courses/snowflake/articles/snowflake-role-hierarchy-grants.md) | 首轮审查无明显表达阻断，待技术终审 |
 | `snowflake-masking-tagging-policies` | [掩码策略、对象标签与数据分类](../src/content/courses/snowflake/articles/snowflake-masking-tagging-policies.md) | 待逐篇审查 |
