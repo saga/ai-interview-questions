@@ -1,10 +1,10 @@
 # Dynamic Tables 生产选型与诊断
 
-## 本节要解决的问题
+## 多层 SQL 转换每天重算太慢，怎样让 Snowflake 自动维护结果？
 
 在生产数据管道中，判断何时使用 Dynamic Tables、Streams/Tasks 或 Materialized Views，并建立刷新模式、实际数据延迟、质量和费用的运维闭环。目标是让声明式转换尽可能简单，同时保留对过程逻辑和失败恢复的明确控制。
 
-## 核心知识
+## Dynamic Tables 如何维护刷新依赖和数据新鲜度
 
 ### Dynamic Tables 适合声明式 SQL 多阶段转换
 
@@ -24,7 +24,7 @@ Incremental refresh 尝试处理变化部分，适合可增量维护且变化比
 
 Dynamic Tables 适合声明式结果维护，Streams/Tasks 适合过程控制和显式消费进度。生产系统也可以组合使用：先通过 Stream 捕获变化并执行过程型写入，再由 Dynamic Tables 组织面向分析的派生数据。
 
-## 工程实施步骤
+## 从目标延迟、刷新模式到下游消费
 
 1. 明确每层数据的消费者、允许陈旧时间、查询定义、是否需要删除捕获、是否有外部副作用和回放要求。
 2. 对多层 SQL 结果表优先评估 Dynamic Tables；有过程逻辑或明确事件消费需求时评估 Streams/Tasks；单表重复查询加速再评估 Materialized View。
@@ -36,7 +36,7 @@ Dynamic Tables 适合声明式结果维护，Streams/Tasks 适合过程控制和
 8. 演练上游错误、刷新失败、调度暂停、定义变更和历史回补，确保有明确恢复步骤。
 9. 对依赖关系、Refresh Mode 和 Target Lag 的变更进行代码审查和生产灰度，保留回退定义。
 
-## 场景分析
+## 从原始订单到客户汇总表的分层刷新
 
 订单数据经过去重、商品维度 Join 和日汇总后供 BI 消费。业务允许最终日汇总最多滞后 15 分钟，中间去重层并不需要独立刷新节奏。
 
@@ -44,7 +44,7 @@ Dynamic Tables 适合声明式结果维护，Streams/Tasks 适合过程控制和
 
 验收包括实际 lag 分布、Refresh Mode、刷新失败率、金额和订单数对账、Warehouse credits 以及迟到数据回补。
 
-## 常见误区
+## Dynamic Tables 不等于 Task、Stream 或物化视图
 
 - **把 TARGET_LAG 当作准时触发的刷新定时器。** 它表达数据陈旧度目标，不是刷新周期，也不是硬 SLA。
 - **每个中间动态表都设置独立短 lag。** 中间层可使用 DOWNSTREAM，由下游消费者需求驱动。
@@ -52,7 +52,7 @@ Dynamic Tables 适合声明式结果维护，Streams/Tasks 适合过程控制和
 - **用 Dynamic Tables 承担外部 API 调用或复杂条件流程。** 这类副作用和过程控制应由 Tasks/Stored Procedures 等机制承担。
 - **只看最后一次刷新成功。** 应监控观察窗口内实际 lag、失败比例和业务结果质量。
 
-## 完成标准
+## Dynamic Tables 刷新和数据结果验收
 
 - [ ] 能根据转换和控制需求选择 Dynamic Tables、Streams/Tasks 或 Materialized Views。
 - [ ] 能解释 Target Lag、DOWNSTREAM 和实际数据陈旧度。
