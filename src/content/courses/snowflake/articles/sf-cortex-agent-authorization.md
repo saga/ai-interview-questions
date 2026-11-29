@@ -26,3 +26,7 @@ Agent 使用 Analyst、Search 和自定义工具时，各工具可能具有不�
 
 - [Cortex Agents Access Control](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-setup)
 - [Access Control Overview](https://docs.snowflake.com/en/user-guide/security-access-control-overview)
+
+## 多租户与委托调用的负向测试
+
+构建一组测试身份：普通客户、客户经理、跨区域分析员和受限审计员。用同一问题尝试访问不同客户和账户，再通过改写问题、切换工具参数和连续追问验证授权不会漂移。对使用服务 Owner 权限的工具，还要单独测试调用者无权访问的记录是否仍会被返回。
