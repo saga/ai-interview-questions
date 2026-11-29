@@ -4,7 +4,7 @@
 
 订单列表 API 使用 LIMIT 50 OFFSET 249950。前几页响应很快，用户翻到第 5000 页后查询变慢，因为数据库仍需找到并跳过前面的结果。
 
-向后翻页可以考虑 Keyset Pagination：使用上一页最后一条记录的排序键作为下一页游标。排序必须稳定且唯一，否则并列时间戳会造成重复或漏行。
+向后翻页可以考虑 Keyset Pagination（游标分页）：把上一页最后一条记录的排序键作为下一页的起点，只读取它后面的记录，而不是先扫描并跳过前面所有行。排序必须稳定且唯一，否则并列时间戳会造成重复或漏行。
 
 ~~~sql
 SELECT order_id, created_at, amount
@@ -48,9 +48,9 @@ WHERE created_at >= TIMESTAMPTZ '2026-11-28 00:00:00+00'
 
 PostgreSQL 全文搜索将文本解析为 tsvector，用 tsquery 表达检索条件。中文分词需选择合适词典或扩展，默认 english 配置并不适合中文。
 
-pg_trgm 使用三元组支持相似度和部分 LIKE/ILIKE 查询；全文搜索处理词元和语言规则，两者召回语义不同。PostGIS 通常使用 GiST 索引支持空间谓词，如 ST_Intersects 和 ST_DWithin。pgvector 则通过距离算子做向量相似搜索，精确最近邻与 HNSW、IVFFlat 近似索引有不同的速度和召回取舍。
+pg_trgm 将文本拆成连续三个字符组成的片段（trigram，三元组），再用这些片段支持相似度比较和部分 LIKE/ILIKE 查询；它适合拼写相近或子串匹配，不等同于按词义检索。全文搜索处理词元和语言规则，两者召回语义不同。PostGIS 是 PostgreSQL 的空间数据扩展，通常使用 GiST 索引支持 ST_Intersects 和 ST_DWithin 等空间关系查询。pgvector 则通过距离算子做向量相似搜索，精确最近邻与 HNSW、IVFFlat 近似索引有不同的速度和召回取舍。
 
-近似向量索引还有一个容易忽略的过滤边界：WHERE 条件通常是在索引扫描返回候选之后应用。若租户过滤只留下少量候选，HNSW 扫描可能返回少于 LIMIT 的行。pgvector 0.8.0 起可使用 iterative index scans 扩大搜索范围，但仍受 max_scan_tuples、内存等限制。多租户隔离和过滤选择性高时，还应评估普通过滤索引、部分索引或分区策略。
+近似向量索引还有一个容易忽略的过滤边界：HNSW 或 IVFFlat 先按向量距离找一批候选记录，WHERE 条件通常再从这些候选中筛选。若租户过滤只留下少量候选，最终结果可能少于 LIMIT 指定的行数。pgvector 0.8.0 起可使用 iterative index scans（迭代索引扫描）：当初始候选不足时继续读取更多候选，但仍受 max_scan_tuples、内存等限制。多租户隔离和过滤选择性高时，还应评估普通过滤索引、部分索引或分区策略。
 
 ## 用代表性查询决定是否引入扩展
 
