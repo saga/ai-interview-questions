@@ -168,5 +168,6 @@ assert mu @ candidate_weights >= min_expected_return - 1e-6
 ## 参考资料
 
 - [CFA Institute: Backtesting & Simulation (2026 curriculum)](https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/backtesting-and-simulation)
-- [CFA Institute Research Foundation: Investment Model Validation](https://rpc.cfainstitute.org/research/foundation/2023/investment-model-validation)
+- [CFA Institute Research Foundation: Investment Model Validation](https://rpc.cfainstitute.org/research/foundation/2024/investment-model-validation)
 - [Snowpark Python DataFrames](https://docs.snowflake.com/en/developer-guide/snowpark/python/working-with-dataframes)
+- [Investment Model Validation](https://rpc.cfainstitute.org/sites/default/files/-/media/documents/article/rf-brief/investment-model-validation.pdf)

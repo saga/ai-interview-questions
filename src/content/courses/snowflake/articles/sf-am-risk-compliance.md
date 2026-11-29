@@ -186,3 +186,4 @@ ESG 数据可能来自企业披露、评级机构、行业分类、媒体事件�
 - [Overview of Semantic Views](https://docs.snowflake.com/en/user-guide/views-semantic/overview)
 - [Data Quality Monitoring](https://docs.snowflake.com/en/user-guide/data-quality-intro)
 - [Access History](https://docs.snowflake.com/en/user-guide/access-history)
+- [System data metric functions](https://docs.snowflake.com/en/user-guide/data-quality-system-dmfs)

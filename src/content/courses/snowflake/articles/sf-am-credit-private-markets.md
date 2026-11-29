@@ -187,6 +187,6 @@ PD/LGD/EAD 分析要单独处理未提款的 700 万美元 Revolver，不能只�
 
 - [ILPA Performance Template](https://ilpa.org/industry-guidance/templates-standards-model-documents/ilpa-templates-hub/ilpa-performance-template/)
 - [ILPA Performance Template Suggested Guidance](https://ilpa.org/wp-content/uploads/2025/01/ILPA-Performance-Template-Suggested-Guidance-Granular-Methodology.pdf)
-- [Basel Framework: Calculation of Expected Losses](https://www.bis.org/committees/bcbs/basel-framework/standard/srp/32/inforce/2023-01-01/published/2020-03-27.htm)
+- [Basel Framework CRE35 — Calculation of Expected Losses](https://www.bis.org/committees/bcbs/basel-framework/81370/chapter-no-footnotes.pdf)
 - [Interagency Statement on Withdrawal from the Leveraged Lending Guidance](https://www.occ.gov/news-issuances/news-releases/2025/nr-ia-2025-119.html)
 - [Snowflake Model Registry](https://docs.snowflake.com/en/developer-guide/snowflake-ml/model-registry/overview)

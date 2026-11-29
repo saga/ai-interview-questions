@@ -150,3 +150,5 @@ Agent 从持仓 Semantic View 得到组合在 11 月 27 日持有公司 A 的市
 - [Customizing Cortex Search scoring](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-search/cortex-search-customize-scoring)
 - [Overview of Semantic Views](https://docs.snowflake.com/en/user-guide/views-semantic/overview)
 - [Access History](https://docs.snowflake.com/en/user-guide/access-history)
+- [Query a Cortex Search Service](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-search/query-cortex-search-service)
+- [Data governance policy inheritance for Cortex Search](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-search/cortex-search-data-governance-inheritance)
