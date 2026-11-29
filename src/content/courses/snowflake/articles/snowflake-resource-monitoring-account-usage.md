@@ -1,10 +1,10 @@
 # Resource Monitor 与 ACCOUNT_USAGE
 
-## 本节要解决的问题
+## Warehouse 已被暂停，为什么 Snowflake 账户费用仍在增长？
 
 设置 Warehouse credits 使用阈值，并利用 ACCOUNT_USAGE 视图查看查询、仓库运行和服务用量历史。Resource Monitor 负责指定范围内的 Warehouse 成本控制；ACCOUNT_USAGE 用于分析和审计；两者既不是同一机制，也不能替代完整账单核对。
 
-## 核心知识
+## Resource Monitor 的控制范围与 ACCOUNT_USAGE 的数据延迟
 
 ### Resource Monitor 管理 Warehouse 用量阈值
 
@@ -24,7 +24,7 @@ QUERY_HISTORY 适合分析单条查询状态、耗时、扫描和错误；WAREHO
 
 这些视图的统计粒度不同，不能把查询级归因直接等同于账户账单，也不要忽略 Serverless、存储、传输和 Cloud Services 等费用。
 
-## 工程实施步骤
+## 从查询历史、仓库用量到服务级账单归因
 
 1. 按环境和团队定义 Warehouse 归属，确认哪些仓库需要独立 Resource Monitor，哪些服务成本需要另外配置 Budget。
 2. 创建 Resource Monitor，设置额度周期、阈值动作和通知对象；为需要精细控制的工作负载避免把多个无关 Warehouse 混在同一额度池。
@@ -48,7 +48,7 @@ WHERE start_time >= DATEADD(day, -7, CURRENT_TIMESTAMP())
 ORDER BY start_time DESC;
 ~~~
 
-## 场景分析
+## 月度额度触发后如何找到仍在计费的服务
 
 团队为月度预算配置了 Account 级 Resource Monitor，达到阈值后 BI Warehouse 被暂停。但当月账户消费仍继续增加。
 
@@ -56,7 +56,7 @@ ORDER BY start_time DESC;
 
 验收应包括 Warehouse 触发、Serverless 独立用量、预算告警、Account Usage 延迟和任务恢复流程。
 
-## 常见误区
+## 仓库暂停不等于账户停止计费
 
 - **认为 Resource Monitor 管理所有 Snowflake 消费。** 它面向 Warehouse 用量；Serverless 与 AI 服务需要用 Budget 等能力监控。
 - **认为暂停 Warehouse 后不会再产生其它费用。** Cloud Services、Serverless、存储和传输费用需要单独分析。
@@ -64,7 +64,7 @@ ORDER BY start_time DESC;
 - **认为 ACCOUNT_USAGE 是实时监控流。** 历史视图存在刷新延迟，应按各视图的数据新鲜度选择诊断工具。
 - **把 QUERY_HISTORY 当成成本账单。** 查询性能记录与费用计量口径不同，需要结合 Metering History。
 
-## 完成标准
+## Warehouse 与 Serverless 成本监控验收
 
 - [ ] 能说明 Resource Monitor 的适用资源范围和触发动作。
 - [ ] 能区分 Warehouse 用量、Serverless 服务用量与账户级账单。
