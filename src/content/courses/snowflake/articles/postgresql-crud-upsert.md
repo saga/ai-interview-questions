@@ -1,10 +1,10 @@
 # PostgreSQL CRUD、RETURNING 与 UPSERT
 
-## 本节要解决的问题
+## 并发写入时，怎样避免先查询再写入造成重复记录？
 
 设计可核验、可重试的数据写入流程，避免应用先查询再写入造成并发竞争。PostgreSQL 的 INSERT、UPDATE、DELETE 和 ON CONFLICT 可以在服务器端完成数据变更；RETURNING 能在同一条语句中返回实际修改结果。关键是让唯一约束、冲突策略和事务边界共同表达业务规则。
 
-## 核心知识
+## RETURNING、唯一约束和 ON CONFLICT 的作用
 
 ### CRUD 语句的结果应由数据库返回
 
@@ -47,7 +47,7 @@ DO UPDATE 的 SET 表达式可以使用 EXCLUDED 引用本次准备插入的行�
 
 需要区分“相同请求重放”和“同一实体的新版本更新”。例如支付回调可以按 provider_event_id 去重；订单状态更新可按 event_version 保证只接受更新版本。ON CONFLICT 只提供原子写入机制，业务幂等仍由唯一键和冲突条件定义。
 
-## 工程实施步骤
+## 用原子写入语句实现可重试的数据修改
 
 1. 为写入操作定义业务唯一键：订单号、外部事件 ID、租户内业务键或请求 ID；不要把非唯一字段误当冲突键。
 2. 用 PRIMARY KEY 或 UNIQUE 约束在数据库中落实唯一性，避免仅依赖应用层预检查。
@@ -77,7 +77,7 @@ WHERE EXCLUDED.event_version > billing.payment_events.event_version
 RETURNING provider_event_id, event_version, payment_status;
 ~~~
 
-## 场景分析
+## 同一订单请求重复提交时如何避免创建两条记录
 
 支付平台可能对同一笔支付重复发送回调。应用若每次都 INSERT 账单流水，可能产生重复记录；若简单 UPSERT 覆盖状态，旧的 pending 事件也可能覆盖先到的 settled 状态。
 
@@ -85,7 +85,7 @@ RETURNING provider_event_id, event_version, payment_status;
 
 验收同时模拟两条并发相同事件、不同版本乱序到达、事务提交前失败、提交后客户端超时和唯一约束冲突。检查事件表无重复、状态不回退，且客户端重试不会重复产生业务副作用。
 
-## 常见误区
+## UPSERT 不等于整个业务流程天然幂等
 
 - **先 SELECT 不存在再 INSERT。** 并发事务可以同时通过预检查，唯一约束才是最终正确性保障。
 - **认为 ON CONFLICT 不需要唯一约束。** 冲突目标必须对应主键、唯一约束或可用唯一索引。
@@ -94,7 +94,7 @@ RETURNING provider_event_id, event_version, payment_status;
 - **假设 RETURNING 一定返回一行。** WHERE 不满足或冲突策略跳过更新时，可能不返回记录。
 - **把客户端超时当作数据库回滚。** 事务可能已提交；重试前应按幂等键确认实际状态。
 
-## 完成标准
+## 写入和重试行为验收
 
 - [ ] 能使用 INSERT/UPDATE/DELETE ... RETURNING 获取实际修改结果。
 - [ ] 能说明 ON CONFLICT 对主键和唯一约束的依赖。
