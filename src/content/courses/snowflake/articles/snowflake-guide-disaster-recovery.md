@@ -51,7 +51,7 @@ Snowflake 已支持把符合条件的 Replication Groups 纳入 Failover Group�
 
 普通 Failover Group 通过 REPLICATION_SCHEDULE 设置刷新间隔，实际副本新鲜度受刷新时长、失败和调度间隔影响，没有系统管理的 RPO SLA 保证。
 
-RPO Assurance 是 Failover Group 的 Business Critical 功能。开启后，Snowflake 管理持续刷新；对符合条件的区域对，Snowflake 按 SLA 提供 RPO 目标承诺。SLA 并不是所有区域组合默认都覆盖，也不是开启选项就自动获得财务保障。需要核对区域对是否在覆盖范围、目标 Lag 配置和 SLA eligibility。
+RPO Assurance 是 Failover Group 的 Business Critical 功能。开启后，Snowflake 管理持续刷新；当前标准 RPO 目标为 30 分钟，具体承诺仍以书面协议和 SLA 覆盖条件为准。并非所有区域组合都受 SLA 保障：例如 AWS 东京区（ap-northeast-1）与大阪区（ap-northeast-3）目前属于同云支持区域对；跨云或未列入清单的区域对，即使可以启用该功能，也不能据此认定享有 SLA。部署前要按当前官方区域清单复核。
 
 Optimized Refresh 则是提高刷新效率的机制：通过增量元数据变化来降低刷新成本。它不等于 RPO Assurance。启用 Optimized Refresh 时，Failover Group 的 REPLICATION_SCHEDULE 需要不超过 6 小时。
 
