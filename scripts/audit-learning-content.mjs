@@ -275,7 +275,7 @@ for (const doc of docs) {
       scenarioVisible.length >= 160
       && /订单|客户|文件|批次|角色|权限|Catalog|Warehouse|Task|Snapshot|Manifest|表|字段|指标|模型|报告|分区/i.test(scenarioVisible)
       && /查询|写入|更新|删除|提交|切换|匹配|过滤|Join|加载|刷新|重试|聚合|对账|比较|验证|检查|恢复|隔离|迁移|告警|分析|共享|分发|协作|安装|授予|审查|权限|治理|撤销|发布/i.test(scenarioVisible)
-      && /检查|验证|对账|比较|观察|记录|确认|区分|排查|测试|保留|回滚|修复|切换|审查|授予|评估|审核/i.test(scenarioVisible);
+      && /检查|验证|对账|比较|观察|记录|确认|区分|排查|测试|保留|回滚|修复|切换|审查|授予|评估|审核|选择|选型|适合|采用|定义|限制|计划|迁移|决定|授权|分发/i.test(scenarioVisible);
     const hasInspectableExample = codeBlockCount > 0 || tableRowCount >= 3
       || scenarioHasInspectableDetail
       || /例如|假设|样例|一笔订单|一条记录|输入为|输出为|案例/.test(sectionText);
