@@ -26,3 +26,7 @@ Query Acceleration Service（QAS）可以在符合条件的查询上使用额外
 
 - [Query Acceleration Service](https://docs.snowflake.com/en/user-guide/query-acceleration-service)
 - [Query Profile](https://docs.snowflake.com/en/user-guide/ui-query-profile)
+
+## 试点时如何避免误判
+
+选择一组稳定且具有代表性的扫描查询，在相同数据快照、参数和 Warehouse 规格下做启用前后对比。记录查询延迟、扫描字节、Warehouse Credits 和 QAS 额外 Credits。不要把缓存命中、数据量变化或并发差异算成服务带来的收益。试点结果还应覆盖失败查询和边界 SQL，确认没有因为开启加速而改变结果语义或影响预算。
