@@ -16,6 +16,8 @@ const knowledgeFiles = [
 ];
 const nodes = knowledgeFiles.flatMap(path => JSON.parse(readFileSync(resolve(root, path), 'utf8')));
 const nodeById = new Map(nodes.map(node => [node.id, node]));
+const depthAuditPaths = [knowledgeFiles[0], knowledgeFiles[2]];
+const depthAuditNodeIds = new Set(depthAuditPaths.flatMap(path => JSON.parse(readFileSync(resolve(root, path), 'utf8')).map(node => node.id)));
 const errors = [];
 const check = (condition, message) => { if (!condition) errors.push(message); };
 const articleEntries = manifest.nodes ?? [];
@@ -39,7 +41,7 @@ for (const entry of articleEntries) {
   const markdown = readFileSync(path, 'utf8');
   const heading = markdown.match(/^#\s+(.+)$/m)?.[1]?.trim();
   check(heading === entry.title, `${entry.id}: Markdown 一级标题与索引标题不一致`);
-  check(markdown.length >= 900, `${entry.id}: 正文少于 900 字符`);
+  check(markdown.length >= (depthAuditNodeIds.has(entry.knowledgeId) ? 2000 : 900), `${entry.id}: 正文深度不足（${depthAuditNodeIds.has(entry.knowledgeId) ? '目标课程至少 2000' : '至少 900'} 字符，当前 ${markdown.length}）`);
   check([...markdown.matchAll(/^##\s+.+$/gm)].length >= 6, `${entry.id}: 至少需要 6 个二级章节`);
   const selfTest = markdown.split('## 自测')[1]?.split(/^##\s+/m)[0] ?? '';
   check((selfTest.match(/^\s*\d+[.、]\s+.+[？?]\s*$/gm) ?? []).length >= 2, `${entry.id}: 自测至少需要两道完整问题`);
@@ -56,15 +58,16 @@ for (const file of articleFiles) check(mappedFiles.has(file), `存在未映射�
 check(articleFiles.length === 59, `SAP articles 目录应有 59 篇 Markdown，实际为 ${articleFiles.length}`);
 
 check(integrated.schemaVersion === 1 && integrated.kind === 'integrated-engineering-tutorials', 'SAP 综合教程索引版本或类型无效');
-check(integrated.count === 8 && integrated.tutorials?.length === 8, 'SAP 综合教程必须为 5 篇');
+check(integrated.count === 8 && integrated.tutorials?.length === 8, 'SAP 综合教程必须为 8 篇');
 check(new Set((integrated.tutorials ?? []).map(item => item.id)).size === 8, 'SAP 综合教程 ID 重复');
 for (const item of integrated.tutorials ?? []) {
   const path = resolve(integratedRoot, item.file);
   check(existsSync(path), `${item.id}: 综合教程文件缺失`);
   if (!existsSync(path)) continue;
   const markdown = readFileSync(path, 'utf8');
-  check(markdown.length > 1200, `${item.id}: 综合教程正文少于 1200 字符`);
+  check(markdown.length >= 2000, `${item.id}: 综合教程正文深度不足 2000 字符`);
   check(markdown.includes('## 自测') && markdown.includes('## 关联知识点') && markdown.includes('## 参考资料'), `${item.id}: 缺少自测、关联知识点或参考资料`);
+  check([...markdown.matchAll(/^##\\s+.+$/gm)].length >= 8, `${item.id}: 综合教程至少需要 8 个二级章节`);
   for (const nodeId of item.linkedKnowledgeNodeIds ?? []) check(nodeById.has(nodeId), `${item.id}: 关联了不存在的知识点 ${nodeId}`);
   for (const ref of item.references ?? []) check(markdown.includes(`](${ref.url})`), `${item.id}: 正文未包含来源 ${ref.url}`);
 }
