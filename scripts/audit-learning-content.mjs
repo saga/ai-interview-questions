@@ -263,9 +263,9 @@ for (const doc of docs) {
       /核对.+涉及的产品行为、配置边界和工程机制|用于核对本综合教程涉及的产品行为、配置边界和工程机制|用于核对本教程涉及的产品行为、配置边界和工程机制/.test(reference.relevance ?? ''),
     );
     const referenceSection = doc.sections.get('参考资料') ?? '';
-    const canonicalUrl = (value) => value.trim().replace(/\\/+$/, '');
+    const canonicalUrl = (value) => value.trim().replace(/\/+$/, '');
     const articleReferenceUrls = new Set(
-      [...referenceSection.matchAll(/\\]\\((https?:\\/\\/[^)]+)\\)/g)]
+      [...referenceSection.matchAll(/\]\((https?:\/\/[^)]+)\)/g)]
         .map((match) => canonicalUrl(match[1])),
     );
     const manifestReferenceUrls = new Set(
