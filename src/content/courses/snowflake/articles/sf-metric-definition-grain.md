@@ -26,3 +26,7 @@
 
 - [Semantic Views Overview](https://docs.snowflake.com/en/user-guide/views-semantic/overview)
 - [Cortex Analyst](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst)
+
+## 指标版本与历史可比性
+
+指标口径变化后，应决定历史数据是否重算、是否保留旧版本以及报表如何标记口径切换日期。比如客户活跃定义从“发生交易”变为“登录或交易”，历史趋势会发生结构性变化。不能把新旧口径拼在同一条时间序列里而不做说明。每个重要指标应有业务 Owner、版本、生效日期和 Golden Query。
