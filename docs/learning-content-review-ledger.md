@@ -99,23 +99,23 @@
 | `cortex-ml-feature-pipeline` | [Snowflake ML 特征构建、训练集时点与数据泄漏](../src/content/courses/snowflake/articles/cortex-ml-feature-pipeline.md) | 已修订，待最终复核 |
 | `cortex-search-index-refresh-security` | [Cortex Search 索引刷新、权限过滤与新鲜度](../src/content/courses/snowflake/articles/cortex-search-index-refresh-security.md) | 已修订，待最终复核 |
 | `cortex-analyst-test-suite` | [Cortex Analyst 金标准问题集与 Text-to-SQL 回归](../src/content/courses/snowflake/articles/cortex-analyst-test-suite.md) | 首轮审查无明显表达阻断，待技术终审 |
-| `semantic-view-relationship-join-path` | [Semantic View 关系路径、Join 基数与指标粒度](../src/content/courses/snowflake/articles/semantic-view-relationship-join-path.md) | 待逐篇审查 |
-| `cortex-agent-planning-tool-selection` | [Agent 任务拆分、工具选择与停止条件](../src/content/courses/snowflake/articles/cortex-agent-planning-tool-selection.md) | 待逐篇审查 |
+| `semantic-view-relationship-join-path` | [Semantic View 关系路径、Join 基数与指标粒度](../src/content/courses/snowflake/articles/semantic-view-relationship-join-path.md) | 首轮审查无明显表达阻断，待技术终审 |
+| `cortex-agent-planning-tool-selection` | [Agent 任务拆分、工具选择与停止条件](../src/content/courses/snowflake/articles/cortex-agent-planning-tool-selection.md) | 首轮审查无明显表达阻断，待技术终审 |
 | `cortex-agent-state-context` | [Agent 状态、上下文压缩与可恢复执行](../src/content/courses/snowflake/articles/cortex-agent-state-context.md) | 已调整章节标题，待终审 |
 | `cortex-agent-permission-boundary` | [Agent 工具授权、用户身份与最小权限](../src/content/courses/snowflake/articles/cortex-agent-permission-boundary.md) | 已修订，待最终复核 |
 | `cortex-agent-evaluation` | [Agent 端到端任务评测、工具轨迹与回归](../src/content/courses/snowflake/articles/cortex-agent-evaluation.md) | 已修订，待最终复核 |
-| `cortex-agent-failure-recovery` | [Agent 工具失败、补偿、幂等与人工接管](../src/content/courses/snowflake/articles/cortex-agent-failure-recovery.md) | 待逐篇审查 |
-| `coco-repo-context` | [CoCo 仓库上下文、对象依赖与变更范围](../src/content/courses/snowflake/articles/coco-repo-context.md) | 待逐篇审查 |
-| `coco-sql-debug-optimization` | [CoCo SQL 排障、Query Profile 与性能假设验证](../src/content/courses/snowflake/articles/coco-sql-debug-optimization.md) | 待逐篇审查 |
-| `coco-change-safety-review` | [CoCo 生成变更的差异审查、测试与安全门禁](../src/content/courses/snowflake/articles/coco-change-safety-review.md) | 待逐篇审查 |
+| `cortex-agent-failure-recovery` | [Agent 工具失败、补偿、幂等与人工接管](../src/content/courses/snowflake/articles/cortex-agent-failure-recovery.md) | 首轮审查无明显表达阻断，待技术终审 |
+| `coco-repo-context` | [CoCo 仓库上下文、对象依赖与变更范围](../src/content/courses/snowflake/articles/coco-repo-context.md) | 首轮审查无明显表达阻断，待技术终审 |
+| `coco-sql-debug-optimization` | [CoCo SQL 排障、Query Profile 与性能假设验证](../src/content/courses/snowflake/articles/coco-sql-debug-optimization.md) | 首轮审查无明显表达阻断，待技术终审 |
+| `coco-change-safety-review` | [CoCo 生成变更的差异审查、测试与安全门禁](../src/content/courses/snowflake/articles/coco-change-safety-review.md) | 首轮审查无明显表达阻断，待技术终审 |
 | `coco-data-exploration` | [CoCo 辅助数据探索、采样偏差与结论边界](../src/content/courses/snowflake/articles/coco-data-exploration.md) | 已调整章节标题，待终审 |
-| `coco-workflow-governance` | [CoCo 工作流治理、版本记录与可审计交付](../src/content/courses/snowflake/articles/coco-workflow-governance.md) | 待逐篇审查 |
+| `coco-workflow-governance` | [CoCo 工作流治理、版本记录与可审计交付](../src/content/courses/snowflake/articles/coco-workflow-governance.md) | 首轮审查无明显表达阻断，待技术终审 |
 | `snowflake-guide-itd` | [ITD 端到端数据管道](../src/content/courses/snowflake/articles/snowflake-guide-itd.md) | 已修订，待最终复核 |
-| `snowflake-guide-notebooks` | [Snowflake Notebooks 与 Snowpark 工程化](../src/content/courses/snowflake/articles/snowflake-guide-notebooks.md) | 待逐篇审查 |
-| `snowflake-guide-task-dag` | [Task DAG 与任务管理 API](../src/content/courses/snowflake/articles/snowflake-guide-task-dag.md) | 待逐篇审查 |
+| `snowflake-guide-notebooks` | [Snowflake Notebooks 与 Snowpark 工程化](../src/content/courses/snowflake/articles/snowflake-guide-notebooks.md) | 首轮审查无明显表达阻断，待技术终审 |
+| `snowflake-guide-task-dag` | [Task DAG 与任务管理 API](../src/content/courses/snowflake/articles/snowflake-guide-task-dag.md) | 首轮审查无明显表达阻断，待技术终审 |
 | `snowflake-guide-dynamic-tables` | [Dynamic Tables 与 Streams/Tasks 选型](../src/content/courses/snowflake/articles/snowflake-guide-dynamic-tables.md) | 已修订，待最终复核 |
 | `snowflake-guide-cicd` | [Snowflake CLI、Git 与 Notebook CI/CD](../src/content/courses/snowflake/articles/snowflake-guide-cicd.md) | 已调整章节标题，待终审 |
-| `snowflake-guide-dcm` | [DCM Projects 声明式变更管理](../src/content/courses/snowflake/articles/snowflake-guide-dcm.md) | 待逐篇审查 |
+| `snowflake-guide-dcm` | [DCM Projects 声明式变更管理](../src/content/courses/snowflake/articles/snowflake-guide-dcm.md) | 首轮审查无明显表达阻断，待技术终审 |
 | `snowflake-guide-streamlit-runtime` | [Streamlit Warehouse Runtime 与 Container Runtime](../src/content/courses/snowflake/articles/snowflake-guide-streamlit-runtime.md) | 已修订，待最终复核 |
 | `snowflake-guide-interactive-bi` | [Interactive Warehouse 实时 BI 读写分离](../src/content/courses/snowflake/articles/snowflake-guide-interactive-bi.md) | 已调整章节标题，待终审 |
 | `snowflake-guide-performance-slo` | [以 SLO 与基线驱动性能工程](../src/content/courses/snowflake/articles/snowflake-guide-performance-slo.md) | 已调整章节标题，待终审 |
@@ -126,11 +126,11 @@
 | `snowflake-guide-pipeline-auditor` | [Pipeline Auditor 与结构化健康检查](../src/content/courses/snowflake/articles/snowflake-guide-pipeline-auditor.md) | 首轮审查无明显表达阻断，待技术终审 |
 | `snowflake-guide-operations` | [运行准备度、告警与持续改进](../src/content/courses/snowflake/articles/snowflake-guide-operations.md) | 首轮审查无明显表达阻断，待技术终审 |
 | `snowflake-guide-reliability` | [数据契约、Schema 漂移与幂等恢复](../src/content/courses/snowflake/articles/snowflake-guide-reliability.md) | 首轮审查无明显表达阻断，待技术终审 |
-| `snowflake-guide-disaster-recovery` | [跨区域恢复与业务连续性](../src/content/courses/snowflake/articles/snowflake-guide-disaster-recovery.md) | 待逐篇审查 |
-| `snowflake-guide-semantic-eval` | [Semantic View 与 Cortex Agent 评测晋级门禁](../src/content/courses/snowflake/articles/snowflake-guide-semantic-eval.md) | 待逐篇审查 |
-| `snowflake-guide-native-app` | [Native App 安装、引用与消费者授权](../src/content/courses/snowflake/articles/snowflake-guide-native-app.md) | 待逐篇审查 |
-| `snowflake-guide-coco` | [CoCo 辅助构建端到端数据与 AI 应用](../src/content/courses/snowflake/articles/snowflake-guide-coco.md) | 待逐篇审查 |
-| `sf-am-agent-architecture` | [资产管理多 Agent 架构与工具选型](../src/content/courses/snowflake/articles/sf-am-agent-architecture.md) | 待逐篇审查 |
+| `snowflake-guide-disaster-recovery` | [跨区域恢复与业务连续性](../src/content/courses/snowflake/articles/snowflake-guide-disaster-recovery.md) | 已修订，待最终复核 |
+| `snowflake-guide-semantic-eval` | [Semantic View 与 Cortex Agent 评测晋级门禁](../src/content/courses/snowflake/articles/snowflake-guide-semantic-eval.md) | 首轮审查无明显表达阻断，待技术终审 |
+| `snowflake-guide-native-app` | [Native App 安装、引用与消费者授权](../src/content/courses/snowflake/articles/snowflake-guide-native-app.md) | 首轮审查无明显表达阻断，待技术终审 |
+| `snowflake-guide-coco` | [CoCo 辅助构建端到端数据与 AI 应用](../src/content/courses/snowflake/articles/snowflake-guide-coco.md) | 已修订，待最终复核 |
+| `sf-am-agent-architecture` | [资产管理多 Agent 架构与工具选型](../src/content/courses/snowflake/articles/sf-am-agent-architecture.md) | 已修订，待最终复核 |
 | `sf-am-semantic-lineage` | [资产管理语义视图、数据模型与血缘](../src/content/courses/snowflake/articles/sf-am-semantic-lineage.md) | 已调整章节标题，待终审 |
 | `sf-am-portfolio-analytics` | [持仓、估值、基准与组合表现](../src/content/courses/snowflake/articles/sf-am-portfolio-analytics.md) | 待逐篇审查 |
 | `sf-am-attribution-factors` | [绩效归因、因子暴露与市场状态](../src/content/courses/snowflake/articles/sf-am-attribution-factors.md) | 待逐篇审查 |
