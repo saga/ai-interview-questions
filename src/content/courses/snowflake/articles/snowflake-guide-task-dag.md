@@ -1,6 +1,6 @@
 # Task DAG 与任务管理 API
 
-## 本节要解决的问题
+## 上游两个任务只成功一个，下游事实表能不能继续发布？
 
 每日 02:00，销售数据管道需要先加载订单源数据，再并行更新客户维度和订单清洗结果，最后生成销售事实表。若清洗任务失败，事实表不能继续发布；若一个分支成功、另一个分支失败，也不能只因为根任务正常结束就宣布本批数据可用。
 
@@ -155,7 +155,7 @@ REST API 执行命令可能返回 HTTP 202 Accepted：这只代表请求已受�
 - 是否因为 OVERLAP_POLICY 跳过后续调度；
 - 重试是否使用相同 Graph Run Group。
 
-## 工程实施步骤
+## 从依赖图定义到运行状态和恢复处理
 
 1. 画出业务处理顺序和依赖关系，确定哪些任务并行、哪些任务需要等待多个前置结果。
 2. 定义 Root Task 的调度/触发条件；每个 Child 明确 AFTER 依赖；清理和汇总放在 Finalizer。
@@ -170,7 +170,7 @@ REST API 执行命令可能返回 HTTP 202 Accepted：这只代表请求已受�
 11. 保存 Task History、Graph Run Group、Attempt Number、Query ID、任务定义版本和业务批次对账结果。
 12. 对图结构、Owner、Warehouse、Overlap Policy、Retry 和 Finalizer 的变化执行回归测试。
 
-## 场景分析
+## 订单加载后并行清洗客户和订单，再汇总销售事实
 
 每天 02:00 的销售管道先加载订单，然后并行清洗订单和刷新客户维度，最后生成销售事实表。PROFILE_ORDERS 成功，但 BUILD_CUSTOMERS 失败。
 
@@ -178,7 +178,7 @@ REST API 执行命令可能返回 HTTP 202 Accepted：这只代表请求已受�
 
 如果将 Root 的 OVERLAP_POLICY 改为 ALLOW_ALL_OVERLAP，下一批可能在上一批的 Child 仍运行时启动。若两批都向同一张事实表写入且没有 batch_id 约束，可能造成数据覆盖或重复。应先证明批次隔离和目标写入幂等，再考虑让多轮图重叠。
 
-## 常见误区
+## Task 名称和创建顺序不会自动建立依赖
 
 - **用 Task 名称或创建顺序推断依赖。** 只有 AFTER 或 Task Graph 的显式 Root/Child 定义才构成依赖关系。
 - **把 Task Graph 当成一条串行流水线。** 有相同前置条件的 Child 可以并行；下游汇合点会等待所有前置任务成功。
@@ -191,7 +191,7 @@ REST API 执行命令可能返回 HTTP 202 Accepted：这只代表请求已受�
 - **默认用管理员 Role 创建所有 Task。** Task Graph 要求统一 owner；应由专用运行 Role 获得执行所需最小权限。
 - **允许整图重叠，却没有幂等设计。** 并发运行可能重复处理批次或覆盖目标数据。
 
-## 完成标准
+## Task Graph 触发、并行和失败恢复验收
 
 - [ ] 能用 Root、Child、AFTER 和 Finalizer 表达一个真实的 Task DAG。
 - [ ] 能解释多个前置任务全部成功后才会触发下游的默认语义。
