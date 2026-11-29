@@ -39,7 +39,7 @@ describe('SAP one-article-per-knowledge-node learning course', () => {
     }
   });
 
-  it('keeps five cross-topic tutorials separate from node articles', () => {
+  it('keeps eight cross-topic tutorials separate from node articles', () => {
     expect(SAP_INTEGRATED_TUTORIALS).toHaveLength(5);
     expect(new Set(SAP_INTEGRATED_TUTORIALS.map(item => item.id)).size).toBe(5);
     for (const tutorial of SAP_INTEGRATED_TUTORIALS) {
