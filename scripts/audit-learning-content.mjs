@@ -335,6 +335,23 @@ for (const doc of docs) {
         problem: '标题把未经验证的根因写成结论，需改成知识点或待排查问题：' + heading,
       });
     }
+    const genericSectionHeadings = doc.markdown
+      .split('\n')
+      .filter((line) => /^#{2,4}\s*(?:本节要解决的问题|核心知识|工程实施步骤|场景分析|常见误区|完成标准)\s*$/.test(line));
+    if (genericSectionHeadings.some((line) => /本节要解决的问题/.test(line))) {
+      reviewNotes.push({
+        id: doc.id,
+        path: doc.path,
+        problem: '使用了通用占位章节名“本节要解决的问题”；优先改成读者真正会问的具体问题。',
+      });
+    }
+    if (genericSectionHeadings.length >= 3) {
+      reviewNotes.push({
+        id: doc.id,
+        path: doc.path,
+        problem: '多处使用相同的通用章节标签；检查是否把不同知识点硬套进同一目录，而不是按本篇内容组织。',
+      });
+    }
   }
 
   if (isTarget && doc.kind === 'integrated') {
