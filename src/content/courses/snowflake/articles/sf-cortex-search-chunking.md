@@ -26,3 +26,7 @@
 
 - [Cortex Search Overview](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-search/cortex-search-overview)
 - [Cortex Search Best Practices](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-search/cortex-search-best-practices)
+
+## 文档切分的实际例子
+
+一份产品说明书中，标题“提前赎回”下面包含资格、通知期限、费用和例外条款。若把标题与正文拆开，检索片段可能只返回“需提前通知”，却丢失通知天数和适用客户类型。切分时应尽量保留标题路径、条款编号和表格行列关系，并用真实问题检查返回片段是否包含完整条件。
