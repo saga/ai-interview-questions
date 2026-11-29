@@ -22,7 +22,7 @@ Native App application package 包含数据内容、Manifest、Setup Script、�
 
 Data Clean Rooms 允许多个协作者在受控环境中定义可执行的分析模板、可连接/可投影列和隐私保护设置，避免直接暴露双方原始记录。它适合联合受众分析、重叠分析和受控数据协作，不等同于普通数据共享或通用应用分发。
 
-截至 2026-11-28，旧版 Provider/Consumer Clean Rooms 已在 2026-10-01 起停止通过旧 Web UI 创建新 Clean Room；旧 UI 将在 2027-02-01 退役，旧 Provider/Consumer API 与 Clean Rooms 将在 2027-06-01 停止访问。新项目应采用 GA 的 Collaboration API，并对既有配置评估 Migration Tool 的支持范围。迁移工具会生成新配置，不会修改原 Clean Room；旧项目应在新协作验证通过后再清理旧资源。
+截至 2026-11-29，旧版 Provider/Consumer Clean Rooms 已不能通过旧 Web UI 新建；2027-02-01 起旧 UI 将停止访问，并且不能再通过旧 Provider/Consumer API 新建；2027-06-01 起现有旧版 Clean Rooms 也将停止访问。新项目应采用 GA 的 Collaboration API。迁移前要检查 Migration Tool 支持的配置范围；工具读取旧 Clean Room 的模板、数据集和策略后生成新的 Collaboration 配置，不会修改或删除原 Clean Room。迁移完成后先验证新协作的模板、数据 offering 和消费者，再安排旧资源下线。
 
 ## 按消费者需求选择分发方式并验证安装
 
