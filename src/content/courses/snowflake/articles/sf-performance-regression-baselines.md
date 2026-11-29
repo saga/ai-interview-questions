@@ -28,3 +28,7 @@
 
 - [Query Profile](https://docs.snowflake.com/en/user-guide/ui-query-profile)
 - [Query History](https://docs.snowflake.com/en/user-guide/ui-query-history)
+
+## 把基准纳入发布流水线
+
+对关键报表和数据产品维护固定参数集及期望结果。CI 可以先验证 SQL 编译和结果一致性，再在受控环境运行性能基准；对波动较大的查询使用多次运行的中位数和 P95，而不是一次耗时。若超过回归阈值，应附上 Query Profile 和扫描量差异供评审。业务紧急发布可以走豁免，但必须记录批准人、风险和补测计划。
