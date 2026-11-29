@@ -79,7 +79,7 @@
 - 已在 `AGENTS.md`、`skills/author-course-lesson/SKILL.md`、`skills/snowflake-curriculum/SKILL.md` 和 `skills/unslop/SKILL.md` 增加“懂计算机基础、但不了解当前领域”的读者标准，要求先解释术语、再使用缩写，写清执行者、动作、状态变化和结果。
 - 建立逐篇审查台账：`docs/learning-content-review-ledger.md`，共登记 194 篇节点教程和 8 篇综合教程。
 
-### 已实质修订的 15 篇节点教程及 8 篇综合教程（首轮）
+### 已实质修订的 16 篇节点教程、16 篇首轮审读及 8 篇综合教程（首轮）
 
 - `snowflake-guide-streamlit-runtime.md`：删除推测性事故标题，解释多用户实例、Session State、共享缓存和权限边界。
 - `incremental-pipeline-reliability.md`：用书签解释 Stream 读取位置，区分 SELECT 查看与 DML 成功提交后的消费。
@@ -93,6 +93,9 @@
 - `iceberg-open-table-format.md`：解释 Snapshot、Manifest、Catalog 与对象存储各自的作用。
 - `snowflake-guide-itd.md`：解释 Stream 保存的处理位置以及 DML 成功提交后的变化。
 - `snowflake-coco-dynamic-tables.md`：用自然中文说明 Dynamic Tables 自动维护多层 SQL 转换的刷新进度。
+- `snowflake-data-loading.md`：解释文件暂存位置 Stage、文件解析规则 File Format，以及 Named Channel 的源端进度标记。
+
+另有 16 篇基础教程已完成首轮阅读，原文的场景、机制和示例能支撑学习目标，因此没有为改写而改写；名单见审查台账。
 
 8 篇综合教程均已做首轮改写：除 CDC 链路外，还补充了企业数据平台、ELT、数据治理、性能成本、Iceberg、数据产品和企业 AI 应用中的关键术语、机制与工程边界。
 
@@ -100,6 +103,6 @@
 
 ### 仍未完成的工作
 
-- 台账中其余 179 篇节点教程仍标记为“待逐篇审查”；8 篇综合教程已完成首轮修改，仍待最终技术和表达复核。不能将抽样检查、搜索结果或格式审计说成完整人工审查。
+- 194 篇节点教程中，16 篇完成实质修订，16 篇已完整阅读且没有必要为了表达而改写，仍待技术终审；另有 162 篇仍标记为“待逐篇审查”。8 篇综合教程已完成首轮修改，仍待最终技术和表达复核。不能将抽样检查、搜索结果或格式审计说成完整人工审查。
 - 尚未在本地运行 build、test 和严格全量内容审计；当前连接环境没有可用的仓库工作副本。部署检查也尚未对这批修改给出通过结果。
 - 每篇文章最终通过前，仍需依据当前官方来源核对产品行为、版本和限制，检查 SQL/代码/示例结果，并做一次独立中文表达终审。
