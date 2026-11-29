@@ -26,3 +26,7 @@
 
 - [Workload Identity Federation](https://docs.snowflake.com/en/user-guide/workload-identity-federation)
 - [Authentication Policies](https://docs.snowflake.com/en/user-guide/authentication-policies)
+
+## 与静态密钥方案比较
+
+静态 Key Pair 适合尚未支持联邦身份的客户端，但需要安全存储和轮换；Workload Identity Federation 减少长期秘密，却依赖云身份声明、信任关系和运行环境配置。迁移时先让单个非生产工作负载使用 WIF，验证令牌受众、身份映射和 Role，再逐步切换生产任务。不要让一个云角色代表所有应用，否则身份粒度仍然过粗。
