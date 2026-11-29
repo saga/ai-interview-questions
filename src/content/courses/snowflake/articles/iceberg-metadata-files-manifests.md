@@ -12,7 +12,7 @@ Iceberg 表有 metadata JSON 文件，其中记录 Schema、Partition Specs、Sn
 
 ### Snapshot 与 Manifest 描述文件集合
 
-Snapshot 表示某一时刻表的逻辑状态。每个 Snapshot 引用一个 Manifest List；Manifest List 再引用多个 Manifest。Manifest 中记录数据文件、删除文件、分区值和文件统计等信息。查询引擎根据当前 Snapshot 确定要读取的文件集合，不需要扫描对象存储中所有历史文件。
+Snapshot 表示某一时刻表的逻辑状态。每个 Snapshot 引用一个 Manifest List；Manifest List 再引用多个 Manifest。Manifest 中记录数据文件、删除文件、分区值和文件统计等信息。查询引擎根据当前 Snapshot 确定要读取的文件集合，不需要扫描对象存储中所有历史文件。 因此，不能只根据对象存储里的文件名、目录位置或更新时间判断表当前包含哪些记录；必须沿着当前 metadata、Snapshot 和 Manifest 的引用关系核对文件是否属于这张表。
 
 新增数据会形成新 Snapshot；删除或更新可以通过删除文件、位置删除或其他受支持的行级删除机制表达，具体依赖 Iceberg 版本和引擎能力。时间旅行读取某个旧 Snapshot 时，会读取该 Snapshot 所引用的数据文件集合，而不是把当前表做一次备份。
 
