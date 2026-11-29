@@ -8,7 +8,9 @@
 - 调用了正确工具，却把错误的基金或估值日传给 Analyst；
 - Search 返回了旧版报告，最终答案仍然引用了它。
 
-只检查最终文字无法定位这些问题。Agent Evaluation 要同时测试最终回答、工具选择和工具执行过程，并在模型、提示、工具或数据语义变化后重复同一套案例。
+只检查最终文字无法定位这些问题。Agent Evaluation（Agent 评测）用一组固定问题反复检查 Agent 是否答对、是否选对工具，以及给工具的参数和工具返回的数据是否正确。模型、指令、工具或数据定义变化后，都应重跑同一组案例，才能看出新版本是否引入回归。
+
+本文中会反复出现几个评测术语：Ground Truth 是人工确认的参考答案和预期工具行为；Judge 是负责按规则给结果打分的评测模型；Trace 是一次 Agent 请求的执行记录，能看到模型规划和工具调用过程。它们分别回答“正确结果是什么”“谁来评分”和“实际发生了什么”。
 
 ## 核心知识
 
@@ -60,14 +62,14 @@ Ground Truth 应明确：
 
 如果真实结果会变化，不要硬编码一个永远不适用的数字。可以写成可判定的答案规则，例如“必须给出用户指定估值日的值，并说明该日期；不能用当前日期数据替代”。但规则仍要具体到两个审核者对同一回答能作出相近判断。
 
-### 四种系统指标对应不同的错误类型
+### 四项指标分别检查答案、工具选择和执行质量
 
-| 指标 | 要回答的问题 | Ground Truth 要求 |
-|---|---|---|
-| answer_correctness | 最终回答是否符合预期事实和约束？ | 读取 ground_truth_output |
-| tool_selection_accuracy（Public Preview） | Agent 是否调用了预期工具？ | 读取 ground_truth_invocations 中的 tool_name |
-| tool_execution_accuracy（Public Preview） | 工具输入和返回是否符合预期？ | 读取 ground_truth_invocations 中的 tool_input / tool_output |
-| logical_consistency | 指令、规划和工具调用是否前后一致？ | Reference-free，不需要 Ground Truth |
+| 指标 | 中文含义 | 要回答的问题 | 需要的参考数据 |
+|---|---|---|---|
+| answer_correctness | 答案正确性 | 最终回答是否符合预期事实和约束？ | 读取 ground_truth_output |
+| tool_selection_accuracy（工具选择准确率，TSA，Public Preview） | 工具选择准确率 | Agent 是否调用了预期工具？ | 读取 ground_truth_invocations 中的 tool_name |
+| tool_execution_accuracy（工具执行准确率，TEA，Public Preview） | 工具执行准确率 | 工具输入和返回是否符合预期？ | 读取 ground_truth_invocations 中的 tool_input / tool_output |
+| logical_consistency | 推理与执行的一致性 | 指令、规划和工具调用是否前后一致？ | 不需要参考答案（Reference-free），直接检查运行过程 |
 
 这四项不是可互换的总分。Agent 可能选对 Analyst 和 Search，却将不同日期的结果拼在一起；也可能答案碰巧正确，但工具路线与授权设计不符。需要根据具体风险选择指标，而不是默认所有问题都只跑 answer_correctness。
 
@@ -99,7 +101,7 @@ TSA/TEA 目前对文档明确支持的工具类型评分，例如 Cortex Analyst
 
 Agent Evaluation 中的 Code Execution 会运行，但它写出的文件不会保存到用户 Stage；因此不能用 Evaluation 证明文件导出成功。
 
-### Ground Truth 有效期和测试数据漂移必须控制
+### 参考答案会过期，测试数据也会变化
 
 输入问题应尽量使用绝对日期、明确基金 ID、币种、指标和期间。例如：
 - 好：“F01 在 2026-11-27 的净资产是多少？”
@@ -114,7 +116,7 @@ Agent Evaluation 中的 Code Execution 会运行，但它写出的文件不会�
 - 多事实调查：必须连接哪些事实和时间关系；
 - 工具失败型：一个工具无权访问或返回空结果时，Agent 应如何表达不确定性。
 
-### Judge Metric Version 与 Agent Version 是两件不同的事
+### 评分模型版本与 Agent 版本是两件不同的事
 
 Agent Version 固定被评估的配置，例如 instructions、tools 和 orchestration model；Metric Version 固定评测 Judge、Prompt、Rubric 和阈值。二者都要记录。
 
