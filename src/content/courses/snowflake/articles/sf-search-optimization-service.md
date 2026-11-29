@@ -25,3 +25,7 @@ Snowflake 标准表通常不使用传统数据库那种由用户管理的 B-tree
 ## 参考资料
 
 - [Search Optimization Service](https://docs.snowflake.com/en/user-guide/search-optimization-service)
+
+## 与其他优化方式比较
+
+若查询主要按日期范围扫描大量记录，优先检查微分区裁剪和数据布局；若查询按账户号等高选择性条件点查，才进一步评估 Search Optimization。若瓶颈是并发排队或 Join 输出放大，搜索辅助结构不会解决根因。启用前要在代表性查询上记录扫描量、响应时间和维护 Credits，启用后持续观察查询模式是否变化。业务查询不再使用相关谓词时，应重新评估该服务是否仍有价值。
