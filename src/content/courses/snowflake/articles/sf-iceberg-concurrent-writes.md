@@ -26,3 +26,7 @@ Iceberg 写入通常基于当前元数据版本构建变更，再提交新版本
 
 - [Iceberg Tables](https://docs.snowflake.com/en/user-guide/tables-iceberg)
 - [Apache Iceberg Reliability](https://iceberg.apache.org/docs/latest/reliability/)
+
+## 冲突重试与数据正确性
+
+遇到 Commit Conflict 时，先确认失败操作是否已经写出文件、是否提交了 Snapshot，以及重试会不会重复追加业务事件。对追加型数据，可用稳定事件 ID 做去重；对更新/删除，应在重试前重新读取最新 Snapshot 并重新验证变更范围。无限重试只会增加成本，且可能掩盖两个写入者缺少协调的问题。
