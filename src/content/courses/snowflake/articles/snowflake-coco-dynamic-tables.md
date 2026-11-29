@@ -8,7 +8,7 @@
 
 ### Dynamic Tables 适合声明式 SQL 多阶段转换
 
-Dynamic Tables 用 SELECT 定义目标结果，用 TARGET_LAG 表达数据新鲜度目标。Snowflake 根据依赖关系和数据变化安排刷新，适合多层 SQL 转换，如 Raw、清洗、主题汇总和下游数据集。它不要求开发者自行维护每个中间 Stream offset。
+Dynamic Tables 用 SELECT 定义目标结果，用 TARGET_LAG 表达数据新鲜度目标。Snowflake 根据依赖关系和数据变化安排刷新，适合多层 SQL 转换，如 Raw、清洗、主题汇总和下游数据集。开发者不必为每一层 SQL 自己记录“上次处理到哪一批数据”，也不必手工安排每张中间表的增量刷新顺序。
 
 TARGET_LAG 是 staleness target，不是固定刷新间隔，也不是保证达成的 SLA。资源、SQL 复杂度、上游变化量或依赖深度都可能让实际 lag 超过目标。需要用 DYNAMIC_TABLES 函数、Refresh History 和实际消费者查询观察结果。
 
