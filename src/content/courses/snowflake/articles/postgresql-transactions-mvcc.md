@@ -1,22 +1,22 @@
 # PostgreSQL 事务、MVCC 与隔离级别
 
-## 本节要解决的问题
+## 两个事务同时修改同一行时，PostgreSQL 怎样决定谁能看到什么？
 
 理解 PostgreSQL 如何通过 MVCC 快照提供并发读写，并选择适合业务一致性要求的事务隔离级别。要区分逻辑上的事务原子性、快照可见性、行锁和序列化失败；应用需要有明确的提交确认、重试和幂等策略。
 
-## 核心知识
+## 行版本、快照和隔离级别如何共同控制并发
 
 ### MVCC 用行版本和 Snapshot 控制可见性
 
-PostgreSQL 使用多版本并发控制（MVCC）。UPDATE 或 DELETE 不会简单地覆盖当前所有读者看到的版本，而是产生新的行版本并记录可见性信息。每个查询或事务根据 Snapshot 判断哪些行版本可见。
+PostgreSQL 使用多版本并发控制（MVCC）。UPDATE 或 DELETE 不会简单地覆盖当前所有读者看到的版本，而是产生新的行版本并记录可见性信息。每个查询或事务根据 Snapshot（快照）判断哪些行版本可见。快照记录了查询开始时哪些事务已经提交、哪些仍在运行；PostgreSQL 据此决定某个行版本对当前查询是否可见。
 
 这使普通 SELECT 通常不会阻塞 UPDATE/DELETE，写入也不必等待所有读者结束；但它不意味着没有锁。写事务仍需要行级锁、表级锁和提交协调；长事务还可能阻止 VACUUM 清理不再可见的旧版本。
 
 ### Read Committed 与 Repeatable Read 的快照范围不同
 
-PostgreSQL 默认隔离级别是 Read Committed。每条命令获得新的 Snapshot，因此同一事务中两次 SELECT 之间，可能看到其他事务已经提交的变化。
+PostgreSQL 默认隔离级别是 Read Committed（读已提交）。每条 SQL 命令开始时都会取得一个新的快照，因此同一事务里的两次 SELECT 之间，如果另一个事务已经提交了修改，第二次查询就可能看到新值。
 
-Repeatable Read 在事务中使用稳定 Snapshot；普通读不会因并发提交而看到变化。PostgreSQL 的 Repeatable Read 还能防止幻读，但仍可能出现 Serialization Anomaly。Serializable 使用 Serializable Snapshot Isolation（SSI）检测读写依赖；如果无法证明并发事务等价于某个串行顺序，事务会以 serialization failure 终止。
+Repeatable Read（可重复读）在整个事务中使用同一个稳定快照；普通 SELECT 不会因为其他事务随后提交了修改，就在本事务后续查询中看到新版本。PostgreSQL 的 Repeatable Read 还能防止幻读，但仍可能出现 Serialization Anomaly。Serializable（可串行化）使用 Serializable Snapshot Isolation（SSI，可串行化快照隔离）检测事务之间的读写依赖。如果 PostgreSQL 发现这些并发操作无法安全地解释成某种串行执行顺序，就会主动终止其中一个事务，并返回序列化失败。应用需要回滚并重试整个事务。
 
 Read Uncommitted 在 PostgreSQL 中按 Read Committed 行为执行，不会出现脏读。
 
@@ -26,7 +26,7 @@ Serializable 失败通常返回 SQLSTATE 40001，死锁返回 40P01。应用应�
 
 Sequence 的 nextval 变化不会随事务回滚；因此序列号存在跳号是正常现象，不代表数据行已经提交。客户端超时也不代表事务必然回滚，若提交结果不确定，应通过业务请求 ID 或账本记录检查是否已提交。
 
-## 工程实施步骤
+## 为业务事务选择隔离级别、锁和重试方式
 
 1. 将业务操作划分为事务单元，明确哪几条语句必须原子提交，哪些外部调用不能放在长事务内。
 2. 默认使用 Read Committed；只有确实需要稳定快照或可串行化语义时，才提升为 Repeatable Read 或 Serializable。
@@ -58,7 +58,7 @@ COMMIT;
 
 应用必须检查第一条 UPDATE 是否影响一行，并在 SQLSTATE 40001 时回滚后重跑整个事务；转账还需校验账户存在、币种一致和业务幂等。
 
-## 场景分析
+## 两个请求同时扣款时如何避免余额被重复使用
 
 两个事务并发从同一账户扣款。应用先 SELECT 余额，再判断足够后 UPDATE。若使用 Read Committed 且不锁定行，两个事务可能基于相似旧读数做判断，导致业务规则无法保持。
 
@@ -66,7 +66,7 @@ COMMIT;
 
 验收同时模拟两个并发扣款、客户端在 COMMIT 前后断开、唯一请求重复提交和序列化失败。检查最终余额、账本总额、请求状态以及重试是否产生重复扣款。
 
-## 常见误区
+## MVCC 不会自动解决所有并发问题
 
 - **认为 MVCC 意味着没有锁。** 普通读写互不阻塞不代表写写、DDL 或显式锁之间没有冲突。
 - **认为 Read Committed 的整个事务共享同一 Snapshot。** 每条命令可看到新的已提交数据。
@@ -75,7 +75,7 @@ COMMIT;
 - **认为 sequence 变更会跟随事务回滚。** nextval 不回滚，序列值出现间隙正常。
 - **将客户端超时当作事务未提交。** 需要查询业务请求状态，避免不确定提交后的重复操作。
 
-## 完成标准
+## 并发事务验收
 
 - [ ] 能解释 MVCC 行版本和 Snapshot 可见性。
 - [ ] 能区分 Read Committed、Repeatable Read 和 Serializable。
