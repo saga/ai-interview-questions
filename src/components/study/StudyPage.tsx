@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import {
   Alert,
+  App as AntdApp,
   Button,
   Card,
   Collapse,
@@ -22,6 +24,7 @@ import type { DataNode } from 'antd/es/tree';
 import {
   CheckCircleFilled,
   ClockCircleOutlined,
+  CopyOutlined,
   MenuOutlined,
   ReadOutlined,
   RocketOutlined,
@@ -93,7 +96,27 @@ function referenceTypeLabel(type: string): string {
 
 export default function StudyPage({ trackId, nodes, questions, onGoTrain, onAskTutor }: Props) {
   const track = getLearningTrack(trackId);
-  const [selectedNodeId, setSelectedNodeId] = useState(nodes[0]?.id ?? '');
+  const { message } = AntdApp.useApp();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const requestedNodeId = searchParams.get('node');
+  const [selectedNodeId, setSelectedNodeId] = useState(requestedNodeId ?? nodes[0]?.id ?? '');
+  const selectNode = (nodeId: string) => {
+    setSelectedNodeId(nodeId);
+    setSearchParams((current) => {
+      const next = new URLSearchParams(current);
+      next.set('node', nodeId);
+      next.delete('tutorial');
+      return next;
+    });
+  };
+  const copyArticleLink = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      message.success('文章链接已复制');
+    } catch {
+      message.error('复制失败，请直接复制浏览器地址栏中的链接');
+    }
+  };
   const [progress, setProgress] = useState<StoredStudyProgress[]>([]);
   const [loadingProgress, setLoadingProgress] = useState(true);
   const [nodeSearch, setNodeSearch] = useState('');
@@ -158,10 +181,24 @@ export default function StudyPage({ trackId, nodes, questions, onGoTrain, onAskT
       setSelectedNodeId('');
       return;
     }
-    if (!nodes.some((node) => node.id === selectedNodeId)) {
-      setSelectedNodeId(nodes[0].id);
+
+    const routeNodeId = searchParams.get('node');
+    if (routeNodeId && nodes.some((node) => node.id === routeNodeId)) {
+      if (routeNodeId !== selectedNodeId) setSelectedNodeId(routeNodeId);
+      return;
     }
-  }, [nodes, selectedNodeId]);
+
+    const fallbackNodeId = nodes[0].id;
+    if (selectedNodeId !== fallbackNodeId) setSelectedNodeId(fallbackNodeId);
+    if (routeNodeId !== fallbackNodeId) {
+      setSearchParams((current) => {
+        const next = new URLSearchParams(current);
+        next.set('node', fallbackNodeId);
+        next.delete('tutorial');
+        return next;
+      }, { replace: true });
+    }
+  }, [nodes, searchParams, selectedNodeId, setSearchParams]);
 
   useEffect(() => {
     if (loadingProgress || !selectedNode || !selectedArticle) return;
@@ -311,7 +348,7 @@ export default function StudyPage({ trackId, nodes, questions, onGoTrain, onAskT
             onSelect={(keys) => {
               const key = String(keys[0] ?? '');
               if (key.startsWith('node:')) {
-                setSelectedNodeId(key.slice(5));
+                selectNode(key.slice(5));
                 setDirectoryOpen(false);
               }
             }}
@@ -393,7 +430,7 @@ export default function StudyPage({ trackId, nodes, questions, onGoTrain, onAskT
             style={{ width: 112, margin: 0 }}
           />
           {isSnowflake && (
-            <IntegratedTutorialsSection nodes={nodes} onSelectNode={setSelectedNodeId} />
+            <IntegratedTutorialsSection nodes={nodes} onSelectNode={selectNode} />
           )}
         </Space>
       </div>
@@ -448,6 +485,13 @@ export default function StudyPage({ trackId, nodes, questions, onGoTrain, onAskT
               }
               extra={
                 <Space wrap className="study-reader-actions">
+                  <Button
+                    icon={<CopyOutlined />}
+                    onClick={() => void copyArticleLink()}
+                    title="复制这篇知识文章的独立链接"
+                  >
+                    复制文章链接
+                  </Button>
                   <Button
                     icon={<RobotOutlined />}
                     onClick={() => onAskTutor(selectedNode, selectedArticle?.content)}
