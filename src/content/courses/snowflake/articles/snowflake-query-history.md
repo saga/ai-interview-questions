@@ -1,10 +1,10 @@
 # 查询历史与运行状态
 
-## 本节要解决的问题
+## 一条查询到底是在排队、执行还是失败？
 
 通过 Query History 查明一条 SQL 是否提交、何时开始执行、使用哪个 Warehouse、由谁执行、是否失败，以及时间花在哪里。需要区分即时排查和长期历史分析：Snowsight、Information Schema 表函数与 ACCOUNT_USAGE 视图的数据范围和延迟并不相同。
 
-## 核心知识
+## Query History 和 Query Profile 能看到不同层次的信息
 
 ### Query History 记录语句执行元数据
 
@@ -22,7 +22,7 @@ Information Schema 的 QUERY_HISTORY 表函数面向最近活动，查询范围�
 
 Query History 提供状态、耗时和汇总性能指标；Query Profile 展示算子及其数据流，适合继续定位扫描、Join、聚合、排序、网络传输和溢写等阶段。排队时间明显时，还需要结合 Warehouse Load History，避免把仓库过载误判为 SQL 执行本身很慢。
 
-## 工程实施步骤
+## 从 Query ID 到执行计划的排查流程
 
 1. **锁定查询。** 优先用 Query ID；没有 Query ID 时用时间范围、用户、Warehouse、Session 和 SQL 文本特征缩小范围。
 2. **先检查即时视图。** 在 Snowsight Query History 查状态与错误；必要时使用 Information Schema QUERY_HISTORY 表函数查看最近七天。
@@ -48,7 +48,7 @@ GROUP BY warehouse_name, execution_status
 ORDER BY query_count DESC;
 ~~~
 
-## 场景分析
+## 任务卡住时如何区分仓库过载与 SQL 慢
 
 上午 10 点后，某个批处理任务看起来“卡住”。开发人员只看到客户端一直等待，准备重启应用。
 
@@ -56,7 +56,7 @@ ORDER BY query_count DESC;
 
 事故记录应包括查询 ID、状态、关键时间字段、Profile 证据、采取的动作和恢复结果。这样下一次可以比较同一 SQL 的执行行为，而不是仅凭用户感知判断是否变慢。
 
-## 常见误区
+## 查询历史排查中容易混淆的指标
 
 - **把 Query History 当作完整执行计划。** 它主要记录查询级元数据，算子级分析应继续看 Query Profile。
 - **要求 Account Usage 实时反映刚执行的查询。** 其历史视图有延迟；即时排查优先使用 Snowsight 或 Information Schema。
@@ -64,7 +64,7 @@ ORDER BY query_count DESC;
 - **只按 SQL 文本检索。** 相同文本可能由不同用户、角色、Session 或 Warehouse 执行，应结合上下文过滤。
 - **排队或失败时先重启客户端。** 应先确认服务端查询状态、Query ID 和事务情况。
 
-## 完成标准
+## 事故复盘需要保留的证据
 
 - [ ] 能使用 Query ID 或上下文条件定位查询。
 - [ ] 能说明 Information Schema 与 ACCOUNT_USAGE 的时间窗口和延迟差异。
