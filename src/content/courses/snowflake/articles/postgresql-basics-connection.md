@@ -109,3 +109,4 @@ SELECT
 - [psql reference](https://www.postgresql.org/docs/current/app-psql.html)
 - [The pg_hba.conf file](https://www.postgresql.org/docs/current/auth-pg-hba-conf.html)
 - [Session information functions](https://www.postgresql.org/docs/current/functions-info.html)
+- [Connection Control](https://www.postgresql.org/docs/current/connect-estab.html)

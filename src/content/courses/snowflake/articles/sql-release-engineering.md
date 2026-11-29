@@ -221,3 +221,4 @@ GROUP BY CUSTOMER_TIER_V2;
 - [CREATE TABLE](https://docs.snowflake.com/en/sql-reference/sql/create-table)
 - [CREATE OR REPLACE and object replacement](https://docs.snowflake.com/en/sql-reference/sql/create-table)
 - [CI/CD with Snowflake](https://docs.snowflake.com/en/developer-guide/cicd)
+- [Streams](https://docs.snowflake.com/en/user-guide/streams-intro)
