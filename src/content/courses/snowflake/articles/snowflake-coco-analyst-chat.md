@@ -112,7 +112,7 @@ VQR 使用 last quarter、last month 等相对日期时，预期结果会随时�
 
 最常见的错误是把 SQL 执行成功当成业务结果正确。例如订单明细和客户表可以顺利 Join，但历史客户表可能存在多个有效版本，导致净销售额重复累计。应检查 Join 基数、指标表达式、过滤条件和控制数，而不只是检查 SQL 有没有报错。
 
-## 工程实施步骤
+## 为每次自然语言问数建立可追踪的执行链
 
 1. 盘点现有 Semantic Views、Metrics、Relationships、Verified Queries 和用户常用问法。
 2. 为每个指标记录事实粒度、聚合方式、过滤条件、日期口径和适用范围。
@@ -125,7 +125,7 @@ VQR 使用 last quarter、last month 等相对日期时，预期结果会随时�
 9. 使用 Cortex Analyst Evaluations 执行 SQL Correctness 回归；避免将相对日期作为长期金标准。
 10. 监控生成 SQL、Query ID、工具 warning、权限拒绝、用户反馈和查询成本；语义模型变更后重跑受影响问题集。
 
-## 常见误区
+## SQL 执行成功仍可能回答错业务问题
 
 - **把自然语言问数当成普通文档 RAG。** 结构化指标应由 Semantic View 和 Cortex Analyst 处理，而不是靠检索段落猜数值。
 - **让 Analyst 从物理列名自行推断业务指标。** 指标、Relationship、粒度和同义词必须先在语义层定义。
@@ -137,7 +137,7 @@ VQR 使用 last quarter、last month 等相对日期时，预期结果会随时�
 - **把政策文本和趋势同时出现当成因果证据。** 必须核对发布日期、生效范围、业务日期和其他影响因素。
 - **用 last quarter 等相对日期长期评估 SQL 正确性。** 固定绝对日期和数据快照更适合回归。
 
-## 完成标准
+## Text-to-SQL 上线前需要通过哪些验证
 
 - [ ] 能解释 Cortex Analyst 如何使用 Semantic View 生成结构化 SQL。
 - [ ] 能说明 Facts、Dimensions、Metrics、Relationships 和业务同义词如何影响 Text-to-SQL。
