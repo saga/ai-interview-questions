@@ -1,10 +1,10 @@
 # 外部 Iceberg 表的元数据刷新
 
-## 本节要解决的问题
+## 外部引擎已经提交新 Snapshot，Snowflake 为什么仍看到旧数据？
 
 当外部引擎向 Iceberg 表写入新 Snapshot 后，让 Snowflake 识别最新的 Metadata Location 和表状态。Refresh 同步的是表元数据视图，不会重写 Parquet 文件、执行 Compaction、清理旧 Snapshot 或修复 Catalog 提交冲突。
 
-## 核心知识
+## Metadata Location、Catalog 和 REFRESH 各自负责什么
 
 ### 手动 REFRESH 将 Snowflake 元数据同步到外部 Catalog 最新状态
 
@@ -30,7 +30,7 @@ Snowflake 支持为特定外部 Catalog 配置自动刷新。Catalog Integration
 
 当外部引擎将外部表从 Iceberg v2 升级到 v3 时，Snowflake 的手动和自动 Refresh 可能失败。恢复需要外部引擎先执行能产生新 Snapshot 的 DML，使新版本信息进入新 Snapshot；之后在 Snowflake 中通过 CREATE OR REPLACE ICEBERG TABLE 重新读取更新后的元数据。单纯修改 format-version 属性而不生成新 Snapshot 不足以恢复。
 
-## 工程实施步骤
+## 从外部提交到 Snowflake 读取最新元数据
 
 1. **确认表管理模式。** 确认 Snowflake-managed 还是 External Catalog，记录 Catalog Integration、Catalog 类型和 Metadata Location。
 2. **确认外部写入责任。** 明确哪个引擎和 Role 提交 Snapshot；Snowflake Role 能查询表不代表它能修改远端 Catalog 元数据。
@@ -53,7 +53,7 @@ ALTER ICEBERG TABLE LAKE.ORDERS
   SET AUTO_REFRESH = TRUE;
 ~~~
 
-## 场景分析
+## Spark 写入成功后，Snowflake 查询仍缺少新分区
 
 Spark 每 10 分钟向外部 Catalog 管理的 Iceberg 订单表追加数据，Snowflake 用于运营分析。运营要求外部提交后五分钟内在 Snowflake 中可见。
 
@@ -61,7 +61,7 @@ Spark 每 10 分钟向外部 Catalog 管理的 Iceberg 订单表追加数据，S
 
 若 Spark 每周执行 Compaction 和 Snapshot Expiry，应把维护结束事件与 Refresh 串联。Refresh 不能替代 Spark 的文件维护，也不应在 Snapshot 清理前后用不一致的版本判断查询结果。
 
-## 常见误区
+## REFRESH 不会压缩文件或修复 Catalog 提交冲突
 
 - **认为 REFRESH 会将外部数据复制到 Snowflake。** 它同步的是 Metadata/Snapshot 视图，不复制数据文件。
 - **认为 AUTO_REFRESH 触发云存储事件通知。** 它按 Catalog Integration 配置持续轮询外部 Catalog。
@@ -70,7 +70,7 @@ Spark 每 10 分钟向外部 Catalog 管理的 Iceberg 订单表追加数据，S
 - **只检查 Refresh SQL 返回成功。** 还要确认 Snowflake 看到的 Snapshot、Schema 和查询结果与外部 Catalog 一致。
 - **仅修改 Iceberg v3 属性后重试 Refresh。** 某些版本升级恢复需要先产生新 Snapshot，再在 Snowflake 重建表元数据。
 
-## 完成标准
+## 外部元数据刷新和查询结果验收
 
 - [ ] 能说明手动 REFRESH 和 AUTO_REFRESH 的作用与区别。
 - [ ] 能解释 Catalog Integration 的 REFRESH_INTERVAL_SECONDS。
