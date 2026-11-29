@@ -26,3 +26,7 @@ Consumer 审查应用请求的权限，授予 Application Role，并决定是否
 
 - [Snowflake Native Apps Overview](https://docs.snowflake.com/en/developer-guide/native-apps/introduction)
 - [Native App Security](https://docs.snowflake.com/en/developer-guide/native-apps/security)
+
+## 权限请求与升级回归
+
+Provider 每次增加 Application Role 或 Reference Usage 时，都应解释新增权限的业务目的；Consumer 在升级前检查权限差异，并在测试环境验证应用行为。若升级需要访问新的消费者对象，应由消费者明确批准，而不是因为之前安装过应用就自动开放。升级测试还要覆盖降级、撤销权限和应用卸载后的残留对象。
