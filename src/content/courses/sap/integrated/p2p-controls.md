@@ -102,3 +102,17 @@ Procure-to-Pay（采购到付款）通常包括采购需求、采购申请、采
 
 供应商主数据字段变化可能影响采购订单、发票、付款、税务报告和接口。角色变化可能影响创建、审批和复核。测试计划应覆盖相关业务对象，而不是只测试供应商页面保存成功。对关键变更保留审批、测试和复核证据，便于后续审计。
 
+## 关联知识点
+
+- **端到端企业业务流程** (`sap-business-processes`)
+- **Fit-to-Standard 与流程适配** (`sap-fit-to-standard`)
+- **身份、角色与授权设计** (`sap-authorization`)
+- **数据迁移与主数据** (`sap-data-migration`)
+- **安全、审计与合规** (`sap-security-compliance`)
+- **报表、分析与业务指标** (`sap-reporting-analytics`)
+- **测试策略与质量保障** (`sap-testing`)
+
+## 参考资料
+
+- [SAP S/4HANA Cloud 官方文档](https://help.sap.com/docs/SAP_S4HANA_CLOUD) — 核对采购、库存、发票和财务业务对象的当前产品行为。
+- [SAP Fiori Overview](https://help.sap.com/docs/SAP_FIORI_OVERVIEW) — 核对业务角色与采购用户任务入口的相关概念。
