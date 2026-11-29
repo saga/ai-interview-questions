@@ -82,3 +82,15 @@
 
 若根因是接口批次过大，应验证新批次设置在高峰期是否稳定；若根因是证书过期，应补充到期监控和责任人；若根因是映射规则错误，应建立契约回归测试。恢复成功只是事件结束的一部分，预防机制要通过后续运行数据验证。
 
+## 关联知识点
+
+- **SAP 集成与接口** (`sap-integration`)
+- **SAP 接口运行与集成故障** (`sap-tsm-integration-operations`)
+- **Incident、Problem、Change 与 SLA** (`sap-tsm-itsm-service-management`)
+- **故障诊断与服务恢复** (`sap-troubleshooting`)
+- **测试策略与质量保障** (`sap-testing`)
+
+## 参考资料
+
+- [SAP Integration Suite](https://help.sap.com/docs/integration-suite) — 核对集成流程、消息处理和运行监控能力。
+- [SAP API Business Hub](https://api.sap.com/) — 核对 SAP API 契约和接口定义。
