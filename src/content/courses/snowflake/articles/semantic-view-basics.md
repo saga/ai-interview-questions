@@ -1,10 +1,10 @@
 # Semantic View 基础组成
 
-## 本节要解决的问题
+## 为什么自然语言问数不能只靠数据库列名？
 
 理解 Snowflake Semantic View 如何把物理表组织成可查询的业务模型，让 BI、Cortex Analyst 和其他消费者使用统一的实体、关系、维度和指标。Semantic View 不是普通 View 的改名，也不是自由文本提示集合；它有明确的逻辑对象结构。
 
-## 核心知识
+## Logical Tables、Relationships、Facts、Dimensions 和 Metrics 如何配合
 
 ### Logical Tables 映射物理表，并声明主键和粒度
 
@@ -26,7 +26,7 @@ RELATIONSHIPS 定义逻辑表如何通过外键列引用其它逻辑表。关系
 
 Metric 不只是字段别名；它可能包含 SUM、COUNT、过滤条件或跨逻辑表计算。必须明确粒度、过滤、时间口径和可加性。对于余额、期末库存等快照指标，不应简单跨时间 SUM。
 
-## 工程实施步骤
+## 从物理表关系建立可查询的业务语义模型
 
 1. 选择一个有清晰业务范围的主题域，确认要支持的消费者问题和指标列表。
 2. 为每个来源表写明行粒度、主键和关键关系，先执行重复键和 NULL 检查。
@@ -70,13 +70,13 @@ CREATE SEMANTIC VIEW ANALYTICS.SALES.SALES_MODEL
 
 示例只表达一个客户到订单的关系。实际 DDL 应按目标 Snowflake 版本支持的表达式语法验证，并确认 ORDER_ID 与 CUSTOMER_ID 在物理模型中的唯一性。
 
-## 场景分析
+## 订单头与明细关联后怎样避免收入重复累计
 
 销售分析师希望用自然语言询问“各地区本季度收入”，但当前物理表有订单头、订单明细和客户维度。不同报表直接写 SQL，订单金额被重复计算。
 
 建立 Semantic View 之前先确定订单头粒度和明细粒度，验证订单表主键与客户关系；再将订单、客户和区域维度映射为 Logical Tables/Dimensions。若收入按订单头统计，就不能通过未聚合的订单明细路径重复计数。用按月份、区域、退款和订单状态的 Golden Queries 对账后，再把 Semantic View 提供给 Analyst 或 BI 消费。
 
-## 常见误区
+## 声明主键和关系不等于数据本身已经唯一
 
 - **把 Semantic View 当普通 SQL View。** 它还声明逻辑表、关系、Facts、Dimensions 和 Metrics。
 - **只写字段注释就认为语义建模完成。** 关系和指标公式是语义结构的重要组成部分。
@@ -85,7 +85,7 @@ CREATE SEMANTIC VIEW ANALYTICS.SALES.SALES_MODEL
 - **把底层 JOIN 错误交给语义模型解决。** Semantic View 不会自动修复错误 grain 或数据重复。
 - **不做 Golden Query 对账就发布。** 语义结构正确不证明业务指标结果符合预期。
 
-## 完成标准
+## Semantic View 发布前应验证什么
 
 - [ ] 能说明 Semantic View 的 TABLES、RELATIONSHIPS、FACTS、DIMENSIONS 和 METRICS。
 - [ ] 能将物理表映射成具有明确粒度的 Logical Table。
