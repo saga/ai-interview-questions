@@ -11,7 +11,7 @@ interface Props {
 
 export default function LearningTrackSelector({ onSelect }: Props) {
   return (
-    <div style={{ maxWidth: 1100, margin: '0 auto' }}>
+    <div style={{ width: '100%' }}>
       <Typography.Title level={3} style={{ marginTop: 0 }}>先选择学习体系</Typography.Title>
       <Typography.Paragraph type="secondary">
         每个学习体系有独立的课程主题、知识点、题库和训练进度。切换体系不会把一种知识的练习记录用于另一种体系的推荐。
