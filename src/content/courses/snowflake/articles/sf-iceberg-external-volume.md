@@ -26,3 +26,7 @@ External Volume 描述 Snowflake 访问外部存储位置所需的配置和信�
 
 - [External Volumes](https://docs.snowflake.com/en/user-guide/tables-iceberg-configure-external-volume)
 - [Iceberg Tables](https://docs.snowflake.com/en/user-guide/tables-iceberg)
+
+## 最小权限的配置验证
+
+不要直接授予整个 Bucket 的读写权限来排查问题。先确认 Snowflake 实际需要访问的前缀和操作，再配置云角色信任关系和 Bucket Policy。使用目标 External Volume 执行元数据读取、文件扫描和维护操作，分别验证权限。若只有某个操作失败，应针对缺少的权限调整，而不是扩大到所有对象路径。
