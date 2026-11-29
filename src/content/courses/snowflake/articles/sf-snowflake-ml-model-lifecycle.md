@@ -26,3 +26,7 @@ Snowpark ML 可以支持特征处理、训练和模型管理相关工作流。�
 
 - [Snowflake ML](https://docs.snowflake.com/en/developer-guide/snowflake-ml/overview)
 - [Model Registry](https://docs.snowflake.com/en/developer-guide/snowflake-ml/model-registry/overview)
+
+## 模型变更的审批与回滚证据
+
+模型版本发布时，保留训练数据截止时间、特征定义、代码版本、参数、评估报告和审批记录。若新模型预测分布突然偏移，应先确认输入数据和特征管道是否变化，再决定回滚模型。只回滚模型文件而保留错误特征版本，可能无法恢复原有业务结果。
