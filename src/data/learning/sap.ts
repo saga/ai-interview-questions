@@ -72,7 +72,7 @@ export const SAP_LEARNING_CONTENT: KnowledgeLearningPack[] = courseNodes.map(nod
 
 const typedIntegrated = integratedManifest as IntegratedManifest;
 if (typedIntegrated.schemaVersion !== 1 || typedIntegrated.kind !== 'integrated-engineering-tutorials' ||
-    typedIntegrated.count !== 5 || typedIntegrated.tutorials.length !== 5) {
+    typedIntegrated.count !== 8 || typedIntegrated.tutorials.length !== 8) {
   throw new Error('SAP 综合教程索引必须包含 5 篇教程');
 }
 const integratedModules = import.meta.glob('../../content/courses/sap/integrated/*.md', {
