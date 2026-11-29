@@ -70,8 +70,9 @@ describe('Snowflake one-to-one course tutorials', () => {
         '本节要解决的问题', '核心知识', '工程实施步骤', '场景分析',
         '常见误区', '完成标准', '自测', '参考资料',
       ]);
-      if (!headings.some((heading) => !genericHeadings.has(heading))) {
-        contentIssues.push(`${article.id}: topic-specific heading`);
+      const topicSpecificHeadings = headings.filter((heading) => !genericHeadings.has(heading));
+      if (topicSpecificHeadings.length < 2) {
+        contentIssues.push(`${article.id}: at least two topic-specific headings`);
       }
     }
     expect(contentIssues, 'Snowflake article content requirements').toEqual([]);
@@ -124,9 +125,18 @@ describe('Snowflake integrated engineering tutorials', () => {
     for (const tutorial of SNOWFLAKE_INTEGRATED_TUTORIALS) {
       expect(tutorial.id).toMatch(/^integrated-/);
       expect(tutorial.content.length, tutorial.id).toBeGreaterThan(1200);
-      for (const heading of ['## 场景与目标', '## 架构与数据流', '## 实施步骤', '## 关键取舍', '## 验收清单', '## 关联知识点', '## 参考资料']) {
-        expect(tutorial.content, tutorial.id).toContain(heading);
-      }
+      const tutorialHeadings = [...tutorial.content.matchAll(/^##\\s+(.+?)\\s*$/gm)]
+        .map((match) => match[1].trim());
+      const genericTutorialHeadings = new Set([
+        '场景与目标', '架构与数据流', '实施步骤', '关键取舍', '验收清单',
+      ]);
+      const topicHeadings = tutorialHeadings.filter((heading) => !genericTutorialHeadings.has(heading));
+      expect(topicHeadings.length, tutorial.id).toBeGreaterThanOrEqual(5);
+      expect(tutorialHeadings.some((heading) => /流程|链路|如何|怎样|从.*到|架构|数据从/.test(heading)), tutorial.id).toBe(true);
+      expect(tutorialHeadings.some((heading) => /取舍|选择|成本|边界|怎么选|区别/.test(heading)), tutorial.id).toBe(true);
+      expect(tutorialHeadings.some((heading) => /验收|验证|检查|上线|恢复/.test(heading)), tutorial.id).toBe(true);
+      expect(tutorial.content, tutorial.id).toContain('## 关联知识点');
+      expect(tutorial.content, tutorial.id).toContain('## 参考资料');
       expect(tutorial.linkedKnowledgeNodeIds.length).toBeGreaterThan(0);
       expect(new Set(tutorial.linkedKnowledgeNodeIds).size).toBe(tutorial.linkedKnowledgeNodeIds.length);
       for (const nodeId of tutorial.linkedKnowledgeNodeIds) expect(knownNodeIds.has(nodeId), nodeId).toBe(true);
