@@ -1,10 +1,10 @@
 # Iceberg Compaction、Snapshot 保留与并发写入
 
-## 本节要解决的问题
+## 小文件、Manifest 和历史快照为什么会拖慢查询？
 
 控制 Iceberg 表的小文件、Manifest 膨胀和 Snapshot 累积，并保证并发写入与文件清理不会破坏当前表状态。维护要先确认表由谁管理：Snowflake-managed 表和外部 Catalog 表的操作权限、刷新方式和清理责任不同。
 
-## 核心知识
+## 数据文件压缩、Manifest 合并和 Snapshot 清理是三件事
 
 ### 数据文件 Compaction 与 Manifest Compaction 解决不同问题
 
@@ -30,7 +30,7 @@ Auto Refresh 是元数据同步机制，不等于自动执行外部表的 Compac
 
 Compaction 也属于写入事务的一种，会和正常 INSERT/DELETE/UPDATE 竞争。执行维护时必须确认引擎能够处理并发提交和冲突；不要仅按定时器无条件清理文件或重写数据。
 
-## 工程实施步骤
+## 按表的管理模式安排维护、刷新与清理
 
 1. 记录表的管理模式、Catalog、当前 Snapshot、Writer、Reader、文件格式和维护 Owner。
 2. 采集数据文件数量、平均/分位文件大小、Manifest 数量、Snapshot 数量、metadata 大小和查询规划时间。
@@ -44,7 +44,7 @@ Compaction 也属于写入事务的一种，会和正常 INSERT/DELETE/UPDATE �
 10. 比较维护前后文件数、Manifest 数、查询规划时间、扫描字节、p95、存储与计算费用，决定是否调整周期。
 11. 通过维护失败、Catalog 暂停、并发写入和旧 Snapshot 清理演练，验证不会丢失当前表引用的数据。
 
-## 场景分析
+## 数百万个小文件出现后，如何安全整理表
 
 一张订单 Iceberg 表由 Spark 每分钟追加小批次，Snowflake 每天做分析。数周后文件数增长到数百万，查询规划变慢；平台团队希望直接删除较旧的 Parquet 文件。
 
@@ -52,7 +52,7 @@ Compaction 也属于写入事务的一种，会和正常 INSERT/DELETE/UPDATE �
 
 验收应覆盖小文件数量、平均文件大小、Manifest 数、Snapshot 保留窗口、查询规划时间、p95、Catalog refresh 延迟和维护费用。必须用一份保留期内的历史查询证明没有误删仍被引用的数据。
 
-## 常见误区
+## 哪些清理操作可能误删仍在使用的数据
 
 - 把 Data File Compaction 与 Manifest Compaction 当作同一种操作。前者重写数据文件，后者整理文件清单元数据。
 - 以文件时间戳直接删除旧 Parquet。历史 Snapshot 可能仍引用这些文件。
@@ -61,7 +61,7 @@ Compaction 也属于写入事务的一种，会和正常 INSERT/DELETE/UPDATE �
 - 开启 AUTO_REFRESH 就认为小文件和孤儿文件会自动清理。Auto Refresh 只同步外部元数据。
 - Compaction 与业务写入并发时不检查提交冲突。维护也会生成新的表状态，必须使用 Catalog 协议协调。
 
-## 完成标准
+## Iceberg 维护与并发写入验收
 
 - [ ] 能区分数据文件 Compaction、Manifest Compaction、Snapshot Expiry 和孤儿文件清理。
 - [ ] 能根据业务恢复与审计要求确定 Snapshot 保留窗口。
