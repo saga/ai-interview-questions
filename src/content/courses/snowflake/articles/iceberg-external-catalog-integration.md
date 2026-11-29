@@ -1,10 +1,10 @@
 # Iceberg Catalog、外部引擎与权限边界
 
-## 本节要解决的问题
+## 多个引擎访问同一张 Iceberg 表，权限和元数据由谁管理？
 
 让 Snowflake、Spark、Trino 等引擎安全访问同一份 Iceberg 表，并明确 Catalog API、对象存储、凭证下发和表级授权的职责。多引擎场景的关键不是网络能否连通，而是所有写入者能否通过同一个 Catalog 正确提交 Snapshot，并且每个引擎只访问被允许的 Namespace 和文件路径。
 
-## 核心知识
+## Catalog、对象存储与 Snowflake Role 的访问边界
 
 ### Catalog Integration 连接的是表元数据服务
 
@@ -26,7 +26,7 @@ Snowflake 当前支持向符合 REST 协议的部分 External Catalog Iceberg �
 
 Snowflake 外部写入冲突时会报告提交失败；客户端应重新读取当前 Snapshot、确认上次提交是否成功，再决定重新计算或幂等重试。不要绕过 Catalog 直接更新 metadata location。
 
-## 工程实施步骤
+## 配置 Catalog Integration 和存储凭证
 
 1. 绘制 Snowflake、Catalog、对象存储、外部计算引擎和消费者之间的读写方向，标清每个主体使用的身份。
 2. 列出支持的 Catalog 及其 REST API、认证机制、credential vending 和写操作能力。
@@ -39,13 +39,13 @@ Snowflake 外部写入冲突时会报告提交失败；客户端应重新读取�
 9. 演练凭证过期、Catalog 不可用、存储拒绝、提交冲突、权限撤销和跨区域访问。
 10. 对外部表的 Compaction、Snapshot Expiry 和 Metadata Refresh 指定维护 Owner，并验证维护后各引擎看到同一个当前 Snapshot。
 
-## 场景分析
+## Snowflake 与 Spark 并发写入时如何保证一致性
 
 Snowflake 和 Spark 需要协同写入一个由 REST Catalog 管理的共享数据集。Spark 将原始事件转换成订单表，Snowflake 追加财务修正记录。两边都能访问对象存储，并不足以保证一致性。
 
 应确保两边通过同一个 Catalog 发现并提交表状态，且各自身份只获得相应 Namespace 和文件路径权限。Snowflake 写入需要核对 external Iceberg write support 的 DML 和事务限制。若 Snowflake 提交冲突，应重新读取当前 Snapshot 并检查业务记录是否已存在，再按请求 ID 幂等重试。对外部写入完成后的 Catalog refresh 也要纳入读取流程。
 
-## 常见误区
+## 外部 Catalog 接入最容易混淆的三层权限
 
 - 把 Catalog URI 当作数据存储地址。数据文件和元数据文件仍保存在对象存储。
 - 只配置 Catalog Integration 不验证存储凭证。缺少对象存储权限仍无法读取实际数据文件。
@@ -54,7 +54,7 @@ Snowflake 和 Spark 需要协同写入一个由 REST Catalog 管理的共享数�
 - 认为外部写入支持所有事务语义。当前 Snowflake external write path 仅支持 autocommit。
 - 将长期云密钥写入 SQL 或仓库配置。应使用受控身份与短期凭证。
 
-## 完成标准
+## 外部 Catalog 接入验收
 
 - [ ] 能区分 Catalog、Object Storage 和 Snowflake Grants。
 - [ ] 能说明 REST Catalog、credential vending 和 External Volume 的关系。
