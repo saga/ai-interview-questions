@@ -26,3 +26,7 @@ Query Profile 可以显示 Join 输入输出行数和算子成本，帮助发现
 
 - [Query Profile](https://docs.snowflake.com/en/user-guide/ui-query-profile)
 - [Object Dependencies](https://docs.snowflake.com/en/user-guide/object-dependencies)
+
+## 排错步骤：从结果差异定位关系问题
+
+建议先在不 Join 的情况下分别统计事实表和维度表的业务键唯一性，再对少量已知样本执行 Join，观察一条事实匹配了几条维度记录。接着比较 Join 前后的记录数、金额总额和关键业务键；如果行数增加但事实金额也按相同比例增加，通常说明关联基数被放大。对于历史维度，还要验证每个事实时间点只命中一个有效版本。修复后应把唯一性、有效时间不重叠和金额对账写成自动化测试，防止下次数据回填再次引入重复。
