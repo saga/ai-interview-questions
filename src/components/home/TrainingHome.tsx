@@ -104,7 +104,7 @@ export default function TrainingHome({ categories, availableQuestionIds, config,
   const recommendation = recommendationText(profile, config.masteryThreshold);
 
   return (
-    <div style={{ maxWidth: 720, margin: '0 auto' }}>
+    <div style={{ width: '100%' }}>
       <Space align="center" style={{ width: '100%', justifyContent: 'space-between', marginBottom: 12 }} wrap>
         <Typography.Title level={4} style={{ marginTop: 0, marginBottom: 0 }}>
           <ThunderboltOutlined /> 今天学什么？
