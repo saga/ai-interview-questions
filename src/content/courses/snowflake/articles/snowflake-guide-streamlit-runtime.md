@@ -1,76 +1,111 @@
 # Streamlit Warehouse Runtime 与 Container Runtime：实例和身份边界
 
-## 看板偶发串数据，问题可能在运行时共享方式
+## 多个人同时打开应用，彼此会不会看到对方的状态？
 
-一个 Streamlit 应用为用户 A 加载了客户列表。用户 B 随后打开同一个应用，却短暂看到了 A 的筛选状态。开发者把原因归结为 SQL 缓存，但真正需要先确认的是：应用代码究竟是一人一份实例，还是所有查看者共用一份长运行服务？
+假设一个运营看板允许员工按地区筛选订单。小林选了“东京”，几秒后小周打开同一个看板，却发现页面也显示“东京”。这时不能直接断定是 SQL 缓存出了问题：要先弄清楚应用是给每位访问者单独启动一份，还是让所有人连接同一个长期运行的应用进程。
 
-Streamlit in Snowflake 有 Warehouse Runtime 和 Container Runtime 两种运行方式。选择它们时，不只比较性能，还要理解实例生命周期、计算来源、并发行为和共享状态。
+Snowflake 的 Streamlit 应用有两种运行环境（Runtime）：**Warehouse Runtime** 和 **Container Runtime**。它们都会运行 Streamlit 页面，也都能执行 SQL；关键区别在于应用实例如何创建、计算资源在哪里，以及多位访问者是否共用进程内的对象和缓存。
 
-## 两种 Runtime 的计算路径不同
+## 两种运行环境：每个人一份，还是大家共用一份？
 
-| 项目 | Warehouse Runtime | Container Runtime |
+Warehouse Runtime 会按访问者创建个人应用实例。应用代码运行在 Virtual Warehouse（虚拟仓库）上，每位访问者有自己的应用执行环境，彼此不共用磁盘、内存和计算资源，也不能跨访问者共享 Streamlit 缓存。代价是打开应用时可能需要为该访问者启动实例，等待时间通常更长。
+
+Container Runtime 则启动一个长期运行的应用实例，让多位访问者同时连接。应用代码运行在 Snowpark Container Services 的 Compute Pool（计算池）中；应用发出的 SQL 仍由单独指定的 Virtual Warehouse 执行。因为访问者共用同一个应用进程，磁盘、内存和计算资源也会共享。它支持跨会话缓存，但开发者必须明确哪些数据可以共享。
+
+| 比较项 | Warehouse Runtime | Container Runtime |
 | --- | --- | --- |
-| 应用代码在哪里运行 | Virtual Warehouse | Snowpark Container Services Compute Pool |
-| 用户访问实例 | 每个查看者创建个人实例 | 查看者共享一个长运行应用实例 |
-| SQL 查询 | 默认与应用代码共用 Warehouse；代码可切换到另一个 Warehouse | 应用代码运行在 Compute Pool，SQL 通过独立 Warehouse 执行 |
-| 查看者之间的资源 | 不共享磁盘、计算和内存；每个查看者有个人实例 | 共享磁盘、计算和内存；一个长运行实例服务所有查看者 |
-| 缓存 | 不支持跨查看者共享缓存 | 支持 Streamlit 缓存，缓存键必须考虑用户和授权范围 |
-| 更适合 | 需要个人实例隔离、依赖简单的应用 | 需要长运行共享服务、较灵活依赖或外部集成的应用 |
+| 应用代码运行位置 | Virtual Warehouse | Snowpark Container Services Compute Pool |
+| 访问者与应用实例 | 每位访问者有自己的实例 | 多位访问者共用一个长期运行的实例 |
+| 应用进程中的内存和文件 | 访问者之间不共享 | 访问者之间共享 |
+| Streamlit 缓存 | 不跨访问者共享 | 可以跨访问者共享 |
+| SQL 使用的计算资源 | 默认与应用代码使用同一 Warehouse；代码可以切换 | 由 QUERY_WAREHOUSE 指定，与运行 Python 代码的 Compute Pool 分开 |
+| 依赖管理 | 使用 Snowflake Conda Channel 中支持的包 | 可以使用外部 Python 包索引，依赖管理方式更灵活 |
 
-CREATE STREAMLIT 通过 RUNTIME_NAME 指定运行时，Container Runtime 还需要 COMPUTE_POOL。QUERY_WAREHOUSE 的含义随 Runtime 改变：Container Runtime 用它指定应用内 SQL 查询所用的 Warehouse；Warehouse Runtime 用它指定运行 Python 应用代码的 Warehouse。Warehouse Runtime 默认也用同一个 Warehouse 执行 SQL，除非应用代码主动切换。
+可以把两者理解为两种部署方式：Warehouse Runtime 更接近“每位用户启动一份独立应用”；Container Runtime 更接近“部署一份服务，所有用户访问这份服务”。后者启动后可以复用进程和缓存，但也因此需要认真处理并发和用户数据隔离。
 
-~~~sql
+## Container Runtime 中，哪些状态会被所有访问者共用？
+
+在 Container Runtime 中，每位访问者仍然有自己的 Streamlit 会话。页面交互状态应放在 `st.session_state` 中，例如当前用户选中的地区、展开的筛选面板或表单输入值。
+
+真正需要小心的是**模块级共享对象和缓存**。例如，应用导入一个 Python 模块时，该模块在全局范围创建了一个字典，想用它记住“当前选中的客户”。在共享进程中，这个字典可能被多个访问者同时读写。小林刚把客户改成 A，小周的请求就可能读到同一个字典里的值。问题不是 SQL 一定返回错数据，而是应用把本应属于某个会话的状态放进了多人共用的对象。
+
+会话状态应明确放在当前访问者的会话中：
+
+```python
+import streamlit as st
+
+if "region" not in st.session_state:
+    st.session_state["region"] = "ALL"
+
+region = st.selectbox(
+    "地区",
+    ["ALL", "Tokyo", "Osaka"],
+    key="region",
+)
+```
+
+这段代码把地区筛选保存到当前 Streamlit 会话，而不是应用进程里的全局变量。它解决的是页面状态串用问题；它本身并不负责判断用户有没有权查看某个地区的数据。
+
+## 缓存可以共享，但缓存结果必须适合共享
+
+Container Runtime 支持跨访问者复用缓存。适合放入共享缓存的内容包括公开的维度表、与用户身份无关的静态配置，或所有访问者看到都相同的汇总结果。
+
+风险出现在缓存结果实际上依赖用户身份、租户或权限，却没有把这些条件纳入缓存范围。例如，查询结果是按租户过滤的，但缓存函数只接收一个日期参数。两个租户传入相同日期时，缓存系统可能认为它们请求的是同一份结果。后一位访问者就可能拿到前一位访问者的缓存结果。
+
+设计缓存时需要回答两个问题：
+
+1. 这份数据是否允许所有访问者看到？如果允许，才适合使用共享缓存。
+2. 如果结果会随用户、租户、角色或权限变化，这些条件是否被纳入缓存键？使用受限调用者权限的连接时，还要按 Snowflake 文档要求采用会话级缓存范围。
+
+不要为了提高命中率而删除租户或身份条件。一次错误的缓存复用，可能不只是页面筛选显示错误，还可能造成跨租户数据泄露。
+
+## 页面隐藏了数据，不代表数据库拒绝了访问
+
+`st.session_state` 管理的是当前会话的交互状态；缓存控制的是结果能否复用。这两者都不是数据库授权机制。
+
+假设用户 A 只能看东京地区的订单，用户 B 只能看大阪地区的订单。即使页面为两个人分别保存了筛选条件，SQL 查询仍然必须在数据库侧受到正确的角色权限、行访问策略或受限调用者权限约束。不能只依赖 Python 代码隐藏按钮，或在页面上默认选中某个地区。
+
+两种 Runtime 都需要验证数据库实际执行查询时使用的身份和权限。Warehouse Runtime 的个人应用实例不代表数据权限自动正确；Container Runtime 的共享进程也不意味着所有 SQL 都只能看到同一批数据。应把“应用状态是否隔离”和“数据库查询是否授权”作为两个独立问题测试。
+
+## 资源配置也不同：应用代码在哪里运行，SQL 就在哪里执行吗？
+
+不一定。Container Runtime 的 Python 应用运行在 Compute Pool，SQL 查询由 `QUERY_WAREHOUSE` 指定的 Virtual Warehouse 执行。Warehouse Runtime 则使用 `QUERY_WAREHOUSE` 指定运行应用代码的 Warehouse，默认也用它执行 SQL；需要时，应用代码可以切换到另一个 Warehouse。
+
+例如，Container Runtime 的应用定义可以显式写出运行环境、计算池和查询仓库：
+
+```sql
 CREATE STREAMLIT ANALYTICS_DB.APP_SCHEMA.SALES_DASHBOARD
   FROM @ANALYTICS_DB.APP_SCHEMA.APP_STAGE
   MAIN_FILE = 'streamlit_app.py'
   QUERY_WAREHOUSE = APP_QUERY_WH
   RUNTIME_NAME = 'SYSTEM$ST_CONTAINER_RUNTIME_PY3_11'
   COMPUTE_POOL = APP_COMPUTE_POOL;
-~~~
+```
 
-若省略 RUNTIME_NAME，默认值取决于当前账户是否启用了 2026_06 行为变更包。启用后，新建的 Streamlit 应用默认使用 Container Runtime；Government/China 区域及 Native App 创建的应用存在例外。生产 DDL 应显式写出 Runtime，避免账户行为变更影响部署结果。
+这里有两类计算资源：Compute Pool 运行应用代码，Warehouse 执行应用中的 SQL。创建和运行应用时，两者都要检查对应的使用权限。Warehouse Runtime 不需要为应用代码另配 Compute Pool。
 
-## Container Runtime 的“共享”不是用户数据隔离
+生产部署时应显式指定 `RUNTIME_NAME`，不要依赖账户默认值。Snowflake 的默认 Runtime 行为可能受到行为变更包和区域可用性的影响；已有应用和不同地区的可用选项也可能不同。应以目标账户当前的官方文档和实际支持情况为准。
 
-Container Runtime 的一个长运行实例服务多个查看者，会共享磁盘、计算和内存。Streamlit 缓存因此可以跨查看者复用，但进程级全局变量、文件和缓存内容也可能被其他会话观察到。不要把客户 ID、权限结果、查询结果或用户筛选条件放入没有授权分区的全局对象；缓存键必须包含真正影响结果的用户/租户范围，或只缓存与身份无关的公开数据。
+## 选择运行环境前，先回答这几个问题
 
-Streamlit 的 session state 适合保存当前会话的交互状态，但不能充当数据库授权。数据访问仍由 Snowflake Role、对象权限、Owner's Rights/Caller’s Rights 和 Row Access Policy 等机制控制。隐藏按钮或在 Python 中过滤列表，不构成数据库安全边界。
+如果应用主要用于个人分析，希望每位访问者有独立应用实例，而且依赖包需求简单，可以先评估 Warehouse Runtime。它的隔离方式直观，但每位访问者启动实例会增加启动等待。
 
-Warehouse Runtime 为每个查看者创建个人应用实例，不共享磁盘、计算和内存，因此不支持跨会话缓存；但这也不意味着数据权限自动正确。两种 Runtime 都必须测试实际调用者能够查询什么数据，不能用实例分配方式替代 RBAC。
+如果应用需要长期运行、访问者较多，或者依赖外部 Python 包和服务，可以评估 Container Runtime。它能复用进程和缓存，但开发团队要负责共享对象的并发安全、缓存隔离和用户状态管理。
 
-## Runtime 与应用权限是两套独立配置
-
-Container Runtime 中，应用代码在 Compute Pool，QUERY_WAREHOUSE 指向应用内部 SQL 所使用的 Warehouse。Warehouse Runtime 中，QUERY_WAREHOUSE 指向 Python 应用代码运行的 Warehouse；如果应用要把复杂 SQL 放到更大的查询仓库执行，应在代码中显式切换会话 Warehouse。两种资源都要授予相应 USAGE，不能用 Warehouse 权限代替 Compute Pool 权限。
-
-两种 Runtime 默认都使用 Owner's Rights 执行查询；Container Runtime 还支持 Restricted Caller’s Rights（Preview）等受限选项。访问外部 API 时还要检查 External Access Integration。排查时分开观察应用实例/容器状态与 SQL Query History：页面启动失败先看 Runtime、Compute Pool、包和服务权限；页面能打开但查询失败，再看当前查询 Warehouse、Role、Database/Schema 和对象授权。
-
-## 选择建议
-
-- 个人分析、按查看者隔离实例，且应用依赖简单时，可以先评估 Warehouse Runtime。
-- 需要共享长运行应用、较灵活的依赖环境或外部服务集成时，评估 Container Runtime。
-- 应用主要是 SQL 报表时，别为了“使用容器”而增加 Compute Pool；Warehouse Runtime 可能更简单。
-- 应用代码长期运行并维护共享状态时，Container Runtime 更需设计用户隔离、并发和状态恢复。
-
-## 容易混淆的地方
-
-- Container Runtime 的应用代码运行在 Compute Pool，SQL 仍使用 Warehouse。
-- Warehouse Runtime 的个人实例不代表数据库对象权限自动隔离。
-- Container Runtime 会跨查看者共享内存、磁盘和计算；缓存必须按身份/租户范围隔离。
-- QUERY_WAREHOUSE 在 Container Runtime 中指 SQL 查询仓库，在 Warehouse Runtime 中指应用代码仓库。
-- 运行时默认值可能随行为变更包改变，部署时应显式写出配置。
-- 依赖包和运行时支持范围应按目标 Runtime 验证，不能从本地 Streamlit 直接推断。
+无论选哪一种，都应在测试环境用至少两个不同权限的账号同时访问：先让两人选择不同的地区和客户，再检查页面状态、缓存结果以及数据库实际返回的数据。只有这三处都符合预期，才能说明用户状态和数据访问边界设计正确。
 
 ## 自测
 
-1. Container Runtime 的 Python 代码运行在 Compute Pool，为什么执行 SQL 仍需要 Warehouse？
-2. 为什么全局变量不适合保存不同用户的客户筛选或授权结果？
-3. 一个应用能打开但所有查询都报权限错误，Runtime 和 SQL 的哪些授权要分开核对？
-4. 哪些情况下 Warehouse Runtime 比 Container Runtime 更简单？
-5. 为什么部署 DDL 应显式指定 RUNTIME_NAME？
+1. Warehouse Runtime 为什么会让每位访问者等待自己的应用实例启动？它换来了什么隔离？
+2. Container Runtime 中，为什么导入模块时创建的共享字典不适合保存当前用户选择的客户？
+3. 一个缓存函数的结果取决于租户和角色。若缓存键没有体现这些条件，可能发生什么问题？
+4. 页面通过 `st.session_state` 保存了各自的地区筛选，为什么仍然需要 Snowflake 角色权限或行访问策略？
+5. Container Runtime 的 Python 代码运行在 Compute Pool，为什么 SQL 查询仍然需要单独指定 Warehouse？
 
 ## 参考资料
 
 - [Runtime environments for Streamlit apps](https://docs.snowflake.com/en/developer-guide/streamlit/app-development/runtime-environments)
 - [CREATE STREAMLIT](https://docs.snowflake.com/en/sql-reference/sql/create-streamlit)
+- [Add a Streamlit app](https://docs.snowflake.com/en/developer-guide/native-apps/adding-streamlit)
+- [Migrating between runtime environments](https://docs.snowflake.com/en/developer-guide/streamlit/migrations-and-upgrades/runtime-migration)
 - [New Streamlits default to Container Runtime](https://docs.snowflake.com/en/release-notes/bcr-bundles/2026_06/bcr-2342)
-- [Understanding owner's rights in Streamlit apps](https://docs.snowflake.com/en/developer-guide/streamlit/object-management/owners-rights)
