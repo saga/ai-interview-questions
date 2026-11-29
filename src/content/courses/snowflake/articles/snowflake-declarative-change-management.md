@@ -1,10 +1,10 @@
 # CREATE OR ALTER 与数据库变更管理
 
-## 本节要解决的问题
+## 多个数据库环境怎样保持对象定义和授权一致？
 
 在 Snowflake 中管理对象定义变更，既要理解单对象 DDL 的更新边界，也要理解 DCM Projects 对一组对象的声明式管理。DCM 是 Declarative Change Management（声明式变更管理）：你先描述目标环境应该有哪些对象、权限和质量规则，再由 Snowflake 计算当前环境与目标定义之间的差异。CREATE OR ALTER 解决单对象的“存在则按定义修改、不存在则创建”；DCM Projects 管理一组受管对象。二者都不能替代有业务规则的数据迁移脚本。
 
-## 核心知识
+## CREATE OR ALTER 与 DCM Project 分别管理什么
 
 ### CREATE OR ALTER 把 CREATE 与 ALTER 合并，但受 ALTER 能力限制
 
@@ -37,7 +37,7 @@ DCM definition files 主要描述目标对象和授权，不是任意 SQL 作业
 
 一个 DCM Project 同时只能有一个部署实例；不同配置不能作为同一项目在同一环境并存。实践中通常为每个环境建立独立 DCM Project，复用同一套定义文件但使用各自配置。生产 DCM Project 的 Owner 应使用专用、最小权限角色，避免开发环境项目拥有生产部署能力。
 
-## 工程实施步骤
+## 用 Manifest、对象定义和 PLAN/DEPLOY 发布变更
 
 1. **盘点对象和变更类型。** 将表、视图、Task、Procedure、Stage、Role/Grant 和数据回填需求分开列出，标明是否属于 CREATE OR ALTER、DCM 定义或迁移脚本。
 2. **核对 DDL 限制。** 对每种目标对象查看 CREATE OR ALTER 的支持范围、ALTER 限制和可能丢失的数据；对删除列、类型变更、依赖对象和策略变更进行显式评审。
@@ -60,7 +60,7 @@ snow dcm plan --target PROD
 snow dcm deploy --target PROD
 ~~~
 
-## 场景分析
+## 开发环境新增视图后如何安全同步到测试和生产
 
 开发环境需要给订单表新增 ORDER_STATUS，将旧字段 STATUS_TEXT 映射到新枚举，并更新视图、Task 和报表。团队打算用一条 CREATE OR ALTER TABLE 替换所有上线步骤。
 
@@ -68,7 +68,7 @@ snow dcm deploy --target PROD
 
 验收需证明旧应用在兼容窗口内仍可工作、新旧字段对账一致、回填可重试且不会重复写入，生产 Role 不能越权部署其它项目。
 
-## 常见误区
+## 对象定义部署不会自动完成业务数据迁移
 
 - **把 CREATE OR ALTER 当成无条件安全的幂等迁移。** 它受 ALTER 限制，部分变更可能部分应用，删除列还可能造成数据丢失。
 - **把 CREATE OR ALTER 与 DCM Projects 当成同一个机制。** 前者处理单对象定义，后者管理受管对象集合和部署状态。
@@ -77,7 +77,7 @@ snow dcm deploy --target PROD
 - **所有环境共用一个 DCM Project 实例。** 一个 Project 同时只允许一个部署实例，不同环境应分开管理。
 - **看到 PLAN 成功就直接上线。** 还要审查 DROP、Grant、数据影响、Owner 权限和回滚路径。
 
-## 完成标准
+## DCM 变更计划和部署结果验收
 
 - [ ] 能说明 CREATE OR ALTER 对单对象的作用和 ALTER 限制。
 - [ ] 能区分 CREATE OR ALTER、DCM Project 和数据迁移脚本。
