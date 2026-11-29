@@ -1,6 +1,6 @@
 # 跨区域恢复与业务连续性：从复制到实际切换
 
-## 本节要解决的问题
+## 东京区域不可用时，如何在大阪恢复数据和应用？
 
 一家金融机构把交易数据、财务模型和日终任务部署在 AWS Tokyo Region。业务要求：东京区域不可用时，团队可以在大阪区域恢复关键查询和日终处理；恢复后，应用连接地址不需要逐个修改，用户权限、仓库、任务、密钥和外部网络连接也不能全部靠人工重新创建。
 
@@ -230,7 +230,7 @@ Client Redirect 可以用稳定的 Connection URL 将客户端连接重定向到
 | Failback | 新主数据回传、旧账号重新提升、连接和任务再验证 |
 | 演练复盘 | 实际 RPO/RTO、未覆盖对象、脚本错误、人工步骤和改进负责人 |
 
-## 常见误区
+## 复制完成不等于业务已经恢复
 
 - **把 Replication Group 当成可写备用账号。** 它提供只读副本；需要提升时应使用 Failover Group，或采用符合条件的 Replication Group BCDR 组合。
 - **认为所有 Failover Group 功能在所有 Edition 都可用。** 账号级对象复制和 Failover Group 需要 Business Critical 或更高版本。
@@ -243,7 +243,7 @@ Client Redirect 可以用稳定的 Connection URL 将客户端连接重定向到
 - **只演练 Failover，不演练 Failback。** 旧主账号重新成为 Primary 前，必须先同步新主数据并通过验证。
 - **把 DNS/Client Redirect 当成身份和依赖恢复的替代品。** 用户、OAuth、SAML、PrivateLink、仓库和任务仍需要单独验证。
 
-## 完成标准
+## 跨区域切换和回切验收
 
 - [ ] 能解释 Replication Group 与 Failover Group 的读写和提升差异。
 - [ ] 能区分普通复制计划、Optimized Refresh 和 RPO Assurance。
