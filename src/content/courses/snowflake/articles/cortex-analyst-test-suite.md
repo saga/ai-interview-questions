@@ -157,7 +157,7 @@ SQL Correctness 通过，并不代表查询性能符合生产目标。Latency �
 
 反过来，查询耗时变快也不能证明指标正确。不要把 Accuracy、Regressions 和 Latency 合并成一个没有解释的总分。发布条件应分别设置正确性底线、回归容忍度和性能目标。
 
-## 工程实施步骤
+## 建立 Verified Query 测试集并运行评测
 
 1. 盘点 Semantic View 的关键 Metrics、Dimensions、Relationships 和 Verified Queries。
 2. 为每条 VQ 确认真实业务问法、逻辑 SQL、指标口径、日期边界和 owner。
@@ -172,7 +172,7 @@ SQL Correctness 通过，并不代表查询性能符合生产目标。Latency �
 11. 将 Accuracy、Regressions、Latency 和 Query Profile 分开设定验收门槛。
 12. 将评测记录、版本、VQ、SQL 差异、Query ID 和修复理由纳入发布审查。
 
-## 场景分析
+## 净销售额问句如何暴露 Join 粒度错误
 
 销售 Semantic View 有 40 条 Verified Queries。某次开发者修改了客户地区 Relationship，使原本按客户当前地区汇总的查询改成按订单发生时的历史地区汇总。
 
@@ -185,7 +185,7 @@ SQL Correctness 通过，并不代表查询性能符合生产目标。Latency �
 
 如果评测中 6 条问题都失败，但错误信息指向 Judge Model 权限，先修复 Evaluation Role；权限错误造成的 0 分不是 SQL 生成能力退化。
 
-## 常见误区
+## 结果相同、SQL 相同和业务正确不是一回事
 
 - **要求 SQL 文本完全一致。** SQL 可以有不同的别名、Join 顺序和表达形式，评测关注执行结果是否正确。
 - **只收集简单 happy-path 问题。** 测试集还要覆盖歧义、日期边界、Join 粒度和不可回答问题。
@@ -197,7 +197,7 @@ SQL Correctness 通过，并不代表查询性能符合生产目标。Latency �
 - **所有分数为 0 就认为模型变差。** 先排查 USE AI FUNCTIONS 和 Judge Model RBAC。
 - **把 Analyst Evaluation 当成完整 Agent 测试。** 它测量 Text-to-SQL 的 SQL Correctness，不覆盖 Search 引用、工具权限和最终回答行为。
 
-## 完成标准
+## Analyst 回归评测的发布门槛
 
 - [ ] 能设计由真实自然语言问题与期望 SQL 组成的 Verified Query 测试集。
 - [ ] 能解释 SQL Correctness 比较的是执行结果，而不是 SQL 文本。
