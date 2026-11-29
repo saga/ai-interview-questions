@@ -22,3 +22,7 @@ Snowflake-managed Iceberg Table 使用 Snowflake 作为 Catalog 管理表元数�
 
 - [Apache Iceberg Tables](https://docs.snowflake.com/en/user-guide/tables-iceberg)
 - [Iceberg Tables Overview](https://docs.snowflake.com/en/user-guide/tables-iceberg-overview)
+
+## 多引擎写入时的责任划分
+
+当 Spark 和 Snowflake 都需要写入同一张 Iceberg 表时，必须明确 Catalog 是否支持所需提交协调、哪些引擎负责更新/删除、谁执行 Snapshot 维护，以及冲突时如何重试。若不同引擎使用不兼容的 Catalog 或元数据路径，即使它们都能读取 Parquet，也可能看到不同的当前 Snapshot。先用小规模表验证完整读写闭环，再决定生产 Catalog。
