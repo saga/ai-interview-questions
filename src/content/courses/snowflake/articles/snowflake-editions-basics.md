@@ -1,12 +1,12 @@
 # Snowflake Edition 与功能可用性
 
-## 本节要解决的问题
+## 拥有 ACCOUNTADMIN，为什么某些 Snowflake 功能仍不可用？
 
 平台团队准备给一个 Standard Edition 账户增加 Search Optimization 和 Materialized View。开发人员已经写好 SQL，执行 CREATE 时却发现功能不可用。与此同时，另一个团队要求启用多集群 Warehouse、延长 Time Travel 保留期和配置跨区域 Failover，认为只要拥有 ACCOUNTADMIN 就可以打开全部功能。
 
 Snowflake Edition 不只是一个价格标签。不同 Edition 提供的功能集合、数据保护等级和支持能力不同。角色权限解决“谁可以做”，Edition 解决“账户具备哪些产品能力”；两者不是同一层控制。
 
-## 核心知识
+## Edition 能力、产品功能和角色权限的区别
 
 ### Edition 是逐级扩展的服务能力集合
 
@@ -69,7 +69,7 @@ WHERE account_name = CURRENT_ACCOUNT();
 
 这个查询依赖对 ORGANIZATION_USAGE 的访问权限。没有权限时，可以由组织管理员通过 Snowsight 或账户管理渠道确认，不能把查询失败误当成 Edition 信息不存在。
 
-## 工程实施步骤
+## 先确认账户 Edition，再核对功能授权
 
 1. 把项目需求拆成明确功能，例如 Extended Time Travel、Row Access Policy、Search Optimization、QAS、Failover，而不是只写“需要高级版”。
 2. 查询账户实际 Edition，确认测试、开发和生产环境是否一致。
@@ -80,7 +80,7 @@ WHERE account_name = CURRENT_ACCOUNT();
 7. 在目标 Edition 的非生产账户上完成 DDL、角色授权和运行验证，再决定生产升级或功能部署。
 8. Edition 变化前重新评估单位 Credit 和存储价格，避免只比较功能而忽略计费影响。
 
-## 场景分析
+## Standard 账户申请 Materialized View 和长期 Time Travel
 
 团队准备将 Standard Edition 的订单平台升级为 Enterprise，原因有三个：需要 90 天 Time Travel、使用 Row Access Policy、为客服订单查询启用 Search Optimization。
 
@@ -91,7 +91,7 @@ WHERE account_name = CURRENT_ACCOUNT();
 
 升级后还要分别授予策略和优化功能所需权限，并测试目标查询。若只是升级 Edition，却没有设置 90 天保留期、策略绑定和 Search Optimization 配置，系统不会自动获得这些业务效果。
 
-## 常见误区
+## 角色权限不能解锁账户 Edition 不包含的功能
 
 - **把 Edition 当作用户角色。** Edition 定义账户功能范围，角色决定用户能否执行某项操作。
 - **认为 Enterprise、Business Critical 和 VPS 只是价格不同。** 它们在数据保护、连接隔离和灾难恢复能力上有差异。
@@ -100,7 +100,7 @@ WHERE account_name = CURRENT_ACCOUNT();
 - **只看 Edition 名称，不看具体功能条件。** 某些特性还受区域、发布状态、配置和使用限制影响。
 - **升级后假设功能已经自动配置。** Edition 提供能力，仍要完成对象 DDL、策略绑定、权限和运行验证。
 
-## 完成标准
+## Edition 与功能可用性检查
 
 - [ ] 能说明 Standard、Enterprise、Business Critical 和 VPS 的定位差异。
 - [ ] 能从 Editions 矩阵确认目标功能所需的 Edition。
