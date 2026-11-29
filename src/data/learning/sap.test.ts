@@ -23,13 +23,13 @@ describe('SAP one-article-per-knowledge-node learning course', () => {
     expect([...articleNodeIds].sort()).toEqual([...ids].sort());
     for (const article of SAP_LEARNING_ARTICLES) {
       expect(article.content.length, article.id).toBeGreaterThan(900);
-      expect(article.content).toMatch(/^#\\s+\\S/m);
+      expect(article.content).toMatch(/^#\s+\S/m);
       const headings = [...article.content.matchAll(/^##\\s+(.+?)\\s*$/gm)];
       expect(headings.length, article.id).toBeGreaterThanOrEqual(6);
       expect(article.content, article.id).toContain('## 自测');
       expect(article.content, article.id).toContain('## 参考资料');
       const questions = article.content.split('## 自测')[1]?.split('## 参考资料')[0] ?? '';
-      expect(questions.split('\\n').filter(line => /^\\d+[.、]\\s+/.test(line))).toHaveLength(2);
+      expect(questions.split('\n').filter(line => /^\d+[.、]\s+/.test(line))).toHaveLength(2);
     }
     const packByNode = new Map(SAP_LEARNING_CONTENT.map(pack => [pack.nodeId, pack]));
     for (const node of nodes) {
