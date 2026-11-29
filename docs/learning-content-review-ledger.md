@@ -31,7 +31,7 @@
 | `snowflake-pipeline-observability` | [管道可观测性：事件、日志、Trace 与告警](../src/content/courses/snowflake/articles/snowflake-pipeline-observability.md) | 待逐篇审查 |
 | `cortex-llm-functions` | [Cortex LLM 函数、模型选择与成本治理](../src/content/courses/snowflake/articles/cortex-llm-functions.md) | 待逐篇审查 |
 | `cortex-search-rag` | [Cortex Search、混合检索与 RAG 质量](../src/content/courses/snowflake/articles/cortex-search-rag.md) | 已修订，待最终复核 |
-| `cortex-analyst-semantic-sql` | [Cortex Analyst、Semantic View 与 Text-to-SQL](../src/content/courses/snowflake/articles/cortex-analyst-semantic-sql.md) | 待逐篇审查 |
+| `cortex-analyst-semantic-sql` | [Cortex Analyst、Semantic View 与 Text-to-SQL](../src/content/courses/snowflake/articles/cortex-analyst-semantic-sql.md) | 已调整章节标题，待终审 |
 | `cortex-agent-orchestration` | [Cortex Agents 的工具设计与任务编排](../src/content/courses/snowflake/articles/cortex-agent-orchestration.md) | 已修订，待最终复核 |
 | `cortex-agent-observability-mcp` | [Agent 运行证据、评测与 MCP 集成](../src/content/courses/snowflake/articles/cortex-agent-observability-mcp.md) | 待逐篇审查 |
 | `snowflake-model-finetuning` | [Snowflake ML 与模型微调的适用边界](../src/content/courses/snowflake/articles/snowflake-model-finetuning.md) | 待逐篇审查 |
@@ -54,8 +54,8 @@
 | `semantic-view-basics` | [Semantic View 基础组成](../src/content/courses/snowflake/articles/semantic-view-basics.md) | 待逐篇审查 |
 | `cortex-search-service-basics` | [Cortex Search 服务基础配置](../src/content/courses/snowflake/articles/cortex-search-service-basics.md) | 待逐篇审查 |
 | `cortex-agent-thread-basics` | [Agent 对话线程与上下文](../src/content/courses/snowflake/articles/cortex-agent-thread-basics.md) | 已修订，待最终复核 |
-| `cortex-agent-tool-types` | [Agent 中 Search 与 Analyst 的区别](../src/content/courses/snowflake/articles/cortex-agent-tool-types.md) | 待逐篇审查 |
-| `cortex-agent-result-checks` | [Agent 回答与来源核对基础](../src/content/courses/snowflake/articles/cortex-agent-result-checks.md) | 待逐篇审查 |
+| `cortex-agent-tool-types` | [Agent 中 Search 与 Analyst 的区别](../src/content/courses/snowflake/articles/cortex-agent-tool-types.md) | 已调整章节标题，待终审 |
+| `cortex-agent-result-checks` | [Agent 回答与来源核对基础](../src/content/courses/snowflake/articles/cortex-agent-result-checks.md) | 已调整章节标题，待终审 |
 | `coco-data-exploration-basics` | [CoCo 辅助数据探索基础](../src/content/courses/snowflake/articles/coco-data-exploration-basics.md) | 待逐篇审查 |
 | `coco-sql-review-basics` | [CoCo 生成 SQL 的审查](../src/content/courses/snowflake/articles/coco-sql-review-basics.md) | 待逐篇审查 |
 | `coco-workflow-basics` | [CoCo 辅助开发的基本工作流](../src/content/courses/snowflake/articles/coco-workflow-basics.md) | 待逐篇审查 |
@@ -101,7 +101,7 @@
 | `cortex-analyst-test-suite` | [Cortex Analyst 金标准问题集与 Text-to-SQL 回归](../src/content/courses/snowflake/articles/cortex-analyst-test-suite.md) | 待逐篇审查 |
 | `semantic-view-relationship-join-path` | [Semantic View 关系路径、Join 基数与指标粒度](../src/content/courses/snowflake/articles/semantic-view-relationship-join-path.md) | 待逐篇审查 |
 | `cortex-agent-planning-tool-selection` | [Agent 任务拆分、工具选择与停止条件](../src/content/courses/snowflake/articles/cortex-agent-planning-tool-selection.md) | 待逐篇审查 |
-| `cortex-agent-state-context` | [Agent 状态、上下文压缩与可恢复执行](../src/content/courses/snowflake/articles/cortex-agent-state-context.md) | 待逐篇审查 |
+| `cortex-agent-state-context` | [Agent 状态、上下文压缩与可恢复执行](../src/content/courses/snowflake/articles/cortex-agent-state-context.md) | 已调整章节标题，待终审 |
 | `cortex-agent-permission-boundary` | [Agent 工具授权、用户身份与最小权限](../src/content/courses/snowflake/articles/cortex-agent-permission-boundary.md) | 已修订，待最终复核 |
 | `cortex-agent-evaluation` | [Agent 端到端任务评测、工具轨迹与回归](../src/content/courses/snowflake/articles/cortex-agent-evaluation.md) | 已修订，待最终复核 |
 | `cortex-agent-failure-recovery` | [Agent 工具失败、补偿、幂等与人工接管](../src/content/courses/snowflake/articles/cortex-agent-failure-recovery.md) | 待逐篇审查 |
