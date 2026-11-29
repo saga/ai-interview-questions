@@ -26,3 +26,9 @@
 
 - [Introduction to Tasks](https://docs.snowflake.com/en/user-guide/tasks-intro)
 - [Task Graphs](https://docs.snowflake.com/en/user-guide/tasks-graphs)
+
+## 运行实例：月末结算 DAG 的失败恢复
+
+假设结算图包含交易清洗、汇率转换、持仓汇总和财务发布四个节点。交易清洗成功后，汇率转换因源表权限变更失败。恢复时先确认失败节点是否产生部分写入，再修复执行角色权限；如果汇率转换按批次键 MERGE，通常可以只重跑该节点及其下游。若它向外部系统发送了通知，则还要检查通知是否已经发出，避免重试造成重复副作用。
+
+上线前应验证三种路径：正常依赖顺序、上游失败时下游不会提前发布、重试后目标数据与首次成功运行的结果一致。还要保留 Graph Run、Attempt、Query ID、输入批次和发布状态，方便事后重建执行时间线。
