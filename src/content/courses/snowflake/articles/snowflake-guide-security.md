@@ -1,6 +1,6 @@
 # 网络边界、身份认证与外部数据通路
 
-## 本节要解决的问题
+## 用户登录、云存储读取和外部 API 访问分别由谁控制？
 
 一家企业把订单仓库迁到 Snowflake 后，安全团队提出四项要求：
 
@@ -11,7 +11,7 @@
 
 这些要求看起来都属于“网络安全”，实际上控制的是不同方向和不同对象。客户端进入 Snowflake、Snowflake 读取云存储、Handler 访问外部 API，应该使用不同的策略和 Integration。只配置 Network Policy 并不能完成整个数据通路治理。
 
-## 核心知识
+## 入站连接、存储访问和外部服务调用是三条不同通路
 
 ### 先区分三种流量方向
 
@@ -98,7 +98,7 @@ UDF 或 Stored Procedure 要访问合作方 REST API 时，使用 External Acces
 
 这部分的完整配置、Python Handler 绑定和 429/超时处理见本课程的《外部访问集成与端点安全》教程。不要把 API Token 放进 Network Rule，也不要把一个允许访问 S3 的 Storage Integration 当作 REST API 的出站授权。
 
-## 工程实施步骤
+## 为账户入口、云存储和出站 API 分别设置最小权限
 
 1. 盘点全部访问者和数据通路：人类用户、服务账号、BI、驱动、CI/CD、云存储、外部 API 和 PrivateLink。
 2. 将客户端来源网段、私有端点和自动化运行环境加入 Network Policy 设计，并在启用前测试管理员和服务账号的实际出口。
@@ -111,7 +111,7 @@ UDF 或 Stored Procedure 要访问合作方 REST API 时，使用 External Acces
 9. 记录拒绝日志、Query ID、认证方式、执行身份和云平台审计事件，确保告警能定位到网络、身份或对象授权层。
 10. 定期复核网络白名单、Integration 的 Allowed Locations、云 IAM Trust Policy、认证方式和失效服务账号，撤销不再使用的权限。
 
-## 场景分析
+## AWS 作业、VPN 用户和 Python UDF 如何安全访问不同资源
 
 数据平台的订单加载作业运行在 AWS，分析师从公司 VPN 登录 Snowsight，Python UDF 需要访问合作方的地址标准化 API。
 
@@ -123,7 +123,7 @@ UDF 或 Stored Procedure 要访问合作方 REST API 时，使用 External Acces
 
 如果把三者混成一条“放行 Snowflake 网络”的规则，就很难回答哪个主体能访问哪一个对象。按流量方向拆分后，故障也更容易定位：登录被拒绝查 Network Policy/认证策略，Stage 403 查 Storage Integration/IAM，UDF 无法连接查 EGRESS 规则/Secret 绑定。
 
-## 常见误区
+## Network Policy 不能替代对象授权和外部访问策略
 
 - **认为 Network Policy 管理所有网络流量。** 它主要控制进入 Snowflake 的连接来源；外部 Stage 和 Handler 出站访问各有 Integration 边界。
 - **认为通过 SSO/MFA 后就自动获得正确的数据权限。** 认证只确认身份，Role 和对象 GRANT 决定可访问的数据。
@@ -133,7 +133,7 @@ UDF 或 Stored Procedure 要访问合作方 REST API 时，使用 External Acces
 - **用长期共享密码认证自动化作业。** 应评估 Key Pair、OAuth 或 Workload Identity Federation，并建立轮换与撤销责任。
 - **只做正向连通测试。** 还要验证不允许的网段、认证方式、对象路径和外部端点确实被拒绝。
 
-## 完成标准
+## 网络与身份边界验收
 
 - [ ] 能区分 Network Policy、Authentication Policy、Storage Integration 和 External Access Integration。
 - [ ] 能分别描述客户端入站、外部 Stage 访问和 Handler 出站的数据通路。
