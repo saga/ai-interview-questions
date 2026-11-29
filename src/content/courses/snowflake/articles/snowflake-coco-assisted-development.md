@@ -1,10 +1,10 @@
 # Snowflake CoCo 的 AI 辅助探索、编码与优化
 
-## 本节要解决的问题
+## AI 助手能修改仓库，怎样避免把不完整的代码直接发布？
 
 使用 Snowflake CoCo 加速 SQL、Notebook、数据管道和 Snowflake 应用开发，同时保留代码审查、权限控制、运行验证和成本责任。CoCo 不只有一个聊天侧栏：当前提供 Snowsight、Desktop 和 CLI 三种工作入口，适用范围、文件访问和审批方式有所不同。
 
-## 核心知识
+## Snowsight、Desktop、CLI、Plan 和工具审批的边界
 
 ### 三种入口共享核心能力，但工作边界不同
 
@@ -30,7 +30,7 @@ Snowflake 对 CoCo 的身份和权限仍使用活动 Role/RBAC；CoCo 不应获�
 
 CoCo 的一次交互对应一条 Trace（本次执行轨迹），内部有模型调用、工具执行和代码运行等 Span（单个操作的记录）。Snowflake AI Observability 可通过 Event Table 观察 Prompt 历史、Agent 执行路径和信用消耗归因；三种界面的记录进入统一事件表，并记录 INTERFACE 区分来源。查看内容受到 Role 与遥测权限约束，不应把未脱敏 Prompt 或工具输入输出开放给所有开发者。
 
-## 工程实施步骤
+## 从仓库理解、计划、差异审查到测试交付
 
 1. **根据任务范围选择入口。** 当前 Worksheet 小修使用 Snowsight Side Panel；长任务和本地仓库开发使用 CoCo Desktop/CLI 或 CoCo mode；CI 中需要可重复执行时优先使用受控 CLI。
 2. **确认执行身份。** 记录 Snowflake User、当前 Role、Warehouse、Database 和 Schema；本地文件、GitHub 与 MCP 访问分别配置最小权限。
@@ -43,7 +43,7 @@ CoCo 的一次交互对应一条 Trace（本次执行轨迹），内部有模型
 9. **观察 Agent 运行。** 使用 AI Observability 检查 Trace、工具调用、Token/credits 和接口来源；将实际执行错误转为回归任务。
 10. **上线与恢复分离。** CoCo 提交代码不等于生产发布；数据库变更仍按 CI/CD Plan、Deploy、Verify 过程执行，保留补偿或恢复方案。
 
-## 场景分析
+## CoCo 修改 Task 前如何确认上下游依赖
 
 开发人员要求 CoCo 优化一个慢查询，并顺手修改对应 dbt 模型。CoCo 可以先读仓库和当前 Snowflake Schema，解释 Query Profile，再提出 SQL 与模型修改。
 
@@ -51,7 +51,7 @@ CoCo 的一次交互对应一条 Trace（本次执行轨迹），内部有模型
 
 如果需要 CoCo 使用外部 MCP 访问 Jira 或 GitHub，应为该 Server 配置专门 token 和允许的操作范围，并在 Trace 中检查实际调用。AI 自动化可以减少机械确认，但高风险写操作和生产发布仍要遵循项目的明确授权流程。
 
-## 常见误区
+## 工具审批不能替代代码审查和数据库权限
 
 - **把 CoCo 只当成聊天机器人。** 它有 Snowsight、Desktop、CLI 和不同任务模式，工具范围不同。
 - **把 CoCo mode Preview 当成所有 Snowsight Side Panel 都可用的 GA 功能。** 应按文档区分两种入口与各自状态。
@@ -61,7 +61,7 @@ CoCo 的一次交互对应一条 Trace（本次执行轨迹），内部有模型
 - **只看最终代码，不检查 Agent 执行轨迹。** Observability 可以帮助定位错误工具调用、成本和失败步骤。
 - **把 CoCo 的 Git commit 当成数据库发布成功。** 代码进入仓库与数据库部署、回填、验证是不同阶段。
 
-## 完成标准
+## AI 辅助开发的权限、验证和审计验收
 
 - [ ] 能区分 CoCo Snowsight、Desktop、CLI 和 CoCo mode 的用途。
 - [ ] 能说明 Plan、Manual、Auto Preview 和 Bypass 的审批差异。
