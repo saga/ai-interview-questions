@@ -110,7 +110,7 @@
 | `coco-change-safety-review` | [CoCo 生成变更的差异审查、测试与安全门禁](../src/content/courses/snowflake/articles/coco-change-safety-review.md) | 待逐篇审查 |
 | `coco-data-exploration` | [CoCo 辅助数据探索、采样偏差与结论边界](../src/content/courses/snowflake/articles/coco-data-exploration.md) | 待逐篇审查 |
 | `coco-workflow-governance` | [CoCo 工作流治理、版本记录与可审计交付](../src/content/courses/snowflake/articles/coco-workflow-governance.md) | 待逐篇审查 |
-| `snowflake-guide-itd` | [ITD 端到端数据管道](../src/content/courses/snowflake/articles/snowflake-guide-itd.md) | 待逐篇审查 |
+| `snowflake-guide-itd` | [ITD 端到端数据管道](../src/content/courses/snowflake/articles/snowflake-guide-itd.md) | 已修订，待最终复核 |
 | `snowflake-guide-notebooks` | [Snowflake Notebooks 与 Snowpark 工程化](../src/content/courses/snowflake/articles/snowflake-guide-notebooks.md) | 待逐篇审查 |
 | `snowflake-guide-task-dag` | [Task DAG 与任务管理 API](../src/content/courses/snowflake/articles/snowflake-guide-task-dag.md) | 待逐篇审查 |
 | `snowflake-guide-dynamic-tables` | [Dynamic Tables 与 Streams/Tasks 选型](../src/content/courses/snowflake/articles/snowflake-guide-dynamic-tables.md) | 已修订，待最终复核 |
@@ -143,7 +143,7 @@
 | `snowflake-coco-semantic-patterns` | [Semantic View 高级建模与诊断](../src/content/courses/snowflake/articles/snowflake-coco-semantic-patterns.md) | 待逐篇审查 |
 | `snowflake-coco-analyst-chat` | [Cortex Analyst 与数据问答应用](../src/content/courses/snowflake/articles/snowflake-coco-analyst-chat.md) | 待逐篇审查 |
 | `snowflake-coco-ontology-stack` | [Ontology-on-Snowflake 分层设计](../src/content/courses/snowflake/articles/snowflake-coco-ontology-stack.md) | 待逐篇审查 |
-| `snowflake-coco-dynamic-tables` | [Dynamic Tables 生产选型与诊断](../src/content/courses/snowflake/articles/snowflake-coco-dynamic-tables.md) | 待逐篇审查 |
+| `snowflake-coco-dynamic-tables` | [Dynamic Tables 生产选型与诊断](../src/content/courses/snowflake/articles/snowflake-coco-dynamic-tables.md) | 已修订，待最终复核 |
 | `snowflake-coco-dbt-modeling` | [dbt 自动化建模与验证](../src/content/courses/snowflake/articles/snowflake-coco-dbt-modeling.md) | 待逐篇审查 |
 | `snowflake-coco-rbac` | [Snowflake RBAC 分层与最小权限](../src/content/courses/snowflake/articles/snowflake-coco-rbac.md) | 待逐篇审查 |
 | `snowflake-coco-snowpipe-bcdr` | [Snowpipe 业务连续性与灾难恢复](../src/content/courses/snowflake/articles/snowflake-coco-snowpipe-bcdr.md) | 待逐篇审查 |
@@ -212,7 +212,7 @@
 |---|---|---|
 | `integrated-enterprise-data-platform` | [从业务系统到分析平台：企业数据平台端到端架构](../src/content/courses/snowflake/integrated/integrated-enterprise-data-platform.md) | 待逐篇审查 |
 | `integrated-reliable-elt-pipeline` | [构建可靠的 ELT 数据管道：从文件接入到可验证的数据集](../src/content/courses/snowflake/integrated/integrated-reliable-elt-pipeline.md) | 待逐篇审查 |
-| `integrated-cdc-real-time-pipeline` | [构建 CDC 实时数据链路：PostgreSQL 到 Snowflake](../src/content/courses/snowflake/integrated/integrated-cdc-real-time-pipeline.md) | 待逐篇审查 |
+| `integrated-cdc-real-time-pipeline` | [构建 CDC 实时数据链路：PostgreSQL 到 Snowflake](../src/content/courses/snowflake/integrated/integrated-cdc-real-time-pipeline.md) | 已修订，待最终复核 |
 | `integrated-data-governance-security` | [企业数据治理与访问控制：从数据库权限到数据消费契约](../src/content/courses/snowflake/integrated/integrated-data-governance-security.md) | 待逐篇审查 |
 | `integrated-performance-finops` | [分析平台性能与 FinOps：从查询诊断到容量和成本治理](../src/content/courses/snowflake/integrated/integrated-performance-finops.md) | 待逐篇审查 |
 | `integrated-lakehouse-iceberg` | [Lakehouse 生产实践：围绕 Apache Iceberg 设计开放数据架构](../src/content/courses/snowflake/integrated/integrated-lakehouse-iceberg.md) | 待逐篇审查 |
@@ -221,7 +221,7 @@
 
 ## 本轮已修订范围
 
-本轮实质改写了 10 篇节点教程：
+本轮实质修订了 12 篇节点教程，并修改了 1 篇综合教程：
 - `change-capture-processing.md`：已修订正文；待最终构建和独立复核。
 - `snowpipe-streaming.md`：已修订正文；待最终构建和独立复核。
 - `iceberg-open-table-format.md`：已修订正文；待最终构建和独立复核。
@@ -232,5 +232,9 @@
 - `snowflake-guide-dynamic-tables.md`：已修订正文；待最终构建和独立复核。
 - `snowflake-guide-streamlit-runtime.md`：已修订正文；待最终构建和独立复核。
 - `sf-demo-scheduled-query.md`：已修订正文；待最终构建和独立复核。
+
+- `snowflake-guide-itd.md`：解释 Stream 处理位置与事务提交的关系。
+- `snowflake-coco-dynamic-tables.md`：用直白中文解释 Dynamic Tables 不需要手工维护每层转换的处理进度。
+- `integrated-cdc-real-time-pipeline.md`：区分 PostgreSQL LSN、Connector offset 和 Snowflake Channel offset token。
 
 **进度口径：** 当前不能将剩余文章计为已审。台账保留逐篇状态，后续每篇完成全文审查后再更新状态，并记录需要核实的事实或来源缺口。
