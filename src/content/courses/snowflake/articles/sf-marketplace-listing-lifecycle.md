@@ -26,3 +26,7 @@
 
 - [About Listings](https://docs.snowflake.com/en/collaboration/collaboration-listings-about)
 - [Prepare Data for a Listing](https://docs.snowflake.com/en/collaboration/provider-listings-preparing)
+
+## 上架后的运营责任
+
+Listing 发布后，Provider 仍需响应质量问题、维护文档、通知字段变化并管理版本。对付费或受许可限制的数据，还要核对使用范围、订阅状态和合同约束。产品下架前通知消费者并给出迁移或导出窗口，终止后保留必要的交易和合规记录。
