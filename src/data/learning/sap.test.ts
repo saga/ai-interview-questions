@@ -24,7 +24,7 @@ describe('SAP one-article-per-knowledge-node learning course', () => {
     for (const article of SAP_LEARNING_ARTICLES) {
       expect(article.content.length, article.id).toBeGreaterThan(900);
       expect(article.content).toMatch(/^#\s+\S/m);
-      const headings = [...article.content.matchAll(/^##\\s+(.+?)\\s*$/gm)];
+      const headings = [...article.content.matchAll(/^##\s+(.+?)\s*$/gm)];
       expect(headings.length, article.id).toBeGreaterThanOrEqual(6);
       expect(article.content, article.id).toContain('## 自测');
       expect(article.content, article.id).toContain('## 参考资料');
