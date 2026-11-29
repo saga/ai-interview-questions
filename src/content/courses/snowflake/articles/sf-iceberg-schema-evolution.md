@@ -22,3 +22,7 @@ Iceberg 使用字段 ID 管理 Schema 演进。列重命名与传统按列位置
 
 - [Iceberg Tables](https://docs.snowflake.com/en/user-guide/tables-iceberg)
 - [Apache Iceberg Schema Evolution](https://iceberg.apache.org/docs/latest/evolution/)
+
+## 对消费者发布 Schema 契约
+
+字段重命名和类型提升会影响 SQL、BI 和应用映射。发布前应列出旧字段到新字段的对应关系，确认旧消费者是否仍能读取历史 Snapshot，并提供兼容 View 或迁移窗口。不要直接在外部元数据中手工改字段名；所有变更都应通过 Catalog 和受支持的写入工具提交。
