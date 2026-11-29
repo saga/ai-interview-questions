@@ -26,3 +26,7 @@ Snowflake 查询与 Spark 作业读取同一张 Iceberg 表，行数或字段值
 
 - [Snowflake Iceberg Tables](https://docs.snowflake.com/en/user-guide/tables-iceberg)
 - [Apache Iceberg Specification](https://iceberg.apache.org/spec/)
+
+## 兼容性矩阵的维护
+
+把引擎名称、版本、Catalog、Iceberg Format Version 和测试日期写入矩阵。每次升级 Spark、Snowflake 或 Catalog 服务时，重跑关键读写用例。特别关注删除文件、字段重命名、分区演进和并发提交，因为这些能力比简单 SELECT 更容易暴露版本差异。生产支持范围应以实际验证过的组合为准，而不是只依据产品宣传中的“支持 Iceberg”。
