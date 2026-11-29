@@ -1,10 +1,10 @@
 # PostgreSQL Roles、权限与最小权限
 
-## 本节要解决的问题
+## 服务账号只需读取一张表，为什么不应该直接授予超级用户？
 
 使用 Role 和对象权限管理 PostgreSQL 用户、服务账户和应用访问，避免将超级用户或对象所有权授予普通服务。PostgreSQL 将用户和组统一建模为 Role；登录能力、Role Membership、对象 ACL 和 Schema 可见性是不同控制层，必须逐层配置。
 
-## 核心知识
+## Role、Membership、INHERIT、SET ROLE 和对象 ACL
 
 ### Role 是身份、组和对象所有者的统一抽象
 
@@ -32,7 +32,7 @@ ALTER DEFAULT PRIVILEGES 为某个创建者 Role 设置未来新对象的默认 
 
 因此，当迁移脚本使用 app_migrator 创建表时，应为 app_migrator 配置默认权限。若对象由另一个 owner Role 创建，默认授权就应针对那个创建者配置。表权限和 Sequence 权限也要分别处理。
 
-## 工程实施步骤
+## 从登录身份到 Schema 和表权限逐层授权
 
 1. 将登录用户、应用身份、只读组、写入组、迁移角色和管理员角色分别建模，避免让应用直接使用对象 Owner。
 2. 为应用登录角色授予 LOGIN，不默认授予 SUPERUSER、CREATEDB、CREATEROLE 或 BYPASSRLS。
@@ -66,7 +66,7 @@ ALTER DEFAULT PRIVILEGES FOR ROLE app_owner IN SCHEMA sales
 
 默认权限命令只对 app_owner 将来创建的对象生效；若由迁移脚本以其他 Role 创建对象，必须按实际创建者设置。
 
-## 场景分析
+## 报表服务只能读取财务汇总，不能读取明细
 
 订单应用只需要查询销售 Schema 中的订单和客户数据，迁移脚本负责创建新表和修改结构。最初团队让应用使用 schema_owner 账号，导致服务拥有 ALTER 和 DROP 能力。
 
@@ -74,7 +74,7 @@ ALTER DEFAULT PRIVILEGES FOR ROLE app_owner IN SCHEMA sales
 
 验收需要测试应用可以读取授权表、不能创建/删除表、不能访问未授权 Schema；迁移角色可以部署对象但不能管理账户角色；新对象自动得到预期读权限，而历史对象需要单独盘点和补授权。
 
-## 常见误区
+## Role Membership 和对象权限不是同一层级
 
 - **把用户和组看成两套不同对象。** PostgreSQL 统一使用 Role，LOGIN 决定是否能直接登录。
 - **将 SUPERUSER 或对象 Owner 授给应用。** 这会扩大生产服务的破坏能力。
@@ -83,7 +83,7 @@ ALTER DEFAULT PRIVILEGES FOR ROLE app_owner IN SCHEMA sales
 - **认为 ALTER DEFAULT PRIVILEGES 会补齐历史对象。** 它只作用于未来由指定 Role 创建的对象。
 - **只给表设默认权限，不检查 Sequence。** 使用序列或 identity 的插入路径还需要对应权限和版本行为核对。
 
-## 完成标准
+## PostgreSQL 最小权限验证
 
 - [ ] 能说明 Role、LOGIN、对象 Owner 和 Role Membership 的关系。
 - [ ] 能区分 INHERIT、SET ROLE 和 ADMIN 能力。
