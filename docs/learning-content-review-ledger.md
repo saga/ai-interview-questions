@@ -132,15 +132,15 @@
 | `snowflake-guide-coco` | [CoCo 辅助构建端到端数据与 AI 应用](../src/content/courses/snowflake/articles/snowflake-guide-coco.md) | 已修订，待最终复核 |
 | `sf-am-agent-architecture` | [资产管理多 Agent 架构与工具选型](../src/content/courses/snowflake/articles/sf-am-agent-architecture.md) | 已修订，待最终复核 |
 | `sf-am-semantic-lineage` | [资产管理语义视图、数据模型与血缘](../src/content/courses/snowflake/articles/sf-am-semantic-lineage.md) | 已调整章节标题，待终审 |
-| `sf-am-portfolio-analytics` | [持仓、估值、基准与组合表现](../src/content/courses/snowflake/articles/sf-am-portfolio-analytics.md) | 待逐篇审查 |
-| `sf-am-attribution-factors` | [绩效归因、因子暴露与市场状态](../src/content/courses/snowflake/articles/sf-am-attribution-factors.md) | 待逐篇审查 |
+| `sf-am-portfolio-analytics` | [持仓、估值、基准与组合表现](../src/content/courses/snowflake/articles/sf-am-portfolio-analytics.md) | 已修订，待最终复核 |
+| `sf-am-attribution-factors` | [绩效归因、因子暴露与市场状态](../src/content/courses/snowflake/articles/sf-am-attribution-factors.md) | 已修订，待最终复核 |
 | `sf-am-research-rag` | [研究 Copilot、Cortex Search 与投资备忘录](../src/content/courses/snowflake/articles/sf-am-research-rag.md) | 已调整章节标题，待终审 |
 | `sf-am-risk-compliance` | [风险、合规、ESG 与政策驱动检查](../src/content/courses/snowflake/articles/sf-am-risk-compliance.md) | 已调整章节标题，待终审 |
 | `sf-am-middle-office` | [中后台运营：NAV、结算与对账](../src/content/courses/snowflake/articles/sf-am-middle-office.md) | 已调整章节标题，待终审 |
-| `sf-am-portfolio-modelling` | [组合构建、优化、回测与压力测试](../src/content/courses/snowflake/articles/sf-am-portfolio-modelling.md) | 待逐篇审查 |
-| `sf-am-credit-private-markets` | [私募信贷、私募股权与信用风险分析](../src/content/courses/snowflake/articles/sf-am-credit-private-markets.md) | 待逐篇审查 |
+| `sf-am-portfolio-modelling` | [组合构建、优化、回测与压力测试](../src/content/courses/snowflake/articles/sf-am-portfolio-modelling.md) | 已修订，待最终复核 |
+| `sf-am-credit-private-markets` | [私募信贷、私募股权与信用风险分析](../src/content/courses/snowflake/articles/sf-am-credit-private-markets.md) | 已修订，待最终复核 |
 | `sf-am-agent-governance` | [Agent 评测、审计、权限与生产治理](../src/content/courses/snowflake/articles/sf-am-agent-governance.md) | 已调整章节标题，待终审 |
-| `snowflake-coco-semantic-patterns` | [Semantic View 高级建模与诊断](../src/content/courses/snowflake/articles/snowflake-coco-semantic-patterns.md) | 待逐篇审查 |
+| `snowflake-coco-semantic-patterns` | [Semantic View 高级建模与诊断](../src/content/courses/snowflake/articles/snowflake-coco-semantic-patterns.md) | 首轮审查无明显表达阻断，待技术终审 |
 | `snowflake-coco-analyst-chat` | [Cortex Analyst 与数据问答应用](../src/content/courses/snowflake/articles/snowflake-coco-analyst-chat.md) | 已调整章节标题，待终审 |
 | `snowflake-coco-ontology-stack` | [Ontology-on-Snowflake 分层设计](../src/content/courses/snowflake/articles/snowflake-coco-ontology-stack.md) | 待逐篇审查 |
 | `snowflake-coco-dynamic-tables` | [Dynamic Tables 生产选型与诊断](../src/content/courses/snowflake/articles/snowflake-coco-dynamic-tables.md) | 已修订，待最终复核 |
