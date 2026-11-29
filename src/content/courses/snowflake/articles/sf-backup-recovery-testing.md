@@ -27,3 +27,7 @@ Snowflake 的 Time Travel、Fail-safe、Clone 和复制服务分别承担不同�
 - [Time Travel](https://docs.snowflake.com/en/user-guide/data-time-travel)
 - [Fail-safe](https://docs.snowflake.com/en/user-guide/data-failsafe)
 - [Database Replication](https://docs.snowflake.com/en/user-guide/database-replication-intro)
+
+## 恢复测试的验收指标
+
+一次有效演练至少记录实际恢复时间、恢复点数据延迟、关键对象完整性、角色权限、任务可执行性和消费者连接结果。对金融数据还要做控制总额和关键业务样本对账。若只能恢复表而不能恢复外部集成或应用连接，应明确记录服务尚未恢复，不应把演练标记为完整成功。
