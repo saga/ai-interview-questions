@@ -1,6 +1,6 @@
 # Snowflake Workspaces、CLI 与数据库 CI/CD
 
-## 本节要解决的问题
+## PR 已合并，为什么生产数据库对象仍然没有更新？
 
 开发团队在 Git 中修改了一个存储过程和两张视图。PR 合并后，开发人员认为代码已经发布；但生产账户里的对象定义没有变化。另一个环境则因为部署脚本使用了开发数据库名，意外覆盖了测试对象。
 
@@ -12,7 +12,7 @@ Snowflake 的 Git Workspaces、Git Repository Clone 和 Snowflake CLI 解决的�
 
 Git commit 只保存源代码；它不会自动修改 Snowflake 中的表、视图、Procedure 或 Task。
 
-## 核心知识
+## Workspace、Git Repository、CLI、CI runner 和数据库部署的分工
 
 ### Git Workspace 是开发者的工作副本，不是数据库发布机制
 
@@ -114,7 +114,7 @@ Snowflake CLI 的连接参数存在优先级：
 
 对于不可逆的 DDL、数据删除和大批量回填，要在 Plan/评审中明确影响范围、备份或恢复策略，不能假设 Git revert 会自动回滚数据库状态。
 
-## 工程实施步骤
+## 建立环境隔离、短期身份和部署后验证
 
 1. 将 SQL、Snowpark、Streamlit、Notebook 和 DCM Project 文件纳入版本管理，区分应用源文件与账户运行对象。
 2. 规定 main/release 分支、PR 审批、代码 owner 和受保护环境的发布权限。
@@ -128,7 +128,7 @@ Snowflake CLI 的连接参数存在优先级：
 10. 对跨版本 Schema 变更采用前后兼容策略；失败时使用明确的回滚/前向修复脚本，而不是只回退 Git commit。
 11. 定期回顾 CI Service User 权限、API Integration、OIDC Subject、Key Pair 和不再使用的部署 Role。
 
-## 场景分析
+## 同一份视图变更如何依次进入开发、测试和生产
 
 开发分支新增 VIEW_PORTFOLIO_RISK，并修改 Procedure CALCULATE_NAV。PR 合并前应检查对象定义、Schema 依赖和权限差异；若使用 DCM Project，执行 Plan 并审查计划创建/替换的对象。若使用独立 SQL，则在隔离 QA 环境运行脚本和数据回归。
 
@@ -136,7 +136,7 @@ Snowflake CLI 的连接参数存在优先级：
 
 如果 CALCULATE_NAV 的接口发生不兼容变更，不能在同一发布中先删除旧接口再假定所有调用方已经切换。应先增加兼容接口、部署调用方、验证迁移，再清理旧接口。若生产部署中途失败，保存已执行的 SQL、Query ID 和对象差异，按预先设计的前向修复或回滚步骤恢复。
 
-## 常见误区
+## Git commit 不会自动执行 SQL 或更新对象
 
 - **认为 Git Commit 会自动部署数据库对象。** Git 保存源代码，CLI/CI 或其他发布工具才会对目标账户执行变更。
 - **把 Git Workspace 与 Git Repository Clone 当成同一种对象。** 前者是用户开发副本且不能共享；后者由 Role 所有，供 Snowflake 对象读取仓库文件。
@@ -147,7 +147,7 @@ Snowflake CLI 的连接参数存在优先级：
 - **认为 Git Revert 会回滚已经执行的 DDL/DML。** 数据库状态需要单独的前向修复、回滚或恢复脚本。
 - **在没有依赖检查时一次性删除旧列或旧接口。** 先扩展、迁移、验证，再收缩。
 
-## 完成标准
+## 数据库 CI/CD 发布验收
 
 - [ ] 能说明 Git Workspace、Git Repository Clone 和 CI runner 的职责差异。
 - [ ] 能使用 Snowflake CLI 执行 SQL 或管理项目对象。
