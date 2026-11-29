@@ -26,3 +26,7 @@ Replication/F​​ailover Group 可以复制选定对象到目标账户，但�
 
 - [Database Replication](https://docs.snowflake.com/en/user-guide/database-replication-intro)
 - [Failover Groups](https://docs.snowflake.com/en/user-guide/account-replication-failover)
+
+## 把复制成本映射到恢复目标
+
+对于每日变化较少的参考数据，可以采用较低刷新频率；对交易账本和客户主数据，则需要根据 RPO 评估更频繁的刷新。刷新频率越高不一定越好，还要考虑变更量、传输成本和目标账户可用性。将复制对象按业务重要性分层，并在演练中测量实际复制延迟、提升耗时和回切成本，才能判断预算是否支持既定恢复目标。
