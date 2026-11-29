@@ -141,7 +141,7 @@ Auto 模式的路由可能随模型可用性和产品升级变化。若一项业
 
 不要把模型规模当成质量的唯一指标。对 SQL 生成，Semantic View、Golden Query 和执行校验可能比更大的模型更能提高正确率；对文档问答，检索版本和引用更重要；对代码修改，仓库上下文和测试质量也会决定结果。
 
-## 工程实施步骤
+## 按当前账户、Role 和 Region 验证模型可用性
 
 1. 列出 CoCo 使用场景、数据级别、目标产品和延迟/成本目标。
 2. 确认当前 Account、Region、Primary Role 和 Secondary Roles。
@@ -154,7 +154,7 @@ Auto 模式的路由可能随模型可用性和产品升级变化。若一项业
 9. 为 CoCo Profile 记录模型、instructions 和 skills，但将连接身份和 Role 权限保持在 Snowflake 连接治理中。
 10. 模型、产品状态、Region 或 Role 变化后重新检查可用性并运行回归。
 
-## 常见误区
+## 开发环境可选的模型不一定能在生产使用
 
 - **把 CoCo 支持模型理解成一份固定名单。** CoCo 显示当前 Role 能用的模型，清单会随发布和授权变化。
 - **认为模型在 AI Functions 中 GA 就一定在 CoCo、Agents 和 Evaluations 中 GA。** 产品状态是按使用场景区分的。
@@ -165,7 +165,7 @@ Auto 模式的路由可能随模型可用性和产品升级变化。若一项业
 - **用 Preview 或 Private Preview 模型承载生产 SLA。** 需确认发布阶段和组织审批。
 - **认为 CoCo Profile 会修改当前连接、Role 或 Warehouse。** Profile 不改变 Snowflake 会话授权上下文。
 
-## 完成标准
+## 模型选型和部署前检查
 
 - [ ] 能区分指定模型、Auto、Auto Intelligent 和 Auto Efficient。
 - [ ] 能解释 Auto Efficient 的按步骤路由与额外路由费用。
