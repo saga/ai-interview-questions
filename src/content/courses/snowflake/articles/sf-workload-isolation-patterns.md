@@ -26,3 +26,7 @@
 
 - [Warehouse Overview](https://docs.snowflake.com/en/user-guide/warehouses-overview)
 - [Multi-cluster Warehouses](https://docs.snowflake.com/en/user-guide/warehouses-multicluster)
+
+## 从共享仓库迁移到隔离仓库
+
+迁移前先按 Query Tag、用户、Role 和执行时段识别工作负载，再为关键 ETL、BI 和临时分析分配目标 Warehouse。将连接配置和 Role Grant 一起迁移，避免只创建仓库却没有消费者使用。观察迁移后各仓库的空闲时间、排队和单位成本；若一个仓库长期空闲而另一个持续排队，说明隔离边界需要重新调整。
