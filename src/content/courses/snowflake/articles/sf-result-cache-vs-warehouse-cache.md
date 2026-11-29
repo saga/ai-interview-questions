@@ -26,3 +26,7 @@ Result Cache 保存查询结果，在满足复用条件时可以直接返回结�
 
 - [Persisted Query Results](https://docs.snowflake.com/en/user-guide/querying-persisted-results)
 - [Warehouse Cache](https://docs.snowflake.com/en/user-guide/warehouses-considerations)
+
+## 性能测试中的缓存控制
+
+对比 SQL 版本时，应先明确测试目标：如果要衡量用户重复打开同一报表的体验，结果缓存本身就是产品能力；如果要比较 SQL 执行计划，则需要排除结果缓存命中，并记录仓库缓存状态。不要为了制造冷缓存而在生产环境随意重启 Warehouse。更可靠的做法是在隔离测试仓库和固定数据快照上重复执行，并把 Query Profile、缓存命中信息与响应时间一起保存。
