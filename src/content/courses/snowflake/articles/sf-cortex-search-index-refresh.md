@@ -26,3 +26,7 @@ Cortex Search Service 根据源查询和刷新配置维护索引。数据变更�
 
 - [Cortex Search Service Refresh](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-search/cortex-search-refresh)
 - [Monitor Cortex Search](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-search/cortex-search-monitor)
+
+## 如何定位旧内容从哪里来
+
+用户看到旧政策时，按顺序核对源表版本、生效状态过滤、Cortex Search 刷新历史、请求日志和应用缓存。若源表本身仍有旧版本标记为有效，问题在数据治理；若源表已正确但索引尚未刷新，问题在索引新鲜度；若检索结果已是新版本但回答仍引用旧内容，则应检查 Agent 对话缓存或引用拼接逻辑。
