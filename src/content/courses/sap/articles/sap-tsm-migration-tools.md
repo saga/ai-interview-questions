@@ -42,3 +42,16 @@ SAP 提供不同工具和方法支持系统转换、数据库迁移和数据迁�
 
 - [Technical Implementation and Operation I](https://learning.sap.com/courses/technical-implementation-and-operation-i-of-sap-s-4hana-and-sap-business-suite)：了解 SAP 技术系统和运行基础。
 - [SAP S/4HANA Cloud 文档](https://help.sap.com/docs/SAP_S4HANA_CLOUD)：按目标版本查阅迁移工具和支持范围。
+
+## 评估输出如何转成行动
+
+Readiness Check、Simplification Item Check、Custom Code Analysis 等工具可能产生大量发现项。团队应把发现分类为必须处理、需进一步分析、可接受或不适用，并记录业务影响、技术负责人、目标版本和验证方法。工具输出不是自动的迁移决策，也不能替代业务流程评估。
+
+## 迁移演练的测量指标
+
+每轮演练应记录总耗时、停机时间、数据量、错误数、转换失败、接口恢复时间、关键事务响应和对账差异。将实际结果与计划比较，识别瓶颈和不确定项。若演练数据量与生产差异很大，不能直接推断生产切换会在相同时间内完成。
+
+## 回退和数据分叉
+
+系统切换后源系统和目标系统可能产生不同交易。回退前要确认是否停止源端写入、是否已向外围系统发送数据、是否需要回流目标端新交易，以及财务和库存如何对账。没有数据分叉处理方案的回退计划是不完整的。
+
