@@ -119,13 +119,13 @@
 | `snowflake-guide-streamlit-runtime` | [Streamlit Warehouse Runtime 与 Container Runtime](../src/content/courses/snowflake/articles/snowflake-guide-streamlit-runtime.md) | 已修订，待最终复核 |
 | `snowflake-guide-interactive-bi` | [Interactive Warehouse 实时 BI 读写分离](../src/content/courses/snowflake/articles/snowflake-guide-interactive-bi.md) | 已调整章节标题，待终审 |
 | `snowflake-guide-performance-slo` | [以 SLO 与基线驱动性能工程](../src/content/courses/snowflake/articles/snowflake-guide-performance-slo.md) | 已调整章节标题，待终审 |
-| `snowflake-guide-query-diagnostics` | [Query Profile 与弹性计算取舍](../src/content/courses/snowflake/articles/snowflake-guide-query-diagnostics.md) | 待逐篇审查 |
+| `snowflake-guide-query-diagnostics` | [Query Profile 与弹性计算取舍](../src/content/courses/snowflake/articles/snowflake-guide-query-diagnostics.md) | 首轮审查无明显表达阻断，待技术终审 |
 | `snowflake-guide-finops` | [成本归因、预算护栏与 FinOps 闭环](../src/content/courses/snowflake/articles/snowflake-guide-finops.md) | 已调整章节标题，待终审 |
 | `snowflake-guide-security` | [网络边界、身份认证与外部数据通路](../src/content/courses/snowflake/articles/snowflake-guide-security.md) | 已调整章节标题，待终审 |
-| `snowflake-guide-least-privilege` | [最小权限角色与受控写入入口](../src/content/courses/snowflake/articles/snowflake-guide-least-privilege.md) | 待逐篇审查 |
-| `snowflake-guide-pipeline-auditor` | [Pipeline Auditor 与结构化健康检查](../src/content/courses/snowflake/articles/snowflake-guide-pipeline-auditor.md) | 待逐篇审查 |
-| `snowflake-guide-operations` | [运行准备度、告警与持续改进](../src/content/courses/snowflake/articles/snowflake-guide-operations.md) | 待逐篇审查 |
-| `snowflake-guide-reliability` | [数据契约、Schema 漂移与幂等恢复](../src/content/courses/snowflake/articles/snowflake-guide-reliability.md) | 待逐篇审查 |
+| `snowflake-guide-least-privilege` | [最小权限角色与受控写入入口](../src/content/courses/snowflake/articles/snowflake-guide-least-privilege.md) | 已修订，待最终复核 |
+| `snowflake-guide-pipeline-auditor` | [Pipeline Auditor 与结构化健康检查](../src/content/courses/snowflake/articles/snowflake-guide-pipeline-auditor.md) | 首轮审查无明显表达阻断，待技术终审 |
+| `snowflake-guide-operations` | [运行准备度、告警与持续改进](../src/content/courses/snowflake/articles/snowflake-guide-operations.md) | 首轮审查无明显表达阻断，待技术终审 |
+| `snowflake-guide-reliability` | [数据契约、Schema 漂移与幂等恢复](../src/content/courses/snowflake/articles/snowflake-guide-reliability.md) | 首轮审查无明显表达阻断，待技术终审 |
 | `snowflake-guide-disaster-recovery` | [跨区域恢复与业务连续性](../src/content/courses/snowflake/articles/snowflake-guide-disaster-recovery.md) | 待逐篇审查 |
 | `snowflake-guide-semantic-eval` | [Semantic View 与 Cortex Agent 评测晋级门禁](../src/content/courses/snowflake/articles/snowflake-guide-semantic-eval.md) | 待逐篇审查 |
 | `snowflake-guide-native-app` | [Native App 安装、引用与消费者授权](../src/content/courses/snowflake/articles/snowflake-guide-native-app.md) | 待逐篇审查 |
