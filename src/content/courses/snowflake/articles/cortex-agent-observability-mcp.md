@@ -8,7 +8,7 @@ Agent 在生产环境中给出错误答案时，不能只看最终文本。需�
 
 ### 一次用户回合对应一条 Trace，内部执行由 Span 组成
 
-Cortex Agent Monitoring 使用 OpenTelemetry 风格事件。一个 Thread 表示持续对话；一个 Turn 是一次用户请求和 Agent 响应；每个 Turn 对应一条 Trace；Trace 内部包含多个 Span，例如 LLM planning、Cortex Search、Cortex Analyst、MCP connector、SQL execution、Code Execution 和 response generation。
+Cortex Agent Monitoring 使用 OpenTelemetry 风格的执行记录。OpenTelemetry 是用于记录和关联日志、指标及分布式调用轨迹的开放规范。一个 Thread 表示持续对话；一个 Turn（对话轮次）是一次用户请求和 Agent 响应；每个 Turn 对应一条 Trace（本轮执行轨迹）；Trace 内部包含多个 Span（一次具体操作的记录），例如模型规划、Cortex Search 检索、Cortex Analyst 查询、MCP 工具调用、SQL 执行、代码运行和最终回答生成。
 
 生产 Trace 记录在 SNOWFLAKE.LOCAL.AI_OBSERVABILITY_EVENTS。可从 Snowsight 的 Agent Observability 面板按 Thread 查看，也可以使用 GET_AI_OBSERVABILITY_EVENTS 查询事件。排查时应从 thread_id 找到 Turn，再通过 trace_id 筛选本次请求的所有 Span，按时间和父子关系重建执行路径。
 
@@ -16,12 +16,12 @@ Trace 记录的是系统实际执行证据，不自动证明数据正确。工�
 
 ### 生产 Observability 与离线 Evaluation 解决不同问题
 
-Observability 用于检查真实用户请求：查看对话历史、计划、工具调用、SQL、响应和用户反馈，定位已经发生的生产问题。Evaluation 用固定 Dataset 在上线前或发布后做批量评测，比较不同 Agent 版本、模型、指令和工具配置。
+Observability（运行可观测性）用于检查真实用户请求：查看对话历史、计划、工具调用、SQL、响应和用户反馈，定位已经发生的生产问题。Evaluation（离线评测）用固定 Dataset（测试样本集）在上线前或发布后批量测试，比较不同 Agent 版本、模型、指令和工具配置。
 
 Cortex Agent Evaluations 内置的核心指标包括：
 
-- answer_correctness：将答案与 Ground Truth 对比。
-- logical_consistency：检查指令、规划和工具调用之间是否一致，不需要 Ground Truth。
+- answer_correctness（答案正确性）：将答案与 Ground Truth（人工确认的参考答案）对比。
+- logical_consistency（逻辑一致性）：检查指令、规划和工具调用之间是否一致，不需要预先提供参考答案。
 - tool_selection_accuracy：检查是否选择预期工具。
 - tool_execution_accuracy：检查工具调用的参数和返回结果是否符合预期。
 
@@ -29,7 +29,7 @@ Cortex Agent Evaluations 内置的核心指标包括：
 
 ### MCP Connector 是受限工具接口，不等于完整 MCP Runtime
 
-Cortex Agent MCP Connector 通过 API Integration 连接远端 MCP Server，并将远端工具暴露给 Agent。当前外部 MCP Server 主要支持 Tools 能力，不支持 Resources、Prompts、Roots、Notifications、协议版本协商、Lifecycle 和 Sampling。不要因为服务器实现了完整 MCP，就认为 Cortex Connector 会暴露所有协议能力。
+Cortex Agent MCP Connector 通过 API Integration 连接远端 MCP Server，并将远端工具暴露给 Agent。MCP（Model Context Protocol）是模型应用连接外部工具和上下文服务的协议。Tools 是可被调用的操作；Resources 是供模型读取的上下文资料；Prompts 是服务端提供的提示模板；Roots 用来声明客户端允许访问的资源根目录；Notifications 用于服务端推送变化。当前外部 MCP Server 连接主要支持 Tools，不支持 Resources、Prompts、Roots、Notifications、协议版本协商、Lifecycle（初始化与会话生命周期）和 Sampling（由服务端请求模型采样）等能力。不要因为服务器实现了完整 MCP，就认为 Cortex Connector 会暴露所有协议能力。
 
 MCP Connector 的认证、token 生命周期和远端 API 权限需要单独管理。禁用 API Integration 会使相关 token 失效并阻止工具调用；删除 Integration 会连同配置和 Secrets 一起删除。Agent Trace 会记录 MCP 工具调用，但完整输入/输出可能被脱敏。
 
