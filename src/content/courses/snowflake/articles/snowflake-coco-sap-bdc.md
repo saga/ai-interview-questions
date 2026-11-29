@@ -1,6 +1,6 @@
 # SAP BDC Zero-Copy Connector：消费与反向发布数据产品
 
-## 本节要解决的问题
+## SAP BDC 与 Snowflake 之间，数据怎样双向消费和发布？
 
 企业已经有 SAP Business Data Cloud（BDC）和 Snowflake。财务团队希望在 Snowflake 中直接查询 SAP 销售订单数据，同时把在 Snowflake 整理的集团级客户主数据发布回 SAP BDC，供其他数据产品复用。
 
