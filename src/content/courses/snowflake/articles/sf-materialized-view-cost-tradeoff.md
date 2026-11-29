@@ -26,3 +26,7 @@
 
 - [Materialized Views](https://docs.snowflake.com/en/user-guide/views-materialized)
 - [Dynamic Tables](https://docs.snowflake.com/en/user-guide/dynamic-tables/overview)
+
+## 生产选型检查表
+
+在决定物化前，先统计查询频率、底层数据变更频率、聚合复杂度和消费者数量。一个每小时更新、每天只访问一次的汇总视图，未必值得持续维护；一个被数百个用户高频访问且计算昂贵的结果，可能更适合预计算。上线后分别监控查询节省的计算、物化维护和存储成本，并为定义变化安排重建与验证。若只看查询变快而忽略维护成本，容易把优化变成长期账单增长。
