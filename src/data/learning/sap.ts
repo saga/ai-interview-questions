@@ -1,7 +1,7 @@
 import manifest from '../../content/courses/sap/index.json';
 import integratedManifest from '../../content/courses/sap/integrated/index.json';
 import { knowledgeNodes } from '../knowledgeMap';
-import type { IntegratedLearningTutorial, KnowledgeLearningPack, LearningArticle, LearningReference, LearningArticleLevel } from './snowflake';
+import type { IntegratedLearningTutorial, KnowledgeLearningPack, LearningArticle, LearningReference } from './snowflake';
 
 interface ArticleManifestEntry extends Omit<LearningArticle, 'content'> {
   knowledgeId: string;
