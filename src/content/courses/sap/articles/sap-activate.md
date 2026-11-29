@@ -53,3 +53,22 @@ SAP Activate 课程将方法与实施工具、SAP Cloud ALM、Clean Core 和工�
 
 - [Discovering SAP Activate - Implementation Tools and Methodology](https://learning.sap.com/courses/discovering-sap-activate-implementation-tools-and-methodology)：课程涵盖方法基础、Cloud ALM、Clean Core、工具链、工作流和转型路径。
 - [SAP Activate Roadmap Viewer](https://go.support.sap.com/roadmapviewer/)：结合具体产品和项目类型查看实施路线与活动。
+
+## 阶段之间的入口和退出条件
+
+阶段交接的重点是证据和决策，不是文档数量。例如 Prepare 进入 Explore 前，应确认项目组织、范围、系统环境和工作方式已建立；Explore 进入 Realize 前，应有已确认的流程设计、差异清单、待决策事项和数据/集成依赖；Realize 进入 Deploy 前，应有测试结果、缺陷状态、数据迁移验证和上线方案；Deploy 进入 Run 前，应有运行责任、监控、支持和知识移交。
+
+不同 SAP 产品和项目类型的具体交付物不同。以上是治理检查思路，不是声称 SAP 官方对所有项目都要求同一套固定文档。
+
+## 用风险而不是状态颜色管理项目
+
+项目状态表显示“绿色”并不意味着没有风险。每个关键工作流应报告剩余工作、依赖、未决决策、测试证据和对上线的影响。对风险应说明发生概率、影响、缓解措施、责任人和触发条件。风险接受应由有权角色明确作出。
+
+## 迭代实施与变更控制
+
+Realize 阶段可以采用迭代方式交付配置和扩展，但每个迭代都应有明确范围、测试和反馈。敏捷迭代不意味着可以绕过生产变更审批；快速反馈与受控发布可以同时存在。对每次迭代，要能追溯需求、设计、实现、测试和版本。
+
+## 练习：评估上线就绪
+
+假设配置完成率 100%，但关键接口只完成单元测试、财务数据未对账、运行团队没有告警接收安排。请说明为什么不能仅凭配置完成率批准上线，并列出需要补齐的证据和决策人。
+
