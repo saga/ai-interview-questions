@@ -1,12 +1,12 @@
 # Snowflake Workspaces 与 Git 协作
 
-## 本节要解决的问题
+## 文件已经 Push 到 Git，为什么生产 Task 仍然没有变化？
 
 三个开发者同时维护一套 Snowflake 数据产品：开发者 A 修改 SQL View，B 修改 Streamlit 应用，C 更新 Notebook 中的分析逻辑。团队希望在 Snowsight 中编辑文件、review diff、创建分支并将修改推回 Git，同时又要让生产 Task 能读取已发布的脚本。
 
 这里有三种不同对象：Workspaces 是开发界面和工作副本；Git Repository Clone 是 Snowflake 可引用的仓库文件对象；生产数据库对象是执行 SQL 后真正创建的表、View、Task 或 Procedure。Git 同步文件并不会自动部署对象，也不能把一个开发者的私有 Workspace 当成团队共享目录。
 
-## 核心知识
+## Workspace、Git Repository Clone 和数据库对象分别是什么
 
 ### Workspaces 已取代 Legacy Worksheets，统一管理多种开发文件
 
@@ -56,7 +56,7 @@ Git Workspace 是人的开发副本；Git Repository Clone 是 Snowflake 对象�
 
 同样，Notebook 文件被同步到 Git，不代表 Notebook 的所有单元格都成功运行，也不代表结果数据已写入目标表。对执行型文件要区分源文件版本、执行身份、Query ID 和最终对象状态。
 
-## 工程实施步骤
+## 从个人工作副本到团队分支和发布对象
 
 1. 为团队确定远程仓库、分支策略、PR 评审要求和文件目录布局。
 2. 每位开发者使用自己的 Role 创建 Git-connected Workspace，并确认有权使用 API Integration 和 Secret。
@@ -69,7 +69,7 @@ Git Workspace 是人的开发副本；Git Repository Clone 是 Snowflake 对象�
 9. 将 Git Commit SHA 与后续 CLI/CI 部署记录关联，部署完成后检查目标 Snowflake 对象定义和执行结果。
 10. 定期撤销不再使用的 PAT/Secret/API Integration，删除已废弃分支和 Git Repository Clone。
 
-## 场景分析
+## 三名开发者并行修改 SQL、Streamlit 和 Notebook
 
 开发者 A 在自己的 Git Workspace 中修改 VIEW_PORTFOLIO_RISK.sql，开发者 B 同时修改同一文件。A 先 Commit/Push；B 随后 Push 时发现远端已变化。
 
@@ -77,7 +77,7 @@ B 应先 Pull 并检查 Diff，确认 A 的筛选条件和 B 新增的风险字�
 
 即使这次 Push 成功，QA/PROD 的 VIEW_PORTFOLIO_RISK 也不会自动更新。之后的发布步骤由 CI/CD 或受控部署流程执行。若生产 Task 在运行时要读取这个 SQL 文件，应该从 Role-owned Git Repository Clone 读取发布后的版本，而不是依赖开发者 B 的个人 Workspace。
 
-## 常见误区
+## Git 同步文件不会自动部署数据库对象
 
 - **把 Workspaces 当作 Database/Schema。** 它存储和组织开发文件，不替代数据库对象。
 - **认为 Git-connected Workspace 可以直接共享给团队。** 它归创建者用户所有；团队协作走同一 Git 仓库和分支。
@@ -87,7 +87,7 @@ B 应先 Pull 并检查 Diff，确认 A 的筛选条件和 B 新增的风险字�
 - **冲突时直接接受远端或本地全部内容。** 应比较差异并确认业务语义，不要把 Git 冲突消解当成自动正确合并。
 - **把开发者 PAT 交给生产 Task 使用。** 生产对象应使用受控 Git Repository Clone、最小权限 Role 和独立发布身份。
 
-## 完成标准
+## Workspace 与生产发布的边界验收
 
 - [ ] 能说明 Workspaces、My Workspace 和 Shared Workspace 的关系。
 - [ ] 能解释 Git Workspace 的用户所有权和不能直接共享的限制。
