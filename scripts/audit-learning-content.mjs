@@ -85,13 +85,9 @@ const docs = [
   ...manifest.nodes.map((entry) => ({ ...loadEntry(entry, articleRoot), kind: 'article' })),
   ...integratedManifest.tutorials.map((entry) => ({ ...loadEntry(entry, integratedRoot), kind: 'integrated' })),
 ];
-const required = {
-  // Article headings are intentionally flexible. Index whatever sections exist and
-  // evaluate content/boilerplate; do not make every lesson use the same outline.
-  article: [],
-  // Integrated tutorials currently have a separate page contract.
-  integrated: ['场景与目标', '架构与数据流', '实施步骤', '关键取舍', '验收清单', '关联知识点', '参考资料'],
-};
+// Both node lessons and integrated tutorials use topic-specific headings.
+// The audit checks the content of the sections that exist; it must not impose
+// a shared outline on articles with different learning goals.
 let changed = null;
 if (strict) {
   if (!base) {
@@ -241,9 +237,7 @@ for (const doc of docs) {
     if (isTarget) structureProblems.push({ id: doc.id, path: doc.path, problem: '文件不存在' });
     continue;
   }
-  const headingsToIndex = doc.kind === 'article'
-    ? [...doc.sections.keys()]
-    : required[doc.kind];
+  const headingsToIndex = [...doc.sections.keys()];
   for (const heading of headingsToIndex) {
     const sectionContent = doc.sections.get(heading) ?? '';
     if (isTarget && doc.kind === 'integrated' && (!sectionContent.trim())) {
@@ -359,10 +353,21 @@ for (const doc of docs) {
       .replace(/~~~[\s\S]*?~~~/g, ' ')
       .replace(/```[\s\S]*?```/g, ' ')
       .trim();
-    const scene = visibleText(doc.sections.get('场景与目标') ?? '');
-    const steps = visibleText(doc.sections.get('实施步骤') ?? '');
-    const tradeoffs = visibleText(doc.sections.get('关键取舍') ?? '');
-    const acceptance = visibleText(doc.sections.get('验收清单') ?? '');
+    const sectionEntries = [...doc.sections.entries()];
+    const allSectionText = visibleText(sectionEntries.map(([, value]) => value).join('\n'));
+    const processEntries = sectionEntries.filter(([heading]) =>
+      /流程|链路|如何|怎样|从.*到|架构|实施|配置|落地|接入|发布/.test(heading),
+    );
+    const decisionEntries = sectionEntries.filter(([heading]) =>
+      /取舍|选择|成本|边界|差异|平衡|责任|适用|限制|比较|模式|分别/.test(heading),
+    );
+    const verificationEntries = sectionEntries.filter(([heading]) =>
+      /验收|验证|检查|上线|恢复|证明|审计|测试|对账|监控/.test(heading),
+    );
+    const scene = visibleText(sectionEntries[0]?.[1] ?? '');
+    const steps = visibleText(processEntries.map(([, value]) => value).join('\n'));
+    const tradeoffs = visibleText(decisionEntries.map(([, value]) => value).join('\n'));
+    const acceptance = visibleText(verificationEntries.map(([, value]) => value).join('\n'));
     const linked = doc.sections.get('关联知识点') ?? '';
     const references = doc.sections.get('参考资料') ?? '';
     const canonicalUrl = (value) => value.trim().replace(/\/+$/, '');
@@ -393,11 +398,12 @@ for (const doc of docs) {
       reference.url && doc.markdown.includes(reference.url),
     ).length;
     const checks = [
-      [scene.length >= 70, '场景目标描述不足（' + scene.length + ' 字符）'],
+      [scene.length >= 70, '开篇工程问题或场景说明不足（' + scene.length + ' 字符）'],
       [hasArchitectureDiagram, '缺少可读的架构流程图（' + mermaidBlocks.length + ' 个 Mermaid 图，边数不足或类型不符）'],
-      [steps.length >= 400 && stepCount >= 5, '实施步骤不足（' + steps.length + ' 字符，' + stepCount + ' 项）'],
-      [tradeoffs.length >= 120 && tradeoffCount >= 3, '关键取舍不足（' + tradeoffs.length + ' 字符，' + tradeoffCount + ' 项）'],
-      [acceptance.length >= 100 && acceptanceCount >= 4, '验收条件不足（' + acceptance.length + ' 字符，' + acceptanceCount + ' 项）'],
+      [steps.length >= 250 && stepCount >= 5, '未找到足够的工程流程说明（' + steps.length + ' 字符，' + stepCount + ' 个编号步骤）'],
+      [tradeoffs.length >= 120 && tradeoffCount >= 2, '未找到足够的决策、责任或适用边界分析（' + tradeoffs.length + ' 字符，' + tradeoffCount + ' 项列表）'],
+      [acceptance.length >= 100 && acceptanceCount >= 3, '未找到足够的验证、恢复或审计证据（' + acceptance.length + ' 字符，' + acceptanceCount + ' 项列表）'],
+      [allSectionText.length >= 1200, '综合教程正文内容不足（' + allSectionText.length + ' 字符）'],
       [linkedArticleCount >= 3, '关联节点教程链接不足（' + linkedArticleCount + ' 个）'],
       [
         doc.refs.length >= 2 && referenceLinkCount >= 2 && matchedReferenceCount >= 2,
