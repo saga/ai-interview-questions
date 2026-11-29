@@ -22,3 +22,7 @@ Iceberg 支持对字段进行分区变换，例如按日期截断或桶化。查
 
 - [Iceberg Tables](https://docs.snowflake.com/en/user-guide/tables-iceberg)
 - [Apache Iceberg Documentation](https://iceberg.apache.org/docs/latest/evolution/)
+
+## 迁移前后的性能验证
+
+分区演进后，旧 Snapshot 仍可能包含旧 Partition Spec，新数据使用新规则。测试时应分别查询只命中新数据、只命中历史数据和跨越演进时间的范围，检查扫描文件数和结果完整性。若某个引擎只正确读取其中一种布局，说明互操作能力不足，不能直接切换生产消费者。
