@@ -1,10 +1,10 @@
 # Session、Context 与参数优先级
 
-## 本节要解决的问题
+## 连接池复用后，为什么同一条 SQL 会访问到错误的库或角色？
 
-确认当前 SQL 运行时实际采用的 Role、Warehouse、Database、Schema 和参数值。相同 SQL 在不同 Session 中可能因上下文、参数或默认对象不同而产生不同结果；应通过显式设置和上下文函数降低环境差异。
+Snowflake Session（会话）是客户端通过驱动或界面建立连接后，服务器为这条连接维护的运行上下文，其中包含当前 Role、Warehouse、Database、Schema 和会话参数。确认当前 SQL 实际采用的这些值非常重要：相同 SQL 在不同会话中可能因上下文、参数或默认对象不同而产生不同结果；应通过显式设置和上下文函数降低环境差异。
 
-## 核心知识
+## 当前会话身份、对象命名空间和参数覆盖关系
 
 ### Session Context 决定当前会话使用的对象和执行身份
 
@@ -22,7 +22,7 @@ Snowflake 参数存在不同作用范围。Account 参数影响账户级行为�
 
 同一 SQL 在不同 Warehouse、Role、Timezone、Date/Time 参数或其他 Session 参数下，可能表现出不同的权限、解析、结果展示或执行行为。对性能对比和问题复现，除了 SQL 文本，还应保存运行上下文与相关参数值。
 
-## 工程实施步骤
+## 每次借用连接时重新设置和验证上下文
 
 1. 在连接池创建连接或租用连接后，显式设置当前 Role、Warehouse、Database 和 Schema，避免继承前一个请求的会话状态。
 2. 执行 CURRENT_* 函数收集当前 Session 上下文；在诊断日志中记录运行用户、角色、仓库和对象命名空间。
@@ -46,13 +46,13 @@ SELECT
 SHOW PARAMETERS IN SESSION;
 ~~~
 
-## 场景分析
+## 多租户应用共用连接池时怎样避免上下文串用
 
 应用使用连接池，不同租户请求共用数据库连接。租户 A 的请求切换到专用 Role 和 Schema 后，连接被放回连接池；租户 B 获取同一连接时未重新设置上下文，导致查询落到错误 Schema 或使用了不期望的 Role。
 
 修复时在每次租用连接后设置完整上下文，并在请求结束时恢复默认状态或销毁连接。测试顺序应包含不同租户、异常退出、事务回滚和连接复用。仅仅在应用启动时执行一次 USE DATABASE 并不足以保证连接池中的每个请求都使用相同状态。
 
-## 常见误区
+## 会话状态不会因为请求结束自动恢复
 
 - **认为所有 Session 都共享同一上下文。** 每个连接有自己的 Session 状态，连接池复用时需要显式管理。
 - **认为相同 SQL 一定访问同一张表。** 未限定名称会受到当前 Database 和 Schema 影响。
@@ -60,7 +60,7 @@ SHOW PARAMETERS IN SESSION;
 - **把 SHOW PARAMETERS IN SESSION 当成账户所有参数的完整清单。** 不同作用域需要指定对应的查询范围。
 - **连接池只管理网络连接、不需要管理 Session 状态。** Role、Warehouse、Schema 和参数可能跨请求残留。
 
-## 完成标准
+## Session Context 和参数优先级验收
 
 - [ ] 能使用 CURRENT_* 函数检查当前 Session Context。
 - [ ] 能解释全限定对象名与当前 Database/Schema 的区别。
