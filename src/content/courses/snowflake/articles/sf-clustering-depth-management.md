@@ -26,3 +26,7 @@
 
 - [Clustering Keys and Clustered Tables](https://docs.snowflake.com/en/user-guide/tables-clustering-keys)
 - [Micro-partitions](https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions)
+
+## 金融交易表的实际判断
+
+例如交易表常按 POSTING_DATE 查询，也按 ACCOUNT_ID 做点查。只根据列名创建复合 Clustering Key 可能让维护成本上升，却无法同时改善两种负载。先从 Query History 选出最常见且扫描成本最高的查询，分别验证日期范围和账户过滤的分区裁剪，再决定是否只针对日期聚簇，或为点查评估 Search Optimization。上线后将自动聚簇 Credits 纳入同一数据产品成本，而不是只看查询耗时。
