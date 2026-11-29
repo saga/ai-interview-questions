@@ -119,7 +119,7 @@ export default function AgentInterviewPage({
   // ── 开场介绍 ──
   if (phase === 'intro') {
     return (
-      <div style={{ maxWidth: 720, margin: '0 auto' }}>
+      <div style={{ width: '100%' }}>
         <Typography.Title level={4} style={{ marginTop: 0 }}>
           <RobotOutlined /> Agent 面试
         </Typography.Title>
@@ -206,7 +206,7 @@ export default function AgentInterviewPage({
   // ── 运行中 ──
   if (phase === 'running') {
     return (
-      <div style={{ maxWidth: 820, margin: '0 auto' }}>
+      <div style={{ width: '100%' }}>
         {/* 面试已结束、成绩正在写入学习记录：这是异步落库的真实窗口期，
             不给提示的话页面会看起来「卡住了」（题目与按钮都还在，但什么都不响应）。 */}
         {finalizing && (
