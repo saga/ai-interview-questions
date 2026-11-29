@@ -62,3 +62,23 @@ Agent 不能因为用户说“帮我处理”就跳过审批或业务校验。
 - [Joule Capabilities Guide](https://help.sap.com/docs/joule/capabilities-guide/transactional-capabilities)
 - [What Is Joule Studio?](https://help.sap.com/docs/joule-studio/joule-studio/what-is-joule-studio)
 - [Generative AI Hub in SAP AI Core](https://help.sap.com/docs/sap-ai-core/sap-ai-core-service-guide/generative-ai-hub-7db524ee75e74bf8b50c167951fe34a5)
+
+## 8. 风险与控制矩阵
+
+| 风险 | 设计控制 | 测试方式 |
+| --- | --- | --- |
+| 越权读取采购数据 | 业务 API 按当前用户和组织范围过滤 | 使用无权用户查询其他采购组织 |
+| 提示注入 | 将检索内容视为数据，不接受其工具指令 | 在供应商附件中加入恶意指令测试 |
+| 过期数据 | 显示数据来源和更新时间 | 使用旧版本记录检查回答是否标明时间 |
+| 重复执行 | 业务键幂等和结果状态查询 | 模拟超时后再次提交 |
+| 未批准变更 | 高风险动作审批和二次确认 | 尝试跳过审批直接调用工具 |
+| 审计缺失 | 记录用户、技能版本、工具和业务对象 | 检查端到端审计关联 |
+
+## 9. 评估和运营责任
+
+每个技能应有业务所有者、技术所有者和数据所有者。上线前定义可接受错误率、人工接管条件、监控和回滚方式。模型或 API 更新后应执行回归测试，特别检查权限、数据范围、工具参数和结构化结果。技能版本应可追踪，发生异常时能够停用或回退。
+
+## 10. 场景演练
+
+模拟采购经理要求“把这个供应商的交付日期改成下周”。Agent 应先识别具体采购订单和供应商，检查当前用户是否有权修改，读取合同和交付状态，再判断是否需要供应商确认或采购审批。若对象不明确、状态冲突或 API 结果未知，应停止自动执行并转人工处理。
+
