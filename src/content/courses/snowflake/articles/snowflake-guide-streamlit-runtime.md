@@ -1,4 +1,4 @@
-# Streamlit Warehouse Runtime 与 Container Runtime：实例和身份边界
+# Streamlit Warehouse Runtime 与 Container Runtime
 
 ## 多个人同时打开应用，彼此会不会看到对方的状态？
 
