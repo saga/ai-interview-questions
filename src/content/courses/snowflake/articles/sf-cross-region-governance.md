@@ -26,3 +26,7 @@
 
 - [Replication Across Regions and Cloud Platforms](https://docs.snowflake.com/en/user-guide/database-replication-intro)
 - [Secure Data Sharing Across Regions](https://docs.snowflake.com/en/user-guide/secure-data-sharing-across-regions-platforms)
+
+## 数据驻留决策记录
+
+对每个数据产品记录数据主体范围、敏感级别、允许区域、复制目的、消费者账户、保留要求和审批依据。不要只在账户层记录“允许复制”，因为同一账户可能包含不同法律依据和数据类型。数据产品新增字段或消费者变更时，重新评估是否引入新的个人信息或受限数据，并保留复核时间和责任人。
