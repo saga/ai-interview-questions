@@ -37,7 +37,7 @@
 | `snowflake-model-finetuning` | [Snowflake ML 与模型微调的适用边界](../src/content/courses/snowflake/articles/snowflake-model-finetuning.md) | 待逐篇审查 |
 | `snowflake-coco-assisted-development` | [Snowflake CoCo 的 AI 辅助探索、编码与优化](../src/content/courses/snowflake/articles/snowflake-coco-assisted-development.md) | 待逐篇审查 |
 | `cortex-document-functions` | [Cortex 文档解析、分类与结构化抽取](../src/content/courses/snowflake/articles/cortex-document-functions.md) | 待逐篇审查 |
-| `semantic-metric-governance` | [业务语义与统一指标治理](../src/content/courses/snowflake/articles/semantic-metric-governance.md) | 待逐篇审查 |
+| `semantic-metric-governance` | [业务语义与统一指标治理](../src/content/courses/snowflake/articles/semantic-metric-governance.md) | 已调整章节标题，待终审 |
 | `object-access-governance` | [对象权限、RBAC 与数据访问治理](../src/content/courses/snowflake/articles/object-access-governance.md) | 已调整章节标题，待终审 |
 | `warehouse-query-diagnostics` | [Warehouse、Query Profile 与成本根因诊断](../src/content/courses/snowflake/articles/warehouse-query-diagnostics.md) | 待逐篇审查 |
 | `snowflake-stages-file-formats` | [Stage 与 File Format 基础](../src/content/courses/snowflake/articles/snowflake-stages-file-formats.md) | 待逐篇审查 |
@@ -88,7 +88,7 @@
 | `incremental-pipeline-reliability` | [增量管道幂等、去重与迟到数据](../src/content/courses/snowflake/articles/incremental-pipeline-reliability.md) | 已修订，待最终复核 |
 | `data-quality-testing` | [分层数据质量门禁与批次对账](../src/content/courses/snowflake/articles/data-quality-testing.md) | 首轮审查无明显表达阻断，待技术终审 |
 | `warehouse-cost-optimization` | [仓库成本诊断与运行约束](../src/content/courses/snowflake/articles/warehouse-cost-optimization.md) | 待逐篇审查 |
-| `data-observability-lineage` | [数据新鲜度、执行证据与血缘](../src/content/courses/snowflake/articles/data-observability-lineage.md) | 待逐篇审查 |
+| `data-observability-lineage` | [数据新鲜度、执行证据与血缘](../src/content/courses/snowflake/articles/data-observability-lineage.md) | 已调整章节标题，待终审 |
 | `iceberg-external-catalog-integration` | [Iceberg Catalog、外部引擎与权限边界](../src/content/courses/snowflake/articles/iceberg-external-catalog-integration.md) | 待逐篇审查 |
 | `iceberg-metadata-files-manifests` | [Iceberg Metadata、Manifest 与快照读取路径](../src/content/courses/snowflake/articles/iceberg-metadata-files-manifests.md) | 待逐篇审查 |
 | `iceberg-write-mode-conflict` | [Iceberg 写入并发、提交冲突与重试策略](../src/content/courses/snowflake/articles/iceberg-write-mode-conflict.md) | 待逐篇审查 |
@@ -121,7 +121,7 @@
 | `snowflake-guide-performance-slo` | [以 SLO 与基线驱动性能工程](../src/content/courses/snowflake/articles/snowflake-guide-performance-slo.md) | 待逐篇审查 |
 | `snowflake-guide-query-diagnostics` | [Query Profile 与弹性计算取舍](../src/content/courses/snowflake/articles/snowflake-guide-query-diagnostics.md) | 待逐篇审查 |
 | `snowflake-guide-finops` | [成本归因、预算护栏与 FinOps 闭环](../src/content/courses/snowflake/articles/snowflake-guide-finops.md) | 待逐篇审查 |
-| `snowflake-guide-security` | [网络边界、身份认证与外部数据通路](../src/content/courses/snowflake/articles/snowflake-guide-security.md) | 待逐篇审查 |
+| `snowflake-guide-security` | [网络边界、身份认证与外部数据通路](../src/content/courses/snowflake/articles/snowflake-guide-security.md) | 已调整章节标题，待终审 |
 | `snowflake-guide-least-privilege` | [最小权限角色与受控写入入口](../src/content/courses/snowflake/articles/snowflake-guide-least-privilege.md) | 待逐篇审查 |
 | `snowflake-guide-pipeline-auditor` | [Pipeline Auditor 与结构化健康检查](../src/content/courses/snowflake/articles/snowflake-guide-pipeline-auditor.md) | 待逐篇审查 |
 | `snowflake-guide-operations` | [运行准备度、告警与持续改进](../src/content/courses/snowflake/articles/snowflake-guide-operations.md) | 待逐篇审查 |
@@ -167,7 +167,7 @@
 | `snowflake-caching` | [Query Result、Metadata 与 Warehouse Cache](../src/content/courses/snowflake/articles/snowflake-caching.md) | 待逐篇审查 |
 | `snowflake-query-optimization-services` | [Clustering、Search Optimization、Query Acceleration 与 Materialized View](../src/content/courses/snowflake/articles/snowflake-query-optimization-services.md) | 待逐篇审查 |
 | `snowflake-data-sharing-reader-accounts` | [Provider、Consumer、Share 与 Reader Account](../src/content/courses/snowflake/articles/snowflake-data-sharing-reader-accounts.md) | 待逐篇审查 |
-| `snowflake-marketplace-native-apps` | [Marketplace Listing、Clean Rooms 与 Native Apps](../src/content/courses/snowflake/articles/snowflake-marketplace-native-apps.md) | 待逐篇审查 |
+| `snowflake-marketplace-native-apps` | [Marketplace Listing、Clean Rooms 与 Native Apps](../src/content/courses/snowflake/articles/snowflake-marketplace-native-apps.md) | 已调整章节标题，待终审 |
 | `sf-demo-notebooks-workspace` | [Snowflake Notebooks 工作区与交互执行](../src/content/courses/snowflake/articles/sf-demo-notebooks-workspace.md) | 待逐篇审查 |
 | `sf-demo-sql-python-interop` | [SQL 与 Python 的协同分析](../src/content/courses/snowflake/articles/sf-demo-sql-python-interop.md) | 待逐篇审查 |
 | `sf-demo-snowpark-dataframe` | [Snowpark DataFrame 转换与优化](../src/content/courses/snowflake/articles/sf-demo-snowpark-dataframe.md) | 待逐篇审查 |
@@ -184,7 +184,7 @@
 | `sf-demo-cortex-search-rag` | [Cortex Search、检索与 RAG](../src/content/courses/snowflake/articles/sf-demo-cortex-search-rag.md) | 待逐篇审查 |
 | `sf-demo-semantic-analyst` | [Semantic Views 与 Cortex Analyst](../src/content/courses/snowflake/articles/sf-demo-semantic-analyst.md) | 待逐篇审查 |
 | `sf-demo-cortex-agents` | [Cortex Agents 工具编排与边界](../src/content/courses/snowflake/articles/sf-demo-cortex-agents.md) | 待逐篇审查 |
-| `sf-demo-agentic-analytics` | [Agentic Analytics 端到端分析](../src/content/courses/snowflake/articles/sf-demo-agentic-analytics.md) | 待逐篇审查 |
+| `sf-demo-agentic-analytics` | [Agentic Analytics 端到端分析](../src/content/courses/snowflake/articles/sf-demo-agentic-analytics.md) | 已调整章节标题，待终审 |
 | `sf-demo-streamlit-app` | [Streamlit in Snowflake 数据应用](../src/content/courses/snowflake/articles/sf-demo-streamlit-app.md) | 待逐篇审查 |
 | `sf-demo-data-sharing` | [数据共享与应用交付](../src/content/courses/snowflake/articles/sf-demo-data-sharing.md) | 待逐篇审查 |
 | `sf-demo-role-auditing` | [RBAC、MFA 审计与数据访问控制](../src/content/courses/snowflake/articles/sf-demo-role-auditing.md) | 待逐篇审查 |
