@@ -26,3 +26,7 @@ Showback 向团队展示使用量和估算成本，但不直接扣预算；Charg
 
 - [Cost Management](https://docs.snowflake.com/en/user-guide/cost-management)
 - [Query Attribution](https://docs.snowflake.com/en/user-guide/cost-attributing)
+
+## 共享资源分摊的透明度
+
+共享 Warehouse 的成本分摊不可避免存在估算误差。可以把查询归属到 Query Tag 或应用身份，再按查询执行资源估算分配；无法直接归属的启动和空闲开销可按约定比例分摊。向消费者展示计算口径、未归属比例和数据延迟，让团队理解这不是精确到每条 SQL 的财务账单。每季度复核规则，避免旧团队名称或已下线应用继续承担费用。
