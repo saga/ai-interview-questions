@@ -1,6 +1,6 @@
 # Cortex Agent 任务评测、工具轨迹与回归
 
-## 本节要解决的问题
+## Agent 给出的结论看似合理，怎样证明它用了正确的数据和工具？
 
 组合研究 Agent 回答：“F01 基金截至 2026-11-27 的科技行业权重是多少？发行人 A 的评级是否下调？”答案看起来合理，但它可能：
 - 用了 11 月 26 日的持仓数据；
@@ -12,7 +12,7 @@
 
 本文中会反复出现几个评测术语：Ground Truth 是人工确认的参考答案和预期工具行为；Judge 是负责按规则给结果打分的评测模型；Trace 是一次 Agent 请求的执行记录，能看到模型规划和工具调用过程。它们分别回答“正确结果是什么”“谁来评分”和“实际发生了什么”。
 
-## 核心知识
+## Ground Truth、Judge、工具选择和执行准确率
 
 ### 评测数据的 Ground Truth 要描述可判定的正确结果
 
@@ -166,7 +166,7 @@ CALL EXECUTE_AI_EVALUATION(
 
 当测试集从 50 条扩大到 2,000 条，或从 1 个指标增加到 4 个指标，运行成本会明显增长。评测计划应先用小样本调试 Ground Truth 和指标配置，再对完整数据集运行，不要在 Ground Truth 未校准时反复全量打分。
 
-## 工程实施步骤
+## 建立固定样本、执行回归并比较版本
 
 1. 从生产请求、用户反馈和已知故障中收集评测案例，不要只生成容易答对的理想问题。
 2. 为每条输入标注绝对日期、业务范围、Ground Truth Output 和预期工具行为。
@@ -181,7 +181,7 @@ CALL EXECUTE_AI_EVALUATION(
 11. 对 RLS Session Attributes、MCP 和 Code Execution 文件副作用做独立测试，不将 Evaluation 通过当成这些路径的验收。
 12. 保存 Dataset 版本、Agent Version、Metric Version、Judge 可用性、Warehouse、run_name 和结果，支持版本间对比。
 
-## 场景分析
+## 基金估值日错误导致回答看似正确
 
 Portfolio Agent 需要回答前十大持仓和评级变化。评测集里有 100 条问题：
 - 40 条只需要 Analyst；
@@ -195,7 +195,7 @@ Portfolio Agent 需要回答前十大持仓和评级变化。评测集里有 100
 
 候选 Agent v4 的 answer_correctness 比 v3 高 4 分，但 TSA 下降、TEA 中日期参数错配增多。不能因为总分上涨就发布 v4。应修复工具输入生成并重复评测，确认回答准确性、工具使用和安全约束都达到门槛。
 
-## 常见误区
+## 回答文本正确不代表工具轨迹正确
 
 - **Ground Truth 只写一句“回答正确”。** 没有具体日期、单位、容差和排除范围，Judge 无法稳定判断。
 - **只填写 ground_truth_invocations 的 tool_name。** TEA 不能验证输入和输出是否正确。
@@ -208,7 +208,7 @@ Portfolio Agent 需要回答前十大持仓和评级变化。评测集里有 100
 - **忽略 Judge Model 权限。** Judge 无权限可能让评测返回 0 分，造成错误诊断。
 - **只看分数不看成本。** Agent 运行、Judge、Warehouse、Task 和存储都有成本。
 
-## 完成标准
+## Agent 评测集和回归门禁验收
 
 - [ ] 能建立 Input Query / Ground Truth VARIANT 评测数据集。
 - [ ] 能区分 ground_truth_output 与 ground_truth_invocations 的用途。
