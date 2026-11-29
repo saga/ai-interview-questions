@@ -336,6 +336,19 @@ for (const doc of docs) {
     const acceptance = visibleText(doc.sections.get('验收清单') ?? '');
     const linked = doc.sections.get('关联知识点') ?? '';
     const references = doc.sections.get('参考资料') ?? '';
+    const canonicalUrl = (value) => value.trim().replace(/\/+$/, '');
+    const integratedBodyUrls = new Set(
+      [...references.matchAll(/\]\((https?:\/\/[^)]+)\)/g)]
+        .map((match) => canonicalUrl(match[1])),
+    );
+    const integratedManifestUrls = new Set(
+      doc.refs.map((reference) => canonicalUrl(reference.url ?? '')),
+    );
+    const integratedReferencesAreConsistent =
+      integratedBodyUrls.size > 0
+      && integratedManifestUrls.size === doc.refs.length
+      && doc.refs.every((reference) => integratedBodyUrls.has(canonicalUrl(reference.url ?? '')))
+      && [...integratedBodyUrls].every((url) => integratedManifestUrls.has(url));
     const mermaidBlocks = [...doc.markdown.matchAll(/~~~mermaid\s*([\s\S]*?)~~~/gi)]
       .map((match) => match[1]);
     const diagramSource = mermaidBlocks.join('\n');
@@ -361,6 +374,7 @@ for (const doc of docs) {
         doc.refs.length >= 2 && referenceLinkCount >= 2 && matchedReferenceCount >= 2,
         '参考资料不足或未与来源清单对应（正文 ' + referenceLinkCount + ' 个链接，元数据 ' + doc.refs.length + ' 条，匹配 ' + matchedReferenceCount + ' 条）',
       ],
+      [integratedReferencesAreConsistent, '串联教程正文参考资料与 manifest 来源清单不一致'],
     ];
     for (const [passed, message] of checks) {
       if (!passed) qualityProblems.push({ id: doc.id, path: doc.path, problem: message });
