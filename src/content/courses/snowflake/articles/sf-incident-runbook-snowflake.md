@@ -27,3 +27,7 @@
 - [Query History](https://docs.snowflake.com/en/user-guide/ui-query-history)
 - [Task History](https://docs.snowflake.com/en/sql-reference/functions/task_history)
 - [Snowpipe Monitoring](https://docs.snowflake.com/en/user-guide/data-load-snowpipe-intro)
+
+## 事件关闭标准
+
+关闭事件前确认临时缓解和永久修复已区分，受影响数据已经补算或明确无需补算，关键消费者完成业务验证，监控阈值能够发现同类问题。若根因仍未确认，应保留未解决假设和后续调查任务。不要仅因告警恢复或 Task 状态变绿就关闭事件。
