@@ -23,7 +23,7 @@ SAP 技术主题也遵循同一边界：先理解概念用途、基本流程、�
 SAP 课程在“学习”页面提供与 Snowflake 相同的两层教材结构：
 
 - **59 篇知识点教程**：每个 KnowledgeNode 对应一篇独立 Markdown 文章，文章 ID、知识点 ID 和 URL 中的 `node` 参数保持一致。覆盖顾问核心、Technology Consultant、TSM 技术运维和亚太客户实践。
-- **5 篇端到端教程**：将多个知识点串成实施与运行场景，包括 O2C 实施、P2P 控制、生产事件与恢复、云服务交接，以及 SAP Business AI 治理。
+- **8 篇端到端教程**：将多个知识点串成实施与运行场景，包括 O2C 实施、P2P 控制、生产事件与恢复、云服务交接，以及 SAP Business AI 治理。
 - **学习进度**：沿用现有课程进度存储。文章阅读完成与题目检测结果分开记录；标记已读不代表已经掌握。
 
 从知识地图进入一个知识点时，地址会保留课程 ID 和知识点 ID，例如：
@@ -417,3 +417,12 @@ TSM 与功能顾问的重点不同：它不仅要理解业务流程，还要理�
 ### 岗位学习资料
 
 以上专项与 SAP 官方岗位描述和以下官方课程对齐：Technical Implementation and Operation I、Installing and Administering SAP HANA、SAP HANA Monitoring and Performance Tuning、Implementing High Availability and Disaster Tolerance in SAP HANA、Operating with SAP Cloud ALM。题目为原创训练题，不是 SAP 官方认证原题。
+
+
+## 教材阅读内容更新（2026-11-29）
+
+本轮深化了 39 篇 SAP IT Service Consultant 主教程，覆盖顾问与企业应用的 21 个知识点，以及 TSM 技术服务的 18 个知识点。文章从术语说明转向业务场景、系统机制、常见故障、责任边界和可验证证据；保留原有 KnowledgeNode ID、文章路径和学习进度绑定。
+
+另增加 3 篇综合教程：SAP 接口故障与业务补偿、用户访问生命周期与职责分离、上线切换与 Hypercare。SAP 综合教程由 5 篇扩展为 8 篇，仍独立于节点阅读进度。
+
+详细范围见 [SAP IT Service Consultant 教材建设说明](sap-it-service-consultant-learning-articles.md)。
