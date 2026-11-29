@@ -1,6 +1,6 @@
 # Pipeline Auditor：用结构化证据检查 Snowflake 数据管道
 
-## 本节要解决的问题
+## 日终看板延迟时，怎样区分任务失败、数据未刷新和质量未通过？
 
 财务数据管道包含 Snowpipe 文件摄取、Dynamic Table 转换和 Task Graph 发布。每天 08:00 前，数据必须进入 NAV 和风险看板。某天看板延迟，运维人员需要判断：是 Task 没执行、Dynamic Table 没追上源数据、Pipe 仍有文件待处理，还是数据已经到达但质量检查失败？
 
@@ -198,7 +198,7 @@ Developer Guide 的示例采用后台 Job + Polling：
 
 教程示例用进程内 Map 保存事件，并在 30 分钟后清理。这个实现适合快速演示，但进程重启会丢失任务状态，也不适合多实例横向扩容。生产应用应使用持久化 Job Store，记录 job_id、请求人、审计范围、开始/结束时间、状态、事件游标、报告和错误；同一 job 的重试应可识别，避免重复启动扫描。
 
-## 工程实施步骤
+## 从对象发现到证据整理和 findings 复核
 
 1. 建立数据库/Schema 发现和明确的审计范围选择；在服务端校验所有对象名和 scope。
 2. 为 Task、Dynamic Table、Pipe、Stream、Table 和质量指标实现独立的检查器。
@@ -213,7 +213,7 @@ Developer Guide 的示例采用后台 Job + Polling：
 11. 对超过几十秒的审计采用 jobId + cursor polling；生产环境用持久化 Job Store，而不是只用进程内 Map。
 12. 用健康、失败、过期、缺权、对象不存在、History 延迟和混合状态构建回归数据集，检查 severity 和证据引用。
 
-## 场景分析
+## 订单汇总缺少退款批次时如何定位责任环节
 
 FINANCE_DAILY_CLOSE 管道在 08:20 未发布 NAV。Auditor 收集到以下结果：
 
@@ -227,7 +227,7 @@ FINANCE_DAILY_CLOSE 管道在 08:20 未发布 NAV。Auditor 收集到以下结�
 
 Auditor 不应自行执行 PIPE REFRESH、RESUME Task 或重载文件。它可以给出待处理文件路径、Pipe 状态、Dynamic Table 数据时间戳和证据 Query ID，由数据 owner 决定补载方式，并检查重复加载风险。
 
-## 常见误区
+## 审计报告不能替代对象状态和业务对账
 
 - **用一个统一成功标志代表整条管道健康。** Task、Dynamic Table、Pipe、Stream 和业务质量分别有不同证据。
 - **只看最后一次 Task SUCCEEDED。** 还要检查计划是否跳过、Graph Child 状态和业务截止时间。
@@ -239,7 +239,7 @@ Auditor 不应自行执行 PIPE REFRESH、RESUME Task 或重载文件。它可�
 - **让 LLM 直接认定根因或执行修复。** Auditor 输出事实、证据和建议；修复需由 owner 审核并通过受控流程执行。
 - **权限不足时把缺少的元数据当作对象不存在。** 应输出 UNKNOWN 或 PERMISSION_INSUFFICIENT。
 
-## 完成标准
+## Pipeline Auditor 检查结果验收
 
 - [ ] 能为 Task、Dynamic Table、Pipe、Stream 和 DMF 选择相应检查证据。
 - [ ] 能定义业务截止时间、新鲜度目标和严重级别规则。
