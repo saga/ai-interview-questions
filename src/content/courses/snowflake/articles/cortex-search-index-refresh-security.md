@@ -2,7 +2,7 @@
 
 ## 本节要解决的问题
 
-企业知识库每小时接收新的支持文档。东京客服只能搜索日本地区的客户资料，法务团队可以搜索争议档案。某天政策在 09:00 更新，10:00 客服仍然搜到旧版本；另一名客服又通过 Search Service 得到了自己无权读取的法务材料。
+企业知识库每小时接收新的支持文档。文档会按段落或语义边界切成 Chunk（文本片段），每个片段都保留原文档、版本和权限属性。东京客服只能搜索日本地区的客户资料，法务团队可以搜索争议档案。某天政策在 09:00 更新，10:00 客服仍然搜到旧版本；另一名客服又通过 Search Service 得到了自己无权读取的法务材料。
 
 这其实是两个不同的故障：
 - **新鲜度问题**：源表已更新，但当前可查询索引尚未包含新数据；
@@ -141,7 +141,7 @@ ALTER CORTEX SEARCH SERVICE
 
 ### 主键应唯一标识每个 Chunk
 
-Cortex Search Service 的 Primary Key 是可选的；设置后可以启用优化的增量刷新路径，减少不变数据的重复处理。主键必须是 TEXT，且在源查询结果中唯一。对于一份文档拆成 20 个 Chunk 的情况，应使用逐 Chunk 唯一 ID，而不是所有 Chunk 共用 document_id。
+Cortex Search Service 的 Primary Key（主键，即每条索引记录的唯一标识）是可选的；设置后可以启用优化的增量刷新路径，减少不变数据的重复处理。主键必须是 TEXT，且在源查询结果中唯一。对于一份文档拆成 20 个 Chunk 的情况，应使用逐 Chunk 唯一 ID，而不是所有 Chunk 共用 document_id。
 
 若主键重复，索引不会把重复键记录当成多个独立业务行可靠保存；因此要先在源表保证唯一，并监控重复键。修改 Search Service 的 Primary Key 只影响后续刷新，不能假设 DDL 执行后现有索引立即按新主键重算。
 
@@ -162,7 +162,7 @@ Cortex Search Service 的 Primary Key 是可选的；设置后可以启用优化
 
 ### Search Service 的 Owner Role 决定默认索引权限
 
-默认 Cortex Search Service 以服务 Owner 的权限构建并提供索引。拥有 Search Service、Database 和 Schema USAGE 的调用者可以查询索引；底层表的 Row Access Policy 和 Masking Policy 默认不会在 Search 查询时按调用用户身份重新执行。
+默认 Cortex Search Service 以服务 Owner’s Rights（服务所有者权限）构建并提供索引。也就是说，索引收录哪些源行，取决于创建服务的 Owner Role 能读取哪些数据。拥有 Search Service、Database 和 Schema USAGE 的调用者可以查询索引；底层表的 Row Access Policy（行访问策略）和 Masking Policy（列脱敏策略）默认不会在每次 Search 查询时按调用用户身份重新执行。
 
 例如，SEARCH_OWNER_ROLE 可以读取所有地区和所有部门的客户档案，而客服 Role 只能读取日本地区记录。若所有文档都进入一个由 SEARCH_OWNER_ROLE 创建的服务，客服用户可能通过 Search 获得其在底层表中无法 SELECT 的内容。
 
@@ -213,7 +213,7 @@ Cortex Search Service 的 Primary Key 是可选的；设置后可以启用优化
 7. 版本切换时确认旧政策不再被用于当前日期问题；
 8. 手动 REFRESH 后确认新版本已进入成功索引并且可被引用。
 
-检索测试需要和源数据对账。对于每个问题，保存预期 document_id、version、页码、有效期和查询过滤。Recall@K 只说明相关文档是否被召回，不证明用户有权读它，也不证明它在业务日期内有效。
+检索测试需要和源数据对账。对于每个问题，保存预期 document_id、version、页码、有效期和查询过滤。Recall@K（前 K 条结果的召回率）只说明相关文档是否被找回，不证明用户有权读它，也不证明它在业务日期内有效。
 
 ## 工程实施步骤
 
