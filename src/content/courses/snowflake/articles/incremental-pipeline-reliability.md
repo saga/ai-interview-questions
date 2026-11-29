@@ -93,9 +93,9 @@ WHEN NOT MATCHED AND source.event_type <> 'DELETE' THEN
 
 该示例假设上游已经将更新事件规范化为一条带 event_type 的业务事件，并为每个 order_id 提供可比较的 event_version。若直接读取标准 Stream 原始 CDC 行，必须先把 UPDATE 的旧/新行组合转换成业务事件，再处理 DELETE 和 INSERT；不能把上面的 event_type 直接当作 Stream 自带列。
 
-### MERGE 与 Stream offset 可以在同一个事务中推进
+### 目标表写入成功提交后，Stream 才会确认这批变更已处理
 
-将 Stream 作为 MERGE 的 source 时，目标表写入和 Stream offset 推进属于同一个 DML 事务。MERGE 成功提交后，offset 推进；语句失败或事务回滚时，目标变更不会提交，Stream 的同一批变化可以再次处理。
+把 Stream 直接用作 MERGE 的数据来源时，目标表写入和这批变更的处理确认属于同一个 DML 事务。MERGE 成功提交后，Snowflake 才会把 Stream 的读取位置向前移动；语句失败或事务回滚时，目标表没有提交这次修改，读取位置也不会前移，因此同一批变更仍可再次处理。
 
 这个原子边界只覆盖 Snowflake 事务中的数据库操作。若 Task 同时调用外部 API、发送邮件或修改外部系统，这些副作用不在同一个 Snowflake 事务里。不能据此宣称端到端 Exactly Once。外部动作应使用业务幂等键、outbox 表和执行状态查询来控制重复。
 
