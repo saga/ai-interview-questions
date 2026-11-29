@@ -12,11 +12,11 @@
 
 Refresh Mode 可选 Incremental、Full 或 Auto。应在创建后查看 SHOW DYNAMIC TABLES 中的实际模式与原因，并通过刷新历史判断目标 lag 是否真正达到。
 
-### Streams 显式提供变更视图，Tasks 负责触发 SQL 或过程
+### Streams 记录待处理的变化，Tasks 决定什么时候处理
 
-Stream 保存源对象的 offset，读取 offset 之后的变更记录；仅 SELECT 不推进 offset，事务中执行 DML 并成功提交后才推进。Task 可按时间计划或 Stream 是否有数据触发 SQL/Stored Procedure。
+Stream 会记住消费者已经处理到源表变更历史的哪个位置，这个位置通常叫 offset（读取位置）。查询 Stream 时，Snowflake 会列出这个位置之后的变更记录。只运行 SELECT 是查看这些记录，并不会把它们标记为“已经处理”；只有在 DML（例如 MERGE 或 INSERT）中读取 Stream，并且事务成功提交后，读取位置才会向前移动。
 
-这套组合适合对 DELETE、UPDATE 等事件有显式处理逻辑、需要 MERGE、条件分支、多步骤执行或外部系统调用的情形。Stream 不是无限期事件日志，消费端需要在保留窗口内推进 offset。
+Task 负责安排这段 SQL 什么时候运行：可以按固定时间运行，也可以在 Stream 出现待处理变更时触发。这样适合需要明确处理 UPDATE、DELETE、条件分支、多步写入或外部系统调用的流程。Stream 不是永久事件日志；如果长时间没有成功处理，源表可供 Stream 追踪的历史可能过期，导致 Stream 变为 stale。
 
 ### 不同执行方式的取舍
 
