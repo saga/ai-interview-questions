@@ -105,3 +105,22 @@
 
 复盘行动项必须进入问题和变更管理，不能只形成一份无人跟踪的会议纪要。
 
+## 关联知识点
+
+- **SAP Basis 与技术系统架构** (`sap-tsm-basis-architecture`)
+- **Linux、数据库、网络与云基础设施** (`sap-tsm-infrastructure-foundations`)
+- **SAP HANA 数据库运行与性能基础** (`sap-tsm-hana-operations`)
+- **高可用、灾难恢复与业务连续性** (`sap-tsm-resilience-continuity`)
+- **SAP 运行监控、告警与可观测性** (`sap-tsm-operational-monitoring`)
+- **Linux 系统运行与资源诊断** (`sap-tsm-linux-operations`)
+- **网络连通性、DNS 与 TLS** (`sap-tsm-network-connectivity`)
+- **AS ABAP 运行组件与工作进程** (`sap-tsm-abap-runtime`)
+- **HANA / ASE 备份、恢复与数据保护** (`sap-tsm-backup-recovery`)
+- **Incident、Problem、Change 与 SLA** (`sap-tsm-itsm-service-management`)
+- **故障诊断与服务恢复** (`sap-troubleshooting`)
+
+## 参考资料
+
+- [SAP HANA Platform Documentation](https://help.sap.com/docs/SAP_HANA_PLATFORM) — 核对 HANA 数据库运行、监控和恢复相关概念。
+- [SAP Cloud ALM](https://help.sap.com/docs/cloud-alm) — 核对 SAP 系统运行监控和告警处理视角。
+- [SAP S/4HANA Cloud 官方文档](https://help.sap.com/docs/SAP_S4HANA_CLOUD) — 核对业务应用及产品服务边界。
