@@ -1,10 +1,10 @@
 # Snowflake Git 集成与 CLI 项目工作流
 
-## 本节要解决的问题
+## Snowflake 内的 Git Repository 和 CI runner 的 Git checkout 是一回事吗？
 
 区分 Snowflake 中的 Git Repository 对象、开发者本地 Git 工作区和 CI runner 的代码 checkout，并选择适合 SQL、Snowpark、Streamlit 或 Native App 的发布路径。Git 提供版本历史和协作；Snowflake CLI 负责从项目定义和连接配置执行相应开发与部署命令，两者不是同一个服务。
 
-## 核心知识
+## Git Repository 对象、本地工作区和 CLI Project 的边界
 
 ### Git Repository 对象让 Snowflake 内部访问远程仓库
 
@@ -24,7 +24,7 @@ Git Commit 管理代码版本，Pull Request 管理同行评审，CI 检查语�
 
 简易 SQL migration 适合少量明确 DDL；Declarative Change Management 项目适合声明式管理对象状态；Snowflake CLI Project 适合包含代码和部署流程的开发项目。应按变更类型选择工具，不需要为了统一而强制将所有对象放入一种项目模型。
 
-## 工程实施步骤
+## 从版本库准备到 Snowflake 对象部署
 
 1. 识别开发流程：Snowflake 内部 Snowsight 工作区、开发者本地 CLI，或 CI runner 自动部署。
 2. 若需要 Snowflake 内部访问远程 Git 仓库，创建 Git API Integration 和 Git Repository；若 CI runner 直接 checkout，则不必额外创建该对象。
@@ -47,7 +47,7 @@ snow sql -c test --filename migrations/001_create_schema.sql
 
 生产流水线还要配置短期认证、审批策略、环境隔离、依赖验证和发布后测试。以上命令只是最小执行入口，并非完整的生产流水线。
 
-## 场景分析
+## 开发者在 Workspace 修改，CI 在独立环境发布
 
 开发团队在本地使用 Git 管理 Snowflake SQL，CI 计划在 Pull Request 中检查 SQL，合并后自动部署到测试和生产。有人建议每个环境都创建一个 Snowflake Git Repository，让 CI 先把文件同步到 Snowflake 再执行。
 
@@ -55,7 +55,7 @@ snow sql -c test --filename migrations/001_create_schema.sql
 
 验收应覆盖 PR 中新增/修改/删除对象的差异、部署身份最小权限、环境变量隔离、SQL 执行顺序、发布后 Grants 和数据检查，以及失败重试行为。
 
-## 常见误区
+## 有 Git 集成不代表数据库对象会自动部署
 
 - 认为使用 GitHub 自动部署就必须创建 Snowflake Git Repository。CI runner 可直接 checkout Git 文件。
 - 把 Git Repository 对象当成 GitHub Actions Runner。它只是 Snowflake 内部访问远程仓库的对象。
@@ -64,7 +64,7 @@ snow sql -c test --filename migrations/001_create_schema.sql
 - 只检查 DDL 返回成功。还应验证对象定义、Grants、派生作业和业务数据。
 - 用一个通用脚本部署所有 Snowflake 对象。SQL migration、DCM 和 CLI 项目有不同用途和限制。
 
-## 完成标准
+## Git 和部署工作流验收
 
 - [ ] 能区分本地 Git、CI checkout 与 Snowflake Git Repository。
 - [ ] 能说明何时需要 Snowflake Git Repository，何时不需要。
