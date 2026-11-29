@@ -28,3 +28,7 @@ Analyst 负责基于 Semantic View 生成结构化查询；Search 负责从非�
 
 - [Cortex Agents](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents)
 - [Cortex Agent Tools](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-tools)
+
+## 工具故障时的行为设计
+
+工具超时、权限拒绝、无数据和业务校验失败应返回不同错误类型。Agent 可以对可重试的暂时故障进行有限重试，但不能把权限拒绝改写成“没有数据”，也不能对写操作无限重试。工具输出应明确是否产生副作用、是否可以安全重放，以及需要用户补充什么信息。
