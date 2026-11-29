@@ -46,6 +46,17 @@ For every new or substantially revised article:
 A useful review question is: could a reader reproduce the example, recognize the failure in their own system, and explain why the corrected design works? If not, the article is not ready even when every required heading is present.
 
 ## Reading flow and explanation
+### Plain Chinese for engineers new to Snowflake
+
+Assume the reader understands programming, SQL and relational databases, but does not know Snowflake's product model. Do not assume that a reader understands terms merely because they are common in Snowflake documentation.
+
+- Introduce the plain-language meaning first, then the official term. For example, explain an offset as the position marker that records how far a consumer has processed changes before using the word `offset` repeatedly.
+- Explain what an operation actually does. A SELECT displays pending stream rows; it does not mark them as processed. A DML statement that reads the stream and commits successfully advances the position marker. Avoid wording that makes a term carry the whole explanation.
+- Explain distinctions that matter to the example: application process vs. user session, compute pool vs. virtual warehouse, viewing a change vs. consuming it, event time vs. arrival time, logical data model vs. physical storage.
+- Keep SQL/API/configuration names intact, but explain the object they affect, their input, and the observable outcome. Do not translate names literally or chain unexplained English terms into a Chinese sentence.
+- Use topic-first headings. Never put an unverified root cause in a heading. Prefer “多个用户同时访问时，哪些应用状态会共享？” over “看板偶发串数据，问题可能在运行时共享方式”。
+- Before approval, ask whether an engineer new to Snowflake can explain the paragraph without first searching for every product term. If not, add the missing explanation rather than shortening it further.
+
 
 Write a technical lesson that can be read from beginning to end, not a sequence of disconnected reference notes.
 
