@@ -457,13 +457,13 @@ export default function App() {
       {/* 导航菜单常驻：进入训练/面试后也允许切换 tab 再切回，进行中的会话不会丢失。
           但若训练会话进行中，非 train 的 tab 直接禁用（goPage 仍是兜底，双击/键盘不会漏） */}
       <Menu
+        className="app-nav"
         mode="horizontal"
         selectedKeys={[page]}
         items={NAV_ITEMS
           .filter((it) => selectedTrackId ? ((runtimeTrackId === 'ai' || (it.key !== 'interview' && it.key !== 'agent'))) : it.key === 'learn')
           .map((it) => ({ ...it, disabled: isTrainingSessionRunning(phase) && it.key !== 'train' }))}
         onClick={(e) => goPage(e.key as Page)}
-        style={{ justifyContent: 'center', borderBottom: '1px solid #f0f0f0' }}
       />
 
       <div className="app-main-row">
