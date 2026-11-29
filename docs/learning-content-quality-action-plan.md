@@ -69,10 +69,33 @@
 - 每篇文章可以从 URL 直接打开；刷新与浏览器导航不丢失当前文章。
 - 构建、测试和严格内容审计实际执行并记录结果。未执行的检查明确标注。
 
-## 本轮已开始的改动
+## 当前实施状态（2026-11-29）
 
-- 发现当前 194 篇教程通过课程目录切换文章，但 URL 仅包含 `track`，没有记录当前 KnowledgeNode，无法直接分享单篇文章。
-- 已定位两个表达问题样例：
-  - `snowflake-guide-streamlit-runtime.md` 中的“看板偶发串数据，问题可能在运行时共享方式”把未经确认的根因塞进标题。
-  - `incremental-pipeline-reliability.md` 中“普通 SELECT 可以反复查看同一批变更，不推进 offset”没有向初学者解释 offset 是什么、查询和消费有什么区别。
-- 本轮优先完成独立 URL、质量规则固化和以上样例修订；其余文章按上述审查表逐篇推进，不虚报已全部复核。
+### 已完成的代码和规则改动
+
+- 知识点教程 URL 使用稳定的 KnowledgeNode ID：`#/study?track=snowflake&node=<knowledge-node-id>`。目录切换、页面刷新和浏览器前进/后退会同步当前知识点；文章页提供“复制文章链接”。
+- 8 篇综合工程教程使用 `tutorial=<integrated-id>` 独立定位，并可复制单篇教程链接。
+- URL 参数同时保留课程 `track`；切换知识点时会清除当前综合教程参数，避免两个内容视图冲突。
+- 已在 `AGENTS.md`、`skills/author-course-lesson/SKILL.md`、`skills/snowflake-curriculum/SKILL.md` 和 `skills/unslop/SKILL.md` 增加“懂计算机基础、但不了解当前领域”的读者标准，要求先解释术语、再使用缩写，写清执行者、动作、状态变化和结果。
+- 建立逐篇审查台账：`docs/learning-content-review-ledger.md`，共登记 194 篇节点教程和 8 篇综合教程。
+
+### 已实质修订的 10 篇节点教程
+
+- `snowflake-guide-streamlit-runtime.md`：删除推测性事故标题，解释多用户实例、Session State、共享缓存和权限边界。
+- `incremental-pipeline-reliability.md`：用书签解释 Stream 读取位置，区分 SELECT 查看与 DML 成功提交后的消费。
+- `change-capture-processing.md`：重写 offset、读取、消费和事务提交的解释。
+- `snowflake-guide-dynamic-tables.md`：解释 Stream 与 Task 各自负责什么。
+- `historical-data-strategy.md`：解释 Stream 历史保留窗口和 stale 的后果。
+- `sf-demo-scheduled-query.md`：解释 Task 失败回滚与 Stream 读取位置的关系。
+- `cortex-agent-orchestration.md`：重写工具选择、权限、Thread/Run 和外部副作用的说明。
+- `snowpipe-streaming.md`：按当前官方文档区分 Elastic Channel 与 Named Channel，补充 offset token 恢复和行级错误的边界。
+- `cortex-search-rag.md`：解释 RAG、Chunk、向量/关键词/混合检索、TARGET_LAG 和两阶段评测。
+- `iceberg-open-table-format.md`：解释 Snapshot、Manifest、Catalog 与对象存储各自的作用。
+
+这些文章状态均为“已修订，待最终复核”，不是已通过最终验收。
+
+### 仍未完成的工作
+
+- 台账中其余 184 篇节点教程和 8 篇综合教程仍标记为“待逐篇审查”。不能将抽样检查、搜索结果或格式审计说成完整人工审查。
+- 尚未在本地运行 build、test 和严格全量内容审计；当前连接环境没有可用的仓库工作副本。部署检查也尚未对这批修改给出通过结果。
+- 每篇文章最终通过前，仍需依据当前官方来源核对产品行为、版本和限制，检查 SQL/代码/示例结果，并做一次独立中文表达终审。
