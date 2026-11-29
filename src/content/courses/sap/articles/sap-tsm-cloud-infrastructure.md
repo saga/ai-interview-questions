@@ -36,3 +36,16 @@ Region 是云服务所在的地理区域；Availability Zone（AZ）通常是区
 
 - [Technical Implementation and Operation I](https://learning.sap.com/courses/technical-implementation-and-operation-i-of-sap-s-4hana-and-sap-business-suite)：学习 SAP 技术系统和运行基础。
 - [SAP HANA Administration](https://learning.sap.com/courses/installing-and-administering-sap-hana)：了解数据库监控和运行管理。
+
+## 设计云资源时考虑 SAP 工作负载
+
+SAP 工作负载对 CPU、内存、存储 I/O 和网络延迟有特定要求。资源规格应参考目标 SAP 产品和平台支持要求，并结合实际交易量和容量基线。通用云主机“看起来足够大”不能证明满足 SAP 支持和性能要求。
+
+## 备份、监控和安全依赖
+
+云基础设施设计应包括备份目标、密钥管理、监控告警、网络隔离、访问控制和恢复环境。若备份位于同一故障域，区域级故障可能同时影响生产和备份。若密钥由单一管理员持有，恢复也可能受人员不可用影响。
+
+## 变更与故障定位
+
+云平台资源变化可能影响 SAP 性能和可用性。应将云资源 ID、主机名、SAP 系统、数据库和业务服务建立映射。出现平台告警时，确认受影响资源、持续时间和业务请求；供应商平台事件结束后，仍需执行 SAP 业务验证。
+
