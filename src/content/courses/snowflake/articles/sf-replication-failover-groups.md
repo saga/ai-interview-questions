@@ -26,3 +26,7 @@ Replication Group 用于按策略复制选定对象；Failover Group 进一步�
 
 - [Database Replication](https://docs.snowflake.com/en/user-guide/database-replication-intro)
 - [Failover Groups](https://docs.snowflake.com/en/user-guide/account-replication-failover)
+
+## 对象清单与切换顺序
+
+切换计划应按依赖顺序处理身份与 Role、数据库和共享对象、Warehouse 与任务、外部集成、应用连接和消费者验证。对于需要目标端重新创建的网络策略、密钥、通知和外部服务，要提前准备自动化脚本。切换后冻结原主区域写入，确认目标端成为唯一写入点，再启动消费者，避免两端同时接受更新造成数据分叉。
