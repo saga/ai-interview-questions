@@ -1,12 +1,12 @@
 # Streamlit in Snowflake 数据应用
 
-## 本节要解决的问题
+## 页面隐藏了基金选项，为什么仍然不能证明用户看不到数据？
 
 运营团队要做一个组合风险看板：用户选择基金、估值日和行业后，查看持仓、NAV、风险限额和异常记录。普通分析师只能看自己获授权的基金；风险经理可以看完整地区；管理员还要能导出经过授权的明细。
 
 页面上隐藏一个基金选项不等于数据安全。Streamlit 应用运行时使用的 Snowflake 身份、应用所有者的权限、访问者的角色以及缓存/导出逻辑，决定了用户最终能看到什么。应用本身也需要限制查询范围，避免一个任意参数就触发全库扫描。
 
-## 核心知识
+## Owner’s Rights、Restricted Caller’s Rights、参数绑定和缓存隔离
 
 ### 先确定应用查询是 Owner’s Rights 还是 Restricted Caller’s Rights
 
@@ -110,7 +110,7 @@ Streamlit in Snowflake 提供 Warehouse Runtime 和 Container Runtime。二者�
 
 选择 Runtime 时，不要只按启动快慢决定。若应用需要每个用户按自己的行级策略读取数据，应首先确认 Restricted Caller’s Rights 的支持条件；若使用共享 Owner’s Rights 数据，则要验证应用查看者的可见范围与缓存行为。
 
-## 工程实施步骤
+## 为不同用户配置查询身份和数据访问边界
 
 1. 先确定应用所有者、查看者、数据敏感级别和各角色可以访问的基金/地区。
 2. 选择 Warehouse Runtime 或 Container Runtime，并核对版本、包依赖、启动和权限能力。
@@ -124,7 +124,7 @@ Streamlit in Snowflake 提供 Warehouse Runtime 和 Container Runtime。二者�
 10. 将应用版本、运行时、依赖、使用 Role、查询 ID、导出事件和权限测试结果纳入发布记录。
 11. 对应用所有者角色权限变化、Caller Grant 变更、Row Access Policy 修改和新导出功能做回归测试。
 
-## 场景分析
+## 分析师和风险经理查看同一看板时得到不同结果
 
 基金 F01 的持仓明细对普通分析师只开放日本和新加坡地区；风险经理可查看全部地区。应用部署在 Container Runtime，选择 Restricted Caller’s Rights，并由管理员为应用配置必要的 SELECT Caller Grant。
 
@@ -132,7 +132,7 @@ Streamlit in Snowflake 提供 Warehouse Runtime 和 Container Runtime。二者�
 
 验收还要覆盖下载按钮和缓存：分析师导出的 CSV 不得包含澳大利亚记录；分析师先打开页面后，风险经理再打开页面时，不得因为缓存命中而得到被限制的结果。若应用改为 Owner’s Rights，则必须重新评估应用所有者所能访问的全部数据是否会向所有查看者开放。
 
-## 常见误区
+## 页面过滤、数据库策略和缓存不能互相替代
 
 - **用隐藏 UI 字段代替数据授权。** 用户可以修改参数、URL 或直接调用暴露的应用路径；授权必须由服务端和数据层执行。
 - **认为 Streamlit 默认按访问者权限查询。** 默认 Owner’s Rights 使用应用所有者权限；不同用户权限需要单独设计。
@@ -142,7 +142,7 @@ Streamlit in Snowflake 提供 Warehouse Runtime 和 Container Runtime。二者�
 - **只用应用 Owner 测试权限。** 要用真实的普通用户、风险经理和无权用户进行负向测试。
 - **认为应用运行成功就代表成本合理。** 还要检查 Query Profile、Warehouse 负载、缓存、扫描量和用户并发。
 
-## 完成标准
+## Streamlit 应用权限与缓存验收
 
 - [ ] 能说明 Streamlit in Snowflake 默认 Owner’s Rights 的含义。
 - [ ] 能区分 Restricted Caller’s Rights 与普通 Caller’s Rights，并说明 Runtime/版本要求。
