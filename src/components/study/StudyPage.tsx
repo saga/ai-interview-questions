@@ -112,7 +112,7 @@ export default function StudyPage({ trackId, nodes, questions, onGoTrain, onAskT
   const copyArticleLink = async () => {
     try {
       await navigator.clipboard.writeText(window.location.href);
-      message.success('文章链接已复制');
+      message.success(selectedArticle ? '文章链接已复制' : '知识点链接已复制');
     } catch {
       message.error('复制失败，请直接复制浏览器地址栏中的链接');
     }
@@ -487,9 +487,9 @@ export default function StudyPage({ trackId, nodes, questions, onGoTrain, onAskT
                   <Button
                     icon={<CopyOutlined />}
                     onClick={() => void copyArticleLink()}
-                    title="复制这篇知识文章的独立链接"
+                    title={selectedArticle ? '复制这篇知识文章的独立链接' : '复制这个知识点页面的链接'}
                   >
-                    复制文章链接
+                    {selectedArticle ? '复制文章链接' : '复制知识点链接'}
                   </Button>
                   <Button
                     icon={<RobotOutlined />}
