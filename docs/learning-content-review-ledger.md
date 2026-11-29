@@ -24,7 +24,7 @@
 | `snowpark-udf-procedures` | [SQL、Snowpark、UDF 与存储过程职责边界](../src/content/courses/snowflake/articles/snowpark-udf-procedures.md) | 已调整章节标题，待终审 |
 | `snowflake-data-products` | [Marketplace、数据共享与应用交付](../src/content/courses/snowflake/articles/snowflake-data-products.md) | 已调整章节标题，待终审 |
 | `iceberg-open-table-format` | [Apache Iceberg 与开放 Lakehouse 架构](../src/content/courses/snowflake/articles/iceberg-open-table-format.md) | 已修订，待最终复核 |
-| `iceberg-schema-partition-evolution` | [Iceberg Schema/Partition Evolution 与安全迁移](../src/content/courses/snowflake/articles/iceberg-schema-partition-evolution.md) | 待逐篇审查 |
+| `iceberg-schema-partition-evolution` | [Iceberg Schema/Partition Evolution 与安全迁移](../src/content/courses/snowflake/articles/iceberg-schema-partition-evolution.md) | 已修订，待最终复核 |
 | `iceberg-maintenance-concurrency` | [Iceberg 快照、Compaction 与并发写入运维](../src/content/courses/snowflake/articles/iceberg-maintenance-concurrency.md) | 已调整章节标题，待终审 |
 | `snowflake-git-cli-cicd` | [Snowflake Git 集成、CLI 与环境晋级](../src/content/courses/snowflake/articles/snowflake-git-cli-cicd.md) | 已调整章节标题，待终审 |
 | `snowflake-declarative-change-management` | [CREATE OR ALTER 与数据库变更管理](../src/content/courses/snowflake/articles/snowflake-declarative-change-management.md) | 已修订，待最终复核 |
@@ -33,13 +33,13 @@
 | `cortex-search-rag` | [Cortex Search、混合检索与 RAG 质量](../src/content/courses/snowflake/articles/cortex-search-rag.md) | 已修订，待最终复核 |
 | `cortex-analyst-semantic-sql` | [Cortex Analyst、Semantic View 与 Text-to-SQL](../src/content/courses/snowflake/articles/cortex-analyst-semantic-sql.md) | 已调整章节标题，待终审 |
 | `cortex-agent-orchestration` | [Cortex Agents 的工具设计与任务编排](../src/content/courses/snowflake/articles/cortex-agent-orchestration.md) | 已修订，待最终复核 |
-| `cortex-agent-observability-mcp` | [Agent 运行证据、评测与 MCP 集成](../src/content/courses/snowflake/articles/cortex-agent-observability-mcp.md) | 待逐篇审查 |
+| `cortex-agent-observability-mcp` | [Agent 运行证据、评测与 MCP 集成](../src/content/courses/snowflake/articles/cortex-agent-observability-mcp.md) | 已修订，待最终复核 |
 | `snowflake-model-finetuning` | [Snowflake ML 与模型微调的适用边界](../src/content/courses/snowflake/articles/snowflake-model-finetuning.md) | 已调整章节标题，待终审 |
-| `snowflake-coco-assisted-development` | [Snowflake CoCo 的 AI 辅助探索、编码与优化](../src/content/courses/snowflake/articles/snowflake-coco-assisted-development.md) | 待逐篇审查 |
+| `snowflake-coco-assisted-development` | [Snowflake CoCo 的 AI 辅助探索、编码与优化](../src/content/courses/snowflake/articles/snowflake-coco-assisted-development.md) | 已修订，待最终复核 |
 | `cortex-document-functions` | [Cortex 文档解析、分类与结构化抽取](../src/content/courses/snowflake/articles/cortex-document-functions.md) | 已调整章节标题，待终审 |
 | `semantic-metric-governance` | [业务语义与统一指标治理](../src/content/courses/snowflake/articles/semantic-metric-governance.md) | 已调整章节标题，待终审 |
 | `object-access-governance` | [对象权限、RBAC 与数据访问治理](../src/content/courses/snowflake/articles/object-access-governance.md) | 已调整章节标题，待终审 |
-| `warehouse-query-diagnostics` | [Warehouse、Query Profile 与成本根因诊断](../src/content/courses/snowflake/articles/warehouse-query-diagnostics.md) | 待逐篇审查 |
+| `warehouse-query-diagnostics` | [Warehouse、Query Profile 与成本根因诊断](../src/content/courses/snowflake/articles/warehouse-query-diagnostics.md) | 首轮审查无明显表达阻断，待技术终审 |
 | `snowflake-stages-file-formats` | [Stage 与 File Format 基础](../src/content/courses/snowflake/articles/snowflake-stages-file-formats.md) | 已调整章节标题，待终审 |
 | `snowflake-micro-partitions` | [微分区与分区裁剪基础](../src/content/courses/snowflake/articles/snowflake-micro-partitions.md) | 已调整章节标题，待终审 |
 | `copy-into-file-format-validation` | [COPY INTO 文件匹配与加载校验](../src/content/courses/snowflake/articles/copy-into-file-format-validation.md) | 首轮审查无明显表达阻断，待技术终审 |
@@ -93,12 +93,12 @@
 | `iceberg-metadata-files-manifests` | [Iceberg Metadata、Manifest 与快照读取路径](../src/content/courses/snowflake/articles/iceberg-metadata-files-manifests.md) | 已调整章节标题，待终审 |
 | `iceberg-write-mode-conflict` | [Iceberg 写入并发、提交冲突与重试策略](../src/content/courses/snowflake/articles/iceberg-write-mode-conflict.md) | 首轮审查无明显表达阻断，待技术终审 |
 | `iceberg-migration-validation` | [Iceberg 迁移验收、双读对账与回滚窗口](../src/content/courses/snowflake/articles/iceberg-migration-validation.md) | 已修订，待最终复核 |
-| `cortex-model-task-selection` | [Cortex 任务型函数与通用模型调用选型](../src/content/courses/snowflake/articles/cortex-model-task-selection.md) | 待逐篇审查 |
-| `cortex-sql-generation-guardrails` | [生成 SQL 的权限、成本与结果校验](../src/content/courses/snowflake/articles/cortex-sql-generation-guardrails.md) | 待逐篇审查 |
-| `cortex-embedding-model-evaluation` | [检索表示质量、召回评估与查询集设计](../src/content/courses/snowflake/articles/cortex-embedding-model-evaluation.md) | 待逐篇审查 |
-| `cortex-ml-feature-pipeline` | [Snowflake ML 特征构建、训练集时点与数据泄漏](../src/content/courses/snowflake/articles/cortex-ml-feature-pipeline.md) | 待逐篇审查 |
-| `cortex-search-index-refresh-security` | [Cortex Search 索引刷新、权限过滤与新鲜度](../src/content/courses/snowflake/articles/cortex-search-index-refresh-security.md) | 待逐篇审查 |
-| `cortex-analyst-test-suite` | [Cortex Analyst 金标准问题集与 Text-to-SQL 回归](../src/content/courses/snowflake/articles/cortex-analyst-test-suite.md) | 待逐篇审查 |
+| `cortex-model-task-selection` | [Cortex 任务型函数与通用模型调用选型](../src/content/courses/snowflake/articles/cortex-model-task-selection.md) | 首轮审查无明显表达阻断，待技术终审 |
+| `cortex-sql-generation-guardrails` | [生成 SQL 的权限、成本与结果校验](../src/content/courses/snowflake/articles/cortex-sql-generation-guardrails.md) | 已修订，待最终复核 |
+| `cortex-embedding-model-evaluation` | [检索表示质量、召回评估与查询集设计](../src/content/courses/snowflake/articles/cortex-embedding-model-evaluation.md) | 已修订，待最终复核 |
+| `cortex-ml-feature-pipeline` | [Snowflake ML 特征构建、训练集时点与数据泄漏](../src/content/courses/snowflake/articles/cortex-ml-feature-pipeline.md) | 已修订，待最终复核 |
+| `cortex-search-index-refresh-security` | [Cortex Search 索引刷新、权限过滤与新鲜度](../src/content/courses/snowflake/articles/cortex-search-index-refresh-security.md) | 已修订，待最终复核 |
+| `cortex-analyst-test-suite` | [Cortex Analyst 金标准问题集与 Text-to-SQL 回归](../src/content/courses/snowflake/articles/cortex-analyst-test-suite.md) | 首轮审查无明显表达阻断，待技术终审 |
 | `semantic-view-relationship-join-path` | [Semantic View 关系路径、Join 基数与指标粒度](../src/content/courses/snowflake/articles/semantic-view-relationship-join-path.md) | 待逐篇审查 |
 | `cortex-agent-planning-tool-selection` | [Agent 任务拆分、工具选择与停止条件](../src/content/courses/snowflake/articles/cortex-agent-planning-tool-selection.md) | 待逐篇审查 |
 | `cortex-agent-state-context` | [Agent 状态、上下文压缩与可恢复执行](../src/content/courses/snowflake/articles/cortex-agent-state-context.md) | 已调整章节标题，待终审 |
