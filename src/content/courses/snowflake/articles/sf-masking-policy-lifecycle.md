@@ -1,5 +1,9 @@
 # Masking Policy 的设计、继承与变更
 
+## 本节要解决的问题
+
+新增一列敏感字段后，为什么旧列的 Masking Policy 不一定会自动保护它？
+
 ## 学习目标
 掌握直接绑定和 Tag-based Masking Policy 的差异，并设计无保护空窗的策略变更流程。
 
