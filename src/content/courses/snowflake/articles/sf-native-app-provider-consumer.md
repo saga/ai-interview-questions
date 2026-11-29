@@ -1,0 +1,28 @@
+# Native App Provider 与 Consumer 安全责任
+
+## 应用安装成功，为什么仍需要消费者授权
+
+Provider 发布 Native App，Consumer 安装后发现应用无法访问自己的数据。Native App 的安装、Application Role、Reference 和消费者授权共同决定应用能做什么。安装成功不是无限授权。
+
+## Provider 责任
+
+Provider 负责包内容、Setup Script、版本、Patch、Release Channel、应用权限请求和升级兼容。应用应只请求必要权限，清楚说明数据访问和外部连接用途。
+
+## Consumer 责任
+
+Consumer 审查应用请求的权限，授予 Application Role，并决定是否允许应用引用本账户对象。消费者还要评估应用升级对数据访问和运行行为的影响。
+
+## 发布和升级
+
+测试安装、升级、回滚和权限变化；明确哪些对象由 Provider 创建，哪些由 Consumer 提供；避免 Setup Script 隐式授予过宽权限。应用升级后要重新验证关键业务路径。
+
+## 自测
+
+1. Native App 安装成功为什么不意味着可以访问消费者的所有表？
+2. Provider 和 Consumer 分别负责哪些安全决策？
+3. 升级 Native App 时为什么需要检查权限请求变化？
+
+## 参考资料
+
+- [Snowflake Native Apps Overview](https://docs.snowflake.com/en/developer-guide/native-apps/introduction)
+- [Native App Security](https://docs.snowflake.com/en/developer-guide/native-apps/security)

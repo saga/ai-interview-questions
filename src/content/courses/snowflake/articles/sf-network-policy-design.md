@@ -1,0 +1,28 @@
+# Network Policy 与客户端访问边界
+
+## 用户有正确 Role，为什么仍然无法登录
+
+某分析师在新办公网络无法连接 Snowflake。用户名、密码和 Role 都正确，登录仍被拒绝。Network Policy 可能限制允许的 IP 地址或网络范围。身份认证与网络准入是不同控制层。
+
+## Network Policy 的作用
+
+Network Policy 限制客户端访问来源，不能代替 MFA、SSO、Role 授权或数据访问策略。若企业使用 VPN、代理、NAT 和云工作负载，需要确认 Snowflake 实际看到的出口地址，而不是用户设备的本地 IP。
+
+## 部署策略时的风险
+
+错误的账户级 Network Policy 可能锁住管理员和自动化服务。应先建立应急访问路径、测试范围和回滚方法，再扩大策略覆盖。不要把一个办公网段清单直接复制到所有环境。
+
+## 验收
+
+从允许和拒绝网络分别测试登录；检查应用、CI Runner、外部连接器和灾备账户；记录策略变更审批与恢复方式。网络准入成功后仍要验证身份和对象授权。
+
+## 自测
+
+1. Network Policy 与 Role 分别控制什么？
+2. 为什么需要确认 Snowflake 实际看到的出口 IP？
+3. 账户级网络策略变更前应准备哪些应急措施？
+
+## 参考资料
+
+- [Network Policies](https://docs.snowflake.com/en/user-guide/network-policies)
+- [Authentication Policies](https://docs.snowflake.com/en/user-guide/authentication-policies)
