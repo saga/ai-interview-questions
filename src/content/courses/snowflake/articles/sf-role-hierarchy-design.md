@@ -26,3 +26,7 @@
 
 - [Access Control Overview](https://docs.snowflake.com/en/user-guide/security-access-control-overview)
 - [Overview of Access Control Privileges](https://docs.snowflake.com/en/user-guide/security-access-control-privileges)
+
+## 权限评审的可操作方法
+
+不要只审查角色名称。导出 Role Grant 和对象 Grant，计算用户通过继承最终获得的权限，再与岗位职责和数据分类逐项对照。重点检查高权限角色是否被普通服务账号继承、开发角色是否拥有生产写权限，以及离职人员是否仍通过组同步保留角色。权限评审应保留差异、批准人和撤销记录，而不是只在审计时截取当前页面。
