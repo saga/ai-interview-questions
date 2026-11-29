@@ -26,3 +26,7 @@
 
 - [Iceberg Tables](https://docs.snowflake.com/en/user-guide/tables-iceberg)
 - [Apache Iceberg Documentation](https://iceberg.apache.org/docs/latest/)
+
+## 切换门槛与双写风险
+
+切换前至少满足历史数据对账通过、增量延迟达到目标、关键消费者完成兼容性测试、权限和密钥配置完成、回滚路径已演练。若使用双写，应记录两个系统各自的提交水位和冲突处理规则；若不能保证一致双写，采用明确的写入冻结和单一主写入点通常更容易控制。
