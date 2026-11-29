@@ -1,12 +1,12 @@
 # RBAC、MFA 审计与数据访问控制
 
-## 本节要解决的问题
+## 用户只看到一个角色，为什么仍能读取薪酬明细？
 
 审计发现一名分析师可以查询薪酬明细，但团队负责人认为他只应该看到汇总结果。检查用户资料时，这名分析师只有一个名为 ANALYST_READ 的角色；继续追查发现，ANALYST_READ 继承了 FINANCE_READ，而 FINANCE_READ 又继承了 PAYROLL_READ。
 
 Snowflake 的授权不是简单地看用户直接拥有哪几个角色。权限可能来自角色继承、PUBLIC、当前激活的主角色和次级角色，也可能来自对象所有权。MFA 又是身份认证控制，不是数据库对象授权。审计要分别回答“用户如何登录”和“登录后能访问什么”。
 
-## 核心知识
+## 角色继承、对象授权、MFA 和实际会话身份
 
 ### 先还原用户可获得的角色层级
 
@@ -102,7 +102,7 @@ ALTER ACCOUNT SET AUTHENTICATION POLICY require_mfa;
 
 由于 MFA_ENROLLMENT 要求用户先在 Snowsight 注册，CLIENT_TYPES 必须包含 SNOWFLAKE_UI；示例同时允许 CLI、SnowSQL 和驱动客户端。实际允许的认证方式与 Security Integration 必须和账户配置一致。如果仅要求密码用户使用 MFA，而 SSO MFA 由企业 IdP 管理，策略设置就不同。服务用户也不应照搬人类用户的密码和 MFA 流程；应按服务身份场景使用适当的程序化认证方式。
 
-## 工程实施步骤
+## 从用户和角色还原最终有效权限
 
 1. 从身份目录确定用户类型：人类用户、服务用户、自动化集成和紧急运维账号，分别定义认证方式。
 2. 用 SHOW GRANTS TO USER ... INCLUDE HIERARCHY 展开用户继承角色，记录每个权限来自直接授权、子角色、PUBLIC 还是所有权。
@@ -114,7 +114,7 @@ ALTER ACCOUNT SET AUTHENTICATION POLICY require_mfa;
 8. 将审计发现映射到权限 owner、整改期限、复测用例和例外审批；临时权限必须有到期与回收安排。
 9. 保存授权快照、策略定义、用户/角色测试结果、Query ID 和审批记录，供后续复核。
 
-## 场景分析
+## 分析师通过继承角色意外获得薪酬访问权
 
 分析师 A 可以查询 PAYROLL_SUMMARY，但不能读取 EMPLOYEE_COMPENSATION。审计人员在 Snowsight 中发现 A 的主角色是 ANALYST_READ，于是认为权限配置正确。
 
@@ -124,7 +124,7 @@ ALTER ACCOUNT SET AUTHENTICATION POLICY require_mfa;
 
 MFA 审计另行检查：如果分析师使用 SAML SSO，先确认 IdP 已强制 MFA；若公司要求 Snowflake 也执行 MFA，再配置适用的 Authentication Policy。不能通过给用户换一个更低权限的 Snowflake Role 来解决认证策略缺失。
 
-## 常见误区
+## MFA 登录成功不代表数据访问已经受限
 
 - **只检查用户直接授予的角色。** 权限还可能来自角色层级、PUBLIC、次级角色和对象所有权。
 - **把角色树中可继承的权限等同于当前会话有效权限。** 还要检查主角色和次级角色启用状态。
@@ -134,7 +134,7 @@ MFA 审计另行检查：如果分析师使用 SAML SSO，先确认 IdP 已强�
 - **认为 SSO 用户默认一定通过 Snowflake MFA。** Snowflake 默认依赖 IdP 的 MFA；若要额外强制，应设置 Authentication Policy。
 - **用 ACCOUNTADMIN 验证业务权限。** 高权限角色会掩盖普通用户的授权缺失。
 
-## 完成标准
+## 角色权限和拒绝路径审计
 
 - [ ] 能通过 INCLUDE HIERARCHY 还原用户的角色继承路径。
 - [ ] 能区分潜在继承权限与当前会话启用的主/次级角色。
