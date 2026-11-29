@@ -26,3 +26,7 @@ Cortex Analyst 可以把自然语言问题映射到 Semantic View 并生成 SQL�
 
 - [Cortex Analyst](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst)
 - [Cortex Analyst Evaluations](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst-evaluations)
+
+## 不确定问题的处理
+
+用户只问“最近收益怎么样”，却没有说明投资组合、时间范围、收益口径和币种。可靠应用应请求补充条件，或使用已批准的默认值并明确展示，而不是让模型自行猜测。执行前可展示解释后的指标、筛选条件和数据时间点；对敏感或高成本查询，还可以设置结果行数、时间跨度和执行预算限制。
