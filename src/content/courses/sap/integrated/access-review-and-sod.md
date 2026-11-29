@@ -85,3 +85,15 @@ SoD 分析应关注实际权限组合、组织范围和可执行路径。若存�
 
 紧急访问和权限撤销不能阻止关键业务恢复，但必须有可审计的授权路径。若关键员工离职或身份平台故障，企业应有经过批准的应急访问和复核流程，不能依赖共享账号或长期保留的管理员权限。
 
+## 关联知识点
+
+- **身份、角色与授权设计** (`sap-authorization`)
+- **安全、审计与合规** (`sap-security-compliance`)
+- **SAP 身份、授权与技术安全** (`sap-tsm-identity-security`)
+- **SAP Fiori 与用户体验** (`sap-fiori-ux`)
+- **测试策略与质量保障** (`sap-testing`)
+
+## 参考资料
+
+- [SAP Cloud Identity Services](https://help.sap.com/docs/cloud-identity-services) — 核对身份生命周期、认证和身份映射能力。
+- [SAP Security](https://help.sap.com/docs/SAP_S4HANA_CLOUD) — 核对 SAP 业务授权和安全控制相关概念。
