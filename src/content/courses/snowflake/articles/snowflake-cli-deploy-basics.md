@@ -1,10 +1,10 @@
 # Snowflake CLI 连接与部署基础
 
-## 本节要解决的问题
+## 本地能连开发账户，为什么 CI 可能误连生产或错误 Role？
 
 使用 Snowflake CLI 从本地或 CI 环境建立明确的 Snowflake Session，并按目标环境运行版本化 SQL 或项目命令。连接配置决定实际账户、Role、Warehouse 和 Schema；部署操作应由专用身份执行，不能依赖开发者当前终端的隐式默认值。
 
-## 核心知识
+## config.toml、环境变量和命令行参数的优先级
 
 ### Snowflake CLI 连接由配置文件、环境变量和命令行参数共同决定
 
@@ -24,7 +24,7 @@ snow sql 可以执行 SQL 语句、SQL 文件或指定连接上的 SQL；--filen
 
 CLI 执行成功只说明语句在目标 Session 中成功完成。它不自动检查对象差异、数据质量、权限、业务结果或回滚点。需要多对象部署时，应使用版本化 migration、DCM Project 或项目专用命令，并在部署前后做校验。
 
-## 工程实施步骤
+## 配置连接、确认会话身份并部署项目
 
 1. **建立连接清单。** 为 DEV、TEST、PROD 定义不同 connection name，分别指定 account、user、role、warehouse、database 和 schema。
 2. **检查参数优先级。** 梳理 CI 环境变量、config.toml 和命令行参数，确保没有通用环境变量覆盖到生产目标。
@@ -51,7 +51,7 @@ snow sql -c DEV --filename migrations/001_create_schema.sql
 
 在 CI 中连接名称和认证配置应由受控环境注入；不要依赖开发者电脑上的 default connection。
 
-## 场景分析
+## 同一条部署命令在本地和 CI 连接到不同账户
 
 开发人员本机运行迁移脚本成功，CI 运行同一脚本却连接到错误的 Snowflake Account。根因是 CI 设置了通用 SNOWFLAKE_ACCOUNT 环境变量，同时 CLI profile 又定义了另一个 account。
 
@@ -59,7 +59,7 @@ snow sql -c DEV --filename migrations/001_create_schema.sql
 
 验收在 DEV 和 PROD 注入不同连接信息，确保相同 SQL 文件只在显式目标环境执行。测试环境变量冲突、失效私钥、过期 token 和 Role 权限不足时，流水线应在 DDL 运行前失败。
 
-## 常见误区
+## connection name 不能替代对实际会话的检查
 
 - **使用默认连接执行生产迁移。** default connection 可能来自开发机或 CI 环境，目标账户必须显式指定。
 - **把 config.toml 当作可以公开提交的普通项目文件。** 它可能含密码、token 或私钥路径，应保护敏感项并使用环境注入。
@@ -68,7 +68,7 @@ snow sql -c DEV --filename migrations/001_create_schema.sql
 - **只检查 CLI 命令退出码。** 必须确认当前连接身份、对象状态和业务结果。
 - **在生产 CI 复用工程师个人账号。** 应采用专用最小权限身份，并优先评估短期凭证/Workload Identity Federation。
 
-## 完成标准
+## CLI 连接和部署身份验收
 
 - [ ] 能解释 Snowflake CLI 连接参数的优先级。
 - [ ] 能创建、测试并显式指定不同环境的连接。
