@@ -1,6 +1,6 @@
 # Snowpark、Notebooks、Streamlit、Cortex 与 Snowflake ML：先选对工具
 
-## 本节要解决的问题
+## 客户流失分析涉及数据处理、实验、应用和模型，应该怎样选 Snowflake 工具？
 
 一个团队准备做客户流失分析。数据工程师要清洗订单和客户数据，数据科学家要探索特征并训练模型，业务团队要查看风险客户名单，客服还希望用自然语言查询客户反馈和内部政策。
 
@@ -8,7 +8,7 @@
 
 选型时要先问清楚：要处理数据、开发实验、交付应用、调用通用 AI，还是训练并运营自己的模型？如果把这些层次混为一谈，通常会把开发环境当成生产运行时，或用生成式 AI 做本来可以确定性计算的业务逻辑。
 
-## 这五类能力各自解决什么问题
+## Snowpark、Notebook、Streamlit、Cortex 和 Snowflake ML 的职责
 
 | 能力 | 主要职责 | 典型使用者 | 适合的工作 |
 |---|---|---|---|
@@ -132,7 +132,7 @@ Snowflake ML 与 Cortex 并不冲突。Cortex AI Functions 适合调用托管模
 
 不要为了“平台全覆盖”强行引入全部组件。若客户流失模型只由外部团队训练，Snowflake 只负责导入推理，也许只需要 Model Registry；若业务只需要一个 SQL 看板，Streamlit 和 Snowflake ML 都不是必需条件。
 
-## 工程选型步骤
+## 从工作负载和运行环境确定组件组合
 
 1. 把需求归为数据转换、交互实验、业务应用、托管 AI 或自定义 ML，不要从产品名开始选型。
 2. 优先检查 SQL 是否能清楚、经济地完成数据处理；需要程序化逻辑时再引入 Snowpark。
@@ -143,7 +143,7 @@ Snowflake ML 与 Cortex 并不冲突。Cortex AI Functions 适合调用托管模
 7. 对每个组件核对 Runtime、版本、区域、包、权限和成本，避免将开发环境能力误认为生产环境能力。
 8. 用真实工作负载验证端到端流程；确认数据结果、用户权限、延迟、成本和失败恢复后再发布。
 
-## 常见误区
+## 不要把开发环境、应用层和模型服务混为一谈
 
 - **把 Snowpark 当作独立数据仓库。** Snowpark 是程序化开发 API，数据仍由 Snowflake 对象和执行环境管理。
 - **把 Notebook 当成生产调度器。** Notebook 适合交互探索；稳定管道仍要有版本、执行身份、调度、测试和告警。
@@ -154,7 +154,7 @@ Snowflake ML 与 Cortex 并不冲突。Cortex AI Functions 适合调用托管模
 - **按旧版 Legacy Notebook 的 UI 写新项目手册。** 新账户已经不能创建 Legacy Notebooks，应关注 Workspaces 中的新 Notebook 体验。
 - **为显示技术栈丰富而把所有产品都组合起来。** 只选择能解决当前需求、且有人负责运维的组件。
 
-## 完成标准
+## 客户流失分析方案的组件验收
 
 - [ ] 能区分 Snowpark API、Notebook 开发环境、Streamlit 应用、Cortex 托管 AI 和 Snowflake ML 生命周期能力。
 - [ ] 能按 SQL 转换、程序化处理、实验、用户界面、AI 问答和自定义 ML 的实际需求做选型。
