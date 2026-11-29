@@ -1,10 +1,10 @@
 # Iceberg Schema 与分区演进基础
 
-## 本节要解决的问题
+## 字段改名、加列和分区调整，会不会影响旧文件？
 
 在 Iceberg 表持续写入和多引擎读取时，安全调整字段和分区布局。Schema Evolution 改变表逻辑列结构；Partition Evolution 改变文件组织规则；两者都通过 Iceberg 元数据描述，不应误认为每次变更都要重写全部历史 Parquet 文件。
 
-## 核心知识
+## Field ID 与 Partition Spec 怎样保持历史兼容
 
 ### Field ID 让 Iceberg 按字段身份而非列名匹配数据
 
@@ -24,7 +24,7 @@ Apache Iceberg 规范定义 Schema/Partition Evolution，但实际变更命令�
 
 不能只因 Iceberg 规范支持某项操作，就推断 Snowflake 当前版本和所选 Catalog 都支持完全相同的 DDL。必须分别核对表管理模式、Catalog、Iceberg Format Version 和每个读写引擎的功能矩阵。
 
-## 工程实施步骤
+## 先做兼容性验证，再逐步调整分区布局
 
 1. 保存当前 Schema ID、Field ID、Partition Spec ID、Snapshot ID、Catalog 和各读写引擎版本。
 2. 对变更分类：新增字段、重命名、删除、类型提升、分区 Transform 更新，说明是否需要数据重写。
@@ -37,7 +37,7 @@ Apache Iceberg 规范定义 Schema/Partition Evolution，但实际变更命令�
 9. 保留旧 Snapshot 和旧文件的回滚窗口；只有在保留策略允许且不再有消费者依赖时，才进行数据重写或清理。
 10. 用真实数据执行跨引擎读取、写入、回滚和历史查询测试，记录操作限制与维护责任。
 
-## 场景分析
+## 订单表从按月分区改为按日与客户分桶
 
 订单 Iceberg 表原先按月份对 event_time 分区，现在高频查询集中在最近几天，团队希望改为按日期并按 customer_id 做 bucket。直接重写全部历史文件成本很高。
 
@@ -45,7 +45,7 @@ Apache Iceberg 规范定义 Schema/Partition Evolution，但实际变更命令�
 
 若还要新增 delivery_channel 字段，应保留其新 Field ID 并验证旧文件读取为 NULL；如果要把 status 重命名，检查所有读写引擎都能按 Field ID 识别新名字。上线前验证 Spark 与 Snowflake 对新旧 Snapshot 的 Schema 解释一致。
 
-## 常见误区
+## Schema 和分区演进中容易破坏历史兼容的做法
 
 - **按列名而不是 Field ID 理解 Iceberg Schema。** 字段身份由 Field ID 保持，重命名必须验证旧文件兼容。
 - **增加列后强制重写全部旧文件。** 旧文件可以继续按新 Schema 读取，是否重写要基于成本和查询需求。
@@ -54,7 +54,7 @@ Apache Iceberg 规范定义 Schema/Partition Evolution，但实际变更命令�
 - **让多个引擎同时更新 Schema Metadata。** 应明确单一提交协调机制和 Catalog 写入责任。
 - **只看 DDL 成功不测历史结果。** 需要验证旧文件、新文件、旧 Snapshot 和下游兼容。
 
-## 完成标准
+## 多引擎演进验收
 
 - [ ] 能解释 Iceberg Field ID 与列名的关系。
 - [ ] 能区分 Schema Evolution 与文件重写。
