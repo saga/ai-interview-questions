@@ -26,3 +26,7 @@ Clone 适合快速建立测试环境、历史数据分析和发布候选对象�
 
 - [Cloning Considerations](https://docs.snowflake.com/en/user-guide/object-clone)
 - [CREATE TABLE CLONE](https://docs.snowflake.com/en/sql-reference/sql/create-clone)
+
+## 克隆环境的安全与生命周期
+
+克隆生产表后，开发人员可能获得真实客户数据的读取能力，因此应将克隆 Schema 默认设置为受限访问，并按原始分类重新检查策略和授权。测试完成后记录保留期限，自动清理过期克隆。若测试结果需要长期保留，应保存测试数据版本和执行证据，而不是无限期保留一整套生产克隆。
