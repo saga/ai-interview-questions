@@ -1,10 +1,10 @@
 # Standard、Secure 与 Materialized View
 
-## 本节要解决的问题
+## 什么时候该用标准视图、安全视图或物化视图？
 
 根据查询复用、数据隐私和性能要求选择标准视图、安全视图或物化视图。三者不是简单的性能等级：Standard View 保存查询定义，Secure View 限制定义和底层数据细节暴露，Materialized View 保存并维护预计算结果，成本与适用条件不同。
 
-## 核心知识
+## 三种视图保存的数据和安全边界有什么不同
 
 ### Standard View 保存查询定义，不保存独立结果副本
 
@@ -24,7 +24,7 @@ Materialized View 保存由查询定义生成的预计算结果，适合重复�
 
 Materialized View 需要 Enterprise Edition 或更高版本。它只支持受限制的查询定义，并非所有标准视图都能直接物化。不能对 Materialized View 直接执行常规 INSERT、UPDATE、DELETE、MERGE 等 DML；维护发生在基表变化之后。
 
-## 工程实施步骤
+## 根据查询复用、隐私和性能要求选择视图
 
 1. 明确目标是复用 SQL 逻辑、保护底层数据结构，还是加速重复的计算结果；不要只用“需要性能”作为选型理由。
 2. 对 Standard View 检查视图定义、底层对象和授权；确认消费角色只拥有需要的视图访问权限。
@@ -49,7 +49,7 @@ FROM MART.ORDERS
 GROUP BY ORDER_DATE, REGION;
 ~~~
 
-## 场景分析
+## 共享敏感报表时如何隐藏定义并控制访问
 
 企业向外部合作方共享客户分群统计，不希望对方通过视图定义获知内部数据结构；内部 BI 则反复运行相同的日销售汇总，基表更新频率较低。
 
@@ -57,7 +57,7 @@ GROUP BY ORDER_DATE, REGION;
 
 验收时分别检查合作方读取边界、视图定义可见性、BI 查询 Profile、物化维护 credits、存储成本和基表变更后的结果一致性。
 
-## 常见误区
+## Secure View 不等于完整的数据授权策略
 
 - **认为 Standard View 自动隐藏底层 SQL。** 普通视图定义通常对有权限的用户可见；需要数据隐私保护时评估 Secure View。
 - **把 Secure View 当成普通视图的性能增强版。** Secure View 的重点是安全与隐私，可能存在性能代价。
@@ -65,7 +65,7 @@ GROUP BY ORDER_DATE, REGION;
 - **认为所有 SELECT 都能创建物化视图。** Materialized View 有 Edition 与查询定义限制。
 - **认为物化视图可以像普通表一样被 DML 更新。** 其结果由 Snowflake 基于基表变化维护，不支持常规直接写入。
 
-## 完成标准
+## 视图选型和权限验证
 
 - [ ] 能说明 Standard View 的逻辑定义与数据读取方式。
 - [ ] 能解释 Secure View 对定义可见性和隐私保护的作用。
