@@ -43,3 +43,16 @@ SAP 环境可能使用本地监控工具、SAP HANA Cockpit、SAP Cloud ALM 和�
 - [Using Local Monitoring Tools](https://learning.sap.com/courses/technical-implementation-and-operation-i-of-sap-s-4hana-and-sap-business-suite/using-local-monitoring-tools)：SAP Learning 关于本地监控工具的课程单元。
 - [SAP HANA - Monitoring and Performance Tuning](https://learning.sap.com/courses/sap-hana-monitoring-and-performance-tuning)：学习 HANA 监控和性能分析。
 - [SAP Cloud ALM Operations](https://support.sap.com/en/alm/sap-cloud-alm/operations.html)：了解 SAP 运行监控能力。
+
+## 关键业务监控示例
+
+对订单到收款服务，可以观察订单创建成功率、交货处理积压、开票批次完成时间和接口延迟；对采购到付款服务，可以观察发票校验积压、付款批次状态和银行接口结果。指标要能关联业务对象或批次，且要明确正常业务窗口和维护窗口。
+
+## 告警阈值的维护
+
+阈值应从历史基线、业务目标和风险容忍度确定。固定阈值可能在月末产生大量误报，也可能在业务量增长后过于宽松。定期复核阈值、通知路由和告警抑制规则。告警策略变更本身也应记录和测试，避免重要信号被错误屏蔽。
+
+## 监控数据的完整性
+
+检查监控代理是否在线、采集是否中断、时间是否同步、指标是否覆盖所有实例。没有告警可能是系统健康，也可能是采集链路失效。服务评审应检查监控覆盖率和数据新鲜度，而不仅是告警数量。
+
