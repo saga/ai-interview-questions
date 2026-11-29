@@ -1,10 +1,10 @@
 # Snowflake 驱动、Connector 与 Integration
 
-## 本节要解决的问题
+## 应用要连 Snowflake、读 S3、再调用外部 API，需要哪些不同的安全对象？
 
 选择合适的客户端驱动和数据集成组件，并控制 Snowflake 与云存储、外部 API 及外部网络之间的信任边界。Driver/Connector 负责连接或数据传输；Integration 是 Snowflake 中的安全配置对象，不是一个可以代替所有外部连接的万能凭证。
 
-## 核心知识
+## Driver、Storage Integration 和 External Access 的分工
 
 ### Driver 面向应用建立会话和执行 SQL
 
@@ -26,7 +26,7 @@ External Access Integration 用于 UDF/Stored Procedure Handler 访问外部网�
 
 此外 Security Integration 用于 SAML/OAuth/OIDC/SCIM 等身份和授权集成。先识别要解决的是客户端登录、Snowflake 对外访问、外部 API 调用还是云存储访问，再选择对应 Integration 类型。
 
-## 工程实施步骤
+## 为应用连接和 Handler 出站访问配置最小权限
 
 1. 明确连接主体、运行语言、部署环境、调用模式、身份来源、并发连接数和文件传输需求。
 2. 选用对应 Snowflake Driver/Connector，检查支持的运行时版本、认证方法、TLS、连接超时、重试和连接池行为。
@@ -55,7 +55,7 @@ CREATE STAGE RAW.ORDERS_STAGE
 
 外部 IAM 策略仍需在云平台配置，且应限制到所需路径。
 
-## 场景分析
+## Node.js 服务调用 Snowflake 与第三方地址校验 API
 
 Node.js 服务每天通过 Snowflake 读取订单，再调用第三方地址校验 API。团队将 API Key 写进 Handler 代码，并尝试用 Storage Integration 让 UDF 访问互联网。
 
@@ -63,7 +63,7 @@ Node.js 服务每天通过 Snowflake 读取订单，再调用第三方地址校�
 
 验收分别检查服务身份登录、Role 权限、外部 API 域名 allowlist、Secret 访问范围、API Key 轮换以及 External Access History。任何未列入 allowlist 的域名都应被拒绝。
 
-## 常见误区
+## 连接成功不等于身份和网络权限正确
 
 - **认为装上 Driver 就自动拥有 Snowflake 数据访问权限。** Session 身份和 Role/Grants 仍决定对象访问。
 - **把 Storage Integration 当成 API Integration。** 前者面向云存储位置，后者用于特定外部 API/服务集成。
@@ -72,7 +72,7 @@ Node.js 服务每天通过 Snowflake 读取订单，再调用第三方地址校�
 - **开放所有网络目的地以避免排障。** Network Rule 应精确限定域名/网络，并保留请求审计。
 - **只测试连接成功。** 还需验证 Role 授权、路径边界、外部访问限制和凭证撤销。
 
-## 完成标准
+## Driver 与 Integration 的权限验收
 
 - [ ] 能为应用选择合适 Snowflake Driver/Connector。
 - [ ] 能说明 Storage Integration 与 External Stage 的关系。
