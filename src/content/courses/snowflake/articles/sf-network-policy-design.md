@@ -26,3 +26,7 @@ Network Policy 限制客户端访问来源，不能代替 MFA、SSO、Role 授�
 
 - [Network Policies](https://docs.snowflake.com/en/user-guide/network-policies)
 - [Authentication Policies](https://docs.snowflake.com/en/user-guide/authentication-policies)
+
+## 变更前后的连通性验证
+
+在部署网络策略前，列出所有合法入口：办公网、VPN、CI Runner、应用子网、合作伙伴连接和应急管理员路径。逐一确认 Snowflake 看到的出口地址，并在测试账户验证允许和拒绝行为。变更后检查登录历史和连接器错误；若某个自动化身份被拒绝，不能临时扩大整个允许网段，应先确认它的真实运行出口和业务归属。
