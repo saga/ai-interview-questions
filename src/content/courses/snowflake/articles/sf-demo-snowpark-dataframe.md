@@ -1,12 +1,12 @@
 # Snowpark DataFrame 转换与优化
 
-## 本节要解决的问题
+## Snowpark 代码写完了，什么时候真正向 Snowflake 发出 SQL？
 
 订单明细表每天新增数千万行。分析团队需要计算客户月度销售额、找出每个客户金额最高的订单，并把结果写入模型层。开发者先写了一段 Python 循环逐客户查询，后来改成多个 DataFrame 链式调用，却仍不清楚 SQL 什么时候发送到 Snowflake、哪些运算会被下推、怎样判断 Join 有没有扩行。
 
 Snowpark DataFrame 不是把数据加载到 Python 内存的 DataFrame。它主要表达一组关系型转换，Snowflake 在 Action 触发时执行对应查询。理解这一点，才能把筛选、Join、聚合和窗口计算留在数据所在的位置，并用实际执行计划判断优化是否有效。
 
-## 核心知识
+## Transformation、Action、窗口函数和查询下推
 
 ### Transformation 只构建查询计划，Action 才触发执行
 
@@ -128,7 +128,7 @@ explain 可帮助开发者查看 DataFrame 转换形成的计划，但它不是�
 
 如果 DataFrame 计划看起来合理但执行很慢，应针对实际 Query ID 打开 Query Profile，不能只凭 Python 代码“看起来是向量化的”就断言性能很好。
 
-## 工程实施步骤
+## 将筛选、Join、聚合和窗口运算留在 Snowflake 执行
 
 1. 先明确输入输出粒度、业务键、目标表和过滤范围。
 2. 使用 Snowpark DataFrame 构建过滤、投影和聚合；尽可能先缩小数据再做 Join。
@@ -141,7 +141,7 @@ explain 可帮助开发者查看 DataFrame 转换形成的计划，但它不是�
 9. 对重复执行的作业定义业务键和幂等规则，避免 overwrite/append 模式造成重复或误删。
 10. 将稳定转换放进版本管理的 Python 模块或受控作业中，不把生产逻辑只留在一次性 Notebook 单元格。
 
-## 场景分析
+## 每位客户的月销售额和最高金额订单
 
 每月订单明细有 8,000 万行。业务需要按客户汇总月销售额，再计算地区总额，并取每个客户金额最大的订单行。
 
@@ -149,7 +149,7 @@ explain 可帮助开发者查看 DataFrame 转换形成的计划，但它不是�
 
 验收要分别比较客户汇总行数、地区总额和最大订单行样本。若 Join 客户维度后地区总额突然增加，先检查 CUSTOMER_ID 是否唯一，而不是继续加 Warehouse 或改用 pandas。
 
-## 常见误区
+## DataFrame 链式调用不代表没有执行成本
 
 - **把 DataFrame 对象当成本地数据。** Snowpark DataFrame 通常是逻辑计划，只有 Action 才执行并返回结果。
 - **认为链式 API 自动保证高性能。** 仍要检查生成计划、Query Profile、Join 基数和扫描量。
@@ -158,7 +158,7 @@ explain 可帮助开发者查看 DataFrame 转换形成的计划，但它不是�
 - **把 to_pandas 当作无成本转换。** 它会把结果取到 Python 客户端，必须控制数据规模。
 - **把 show 或 explain 的输出当作性能验收。** 计划和实际执行证据不同，性能问题应回到 Query ID 与 Query Profile。
 
-## 完成标准
+## Snowpark 查询计划和结果验收
 
 - [ ] 能区分 Transformation 与 Action，并指出哪些操作会触发执行。
 - [ ] 能通过 explain 查看 Snowpark DataFrame 计划。
