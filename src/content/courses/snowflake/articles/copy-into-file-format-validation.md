@@ -1,10 +1,10 @@
 # COPY INTO 文件匹配与加载校验
 
-## 本节要解决的问题
+## COPY INTO 返回成功，为什么仍可能漏数据或重复加载？
 
 使用 COPY INTO 将 Stage 文件写入目标表时，确保文件选择、列解析、类型转换、错误处理和重跑行为都可解释。COPY 成功或失败只是加载执行结果；还需要验证每个文件、每条拒绝记录和目标表业务汇总。
 
-## 核心知识
+## 文件筛选、解析规则、错误处理和加载历史
 
 ### FILES、PATTERN 与 File Format 决定加载范围和解析方式
 
@@ -26,7 +26,7 @@ VALIDATE(table, JOB_ID => query_id) 可以检查过去某次标准 COPY 加载�
 
 如果要保留每条被拒绝的数据及其错误信息，可以在目标表启用 Error Logging，随后以 ON_ERROR=CONTINUE 运行 COPY。错误表支持 CSV、JSON、Parquet 等范围内的拒绝记录，并保留源数据与错误信息。注意 ON_ERROR=CONTINUE 可能只在 COPY 输出中报告每个文件的部分错误；要完整分析行级问题，应该查询 Error Table。
 
-## 工程实施步骤
+## 从文件清单到拒绝记录和目标表对账
 
 1. **确认输入范围。** 记录 Stage 路径、文件名规则、批次 ID 和预期文件数，选择 FILES 或 PATTERN，避免目录前缀匹配到历史文件。
 2. **核对 File Format。** 对照源文件实际编码、分隔符、引号、表头、压缩、空值和嵌套结构，确认列顺序或列映射。
@@ -57,7 +57,7 @@ ON_ERROR = 'ABORT_STATEMENT';
 
 正式 COPY 不再设置 VALIDATION_MODE；若业务需要隔离拒绝行，先配置 Error Logging 再选择 ON_ERROR 策略。
 
-## 场景分析
+## CSV 列顺序变化后部分金额进入错误字段
 
 供应商每晚上传订单 CSV。某日文件表头多了一个字段，且部分金额列出现空字符串。COPY 设置 ON_ERROR=CONTINUE 后返回成功，但订单总额比源系统少 3%。
 
@@ -65,7 +65,7 @@ ON_ERROR = 'ABORT_STATEMENT';
 
 重跑时先按 Query ID 和文件历史确认是否已加载部分记录，使用 batch_id 或业务唯一键执行幂等合并，避免简单 FORCE 重复插入已经成功的文件。
 
-## 常见误区
+## 文件已加载不代表每条记录都符合业务要求
 
 - **认为 VALIDATION_MODE 会把文件加载到表中。** 它只验证，不写入目标表。
 - **认为 VALIDATION_MODE 会检查 CHECK 约束。** 它不返回 CHECK constraint 违规记录。
@@ -74,7 +74,7 @@ ON_ERROR = 'ABORT_STATEMENT';
 - **把 ON_ERROR=CONTINUE 当作数据质量通过。** 它允许继续加载，仍需统计拒绝行并阻断不完整批次。
 - **失败后不检查加载历史就使用 FORCE=TRUE。** 这可能重复写入已加载文件，必须先做批次和业务键对账。
 
-## 完成标准
+## COPY 文件匹配、拒绝记录和重跑验收
 
 - [ ] 能说明 FILES、PATTERN、File Format 与 COPY 选项的作用。
 - [ ] 能区分 VALIDATION_MODE、VALIDATE 和 Error Table。
