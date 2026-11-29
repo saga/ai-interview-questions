@@ -9,16 +9,16 @@
 ### 三种入口共享核心能力，但工作边界不同
 
 - **CoCo in Snowsight**：嵌入 Workspaces、SQL Worksheets 和管理页面，能读取当前页面上下文，生成或解释 SQL/Python，分析账户用量和查询表现。代码建议可通过 Diff View 审查后接受。
-- **CoCo Desktop**：面向 macOS/Windows 的本地 IDE，具备 Agent 与 Editor 工作模式、读取和写入本地项目、Skills、Hooks、Subagents、MCP 和浏览器/Notebook 交互能力。
+- **CoCo Desktop**：面向 macOS/Windows 的本地 IDE（集成开发环境），具备 Agent 与 Editor 工作模式，可以读取和修改授权范围内的本地项目。Skills 是可复用的任务说明与操作方法；Hooks 是在指定事件前后自动运行的脚本；Subagents 是分担专门子任务的辅助 Agent；MCP 则用于连接外部工具服务。它还支持浏览器和 Notebook 交互。
 - **CoCo CLI**：面向终端工作流、脚本和自动化，适合本地仓库、开发工具及 CI 场景。Skills、Hooks 等配置在 Desktop 与 CLI 之间共享；Snowsight 的 Skill 管理与本地文件 Skill 并非完全相同。
 
 三种入口都依赖 Snowflake 身份和角色治理，但本地代码访问、云端执行、外部工具权限和运行环境并不相同。不能因为 CoCo 理解当前 Snowflake Schema，就认定它能任意读取用户本机、GitHub 或外部数据库。
 
 ### CoCo mode 与普通侧栏面向不同任务长度
 
-Snowsight CoCo Side Panel 适合围绕当前 SQL、Notebook 或页面做局部问题；CoCo mode 是更完整的任务视图，当前标注为 Preview，可在隔离会话中 checkout GitHub 仓库、并行运行多个会话、构建/测试应用、执行 SQL、生成报告并提交/推送/创建 PR。
+Snowsight CoCo Side Panel（侧栏）适合围绕当前 SQL、Notebook 或页面解决局部问题；CoCo mode 是更完整的任务视图，当前文档将其标为 Preview（预览功能）。它可以在隔离会话中 checkout（检出）GitHub 仓库、并行运行多个任务会话、构建和测试应用、执行 SQL、生成报告，以及提交代码、推送分支或创建 Pull Request。
 
-CoCo mode 支持 Plan mode，可先生成计划再开始修改；工具调用审批分为 Manual、Auto Preview 和 Bypass。Manual 是默认方式；Auto mode 从 2026-11-17 起处于 Preview，可自动执行常规低风险动作，仅对被判定为风险或偏离请求的动作再次询问；Bypass 则跳过全部工具批准，不应作为一般默认值。
+CoCo mode 支持 Plan mode（计划模式）：先检查任务并列出拟执行步骤，再进入修改；工具调用审批分为 Manual（每次需要人工确认）、Auto Preview（按规则自动执行低风险操作，高风险操作再询问）和 Bypass（跳过工具审批）。Manual 是默认方式；Auto mode 从 2026-11-17 起处于 Preview，可自动执行常规低风险动作，仅对被判定为风险或偏离请求的动作再次询问；Bypass 则跳过全部工具批准，不应作为一般默认值。
 
 ### CoCo 生成的代码和执行结果必须分开审查
 
@@ -28,7 +28,7 @@ Snowflake 对 CoCo 的身份和权限仍使用活动 Role/RBAC；CoCo 不应获�
 
 ### 可观测性帮助解释 Agent 行为和费用
 
-CoCo 的一次交互对应一条 Trace，内部有模型调用、工具、代码步骤等 Span。Snowflake AI Observability 可通过 Event Table 观察 Prompt 历史、Agent 执行路径和信用消耗归因；三种界面的记录进入统一事件表，并记录 INTERFACE 区分来源。查看内容受到 Role 与遥测权限约束，不应把未脱敏 Prompt 或工具输入输出开放给所有开发者。
+CoCo 的一次交互对应一条 Trace（本次执行轨迹），内部有模型调用、工具执行和代码运行等 Span（单个操作的记录）。Snowflake AI Observability 可通过 Event Table 观察 Prompt 历史、Agent 执行路径和信用消耗归因；三种界面的记录进入统一事件表，并记录 INTERFACE 区分来源。查看内容受到 Role 与遥测权限约束，不应把未脱敏 Prompt 或工具输入输出开放给所有开发者。
 
 ## 工程实施步骤
 
