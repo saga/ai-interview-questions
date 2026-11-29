@@ -1,10 +1,10 @@
 # 成本归因、预算护栏与 FinOps 闭环
 
-## 本节要解决的问题
+## Snowflake 账单上涨，怎样找到具体的成本来源？
 
 将 Snowflake 消耗映射到团队、产品和单位业务产出，识别成本异常并推动工程优化。FinOps 不等于给仓库设置一个 Resource Monitor；它要求把查询、仓库空闲、Serverless、存储和数据传输等不同费用口径合并到可解释的业务成本视图。
 
-## 核心知识
+## 查询费用、Warehouse 空闲、Serverless 和存储分别怎样计量
 
 ### 成本归因首先需要稳定的业务标签和资源所有者
 
@@ -24,7 +24,7 @@ Resource Monitor 对指定 Warehouse 的 credits 设置阈值动作，适合做�
 
 成本下降也不能以业务质量下降换取。数据正确性、延迟、恢复能力和消费者体验需要作为共同约束。
 
-## 工程实施步骤
+## 从标签归因到预算告警和优化回归
 
 1. 制定 QUERY_TAG 命名规范，至少包含应用/作业、环境、团队或成本中心；为缺失标签的查询建立独立监控。
 2. 明确每个 Warehouse 的业务用途、Owner、环境、自动暂停策略及最大可接受 credits。
@@ -36,13 +36,13 @@ Resource Monitor 对指定 Warehouse 的 credits 设置阈值动作，适合做�
 8. 对异常费用形成责任到人的行动项：SQL 改写、负载隔离、自动暂停、数据保留调整、重试治理或调用频率优化。
 9. 优化后使用相同业务产出与观察窗口复测，记录实际节省金额和对 SLA 的影响。
 
-## 场景分析
+## 数据量增加后，怎样判断成本上升是否合理
 
 订单团队本月 Snowflake 账单增长 25%，怀疑是某次 SQL 发布造成。先检查 QUERY_ATTRIBUTION_HISTORY 中该作业的执行 credits 和调用次数；若单条查询成本变化明显，再通过 Query Profile 找扫描、Join 或 spill 变化。若查询级成本稳定，但 Warehouse Metering 增长，则检查自动暂停阈值、空闲时长和多集群运行。
 
 如果 METERING_HISTORY 显示 Serverless 服务的用量上涨，Resource Monitor 并不能说明这部分费用已被控制，需要查看对应服务的 Usage History 和预算。最终与订单处理量、每笔订单成本和 SLA 比较，而不是只看总账单涨幅。
 
-## 常见误区
+## 只看 Warehouse credits 会漏掉哪些费用
 
 - **认为查询归因等于部门完整账单。** 它不包含空闲、存储、数据传输、Cloud Services、Serverless 和 AI token 等费用。
 - **所有资源费用都按 SQL 次数平均分摊。** 并发查询成本按资源消耗权重归因，不同 SQL 的成本并不相等。
@@ -50,7 +50,7 @@ Resource Monitor 对指定 Warehouse 的 credits 设置阈值动作，适合做�
 - **只追求 credits 下降。** 应将成本与处理量、数据质量、延迟和恢复能力一起评估。
 - **缺少 Owner 和 Query Tag。** 无法稳定把资源消耗归属到团队和应用，异常也难以形成行动闭环。
 
-## 完成标准
+## FinOps 成本治理验收
 
 - [ ] 能区分查询归因、Warehouse Metering 与账户级计量。
 - [ ] 能说明 Query Tag 对业务成本归属的作用。
