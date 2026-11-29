@@ -1,12 +1,12 @@
 # SQL 与 Python 的协同分析
 
-## 本节要解决的问题
+## 为什么把整张大表读进 pandas 后，Notebook 会突然耗尽内存？
 
 分析师需要从订单明细计算每个客户的月销售额，再用 Python 做异常客户识别。最初的 Notebook 先把整张 FACT_ORDER_LINE 表读到 pandas，再在本地 groupby、merge 和计算。数据从几十万行增长到上亿行后，Notebook 内存吃紧，结果也受本地 Python 环境和时区转换影响。
 
 Snowpark DataFrame 和 pandas DataFrame 都叫 DataFrame，但执行位置不同。Snowpark DataFrame 表达的是一条尚未执行的查询计划；pandas DataFrame 是已经搬到 Python 进程内存中的数据。两者之间的转换是性能、内存和数据治理的边界。
 
-## 核心知识
+## Snowpark 查询计划、collect、to_pandas 和本地 DataFrame
 
 ### Snowpark DataFrame 是惰性查询计划，不是本地数据副本
 
@@ -79,7 +79,7 @@ pandas 适合在已缩小的样本或聚合结果上做绘图、统计检验、�
 
 Notebook 交互执行并不意味着每次都从头按顺序运行。单独运行某个单元格时，它可能引用之前某次执行留下的变量或结果；正式分享或调度前应执行 Run All，检查所有单元格按顺序重新执行后的结果。SQL 单元格的运行详情包括 Warehouse、返回行数和 Query ID，可以用来追踪具体查询。
 
-## 工程实施步骤
+## 先在 Snowflake 聚合，再把必要结果交给 Python
 
 1. 先明确最终需要留在 Snowflake 的结果，以及真正必须进入 Python 的数据范围。
 2. 使用 Snowpark DataFrame 构建过滤、连接和聚合步骤；在 action 之前调用 explain() 检查逻辑计划。
@@ -90,7 +90,7 @@ Notebook 交互执行并不意味着每次都从头按顺序运行。单独运�
 7. Notebook 定稿前执行 Run All，确认没有依赖旧变量或上次会话缓存的输出。
 8. 记录执行身份、Warehouse、Query ID、输入范围和运行时间；生产化后将稳定逻辑迁移到 SQL、Snowpark 作业或受控管道。
 
-## 场景分析
+## 亿级订单明细的客户异常识别
 
 客服分析团队要识别 11 月销售额异常高的客户。原表有 1.2 亿条订单明细，团队只需要每个客户的月销售总额和订单行数，再在 Python 里计算分位数并可视化。
 
@@ -104,7 +104,7 @@ all_lines = session.table("ANALYTICS.MART.FACT_ORDER_LINE").to_pandas()
 
 即使聚合后的 8 万行可以一次性取回，也应先用 Query ID 确认数据库端扫描范围和结果行数。若后续只需要画图，甚至可以在 SQL 端先计算分位数和异常客户列表，再取回少量展示数据。数据在哪边执行，应由数据规模和操作类型决定，不由“Notebook 里写的是 Python”决定。
 
-## 常见误区
+## 两种 DataFrame 的执行位置并不相同
 
 - **把 Snowpark DataFrame 当作 pandas DataFrame。** 前者是查询计划，后者是本地内存中的数据；执行和资源位置不同。
 - **一开始就调用 collect 或 to_pandas。** 这会触发执行和数据传输；先检查结果规模，并尽可能在 Snowflake 端缩小数据。
@@ -113,7 +113,7 @@ all_lines = session.table("ANALYTICS.MART.FACT_ORDER_LINE").to_pandas()
 - **把所有时间戳都当成本地时间。** NTZ、LTZ 和 TZ 的转换语义不同，要明确业务时区。
 - **把 Notebook 单元格显示的旧结果当作当前代码运行证据。** 正式交付前应 Run All 并检查 Query ID。
 
-## 完成标准
+## SQL 与 Python 数据边界验收
 
 - [ ] 能解释 Snowpark DataFrame 的惰性执行和 action。
 - [ ] 能区分 collect、to_pandas 与 to_pandas_batches 的内存和传输行为。
