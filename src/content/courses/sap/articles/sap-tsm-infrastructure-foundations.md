@@ -44,3 +44,16 @@ TSM 应维护责任矩阵，明确谁监控主机、谁管理操作系统、谁�
 
 - [Technical Implementation and Operation I](https://learning.sap.com/courses/technical-implementation-and-operation-i-of-sap-s-4hana-and-sap-business-suite)：学习 SAP 技术实施和运行基础。
 - [Installing and Administering SAP HANA](https://learning.sap.com/courses/installing-and-administering-sap-hana)：学习 HANA 安装、管理、监控、备份恢复和安全。
+
+## 资源指标如何相互影响
+
+CPU 饱和可能增加请求排队；内存压力可能引发交换或进程终止；磁盘延迟可能拖慢数据库持久化；网络丢包可能增加请求重传和超时。一个指标变化可能是另一个组件问题的结果。应结合时间相关性和组件依赖，而不是孤立地看单点阈值。
+
+## 只读检查与变更操作的边界
+
+服务管理人员可以帮助确认资源趋势、文件系统容量、连接状态和平台告警；清理文件、调整防火墙、修改存储配置或重启主机属于有影响的操作，需要对应权限和变更流程。对客户或供应商升级时，提供主机、资源、时间窗口、业务影响和关联系统，避免只报一个“CPU 高”。
+
+## 资产和依赖清单
+
+资产清单应关联主机、实例、数据库、存储卷、网络子网、负载均衡、证书和备份目标。资源标签应帮助定位环境和所有者。定期检查清单是否与实际环境一致，特别是在云资源自动扩缩、系统迁移或供应商变更后。
+
