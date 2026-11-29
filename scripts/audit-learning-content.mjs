@@ -12,6 +12,7 @@ const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
 const integratedManifest = JSON.parse(readFileSync(integratedManifestPath, 'utf8'));
 const args = process.argv.slice(2);
 const strict = args.includes('--strict');
+const strictAll = args.includes('--strict-all');
 const baseIndex = args.indexOf('--base');
 const base = baseIndex >= 0 ? args[baseIndex + 1] : undefined;
 
@@ -205,6 +206,12 @@ const reviewNotes = [];
 if (articleManifestChanged && manifest.nodes.length !== 194) {
   structureProblems.push({ id: 'snowflake-course', path: 'src/content/courses/snowflake/index.json', problem: `KnowledgeNode 数量应为 194，实际为 ${manifest.nodes.length}` });
 }
+if (articleManifestChanged && new Set(manifest.nodes.map((entry) => entry.file)).size !== 194) {
+  structureProblems.push({ id: 'snowflake-course', path: 'src/content/courses/snowflake/index.json', problem: '194 个 KnowledgeNode 的文章文件必须一对一且路径唯一' });
+}
+if (integratedManifestChanged && new Set(integratedManifest.tutorials.map((entry) => entry.file)).size !== 8) {
+  structureProblems.push({ id: 'snowflake-integrated-course', path: 'src/content/courses/snowflake/integrated/index.json', problem: '8 篇串联教程的文件路径必须唯一' });
+}
 if (integratedManifestChanged && integratedManifest.tutorials.length !== 8) {
   structureProblems.push({ id: 'snowflake-integrated-course', path: 'src/content/courses/snowflake/integrated/index.json', problem: `综合教程数量应为 8，实际为 ${integratedManifest.tutorials.length}` });
 }
@@ -394,7 +401,14 @@ if (pendingSources.length) {
 if (sourceMissing.length) {
   console.log(`  来源元数据缺失：${sourceMissing.slice(0, 16).join(', ')}${sourceMissing.length > 16 ? ' …' : ''}`);
 }
-if (strict && (duplicates.length > 0 || structureProblems.length > 0 || qualityProblems.length > 0)) {
-  console.error('学习内容质量门禁失败：变更教程存在重复、结构缺失、内容薄弱或模板残留。');
+if ((strict || strictAll) && (
+  duplicates.length > 0
+  || structureProblems.length > 0
+  || qualityProblems.length > 0
+  || reviewNotes.length > 0
+  || pendingSources.length > 0
+  || sourceMissing.length > 0
+)) {
+  console.error('学习内容质量门禁失败：存在重复、结构缺失、内容薄弱、缺少可复核实例或来源未完成核验。');
   process.exit(1);
 }
