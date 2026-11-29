@@ -142,19 +142,19 @@
 | `sf-am-agent-governance` | [Agent 评测、审计、权限与生产治理](../src/content/courses/snowflake/articles/sf-am-agent-governance.md) | 已调整章节标题，待终审 |
 | `snowflake-coco-semantic-patterns` | [Semantic View 高级建模与诊断](../src/content/courses/snowflake/articles/snowflake-coco-semantic-patterns.md) | 首轮审查无明显表达阻断，待技术终审 |
 | `snowflake-coco-analyst-chat` | [Cortex Analyst 与数据问答应用](../src/content/courses/snowflake/articles/snowflake-coco-analyst-chat.md) | 已调整章节标题，待终审 |
-| `snowflake-coco-ontology-stack` | [Ontology-on-Snowflake 分层设计](../src/content/courses/snowflake/articles/snowflake-coco-ontology-stack.md) | 待逐篇审查 |
+| `snowflake-coco-ontology-stack` | [Ontology-on-Snowflake 分层设计](../src/content/courses/snowflake/articles/snowflake-coco-ontology-stack.md) | 已修订，待最终复核 |
 | `snowflake-coco-dynamic-tables` | [Dynamic Tables 生产选型与诊断](../src/content/courses/snowflake/articles/snowflake-coco-dynamic-tables.md) | 已修订，待最终复核 |
-| `snowflake-coco-dbt-modeling` | [dbt 自动化建模与验证](../src/content/courses/snowflake/articles/snowflake-coco-dbt-modeling.md) | 待逐篇审查 |
+| `snowflake-coco-dbt-modeling` | [dbt 自动化建模与验证](../src/content/courses/snowflake/articles/snowflake-coco-dbt-modeling.md) | 已修订，待最终复核 |
 | `snowflake-coco-rbac` | [Snowflake RBAC 分层与最小权限](../src/content/courses/snowflake/articles/snowflake-coco-rbac.md) | 首轮审查无明显表达阻断，待技术终审 |
 | `snowflake-coco-snowpipe-bcdr` | [Snowpipe 业务连续性与灾难恢复](../src/content/courses/snowflake/articles/snowflake-coco-snowpipe-bcdr.md) | 已修订，待最终复核 |
-| `snowflake-coco-openflow-private-link` | [OpenFlow on SPCS 的私网连接](../src/content/courses/snowflake/articles/snowflake-coco-openflow-private-link.md) | 待逐篇审查 |
+| `snowflake-coco-openflow-private-link` | [OpenFlow on SPCS 的私网连接](../src/content/courses/snowflake/articles/snowflake-coco-openflow-private-link.md) | 已修订，待最终复核 |
 | `snowflake-coco-sap-bdc` | [SAP BDC Zero-Copy Connector 生命周期](../src/content/courses/snowflake/articles/snowflake-coco-sap-bdc.md) | 已调整章节标题，待终审 |
 | `snowflake-coco-model-availability` | [Cortex 模型可用性与 CoCo 技能执行边界](../src/content/courses/snowflake/articles/snowflake-coco-model-availability.md) | 已调整章节标题，待终审 |
 | `snowflake-editions-basics` | [Snowflake Edition 与功能可用性](../src/content/courses/snowflake/articles/snowflake-editions-basics.md) | 已调整章节标题，待终审 |
 | `snowflake-warehouse-configurations` | [仓库规模、扩缩容与自动暂停](../src/content/courses/snowflake/articles/snowflake-warehouse-configurations.md) | 已调整章节标题，待终审 |
 | `snowflake-table-types` | [Permanent、Temporary、Transient 与 Iceberg 表](../src/content/courses/snowflake/articles/snowflake-table-types.md) | 已调整章节标题，待终审 |
 | `snowflake-view-types` | [Standard、Secure 与 Materialized View](../src/content/courses/snowflake/articles/snowflake-view-types.md) | 已调整章节标题，待终审 |
-| `snowflake-session-context-parameters` | [Session、Context 与参数优先级](../src/content/courses/snowflake/articles/snowflake-session-context-parameters.md) | 待逐篇审查 |
+| `snowflake-session-context-parameters` | [Session、Context 与参数优先级](../src/content/courses/snowflake/articles/snowflake-session-context-parameters.md) | 已修订，待最终复核 |
 | `snowflake-application-ai-features` | [Snowpark、Notebooks、Streamlit、Cortex 与 ML](../src/content/courses/snowflake/articles/snowflake-application-ai-features.md) | 首轮审查无明显表达阻断，待技术终审 |
 | `snowflake-object-functions-procedures-pipes` | [UDF、Stored Procedure 与 Pipe 的用途](../src/content/courses/snowflake/articles/snowflake-object-functions-procedures-pipes.md) | 首轮审查无明显表达阻断，待技术终审 |
 | `snowflake-coco-development-assistance` | [CoCo 辅助开发的基本工作流](../src/content/courses/snowflake/articles/snowflake-coco-development-assistance.md) | 首轮审查无明显表达阻断，待技术终审 |
@@ -201,10 +201,10 @@
 | `snowflake-sql-foundations` | [SQL 基础语义、类型与对象边界](../src/content/courses/snowflake/articles/snowflake-sql-foundations.md) | 已调整章节标题，待终审 |
 | `snowflake-query-joins-aggregation` | [JOIN、聚合与结果粒度](../src/content/courses/snowflake/articles/snowflake-query-joins-aggregation.md) | 已修订，待最终复核 |
 | `snowflake-window-ctes` | [窗口函数、CTE 与分阶段 SQL](../src/content/courses/snowflake/articles/snowflake-window-ctes.md) | 已调整章节标题，待终审 |
-| `snowflake-dml-data-correctness` | [DML、MERGE 与数据质量保证](../src/content/courses/snowflake/articles/snowflake-dml-data-correctness.md) | 待逐篇审查 |
-| `snowflake-transactions-concurrency` | [事务边界与并发数据修改](../src/content/courses/snowflake/articles/snowflake-transactions-concurrency.md) | 待逐篇审查 |
-| `snowflake-query-profile-troubleshooting` | [Query Profile 与查询根因诊断](../src/content/courses/snowflake/articles/snowflake-query-profile-troubleshooting.md) | 待逐篇审查 |
-| `snowflake-layout-performance-patterns` | [表布局、微分区与性能优化选择](../src/content/courses/snowflake/articles/snowflake-layout-performance-patterns.md) | 待逐篇审查 |
+| `snowflake-dml-data-correctness` | [DML、MERGE 与数据质量保证](../src/content/courses/snowflake/articles/snowflake-dml-data-correctness.md) | 已修订，待最终复核 |
+| `snowflake-transactions-concurrency` | [事务边界与并发数据修改](../src/content/courses/snowflake/articles/snowflake-transactions-concurrency.md) | 已修订，待最终复核 |
+| `snowflake-query-profile-troubleshooting` | [Query Profile 与查询根因诊断](../src/content/courses/snowflake/articles/snowflake-query-profile-troubleshooting.md) | 已修订，待最终复核 |
+| `snowflake-layout-performance-patterns` | [表布局、微分区与性能优化选择](../src/content/courses/snowflake/articles/snowflake-layout-performance-patterns.md) | 首轮审查无明显表达阻断，待技术终审 |
 
 ## 综合工程教程（8 篇）
 
