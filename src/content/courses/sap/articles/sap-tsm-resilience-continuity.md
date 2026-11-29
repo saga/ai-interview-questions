@@ -40,3 +40,16 @@ DR 关注区域级故障、重大数据损坏或关键依赖不可用等场景�
 
 - [Installing and Administering SAP HANA](https://learning.sap.com/courses/installing-and-administering-sap-hana)：学习 HANA 管理、备份恢复和安全。
 - [SAP HANA Backup and Recovery lesson](https://learning.sap.com/courses/installing-and-administering-sap-hana/describing-backup-and-recovery_dec3af1b-a4bb-4b44-a183-64b7e6e3a10b)：理解恢复点和恢复依赖。
+
+## 故障切换前后要检查什么
+
+切换前确认故障是否真实、当前主节点状态、数据复制延迟、仲裁和隔离机制，以及是否存在双主风险。切换后确认应用连接、DNS/负载均衡、身份、接口端点、后台作业和业务交易。若只是节点状态变为 Active，却没有验证业务请求，不能宣布 HA 切换成功。
+
+## RPO/RTO 的测量
+
+RPO 应通过恢复点和实际数据差异验证，RTO 应从业务服务不可用开始计时，直到业务代表确认关键任务可执行。只测量主机启动时间会低估真实恢复时间。演练应记录决策延迟、供应商响应、网络切换、数据库恢复和业务验证耗时。
+
+## 业务连续性手工流程
+
+若 IT 服务暂时不可用，业务部门可能使用编号表单或受控离线记录继续工作。恢复后需要按唯一业务键补录、对账和审批，防止重复交易。手工流程应有权限、保管、版本和终止条件，不能变成长期绕过系统控制的路径。
+
