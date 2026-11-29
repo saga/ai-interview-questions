@@ -1,10 +1,10 @@
 # Cortex Search 服务基础配置
 
-## 本节要解决的问题
+## 搜索服务创建成功，为什么仍可能搜不到最新或有权限的文档？
 
 为企业文档或文本数据建立可持续更新的检索服务，理解搜索列、属性过滤、主键、刷新目标和查询 API 之间的关系。创建服务只是部署索引；检索质量、权限过滤、索引新鲜度和来源追踪仍需要独立设计。
 
-## 核心知识
+## Search Column、ATTRIBUTES、PRIMARY KEY 和 TARGET_LAG
 
 ### Search Column 决定检索的文本内容
 
@@ -28,7 +28,7 @@ TARGET_LAG 表达索引内容相对源数据的目标滞后，不是固定定时
 
 Cortex Search 支持 Python API、REST API 和 SQL SEARCH_PREVIEW。查询请求可指定 query、返回 columns、filter、limit 和其他选项。Filter 支持等值、数组包含、数值/日期范围和逻辑组合。服务还存在索引状态与 Serving 状态：索引停止或 Serving 暂停时，查询结果可能不可用，即使源表本身正常。
 
-## 工程实施步骤
+## 从文档切块到索引刷新和查询过滤
 
 1. 定义检索场景、文档来源、租户边界、更新频率、响应延迟和查询问题集。
 2. 将文件解析为带来源定位的 Chunk，保留 document_id、chunk_id、source_uri、页码/章节、更新时间和权限标签。
@@ -63,7 +63,7 @@ FROM MART.DOCUMENT_CHUNKS;
 
 如果服务定义支持 Primary Key，应把稳定的 CHUNK_ID 显式声明为服务主键；具体 DDL 以目标账户当前版本的 CREATE CORTEX SEARCH SERVICE 语法为准。
 
-## 场景分析
+## 按租户和生效日期搜索当前版本的政策
 
 客服政策文档按日本和新加坡区域维护。普通员工只能检索所在区域的现行政策，主管可以查看历史版本。创建 Cortex Search 时，团队把 REGION 和 EFFECTIVE_DATE 投影为属性，但查询 API 直接使用浏览器传入的 region 过滤值。
 
@@ -71,7 +71,7 @@ FROM MART.DOCUMENT_CHUNKS;
 
 验收覆盖员工跨区请求、主管历史查询、未授权文档、文档更新、删除和索引暂停等情况，分别检查过滤正确率、检索召回、索引延迟与引用准确率。
 
-## 常见误区
+## 属性列可过滤不代表它自动构成安全隔离
 
 - **认为 Search Column 包含全文就不需要 Chunk 设计。** 文本粒度仍影响召回和上下文完整性。
 - **把 ATTRIBUTES 当独立权限系统。** 它提供查询过滤能力，授权决策必须来自可信身份。
@@ -80,7 +80,7 @@ FROM MART.DOCUMENT_CHUNKS;
 - **只检查创建成功。** 索引状态、Serving 状态和数据时间戳也要验证。
 - **检索有结果就说明 RAG 正确。** 仍需评估引用、答案支持度、过滤和拒答。
 
-## 完成标准
+## Cortex Search 索引和访问验证
 
 - [ ] 能说明 Search Column 与 ATTRIBUTES 的区别。
 - [ ] 能设计稳定的文档 Chunk 主键和来源字段。
