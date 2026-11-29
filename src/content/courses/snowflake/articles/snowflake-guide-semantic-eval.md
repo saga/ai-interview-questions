@@ -1,6 +1,6 @@
 # Semantic View 与 Cortex Agent 评测晋级门禁
 
-## 本节要解决的问题
+## 语义定义改动后，怎样避免 Analyst 和 Agent 在生产算错指标？
 
 数据团队修改了 Semantic View：订单净销售额新增退款扣减规则，客户地区改为按交易发生日的有效地址计算。开发环境中的几条问题都能返回结果，但上线后财务仪表盘的季度汇总翻倍，Agent 也引用了上一个版本的政策。
 
@@ -171,7 +171,7 @@ Agent Evaluation 在 Snowsight 中使用 Agent 的 Database/Schema；通过 SQL 
 
 回滚需要版本化对象和可追溯的依赖关系。没有保存旧语义定义、Agent 配置和生产引用，就不能承诺“一键回滚”。
 
-## 工程实施步骤
+## 从候选 Semantic View 到生产晋级和回滚
 
 1. 为 Semantic View、VQ、Agent specification 和测试数据建立版本号或 Git Commit 关联。
 2. 为候选版本分配隔离 Schema，并记录底层数据快照/截止时间。
@@ -186,7 +186,7 @@ Agent Evaluation 在 Snowsight 中使用 Agent 的 Database/Schema；通过 SQL 
 11. 上线后监控 Query History、Agent Trace、权限 Warning、指标对账和用户反馈。
 12. 发生回归时恢复前一语义版本与 Agent 配置，并完成数据和权限复验。
 
-## 场景分析
+## 净销售额口径变化后如何验证报表和 Agent
 
 财务团队修改 Net Sales Metric，增加退款扣减，同时将 Customer Region 改为订单发生日的历史地址。候选版本在 QA Schema 中通过对象创建检查，但 Golden Query 中有两条地区汇总结果翻倍；Analyst Evaluation 的 Accuracy 从 96% 降为 88%。Agent Evaluation 也出现了把新地址政策引用到旧订单上的错误。
 
@@ -194,7 +194,7 @@ Agent Evaluation 在 Snowsight 中使用 Agent 的 Database/Schema；通过 SQL 
 
 如果只是 Agent 最终文本变得更自然，但 SQL 仍然重复累计金额，不能把它判定为改进。晋级条件要围绕业务事实、工具行为和权限，而不是回答风格。
 
-## 常见误区
+## SQL 正确性通过不代表权限和 Agent 回答也正确
 
 - **把 YAML/SQL 解析通过当成语义质量通过。** 对象能创建不代表主键、关系和指标正确。
 - **只跑 Analyst Evaluation，不跑 Agent 工具与答案评测。** 复合应用还要验证 Search、Custom Tool、权限和最终回答。
@@ -205,7 +205,7 @@ Agent Evaluation 在 Snowsight 中使用 Agent 的 Database/Schema；通过 SQL 
 - **评测失败后为了通过而改 Ground Truth。** 先判断业务口径是否真的改变，再由 owner 更新 VQ。
 - **所有门禁通过后不做上线监控。** 线上数据、角色、外部依赖和查询模式仍可能发生变化。
 
-## 完成标准
+## 语义模型和 Agent 发布门禁验收
 
 - [ ] 能设计隔离的候选 Semantic View 与生产消费者切换方式。
 - [ ] 能用 Golden Queries 检查指标、关系、日期与结果粒度。
