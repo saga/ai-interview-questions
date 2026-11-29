@@ -1,10 +1,10 @@
 # Apache Iceberg 与开放 Lakehouse 架构
 
-## 本节要解决的问题
+## 多个计算引擎怎样安全地读写同一张 Iceberg 表？
 
 理解 Apache Iceberg 是表格式而不是数据库或计算引擎，并厘清数据文件、表元数据、Catalog 和查询引擎的关系。采用开放表格式的价值在于让多个引擎按统一元数据协议访问同一份数据；代价是需要设计元数据写入权、提交协调、文件生命周期和权限边界。
 
-## 核心知识
+## Snapshot、文件清单、Catalog 和查询引擎怎样配合
 
 ### Snapshot 记录表在某个时点包含哪些数据文件
 
@@ -28,7 +28,7 @@ Iceberg 提供开放的表元数据和快照协议，但实际可用能力取决
 
 Snowflake 当前支持 Snowflake-managed Iceberg tables，也支持连接外部 Catalog 的 Iceberg 表；2026 年的外部管理表写入能力已扩展到符合 Iceberg REST API 的 Catalog。具体写入能力仍有边界，例如外部管理写入仅支持自动提交事务，不支持多语句事务。设计时必须按实际管理模式和支持矩阵选择，而不是笼统声称所有引擎都能完整读写。
 
-## 工程实施步骤
+## 从对象存储到多引擎读取的部署顺序
 
 1. 明确数据文件存储位置、文件格式、Catalog 类型、写入引擎、读取引擎和数据产品消费者。
 2. 将数据文件、Iceberg 元数据和 Catalog 作为三个独立责任面记录，分别确定 Owner 和访问权限。
@@ -40,7 +40,7 @@ Snowflake 当前支持 Snowflake-managed Iceberg tables，也支持连接外部 
 8. 建立文件 compaction、snapshot 保留、metadata refresh 和孤儿文件治理的责任分工。
 9. 记录不同引擎实际使用的表版本、Catalog API、功能限制和验收日期，升级时重新执行兼容测试。
 
-## 场景分析
+## Spark 写入后，Snowflake 如何看到新的表版本
 
 数据平台将订单明细保存在对象存储中，Spark 用于批量转换，Snowflake 用于 SQL 分析，另一个引擎用于特征工程。团队希望避免三份数据副本。
 
@@ -48,7 +48,7 @@ Snowflake 当前支持 Snowflake-managed Iceberg tables，也支持连接外部 
 
 验收包括跨引擎 snapshot 一致性、并发写入冲突、字段类型、删除语义、文件维护和访问撤销。
 
-## 常见误区
+## Iceberg 表格式不等于数据库或计算引擎
 
 - 把 Iceberg 当成数据库或计算引擎。它定义表格式和元数据协议，查询和计算由其他引擎完成。
 - 把 Catalog 当作对象存储。Catalog 维护表标识和当前元数据位置，实际 Parquet 与 Manifest 文件保存在存储中。
@@ -57,7 +57,7 @@ Snowflake 当前支持 Snowflake-managed Iceberg tables，也支持连接外部 
 - 允许多引擎直接覆盖 metadata 文件。必须通过 Catalog 提交协议协调快照更新。
 - 只测试跨引擎读取，不测试维护和快照变化。Compaction、过期与 refresh 同样会影响可见性。
 
-## 完成标准
+## 多引擎访问和元数据提交验收
 
 - [ ] 能解释数据文件、Manifest、Snapshot、metadata JSON 和 Catalog 的关系。
 - [ ] 能区分表格式、Catalog、对象存储和计算引擎。
