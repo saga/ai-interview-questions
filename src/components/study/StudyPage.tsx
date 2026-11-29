@@ -98,10 +98,8 @@ export default function StudyPage({ trackId, nodes, questions, onGoTrain, onAskT
   const track = getLearningTrack(trackId);
   const { message } = AntdApp.useApp();
   const [searchParams, setSearchParams] = useSearchParams();
-  const requestedNodeId = searchParams.get('node');
-  const [selectedNodeId, setSelectedNodeId] = useState(requestedNodeId ?? nodes[0]?.id ?? '');
+  const selectedNodeId = searchParams.get('node') ?? nodes[0]?.id ?? '';
   const selectNode = (nodeId: string) => {
-    setSelectedNodeId(nodeId);
     setSearchParams((current) => {
       const next = new URLSearchParams(current);
       next.set('node', nodeId);
@@ -177,27 +175,19 @@ export default function StudyPage({ trackId, nodes, questions, onGoTrain, onAskT
   }, [trackId]);
 
   useEffect(() => {
-    if (!nodes.length) {
-      setSelectedNodeId('');
-      return;
-    }
+    if (!nodes.length) return;
 
     const routeNodeId = searchParams.get('node');
-    if (routeNodeId && nodes.some((node) => node.id === routeNodeId)) {
-      if (routeNodeId !== selectedNodeId) setSelectedNodeId(routeNodeId);
-      return;
-    }
+    if (routeNodeId && nodes.some((node) => node.id === routeNodeId)) return;
 
     const fallbackNodeId = nodes[0].id;
-    if (selectedNodeId !== fallbackNodeId) setSelectedNodeId(fallbackNodeId);
-    if (routeNodeId !== fallbackNodeId) {
-      setSearchParams((current) => {
-        const next = new URLSearchParams(current);
-        next.set('node', fallbackNodeId);
-        return next;
-      }, { replace: true });
-    }
-  }, [nodes, searchParams, selectedNodeId, setSearchParams]);
+    setSearchParams((current) => {
+      if (current.get('node') === fallbackNodeId) return current;
+      const next = new URLSearchParams(current);
+      next.set('node', fallbackNodeId);
+      return next;
+    }, { replace: true });
+  }, [nodes, searchParams, setSearchParams]);
 
   useEffect(() => {
     if (loadingProgress || !selectedNode || !selectedArticle) return;
