@@ -195,7 +195,7 @@ export default function App() {
       if (session?.definition.adaptive) {
         if (questions[adaptiveCursor]) {
           return (
-            <div style={{ maxWidth: 820, margin: '0 auto' }}>
+            <div style={{ width: '100%' }}>
               <AdaptiveQuiz
                 sq={questions[adaptiveCursor]}
                 index={adaptiveCursor}
@@ -218,7 +218,7 @@ export default function App() {
           );
         }
         return (
-          <div style={{ maxWidth: 820, margin: '0 auto' }}>
+          <div style={{ width: '100%' }}>
             <Alert
               type="success"
               showIcon
@@ -404,67 +404,65 @@ export default function App() {
       <Layout.Header
         className="app-header"
         style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          background: '#fff',
-          borderBottom: '1px solid #f0f0f0',
-          flexWrap: 'wrap',
-          gap: 8,
-          // antd Header 默认 height:64 + line-height:64 且不换行。窄屏控件必然折行，
-          // 不放开高度的话折出来的第二行会溢出 header 被裁掉（连 Copilot 按钮都点不到）。
           height: isMobile ? 'auto' : 64,
           minHeight: isMobile ? 56 : 64,
           lineHeight: isMobile ? 1.4 : '64px',
           paddingBlock: isMobile ? 10 : 0,
         }}
       >
-        <Typography.Title level={4} style={{ margin: 0, whiteSpace: 'nowrap' }}>
-          {selectedTrackId
-            ? `${PAGE_TITLES[page]} · ${activeTrack?.shortTitle ?? getLearningTrack(runtimeTrackId).shortTitle}`
-            : PAGE_TITLES[page]}
-        </Typography.Title>
-        <Space size={8} wrap>
-          {remaining != null && (
-            <Tag color={remaining <= 60 ? 'red' : 'blue'} style={{ fontSize: 14, marginInlineEnd: 0 }}>
-              剩余 {fmt(remaining)}
-            </Tag>
-          )}
-          {phase === 'home' && selectedTrackId && runtimeTrackId === 'ai' && (
-            <Button
-              type={configReady ? 'text' : 'primary'}
-              size="small"
-              icon={configReady ? <CheckCircleFilled style={{ color: '#52c41a' }} /> : <SettingOutlined />}
-              onClick={() => goPage('settings')}
-              title={configReady ? 'AI 已配置' : 'AI 未配置'}
-            >
-              {/* 窄屏只留图标：文字会把整行挤爆。title 兜住可访问性。 */}
-              {isMobile ? undefined : configReady ? 'AI ✓' : 'AI 未配置'}
-            </Button>
-          )}
-          {showCopilot && <Button
-            type={copilotOpen ? 'primary' : 'default'}
-            size="small"
-            icon={<CommentOutlined />}
-            onClick={() => setCopilotOpen((v) => !v)}
-            title="Copilot"
-          >
-            {isMobile ? undefined : '✨ Copilot'}
-          </Button>}
-        </Space>
+        <div className="app-shell-width app-header-inner">
+          <Typography.Title level={4} style={{ margin: 0, whiteSpace: 'nowrap' }}>
+            {selectedTrackId
+              ? `${PAGE_TITLES[page]} · ${activeTrack?.shortTitle ?? getLearningTrack(runtimeTrackId).shortTitle}`
+              : PAGE_TITLES[page]}
+          </Typography.Title>
+          <Space size={8} wrap>
+            {remaining != null && (
+              <Tag color={remaining <= 60 ? 'red' : 'blue'} style={{ fontSize: 14, marginInlineEnd: 0 }}>
+                剩余 {fmt(remaining)}
+              </Tag>
+            )}
+            {phase === 'home' && selectedTrackId && runtimeTrackId === 'ai' && (
+              <Button
+                type={configReady ? 'text' : 'primary'}
+                size="small"
+                icon={configReady ? <CheckCircleFilled style={{ color: '#52c41a' }} /> : <SettingOutlined />}
+                onClick={() => goPage('settings')}
+                title={configReady ? 'AI 已配置' : 'AI 未配置'}
+              >
+                {isMobile ? undefined : configReady ? 'AI ✓' : 'AI 未配置'}
+              </Button>
+            )}
+            {showCopilot && (
+              <Button
+                type={copilotOpen ? 'primary' : 'default'}
+                size="small"
+                icon={<CommentOutlined />}
+                onClick={() => setCopilotOpen((v) => !v)}
+                title="Copilot"
+              >
+                {isMobile ? undefined : '✨ Copilot'}
+              </Button>
+            )}
+          </Space>
+        </div>
       </Layout.Header>
 
       {/* 导航菜单常驻：进入训练/面试后也允许切换 tab 再切回，进行中的会话不会丢失。
           但若训练会话进行中，非 train 的 tab 直接禁用（goPage 仍是兜底，双击/键盘不会漏） */}
-      <Menu
-        className="app-nav"
-        mode="horizontal"
-        selectedKeys={[page]}
-        items={NAV_ITEMS
-          .filter((it) => selectedTrackId ? ((runtimeTrackId === 'ai' || (it.key !== 'interview' && it.key !== 'agent'))) : it.key === 'learn')
-          .map((it) => ({ ...it, disabled: isTrainingSessionRunning(phase) && it.key !== 'train' }))}
-        onClick={(e) => goPage(e.key as Page)}
-      />
+      <div className="app-nav-scroll">
+        <div className="app-nav-inner">
+          <Menu
+            className="app-nav"
+            mode="horizontal"
+            selectedKeys={[page]}
+            items={NAV_ITEMS
+              .filter((it) => selectedTrackId ? ((runtimeTrackId === 'ai' || (it.key !== 'interview' && it.key !== 'agent'))) : it.key === 'learn')
+              .map((it) => ({ ...it, disabled: isTrainingSessionRunning(phase) && it.key !== 'train' }))}
+            onClick={(e) => goPage(e.key as Page)}
+          />
+        </div>
+      </div>
 
       <div className="app-main-row">
         <Layout.Content
@@ -476,13 +474,15 @@ export default function App() {
             minHeight: 0,
           }}
         >
-        {loadingProfile ? (
-          <div style={{ display: 'flex', justifyContent: 'center', padding: 80 }}>
-            <Spin size="large" tip="正在加载学习记录…" />
-          </div>
-        ) : (
-          <LearnerBound profile={profile}>{(displayedProfile) => renderContent(displayedProfile)}</LearnerBound>
-        )}
+        <div className="app-shell-width app-page-container">
+          {loadingProfile ? (
+            <div style={{ display: 'flex', justifyContent: 'center', padding: 80 }}>
+              <Spin size="large" tip="正在加载学习记录…" />
+            </div>
+          ) : (
+            <LearnerBound profile={profile}>{(displayedProfile) => renderContent(displayedProfile)}</LearnerBound>
+          )}
+        </div>
       </Layout.Content>
         {showCopilot && <CopilotSidebar
           key={runtimeTrackId}
