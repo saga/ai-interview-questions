@@ -8,19 +8,19 @@
 
 ### Iceberg 使用稳定 Field ID 维护列身份
 
-Iceberg Schema 中的列有 Field ID。引擎通过 Field ID 识别字段，而不只依赖列名或列顺序。因此增加列、重命名列和调整字段顺序可以作为元数据演进处理；读取旧数据文件时，缺少新列的文件会按 Schema 规则表现为 null。
+Iceberg Schema（表的逻辑字段定义）中，每一列都有一个稳定的 Field ID（字段编号）。这个编号随字段身份保存；引擎通过它识别字段，而不只依赖列名或列顺序。因此增加列、重命名列和调整字段顺序可以作为元数据演进处理；读取旧数据文件时，缺少新列的文件会按 Schema 规则表现为 null。
 
 删除列或改变类型仍需谨慎。旧列数据可能继续保留在历史文件与 Snapshot 中；重命名应该保留 Field ID，而不是通过删除旧列并新建同名列来模拟。类型提升范围由 Iceberg 规范和具体引擎支持决定，不能把任意类型转换都当作安全演进。
 
 ### Partition Evolution 允许新旧分区规范共存
 
-Iceberg 的 Partition Spec 记录分区字段和变换表达式，例如 days(event_time)、bucket(customer_id) 或 truncate(order_code)。变更 Partition Spec 后，新写入数据采用新规范，旧文件保留原 Partition Spec；引擎读取时能够同时处理不同规范下的文件。
+Iceberg 的 Partition Spec（分区规范）记录怎样从表字段计算分区值，例如 days(event_time) 按日期分区、bucket(customer_id) 按客户编号散列分桶，或 truncate(order_code) 截短订单代码后分组。变更 Partition Spec 后，新写入数据采用新规范，旧文件保留原 Partition Spec；引擎读取时能够同时处理不同规范下的文件。
 
 这意味着分区演进通常不要求立刻重写全部历史数据，也不应要求所有旧文件一次性搬进新目录。分区变更的收益在于未来写入和查询逐步使用新布局，但如果旧数据占绝大多数，查询仍需评估两种布局共同工作的效果。
 
 ### Snowflake 端能力必须按 Catalog 和写入模式核对
 
-Iceberg 规范支持 Schema 和 Partition Evolution，但 Snowflake 对不同 Iceberg 管理模式暴露的 DDL 与演进能力可能不同。Snowflake-managed 表和 external catalog 表的元数据写入权不同；外部表的 Schema/Partition 更新通常由外部 Catalog 的写入引擎提交，再由 Snowflake refresh 识别。
+Iceberg 规范支持 Schema Evolution（字段定义演进）和 Partition Evolution（分区规则演进），但 Snowflake 对不同 Iceberg 管理模式暴露的 DDL 与演进能力可能不同。Snowflake-managed 表和 external catalog 表的元数据写入权不同；外部表的 Schema/Partition 更新通常由外部 Catalog 的写入引擎提交，再由 Snowflake refresh 识别。
 
 不要依据通用 Iceberg 规范推断所有 Snowflake DDL 均可执行。变更前核对当前支持文档、Catalog 模式、引擎版本和写入功能；对暂不支持的操作，使用外部 Iceberg 引擎维护，或建立新表迁移路径。
 
