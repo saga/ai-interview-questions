@@ -296,9 +296,9 @@ for (const doc of docs) {
     const proseExampleSections = [...doc.sections.entries()]
       .filter(([heading]) => /场景|案例|示例|为什么|如何|怎样|什么时候|何时/.test(heading))
       .map(([, body]) => body
-        .replace(/~~~[\\s\\S]*?~~~/g, ' ')
-        .replace(/\\x60{3}[\\s\\S]*?\\x60{3}/g, ' ')
-        .replace(/^\\|.*\\|$/gm, ' ')
+        .replace(/~~~[\s\S]*?~~~/g, ' ')
+        .replace(/\x60{3}[\s\S]*?\x60{3}/g, ' ')
+        .replace(/^\|.*\|$/gm, ' ')
         .trim())
       .filter((body) => body.length >= 160
         && /查询|写入|读取|更新|删除|切换|检查|验证|对账|刷新|重试|提交|恢复|扫描|聚合|授权|执行|模型|表|文件|订单|客户|Warehouse|Catalog|Agent/i.test(body));
