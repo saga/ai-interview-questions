@@ -26,3 +26,7 @@
 
 - [Streamlit in Snowflake](https://docs.snowflake.com/en/developer-guide/streamlit/about-streamlit)
 - [Access Control Overview](https://docs.snowflake.com/en/user-guide/security-access-control-overview)
+
+## 将业务权限放在服务端验证
+
+对于客户账户查询，不应相信浏览器传来的 CUSTOMER_ID 就代表用户有权访问。服务端应从可信身份上下文获取用户和租户，再查询授权关系或使用 Snowflake 行级策略。对下载文件、导出和写入操作也要重复做权限检查。应用 UI 只负责呈现可用操作，真正的访问控制必须在数据和服务执行路径中强制实施。
