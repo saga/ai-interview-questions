@@ -65,3 +65,25 @@
 - [SAP HANA - Monitoring and Performance Tuning](https://learning.sap.com/courses/sap-hana-monitoring-and-performance-tuning)
 - [Installing and Administering SAP HANA](https://learning.sap.com/courses/installing-and-administering-sap-hana)
 - [SAP Cloud ALM Operations](https://support.sap.com/en/alm/sap-cloud-alm/operations.html)
+
+## 8. 事件时间线示例
+
+| 时间 | 观察 | 证据 | 下一步 |
+| --- | --- | --- | --- |
+| 09:05 | 财务过账失败 | 用户、公司代码、事务和错误文本 | 确认影响范围 |
+| 09:12 | Fiori 请求超时 | 请求 ID、入口和应用实例 | 对比不同实例 |
+| 09:18 | HANA 告警 | Cockpit 告警和资源趋势 | DBA 分析数据库层 |
+| 09:22 | 接口重试增加 | 消息 ID 和目标业务键 | 检查重复处理 |
+| 09:35 | 临时恢复方案获批 | 业务负责人和风险记录 | 按批次执行 |
+| 10:10 | 关键交易恢复 | 业务验证和对账 | 持续观察 |
+
+时间仅为示例。真实事件中必须使用统一时区和原始时间戳。
+
+## 9. 事件严重程度判断
+
+严重程度要考虑受影响业务、数据完整性、财务/法规风险、受影响组织和可用替代方案。不要仅按用户数量判断。少数用户无法执行关键付款可能是高优先级；大量用户无法查看非关键历史报表则可能有不同优先级。
+
+## 10. 事件结束报告
+
+事件报告应记录影响开始和结束时间、业务影响、根因状态、恢复措施、数据对账、临时措施撤销情况、供应商参与和后续行动。若根因尚未确认，应明确保持 Problem 调查，不要把推测写成最终结论。
+
