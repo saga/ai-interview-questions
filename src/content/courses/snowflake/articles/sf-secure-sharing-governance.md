@@ -26,3 +26,7 @@
 
 - [Secure Data Sharing](https://docs.snowflake.com/en/user-guide/data-sharing-intro)
 - [Secure Views](https://docs.snowflake.com/en/user-guide/views-secure)
+
+## 共享撤销与消费者副本
+
+当消费者资格终止或共享协议到期时，提供方应撤销 Share/对象授权，并确认消费者无法继续访问共享对象。若消费者此前复制过数据，撤销 Share 不会自动删除其本地副本；双方需要按协议完成删除或保留处理。共享日志和审批记录应能够回答谁在何时访问了什么数据产品。
