@@ -26,3 +26,7 @@
 
 - [Failover Groups](https://docs.snowflake.com/en/user-guide/account-replication-failover)
 - [Database Replication](https://docs.snowflake.com/en/user-guide/database-replication-intro)
+
+## 演练后如何判定 Ready
+
+只有当目标账户能够用真实应用身份完成关键业务查询、数据新鲜度满足 RPO、权限策略保持一致、下游任务能够按顺序运行，才可以将服务标记为 Ready。演练中发现的手工步骤应转成自动化或明确的操作责任。每次演练后更新联系人、账户清单、切换脚本和回切条件，避免 Runbook 逐渐与实际架构脱节。
