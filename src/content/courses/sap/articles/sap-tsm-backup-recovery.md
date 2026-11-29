@@ -44,3 +44,16 @@ SAP 系统可能使用不同数据库平台，备份命令、日志机制、工�
 
 - [Installing and Administering SAP HANA](https://learning.sap.com/courses/installing-and-administering-sap-hana)：SAP Learning 官方课程，包含备份、恢复、监控和安全。
 - [Describing Backup and Recovery](https://learning.sap.com/courses/installing-and-administering-sap-hana/describing-backup-and-recovery_dec3af1b-a4bb-4b44-a183-64b7e6e3a10b)：学习数据备份、日志备份和恢复概念。
+
+## 备份策略要覆盖完整依赖链
+
+备份方案不仅是数据库数据文件，还包括日志备份、备份目录/目录信息、加密密钥、配置、证书、必要的文件系统内容和恢复环境。备份存储应有访问控制、保留策略和异地保护。若恢复时缺少密钥或目录元数据，备份文件存在也可能无法使用。
+
+## 监控备份链是否连续
+
+检查最近一次成功数据备份、日志备份是否持续、备份目标是否可访问、空间是否足够、保留策略是否执行，以及备份是否复制到要求的位置。出现日志备份中断时，应评估可恢复点是否已经偏离 RPO，而不是等到下一次数据备份再处理。
+
+## 恢复演练应验证业务
+
+演练要记录实际恢复时间和可恢复点，验证数据库一致性、应用连接、关键交易、接口和批处理。若恢复到较早时间点，还要识别恢复点之后已对外发送的消息和已发生的业务活动，设计对账或补偿，避免恢复后外部系统与 SAP 状态不一致。
+
