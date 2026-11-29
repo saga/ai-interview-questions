@@ -26,3 +26,7 @@ Verified Query 可以指导 Analyst 理解特定问法、语义映射和 SQL 模
 
 - [Verified Query Repository](https://docs.snowflake.com/en/user-guide/views-semantic/verified-query-repository)
 - [Cortex Analyst Evaluations](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst-evaluations)
+
+## 黄金问题集的维护节奏
+
+VQR 不应只在首次上线时建立。每次业务术语变化、Semantic View 修改或用户反馈都可以转化为新的问题样例。对每条样例记录验证人、数据截止时间和 SQL 版本；若业务口径改变，旧样例应标记过期而不是悄悄覆盖。还应保留无法回答和需要澄清的问题，评估系统是否能正确识别语义缺口。
