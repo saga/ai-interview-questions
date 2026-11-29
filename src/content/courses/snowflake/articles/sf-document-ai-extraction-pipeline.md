@@ -26,3 +26,7 @@
 
 - [Document AI Overview](https://docs.snowflake.com/en/user-guide/snowflake-cortex/document-ai/overview)
 - [Cortex AI Functions](https://docs.snowflake.com/en/user-guide/snowflake-cortex/aisql)
+
+## 保留原始证据与人工复核结果
+
+每个抽取字段应保存文档版本、页码、原文片段、模型/解析版本、置信度和人工复核状态。若后续发现抽取错误，能够追溯到原始页并重新处理。对金额、利率、期限和监管条款等高风险字段，设置不同的复核阈值；人工修订也要记录修改前后值和审核人，不能覆盖原始模型输出。
