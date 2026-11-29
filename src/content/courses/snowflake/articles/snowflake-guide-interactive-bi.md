@@ -1,10 +1,10 @@
 # Interactive Warehouse 实时 BI 读写分离
 
-## 本节要解决的问题
+## BI 短查询怎样低延迟运行，长查询又怎样避免拖慢看板？
 
 为短时、高并发、低延迟的交互查询建立独立服务路径，同时把超过交互执行预算的重查询转交给标准 Warehouse。Interactive Warehouse 不是普通仓库的另一个名字，也不会自动把数据复制成一份新的业务表；它围绕 Interactive Tables 的缓存和查询服务优化工作。
 
-## 核心知识
+## Interactive Warehouse、Interactive Tables 和 Fallback Warehouse
 
 ### Interactive Warehouse 面向短查询和高并发
 
@@ -24,7 +24,7 @@ Fallback Warehouse 是标准 Warehouse，负责重新执行超过交互时限的
 
 Interactive Warehouse 支持 Auto Suspend/Resume，但最小 AUTO_SUSPEND 为 1 小时；恢复后缓存需要重新预热，首批查询可能出现明显延迟。它不能调用 Stored Procedure，也不支持依赖过程执行的部分 SQL 操作。上线前要检查权限、客户端行为、超时回退和实际区域可用性。
 
-## 工程实施步骤
+## 为交互查询配置数据准备、回退和权限
 
 1. 从 Query History 筛选候选工作负载，确认查询通常短于 5 秒、请求并发较高、对 p95/p99 延迟敏感。
 2. 按实际账号 Region 和 Cloud Provider 核对 Interactive Warehouse 与 Interactive Tables 的可用性。
@@ -51,7 +51,7 @@ ALTER WAREHOUSE BI_INTERACTIVE_WH
 
 具体参数需按账号区域、当前支持能力和实际工作负载校准。
 
-## 场景分析
+## 查询超过交互时限后怎样转交标准 Warehouse
 
 运营首页要在用户点击筛选器后快速返回最近订单状态。绝大多数查询只扫描已准备好的数据范围并在 1 秒内完成，但用户偶尔会选择跨年统计，导致查询运行数十秒。
 
@@ -59,7 +59,7 @@ ALTER WAREHOUSE BI_INTERACTIVE_WH
 
 验收不仅测热缓存 p95，还要包括未预热表、超过 5 秒的 fallback、仓库恢复、权限拒绝、峰值并发和成本。若大量常规查询都进入 fallback，说明查询形态或 Interactive Warehouse 配置需要调整。
 
-## 常见误区
+## Interactive Warehouse 不会自动复制所有数据
 
 - **认为 Interactive Warehouse 是数据副本。** 它是专用计算与缓存路径；Zero-Copy Interactive 可直接访问已有表。
 - **把主动附加表当作查询前置条件。** 附加/预热是性能优化，未附加的支持表类型仍可查询。
@@ -68,7 +68,7 @@ ALTER WAREHOUSE BI_INTERACTIVE_WH
 - **将存储过程和批量作业放进交互 Warehouse。** 它面向短查询，CALL 等过程操作并不适用。
 - **忽略恢复后的冷缓存。** 过于频繁地暂停和恢复会影响交互请求的首批延迟。
 
-## 完成标准
+## 交互式 BI 延迟、回退和成本验收
 
 - [ ] 能说明 Interactive Warehouse 与标准 Warehouse 的执行目标差异。
 - [ ] 能解释 Interactive Tables、Zero-Copy Interactive 和主动预热的关系。
