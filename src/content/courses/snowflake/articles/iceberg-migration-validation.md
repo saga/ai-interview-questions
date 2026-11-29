@@ -15,7 +15,7 @@
 - 最新 Snapshot 已由外部引擎提交，Snowflake 执行过 REFRESH，读取到的是预期 metadata。
 - Snowflake 对 External Volume 具有写入能力，且 ALLOW_WRITES = TRUE。
 - 没有仍在向同一存储位置提交的外部写入任务。转换不会自动阻止其他引擎继续写对象存储。
-- 若表使用 position-delete files，先确认是否需要执行 OPTIMIZE (REMOVE_POSITION_DELETES)。
+- 若表使用 position-delete files（位置删除文件：记录某个数据文件中哪些行号已被删除），先确认是否需要执行 OPTIMIZE (REMOVE_POSITION_DELETES)。
 - 分区、Schema、类型范围、删除文件和 Snapshot 保留策略已做差异检查。
 - 需要供其他引擎继续使用的旧文件，已复制到不会被 Snowflake 生命周期规则删除的位置。
 
@@ -49,7 +49,7 @@ ALTER ICEBERG TABLE ANALYTICS.ORDERS
   BASE_LOCATION = 'managed/analytics/orders';
 ~~~
 
-BASE_LOCATION 是 External Volume 内的相对路径。实际命令还应根据是否保留源 Catalog 项、目标位置和对象定义确认选项。转换前核实 Snowflake 能访问并写入外部 Volume；转换成功后，不代表外部引擎会自动知道写入权已经改变。
+BASE_LOCATION 是 External Volume 内的相对路径，也就是 Snowflake 管理的 Iceberg 数据和元数据文件在该存储卷下放在哪个目录。实际命令还应根据是否保留源 Catalog 项、目标位置和对象定义确认选项。转换前核实 Snowflake 能访问并写入外部 Volume；转换成功后，不代表外部引擎会自动知道写入权已经改变。
 
 转换还会移除原 Iceberg 分区定义。若其他引擎依赖特定分区布局或仍需独立维护文件，必须先评估兼容影响。切换后由单一 Catalog 协调元数据提交；若保留多个写入者而没有明确协调策略，可能发生表状态分叉或数据损坏。
 
