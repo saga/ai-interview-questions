@@ -1,10 +1,10 @@
 # Marketplace、数据共享与应用交付
 
-## 本节要解决的问题
+## 数据集、交互应用和可分发产品有什么区别？
 
 将受治理的数据能力发布为可复用产品，区分跨账户共享、应用分发与交互式 UI。数据产品要有清晰的消费者、契约、版本、权限与撤销机制，而不是把一条 SQL 或一个 Streamlit 页面直接当成可运营产品。
 
-## 核心知识
+## Share、Listing、Streamlit 与 Native App 的交付差异
 
 ### Secure Data Sharing 与 Listing 面向数据分发
 
@@ -24,7 +24,7 @@ Native App 将应用包、Setup Script、应用对象和 Application Roles 交�
 
 数据共享、Streamlit 与 Native App 可以组合。例如 Listing 发现数据产品，Share 提供数据访问，Streamlit 提供交互入口；若消费者需要安装应用代码，则使用 Native App。
 
-## 工程实施步骤
+## 为数据产品定义消费者、契约和发布周期
 
 1. 定义产品消费者、使用场景、数据对象、应用入口、owner 和支持责任。
 2. 根据消费者需要读取数据、操作 UI 或安装代码选择 Share/Listing、Streamlit 或 Native App。
@@ -36,7 +36,7 @@ Native App 将应用包、Setup Script、应用对象和 Application Roles 交�
 8. 收集消费者实际查询、错误、数据质量和支持请求，持续检查产品 SLA 与成本。
 9. 对版本弃用提前通知消费者，提供迁移窗口和兼容方案，并保留审计记录。
 
-## 场景分析
+## 同一份销售数据如何提供给内部 BI 和外部伙伴
 
 数据团队准备把内部销售数据集提供给多个外部消费者。部分消费者只需要定期读取汇总数据，另一些消费者需要一个能筛选、导出和解释销售趋势的应用。
 
@@ -44,7 +44,7 @@ Native App 将应用包、Setup Script、应用对象和 Application Roles 交�
 
 验收时使用不同消费者身份检查可见对象、UI 操作授权、应用角色和撤销结果，并测量数据更新延迟、消费者查询失败和服务支持成本。
 
-## 常见误区
+## 发布一个页面或 Share 不等于完成产品运营
 
 - 把 Streamlit UI 当底层安全边界。后端对象权限和应用身份才决定数据是否能被访问。
 - 认为 Marketplace Listing 自动完成数据授权。底层仍由 Share、Grants 或应用角色控制。
@@ -53,7 +53,7 @@ Native App 将应用包、Setup Script、应用对象和 Application Roles 交�
 - 用 Native App 交付所有只读数据集。简单数据消费通常可由 Share/Listing 完成。
 - 撤销产品时只删除 Listing 页面。还应撤销 Share、应用权限和消费者访问。
 
-## 完成标准
+## 数据产品发布与撤销验收
 
 - [ ] 能区分 Secure Data Sharing、Listing、Streamlit 和 Native App。
 - [ ] 能根据消费者需求选择产品交付方式。
