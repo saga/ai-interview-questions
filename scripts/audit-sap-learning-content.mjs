@@ -56,8 +56,8 @@ for (const file of articleFiles) check(mappedFiles.has(file), `存在未映射�
 check(articleFiles.length === 59, `SAP articles 目录应有 59 篇 Markdown，实际为 ${articleFiles.length}`);
 
 check(integrated.schemaVersion === 1 && integrated.kind === 'integrated-engineering-tutorials', 'SAP 综合教程索引版本或类型无效');
-check(integrated.count === 5 && integrated.tutorials?.length === 5, 'SAP 综合教程必须为 5 篇');
-check(new Set((integrated.tutorials ?? []).map(item => item.id)).size === 5, 'SAP 综合教程 ID 重复');
+check(integrated.count === 8 && integrated.tutorials?.length === 8, 'SAP 综合教程必须为 5 篇');
+check(new Set((integrated.tutorials ?? []).map(item => item.id)).size === 8, 'SAP 综合教程 ID 重复');
 for (const item of integrated.tutorials ?? []) {
   const path = resolve(integratedRoot, item.file);
   check(existsSync(path), `${item.id}: 综合教程文件缺失`);
@@ -69,7 +69,7 @@ for (const item of integrated.tutorials ?? []) {
   for (const ref of item.references ?? []) check(markdown.includes(`](${ref.url})`), `${item.id}: 正文未包含来源 ${ref.url}`);
 }
 const integratedFiles = readdirSync(integratedRoot).filter(file => file.endsWith('.md'));
-check(integratedFiles.length === 5, `SAP integrated 目录应有 5 篇 Markdown，实际为 ${integratedFiles.length}`);
+check(integratedFiles.length === 8, `SAP integrated 目录应有 8 篇 Markdown，实际为 ${integratedFiles.length}`);
 for (const file of integratedFiles) check((integrated.tutorials ?? []).some(item => item.file === file), `综合教程未映射到索引：${file}`);
 
 if (errors.length) {
@@ -77,4 +77,4 @@ if (errors.length) {
   for (const error of errors) console.error(`- ${error}`);
   process.exit(1);
 }
-console.log('SAP 学习内容审计通过：59 篇节点教程、5 篇综合教程、知识点绑定和来源索引完整。');
+console.log('SAP 学习内容审计通过：59 篇节点教程、8 篇综合教程、知识点绑定和来源索引完整。');
