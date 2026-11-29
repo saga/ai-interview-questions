@@ -1,10 +1,10 @@
 # 对象权限、RBAC 与数据访问治理
 
-## 本节要解决的问题
+## 如何让不同角色只看到获准的数据？
 
 为人、应用、数据平台和外部消费者分配最小权限，确保权限既能支持业务操作，又能控制敏感字段和可见行。Snowflake 访问控制以 Role 和对象 Grants 为基础；Masking Policy 与 Row Access Policy 是查询时的数据保护机制，不能替代对象访问授权，也不能靠前端隐藏字段实现安全。
 
-## 核心知识
+## 对象授权、列脱敏与行过滤分别控制什么
 
 ### Role、Privilege、Ownership 与对象层级
 
@@ -28,7 +28,7 @@ Policy Owner/管理员需要 CREATE、APPLY、OWNERSHIP 等管理权限；普通
 
 Enterprise Edition 或更高版本支持 Dynamic Data Masking 和 Row Access Policies。上线前需核对账户版本、策略引用、角色继承和政策表达式的执行成本。
 
-## 工程实施步骤
+## 以角色和数据对象建立授权边界
 
 1. **列出主体与数据对象。** 区分人员账户、服务身份、开发/运维角色、Database、Schema、Table/View、Stage 和 Warehouse。
 2. **按业务职责建 Role。** 将只读分析、数据写入、数据建模、策略管理和账户管理分开；尽量用自定义业务 Role，而不是直接把对象权限散发给用户。
@@ -59,7 +59,7 @@ ALTER TABLE CRM.CUSTOMERS
 
 策略部署角色需要对应的创建和应用权限；消费者仍需对 CRM.CUSTOMERS 拥有 SELECT。示例中的 Role 名称需按账户角色层级调整。
 
-## 场景分析
+## 区域销售和合规人员应该看到不同内容
 
 区域销售人员只能访问自己负责区域的客户，并可看到客户姓名与公司，但只能看到邮箱掩码；合规人员可以在授权审批后查看完整邮箱和所有区域记录。
 
@@ -67,7 +67,7 @@ ALTER TABLE CRM.CUSTOMERS
 
 验收使用三种身份分别查询：销售只返回所属区域，未授权区域被隐藏且邮箱掩码；合规人员在有授权时可见完整数据；策略管理员可以维护策略，但不因管理能力自动获得业务数据明文。还要测试用户切换 Primary/Secondary Role 后的结果。
 
-## 常见误区
+## 对象授权与数据策略中容易越界的配置
 
 - **把 Role 授予用户就认为拥有所有对象权限。** Role 仍需获得目标对象及父级容器的具体 Privilege。
 - **把 OWNERSHIP 当普通 SELECT/USAGE 权限。** Ownership 包含完整控制和授权责任，应限制持有者。
@@ -76,7 +76,7 @@ ALTER TABLE CRM.CUSTOMERS
 - **在 Managed Access Schema 中让对象 Owner 决定全部 Grant。** Managed Access 会把授权决策集中到 Schema Owner 或 MANAGE GRANTS 角色。
 - **为了测试策略而给普通用户 APPLY/OWNERSHIP。** 应使用专门管理角色和 POLICY_CONTEXT 模拟，避免扩大生产权限。
 
-## 完成标准
+## 上线前如何验证访问边界
 
 - [ ] 能解释 Role、Privilege、Ownership 与角色继承关系。
 - [ ] 能检查 Database、Schema、Object 与 Warehouse 的权限链。
