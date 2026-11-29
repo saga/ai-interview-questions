@@ -1,12 +1,12 @@
 # 增量管道幂等、去重与迟到数据
 
-## 本节要解决的问题
+## 增量管道为什么需要记录处理进度？
 
 订单源每分钟向 RAW_ORDER_EVENTS 写入变更。下游任务用 Stream 取出新增记录，再 MERGE 到当前订单表。某次任务执行到一半失败，运维人员重跑后发现重复订单；另一次源系统重发了旧版本状态，反而把已发货订单覆盖成“待支付”。
 
 可靠的增量管道要分别解决三件事：变更从哪里读、哪些变更应该成为当前状态、失败后如何重做。Stream 负责记录源对象的变更位置，不负责永久保存每条业务事件，也不会替你决定哪个版本是最新版本。MERGE 可以把变更应用到目标表，但前提是源记录在 Join 键上已经确定且唯一。
 
-## 核心知识
+## Stream 到目标表之间要处理的几个关键问题
 
 ### Stream 记住上次处理到哪里，但不替你保存永久事件历史
 
@@ -124,7 +124,7 @@ WHEN NOT MATCHED AND source.event_type <> 'DELETE' THEN
 
 若需要长期重放，应把原始事件和批次保存在持久化 Raw 表、对象存储或外部事件日志中。Stream 是 CDC 处理接口，不是历史归档。
 
-## 工程实施步骤
+## 从源表变更到目标表的处理顺序
 
 1. 为源表定义稳定业务键、事件 ID、源版本/序列、事件时间和摄取时间。
 2. 决定消费的是 Append-only Stream 还是 Standard Stream；若多个任务需要独立消费，按消费者分别创建 Stream。
@@ -139,7 +139,7 @@ WHEN NOT MATCHED AND source.event_type <> 'DELETE' THEN
 11. 将原始事件按批次持久化，以便 Stream stale 或处理逻辑错误时从持久化源重建目标。
 12. 对迟到修订记录保存源版本、原始值、修订原因和回补批次，确保历史报表可以解释变更。
 
-## 场景分析
+## 订单状态更正到达时，怎样避免旧数据覆盖新数据
 
 订单 O-100 的源系统先发送 event_version=12、STATUS=PAID，之后发送 event_version=13、STATUS=SHIPPED；由于网络重试，version 12 在 15 分钟后又到达一次。
 
@@ -149,7 +149,7 @@ WHEN NOT MATCHED AND source.event_type <> 'DELETE' THEN
 
 如果 Task 连续暂停多天，运维人员还要检查 STALE_AFTER 是否已过；若 Stream 已 stale，应从原始事件归档重建，而不能假设重新启动 Task 会补回所有变更。
 
-## 常见误区
+## 哪些写法会造成重复处理或漏处理
 
 - **把 Stream 当作永久 CDC 事件日志。** Stream 只维护相对源对象的 offset；超出保留窗口会 stale。
 - **认为 SELECT Stream 会推进 offset。** 只有在成功提交的 DML 中消费才会推进。
@@ -161,7 +161,7 @@ WHEN NOT MATCHED AND source.event_type <> 'DELETE' THEN
 - **认为 Task 自动无限重试。** TASK_AUTO_RETRY_ATTEMPTS 默认关闭，且重试不能替代幂等设计。
 - **只保留 Stream，不保留原始事件。** Stream stale 后无法替代长期归档完成恢复。
 
-## 完成标准
+## 验收时应看到哪些结果
 
 - [ ] 能解释 Stream offset、DML 消费和事务提交之间的关系。
 - [ ] 能区分 Append-only Stream 与 Standard Stream 的变更语义。
