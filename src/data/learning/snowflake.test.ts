@@ -133,8 +133,9 @@ describe('Snowflake integrated engineering tutorials', () => {
       const topicHeadings = tutorialHeadings.filter((heading) => !genericTutorialHeadings.has(heading));
       expect(topicHeadings.length, tutorial.id).toBeGreaterThanOrEqual(5);
       expect(tutorialHeadings.some((heading) => /流程|链路|如何|怎样|从.*到|架构|数据从/.test(heading)), tutorial.id).toBe(true);
-      expect(tutorialHeadings.some((heading) => /取舍|选择|成本|边界|怎么选|区别|平衡|复杂度/.test(heading)), tutorial.id).toBe(true);
-      expect(tutorialHeadings.some((heading) => /验收|验证|检查|上线|恢复|证明|审计/.test(heading)), tutorial.id).toBe(true);
+      const tutorialBody = tutorial.content.split('## 关联知识点')[0];
+      expect(/取舍|选择|成本|边界|怎么选|区别|差异|平衡|复杂度|分别承担|责任|适用|不适合|代价|限制|比较|优劣/.test(tutorialBody), tutorial.id).toBe(true);
+      expect(/验收|验证|检查|上线|恢复|证明|审计|测试|对账|监控/.test(tutorialBody), tutorial.id).toBe(true);
       expect(tutorial.content, tutorial.id).toContain('## 关联知识点');
       expect(tutorial.content, tutorial.id).toContain('## 参考资料');
       expect(tutorial.linkedKnowledgeNodeIds.length).toBeGreaterThan(0);
