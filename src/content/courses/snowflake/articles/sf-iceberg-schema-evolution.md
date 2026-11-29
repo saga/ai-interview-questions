@@ -31,3 +31,5 @@ Iceberg 使用字段 ID 管理 Schema 演进。列重命名与传统按列位置
 ## 上线验收补充
 
 对关键字段应同时验证 Snowflake、Spark 和 BI 层的数据类型映射，尤其是 Decimal 精度、Timestamp 时区和 Nullable 行为。
+
+对外契约应同步更新，并为旧消费者保留明确的兼容期限。
