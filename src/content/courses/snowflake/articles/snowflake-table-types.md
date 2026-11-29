@@ -1,10 +1,10 @@
 # Permanent、Temporary、Transient 与 Iceberg 表
 
-## 本节要解决的问题
+## 哪些数据必须保留恢复能力，哪些可以随时重建？
 
 根据数据生命周期、恢复能力、存储费用和跨引擎访问需求选择 Snowflake 表类型。Permanent、Temporary、Transient 决定表的持久性及 Time Travel/Fail-safe 保护；Iceberg 则涉及开放表格式与外部 Catalog 的元数据责任，不能把它们视为同一组简单的存储选项。
 
-## 核心知识
+## Permanent、Temporary、Transient 和 Iceberg 表的生命周期差异
 
 ### Permanent 表适合需要完整恢复保护的长期数据
 
@@ -24,7 +24,7 @@ Iceberg 表将数据文件与表快照/Manifest 元数据分离，通过 Catalog
 
 选型时首先确定谁拥有提交和更新元数据的权力，再决定 Snowflake 与其他引擎是否能同时写入。开放格式并不自动保证多引擎并发写入安全；还必须明确 Catalog、提交冲突处理、文件维护、快照过期和访问权限责任。
 
-## 工程实施步骤
+## 按数据恢复要求选择表类型
 
 1. 按数据对象登记生命周期：Session 临时结果、可重建的中间数据、长期业务数据或跨引擎数据产品。
 2. 对每类数据明确 RPO、恢复窗口、是否可由源系统重建、是否有审计保留义务，再确定 Permanent/Temporary/Transient。
@@ -35,7 +35,7 @@ Iceberg 表将数据文件与表快照/Manifest 元数据分离，通过 Catalog
 7. 对 Iceberg 表演练跨引擎读取、单写者提交、并发提交冲突和快照维护，确认文件清理不会删除仍被引用的数据。
 8. 把存储成本与恢复成本一并比较，定期清理无主临时表和过期中间表。
 
-## 场景分析
+## 临时加工表和财务事实表为什么不应采用同一种保留策略
 
 订单平台每天生成原始落地数据、批次去重中间表和长期订单事实表。落地数据可由源文件重放，中间表只为当日转换服务，订单事实表则承担财务对账。
 
@@ -43,7 +43,7 @@ Iceberg 表将数据文件与表快照/Manifest 元数据分离，通过 Catalog
 
 验收时分别模拟 Session 结束、Transient 表误删、Permanent 表误删以及 Iceberg 跨引擎提交，检查可恢复范围、数据对账和存储成本。
 
-## 常见误区
+## Transient 表和 Iceberg 表不是同一种取舍
 
 - **认为 Temporary 表只是名字带临时、但会长期保留。** 它随创建 Session 结束而删除。
 - **认为 Transient 与 Permanent 仅有费用差异。** Transient 没有 Fail-safe，恢复能力与 Permanent 不同。
@@ -51,7 +51,7 @@ Iceberg 表将数据文件与表快照/Manifest 元数据分离，通过 Catalog
 - **认为 Iceberg 自动解决所有跨引擎并发一致性。** Catalog、元数据提交权和写入协调仍需设计。
 - **为了节省存储将核心事实表全部改为 Transient。** 需要比较重建耗时、故障损失和业务恢复目标。
 
-## 完成标准
+## 表类型选择前要确认什么
 
 - [ ] 能比较 Permanent、Temporary、Transient 的生命周期与恢复能力。
 - [ ] 能按数据是否可重建和恢复要求选择表类型。
