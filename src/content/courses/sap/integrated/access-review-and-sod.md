@@ -54,3 +54,16 @@ SoD 分析应关注实际权限组合、组织范围和可执行路径。若存�
 - [SAP Cloud Identity Services](https://help.sap.com/docs/cloud-identity-services)
 - [SAP S/4HANA Cloud 文档](https://help.sap.com/docs/SAP_S4HANA_CLOUD)
 - [Technical Implementation and Operation I](https://learning.sap.com/courses/technical-implementation-and-operation-i-of-sap-s-4hana-and-sap-business-suite)
+
+## 8. 访问复核记录样例
+
+访问复核不应只记录“经理已确认”。至少应保留用户、岗位、组织范围、角色/权限、复核人、复核日期、确认或撤销决定、例外理由和完成证据。对高风险权限应提高复核频率，并核对实际使用情况。
+
+## 9. 例外访问的补偿控制
+
+若业务确实需要某员工临时同时执行冲突职责，应由风险所有者批准，限定业务范围和有效期限，并设置独立复核、交易监控或双人批准。例外到期后自动撤权，并确认相关操作已完成复核。不能用永久角色分配替代临时例外。
+
+## 10. 访问生命周期流程检查
+
+入职时应基于岗位申请权限；调岗时重新评估旧权限；长期休假或代理时明确临时授权；离职时停用身份并撤销外围访问；定期复核时检查权限是否仍然必要。流程需要关联权威人员数据和各目标系统的执行证据，避免 HR 状态变化后 SAP 或外围系统仍保留访问。
+
