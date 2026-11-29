@@ -26,3 +26,7 @@
 
 - [Snowflake Regions](https://docs.snowflake.com/en/user-guide/intro-regions)
 - [Replication Across Regions](https://docs.snowflake.com/en/user-guide/database-replication-intro)
+
+## 区域选择后的架构约束
+
+Region 确定后，应同步规划源系统连接、身份集成、私有网络、外部 Stage、灾备区域和数据共享路径。跨区查询可能产生传输费用，也可能触及数据驻留边界。对必须留在本地的数据，可以在本地区域发布受控数据产品，再向其他区域提供经审批的聚合结果，而不是复制所有原始表。
