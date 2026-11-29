@@ -107,3 +107,17 @@ Hypercare 值班表应列出业务超级用户、服务台、应用顾问、Basi
 
 上线后复盘应比较项目假设和真实运行：交易量是否符合预测、接口峰值是否超过设计、用户培训是否足够、角色是否存在遗漏、告警是否产生噪声、恢复手册是否可用。复盘结果应形成明确改进计划，并在 Hypercare 退出前确认责任移交。
 
+## 关联知识点
+
+- **SAP Activate 与实施方法** (`sap-activate`)
+- **数据迁移与主数据** (`sap-data-migration`)
+- **测试策略与质量保障** (`sap-testing`)
+- **项目治理与客户交付** (`sap-project-delivery`)
+- **SAP Cloud ALM 与交付可观测性** (`sap-cloud-alm`)
+- **ITSM 与 SAP 应用运维** (`sap-itsm-operations`)
+- **故障诊断与服务恢复** (`sap-troubleshooting`)
+
+## 参考资料
+
+- [Discovering SAP Activate](https://learning.sap.com/courses/discovering-sap-activate-implementation-tools-and-methodology) — 核对实施、部署和上线切换阶段的工作方法。
+- [SAP Cloud ALM](https://help.sap.com/docs/cloud-alm) — 核对项目测试、监控和运行支持能力。
