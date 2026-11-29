@@ -1,10 +1,10 @@
 # OpenFlow on SPCS：通过 AWS PrivateLink 访问私有数据源
 
-## 本节要解决的问题
+## OpenFlow 在私有网络中怎样安全连接两套数据库？
 
 OpenFlow Runtime 部署在 Snowpark Container Services（SPCS）中，需要连接私有 VPC 里的两套 RDS MySQL。数据库都监听 TCP 3306，但它们不能暴露到公网，也不能共用同一个入口端口，否则 NLB 无法区分应转发到哪套数据库。
 
-这条链路要在 AWS 和 Snowflake 两侧分别配置：AWS 用内部 Network Load Balancer（NLB）与 VPC Endpoint Service 暴露受控入口；Snowflake 用出站 PrivateLink endpoint、Network Rule 和 External Access Integration（EAI）授权 OpenFlow Runtime 使用它。连接是否成功不能只看对象创建状态，还要逐层验证目标组、NLB、端点和实际 Connector 连接。
+这条链路要在 AWS 和 Snowflake 两侧分别配置：AWS 用内部 Network Load Balancer（NLB，网络负载均衡器）与 VPC Endpoint Service（VPC 端点服务）暴露受控入口；Snowflake 用出站 PrivateLink endpoint（私网端点）、Network Rule（网络规则）和 External Access Integration（EAI，外部访问集成）授权 OpenFlow Runtime 使用它。连接是否成功不能只看对象创建状态，还要逐层验证目标组、NLB、端点和实际 Connector 连接。
 
 ## 先确认使用的是哪一种私网连接
 
@@ -41,7 +41,7 @@ NLB 的 Listener Port 是私网入口端口，Target Group 的端口是数据库
 
 ## AWS 侧：先让目标健康，再创建 Endpoint Service
 
-### 为每个数据库创建独立 Target Group
+### 为每个数据库创建独立目标组
 
 使用 IP 类型 Target Group，协议 TCP，端口填写数据库实际监听端口：
 
@@ -54,7 +54,7 @@ NLB 的 Listener Port 是私网入口端口，Target Group 的端口是数据库
 
 如果目标是本地机房，而且地址不满足 NLB IP Target 的地址限制，可在 AWS VPC 内运行 TCP Proxy（例如 NGINX、HAProxy 或 Envoy 的 TCP 模式），再将 Proxy 的私有 IP 加入 Target Group。Proxy 到机房数据库的路径仍要由 VPN/Direct Connect、路由和防火墙单独保证。
 
-### 创建 Internal NLB，并为不同数据库配置唯一 Listener
+### 创建内部负载均衡器，并为不同数据库配置唯一监听端口
 
 创建内部 NLB，为两个目标组分别增加 TCP Listener：
 
@@ -65,9 +65,9 @@ NLB 的 Listener Port 是私网入口端口，Target Group 的端口是数据库
 
 生产环境还要按目标架构配置可用区、跨区负载均衡、健康检查和 NACL。不能只检查 NLB 对象创建成功。
 
-### 创建 VPC Endpoint Service
+### 创建 VPC 端点服务并限制允许连接的主体
 
-将内部 NLB 关联到 VPC Endpoint Service，并记录 AWS 返回的 Service Name。建议保留手动接受 Endpoint Connection 的设置，这样在 Snowflake 请求创建连接后，AWS 管理员可以显式接受连接。
+将内部 NLB 关联到 VPC Endpoint Service，并记录 AWS 返回的 Service Name。Target Group（目标组）保存后端数据库地址和健康状态；Listener（监听器）接收指定入口端口的连接，并把流量转发到对应目标组。建议保留手动接受 Endpoint Connection 的设置，这样在 Snowflake 请求创建连接后，AWS 管理员可以显式接受连接。
 
 **停止点：** 在继续 Snowflake 配置前，先确认：
 - Target Group 的 describe-target-health 结果为 healthy；
@@ -80,7 +80,7 @@ NLB 的 Listener Port 是私网入口端口，Target Group 的端口是数据库
 
 ## Snowflake 侧：授权 Endpoint Service，再创建出站端点
 
-### 将 Snowflake Account Principal 加入 AWS Endpoint Service
+### 将 Snowflake 账户主体加入 AWS 端点服务的允许列表
 
 用 ACCOUNTADMIN 获取 Snowflake PrivateLink 配置信息：
 
@@ -95,7 +95,7 @@ FROM TABLE(
 
 在结果中找到 privatelink-account-principal，将对应 ARN 加入 AWS Endpoint Service 的 Allowed Principals。Endpoint Service 只接受被授权的 Snowflake principal；漏掉这一步时，后续 PrivateLink provision 或连接请求会失败。
 
-### 创建 Snowflake PrivateLink Endpoint
+### 在 Snowflake 中创建出站私网端点
 
 使用 AWS Endpoint Service Name 和 NLB DNS Name 调用系统函数：
 
@@ -112,7 +112,7 @@ SELECT SYSTEM$PROVISION_PRIVATELINK_ENDPOINT(
 
 此函数需要 ACCOUNTADMIN，且端点创建是异步的。执行返回成功信息，不代表 AWS 连接已接受，也不代表 endpoint 已经可以使用。
 
-### AWS 接受 Endpoint Connection，并确认两侧状态
+### AWS 接受端点连接，再核对两侧状态
 
 在 AWS Endpoint Service 的 Endpoint Connections 中，接受 Snowflake 发起的连接请求。接受之后，再运行：
 
@@ -126,7 +126,7 @@ SELECT SYSTEM$GET_PRIVATELINK_ENDPOINTS_INFO();
 
 **停止点：** 继续创建 Network Rule 前，应确认 endpoint_state 为 CREATED，且 AWS status 为 Available。仅看到 pendingAcceptance 或仅在 AWS 点击 Accept，并不足以证明 Snowflake endpoint 已完成配置。该函数依赖云平台状态，可能需要几分钟才能反映最终结果。
 
-## 配置 Network Rule 和 External Access Integration
+## 让 OpenFlow Runtime 只访问这条私网连接
 
 ### Network Rule 要指向 NLB DNS 和唯一监听端口
 
@@ -176,7 +176,7 @@ Connector 的用户名、密码、TLS 参数和数据库权限仍按各数据库
 
 删除资源也有顺序。先从 OpenFlow Runtime 解除 EAI，再删除 EAI 和 Network Rule，随后调用 SYSTEM$DEPROVISION_PRIVATELINK_ENDPOINT，最后删除 AWS Endpoint Service、NLB 和 Target Group。不要先删 NLB 再保留 Snowflake endpoint，否则会留下失效的 endpoint 配置。
 
-NLB 的小时费用和 LCU、Endpoint Service、Snowflake PrivateLink endpoint 以及数据传输都会产生费用。多数据库共享一个 NLB 能减少入口资源，但仍要为 Listener、Target Group、健康检查和网络策略分别做变更管理。
+NLB 的小时费用和 LCU（Load Balancer Capacity Unit，负载均衡容量计量单位）、Endpoint Service、Snowflake PrivateLink endpoint 以及数据传输都会产生费用。多数据库共享一个 NLB 能减少入口资源，但仍要为 Listener、Target Group、健康检查和网络策略分别做变更管理。
 
 ## 常见误区
 
