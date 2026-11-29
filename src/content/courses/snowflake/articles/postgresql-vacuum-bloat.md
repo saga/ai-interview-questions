@@ -1,10 +1,10 @@
 # PostgreSQL VACUUM、Autovacuum 与膨胀
 
-## 本节要解决的问题
+## UPDATE 和 DELETE 之后，旧行版本为什么还留在磁盘上？
 
 维护 PostgreSQL 的死元组、统计信息、可见性映射和事务 ID 年龄，避免表/索引膨胀与 XID Wraparound 风险。VACUUM 不是简单地压缩表文件；它必须尊重 MVCC 中仍可能被旧 Snapshot 读取的行版本。
 
-## 核心知识
+## VACUUM 如何回收旧版本并维护查询所需的元数据
 
 ### UPDATE/DELETE 产生旧行版本，VACUUM 负责回收可复用空间
 
@@ -14,17 +14,17 @@ PostgreSQL 的 UPDATE 和 DELETE 通常不会立即物理移除旧行版本。�
 
 ### VACUUM 还承担统计、可见性和 XID Freeze
 
-VACUUM 会维护 Visibility Map，帮助 Index Only Scan 判断页面是否 all-visible；ANALYZE 更新规划器统计信息，使优化器估算行数和选择计划更准确。VACUUM ANALYZE 可以同时执行清理和统计更新。
+VACUUM 会维护 Visibility Map（可见性映射），记录哪些数据页上的行对所有当前事务都可见。Index Only Scan（仅索引扫描）可以先查看这张映射表：如果页面已经标记为 all-visible，就不必再回表检查每一行。ANALYZE 则更新规划器使用的统计信息，让 PostgreSQL 更准确地估算行数、选择连接顺序和查询计划。VACUUM ANALYZE 可以同时执行清理和统计更新。
 
-PostgreSQL 使用有限位宽的事务 ID。旧事务 ID 必须通过冻结机制处理，避免 XID Wraparound 导致数据库无法正确判断旧行可见性。Autovacuum 会自动执行日常清理，并在接近 Wraparound 风险时触发更紧急的维护；不要为了降低 I/O 随意关闭 autovacuum。
+PostgreSQL 的事务 ID（XID）有有限的编号范围，编号会循环使用。旧行版本需要通过冻结（Freeze）机制处理：数据库会把足够老、已经不可能被当前事务误认为“尚未提交”的行版本标记为冻结。这样即使 XID 编号循环，也不会把旧数据误判为新事务的数据。若长期不冻结，数据库最终可能为避免可见性判断出错而停止接受写入。Autovacuum 会自动执行日常清理，并在接近 Wraparound 风险时触发更紧急的维护；不要为了降低 I/O 随意关闭 autovacuum。
 
 ### 长事务和复制槽可能阻止旧版本清理
 
-长时间运行的事务、idle in transaction、prepared transaction 和复制槽保留的 xmin/catalog_xmin 可能让旧行版本仍需保留。即使 Autovacuum 正常启动，也可能无法回收被旧 Snapshot 仍然需要的数据。
+长时间运行的事务、处于 idle in transaction（事务已打开但客户端暂时没有执行 SQL）状态的连接、prepared transaction（已准备但尚未提交或回滚的事务），以及复制槽保留的 xmin/catalog_xmin，都可能要求 PostgreSQL 暂时保留较老的数据版本。即使 Autovacuum 正常启动，也可能无法回收被旧 Snapshot 仍然需要的数据。
 
 排查膨胀时，应同时观察 pg_stat_user_tables 的 n_dead_tup、last_autovacuum、last_vacuum、pg_stat_activity 的 xact_start/backend_xmin、pg_replication_slots 的 xmin/catalog_xmin 和 pg_class 的 relfrozenxid。不能只依据表文件大小或一次 VACUUM 的运行时间得出结论。
 
-## 工程实施步骤
+## 从死元组、长事务和复制槽定位膨胀原因
 
 1. 对高更新/删除表监控 n_dead_tup、n_live_tup、last_autovacuum、last_autoanalyze 和表/索引大小变化。
 2. 检查 pg_stat_activity 中长事务、idle in transaction 和 backend_xmin；定位是否有会话长期持有旧 Snapshot。
@@ -54,7 +54,7 @@ ORDER BY n_dead_tup DESC
 LIMIT 20;
 ~~~
 
-## 场景分析
+## 高频更新表不断变大，为什么 VACUUM FULL 不是第一步
 
 订单历史表持续执行状态更新和过期记录清理，磁盘占用不断上升。团队准备每天运行 VACUUM FULL。
 
@@ -62,7 +62,7 @@ LIMIT 20;
 
 如果表确实存在大量可回收但未返回 OS 的内部空洞，才评估 pg_repack 或 VACUUM FULL，并设置维护窗口、磁盘余量和锁影响。验收监控死元组、表/索引大小、autovacuum 运行、查询计划和 XID 年龄，而不是只看文件大小瞬时下降。
 
-## 常见误区
+## 普通 VACUUM、ANALYZE 和 VACUUM FULL 不能混为一谈
 
 - **把 VACUUM 当作必然缩小文件的压缩命令。** 普通 VACUUM 主要让空间可重用，不一定归还操作系统。
 - **只关注死元组，不关注 Visibility Map 和统计信息。** VACUUM 还影响 Index Only Scan 与计划估算。
@@ -71,7 +71,7 @@ LIMIT 20;
 - **忽略长事务和复制槽。** 它们可能阻止旧版本回收，导致 VACUUM 无法清理。
 - **只按全局 scale_factor 调整所有表。** 大表和高更新表通常需要按表单独设置策略。
 
-## 完成标准
+## Autovacuum 与空间回收验收
 
 - [ ] 能解释 MVCC 死元组和普通 VACUUM 的空间回收方式。
 - [ ] 能区分 VACUUM、ANALYZE 和 VACUUM FULL 的作用。
