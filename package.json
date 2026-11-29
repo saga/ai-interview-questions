@@ -11,9 +11,9 @@
     "test": "vitest run",
     "check": "npm run build && npm run test && node scripts/questions-audit.mjs && uv run --project analysis --extra analysis python analysis/question_analysis.py --semantic && node scripts/mutation-check.mjs",
     "questions:manage": "node scripts/questions-manage.mjs",
-    "learning:content-audit": "node scripts/audit-learning-content.mjs",
+    "learning:content-audit": "node scripts/audit-learning-content.mjs && node scripts/audit-sap-learning-content.mjs",
     "deploy": "node scripts/deploy.mjs",
-    "learning:content-check": "node scripts/audit-learning-content.mjs --strict-all"
+    "learning:content-check": "node scripts/audit-learning-content.mjs --strict-all && node scripts/audit-sap-learning-content.mjs --strict-all"
   },
   "dependencies": {
     "@ant-design/charts": "^2.6.7",

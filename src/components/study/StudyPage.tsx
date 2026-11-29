@@ -52,6 +52,10 @@ import {
   SNOWFLAKE_LEARNING_OVERVIEW,
 } from '../../data/learning/snowflake';
 import {
+  SAP_LEARNING_CONTENT,
+  SAP_LEARNING_OVERVIEW,
+} from '../../data/learning/sap';
+import {
   getStudyProgress,
   markArticleCompleted,
   markNodeReviewed,
@@ -123,9 +127,16 @@ export default function StudyPage({ trackId, nodes, questions, onGoTrain, onAskT
   const isCompact = !screens.md;
 
   const isSnowflake = trackId === 'snowflake';
+  const isSap = trackId === 'sap-it-service-consultant';
+  const courseOverview = isSnowflake
+    ? SNOWFLAKE_LEARNING_OVERVIEW
+    : isSap ? SAP_LEARNING_OVERVIEW : undefined;
+  const courseContent = isSnowflake
+    ? SNOWFLAKE_LEARNING_CONTENT
+    : isSap ? SAP_LEARNING_CONTENT : undefined;
   const contentByNode = useMemo(
-    () => new Map(SNOWFLAKE_LEARNING_CONTENT.map((pack) => [pack.nodeId, pack])),
-    [],
+    () => new Map((courseContent ?? []).map((pack) => [pack.nodeId, pack])),
+    [courseContent],
   );
   const progressByNode = useMemo(
     () => new Map(progress.map((item) => [item.nodeId, item])),
@@ -133,9 +144,7 @@ export default function StudyPage({ trackId, nodes, questions, onGoTrain, onAskT
   );
 
   const selectedNode = nodes.find((node) => node.id === selectedNodeId) ?? nodes[0];
-  const selectedPack = isSnowflake && selectedNode
-    ? contentByNode.get(selectedNode.id)
-    : undefined;
+  const selectedPack = selectedNode ? contentByNode.get(selectedNode.id) : undefined;
   const selectedArticle = selectedPack?.articles[0];
   const selectedProgress = selectedNode
     ? progressByNode.get(selectedNode.id)
@@ -147,7 +156,7 @@ export default function StudyPage({ trackId, nodes, questions, onGoTrain, onAskT
   const completedNode = (nodeId: string): boolean => {
     const row = progressByNode.get(nodeId);
     if (row?.completedNode) return true;
-    const pack = isSnowflake ? contentByNode.get(nodeId) : undefined;
+    const pack = contentByNode.get(nodeId);
     return Boolean(
       pack?.articles.length &&
       pack.articles.every((article) => row?.completedArticleIds.includes(article.id)),
@@ -285,8 +294,8 @@ export default function StudyPage({ trackId, nodes, questions, onGoTrain, onAskT
   };
 
   const selectedNodeCompleted = selectedNode ? completedNode(selectedNode.id) : false;
-  const courseObjectives = isSnowflake ? SNOWFLAKE_LEARNING_OVERVIEW.objectives : [];
-  const courseRoadmap = isSnowflake ? SNOWFLAKE_LEARNING_OVERVIEW.roadmap : [];
+  const courseObjectives = courseOverview?.objectives ?? [];
+  const courseRoadmap = courseOverview?.roadmap ?? [];
   const articleBody = useMemo(
     () => selectedArticle?.content.replace(/^#\s+[^\r\n]+(?:\r?\n)+/, '') ?? '',
     [selectedArticle?.content],
@@ -354,10 +363,10 @@ export default function StudyPage({ trackId, nodes, questions, onGoTrain, onAskT
           label: '课程目标与学习路线',
           children: (
             <>
-              {isSnowflake ? (
+              {courseOverview ? (
                 <>
                   <Typography.Paragraph type="secondary">
-                    {SNOWFLAKE_LEARNING_OVERVIEW.introduction}
+                    {courseOverview.introduction}
                   </Typography.Paragraph>
                   <List
                     size="small"
@@ -418,8 +427,8 @@ export default function StudyPage({ trackId, nodes, questions, onGoTrain, onAskT
             showInfo={false}
             style={{ width: 112, margin: 0 }}
           />
-          {isSnowflake && (
-            <IntegratedTutorialsSection nodes={nodes} onSelectNode={selectNode} />
+          {(isSnowflake || isSap) && (
+            <IntegratedTutorialsSection trackId={trackId} nodes={nodes} onSelectNode={selectNode} />
           )}
         </Space>
       </div>

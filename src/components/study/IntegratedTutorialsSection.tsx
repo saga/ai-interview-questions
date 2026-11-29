@@ -6,7 +6,9 @@ import { Mermaid } from '@ant-design/x';
 import { XMarkdown, type ComponentProps as MarkdownComponentProps } from '@ant-design/x-markdown';
 import '@ant-design/x-markdown/themes/light.css';
 import type { KnowledgeNode } from '../../schemas/knowledge';
+import type { LearningTrackId } from '../../data/learningTracks';
 import { SNOWFLAKE_INTEGRATED_TUTORIALS } from '../../data/learning/snowflake';
+import { SAP_INTEGRATED_TUTORIALS } from '../../data/learning/sap';
 
 function mermaidSource(node: ReactNode): string {
   if (typeof node === 'string') return node;
@@ -23,6 +25,7 @@ function MarkdownMermaid({ children, className, style }: MarkdownComponentProps)
 export const MARKDOWN_COMPONENTS = { mermaid: MarkdownMermaid };
 
 interface Props {
+  trackId: LearningTrackId;
   nodes: KnowledgeNode[];
   onSelectNode: (nodeId: string) => void;
 }
@@ -31,13 +34,16 @@ function levelLabel(level: string): string {
   return level === 'foundation' ? '基础' : level === 'intermediate' ? '中级' : '进阶';
 }
 
-export function IntegratedTutorialsSection({ nodes, onSelectNode }: Props) {
+export function IntegratedTutorialsSection({ trackId, nodes, onSelectNode }: Props) {
   const { message } = AntdApp.useApp();
   const [searchParams, setSearchParams] = useSearchParams();
   const requestedTutorialId = searchParams.get('tutorial');
   const [open, setOpen] = useState(false);
   const [activeId, setActiveId] = useState<string>();
-  const activeTutorial = SNOWFLAKE_INTEGRATED_TUTORIALS.find((item) => item.id === activeId);
+  const tutorials = trackId === 'sap-it-service-consultant'
+    ? SAP_INTEGRATED_TUTORIALS
+    : trackId === 'snowflake' ? SNOWFLAKE_INTEGRATED_TUTORIALS : [];
+  const activeTutorial = tutorials.find((item) => item.id === activeId);
   const nodeById = useMemo(() => new Map(nodes.map((node) => [node.id, node])), [nodes]);
 
   useEffect(() => {
@@ -45,11 +51,11 @@ export function IntegratedTutorialsSection({ nodes, onSelectNode }: Props) {
       setActiveId(undefined);
       return;
     }
-    if (SNOWFLAKE_INTEGRATED_TUTORIALS.some((item) => item.id === requestedTutorialId)) {
+    if (tutorials.some((item) => item.id === requestedTutorialId)) {
       setActiveId(requestedTutorialId);
       setOpen(true);
     }
-  }, [requestedTutorialId]);
+  }, [requestedTutorialId, tutorials]);
 
   const updateTutorialUrl = (tutorialId?: string, replace = false) => {
     setSearchParams((current) => {
@@ -81,6 +87,8 @@ export function IntegratedTutorialsSection({ nodes, onSelectNode }: Props) {
     }
   };
 
+  if (tutorials.length === 0) return null;
+
   return (
     <>
       <Button
@@ -88,12 +96,12 @@ export function IntegratedTutorialsSection({ nodes, onSelectNode }: Props) {
         icon={<BookOutlined />}
         onClick={() => { setActiveId(undefined); setOpen(true); }}
       >
-        端到端教程 · {SNOWFLAKE_INTEGRATED_TUTORIALS.length} 篇
+        端到端教程 · {tutorials.length} 篇
       </Button>
 
       <Modal
         open={open}
-        title={activeTutorial?.title ?? '端到端工程教程'}
+        title={activeTutorial?.title ?? '端到端教程'}
         onCancel={close}
         footer={null}
         width={1040}
@@ -171,7 +179,7 @@ export function IntegratedTutorialsSection({ nodes, onSelectNode }: Props) {
             </Typography.Paragraph>
             <List
               itemLayout="vertical"
-              dataSource={SNOWFLAKE_INTEGRATED_TUTORIALS}
+              dataSource={tutorials}
               renderItem={(tutorial) => (
                 <List.Item
                   actions={[
