@@ -175,3 +175,4 @@ Task 可配置失败后暂停的阈值，也可以使用 ERROR_INTEGRATION 发�
 - [Monitor task runs](https://docs.snowflake.com/en/user-guide/tasks-monitor)
 - [Triggered tasks](https://docs.snowflake.com/en/user-guide/tasks-triggered)
 - [Configure error alerts and notifications for tasks](https://docs.snowflake.com/en/user-guide/tasks-errors-integrate)
+- [CREATE TASK](https://docs.snowflake.com/en/sql-reference/sql/create-task)

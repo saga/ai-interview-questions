@@ -167,6 +167,9 @@ Cortex Analyst 生成 SQL 后，审核发现它将 ORDER_HEADER 直接 Join 到 
 ## 参考资料
 
 - [Cortex Analyst overview](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst)
-- [Create and use Semantic Views](https://docs.snowflake.com/en/user-guide/views-semantic)
-- [Verified queries](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst/verified-queries)
+- [Semantic Views overview](https://docs.snowflake.com/en/user-guide/views-semantic/overview)
+- [Verified Query Repository](https://docs.snowflake.com/en/user-guide/views-semantic/verified-query-repository)
 - [Cortex Analyst REST API](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst/rest-api)
+- [Using SQL commands to create and manage semantic views](https://docs.snowflake.com/en/user-guide/views-semantic/sql)
+- [YAML specification for semantic views](https://docs.snowflake.com/en/user-guide/views-semantic/semantic-view-yaml-spec)
+- [Cortex Analyst evaluations](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst-evaluations)

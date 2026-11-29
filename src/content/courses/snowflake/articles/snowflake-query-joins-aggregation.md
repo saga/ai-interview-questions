@@ -170,3 +170,4 @@ LEFT JOIN payment_daily p
 - [JOIN syntax](https://docs.snowflake.com/en/sql-reference/constructs/join)
 - [GROUP BY and grouping sets](https://docs.snowflake.com/en/sql-reference/constructs/group-by)
 - [Snowflake query joins and performance](https://docs.snowflake.com/en/user-guide/querying-joins)
+- [Overview of Semantic Views](https://docs.snowflake.com/en/user-guide/views-semantic/overview)
