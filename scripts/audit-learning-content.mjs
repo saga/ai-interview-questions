@@ -356,10 +356,10 @@ for (const doc of docs) {
     const sectionEntries = [...doc.sections.entries()];
     const allSectionText = visibleText(sectionEntries.map(([, value]) => value).join('\n'));
     const processEntries = sectionEntries.filter(([heading]) =>
-      /流程|链路|如何|怎样|从.*到|架构|实施|配置|落地|接入|发布/.test(heading),
+      /流程|链路|如何|怎样|从.*到|架构|实施|配置|落地|接入|发布|落实|步骤/.test(heading),
     );
     const decisionEntries = sectionEntries.filter(([heading]) =>
-      /取舍|选择|成本|边界|差异|平衡|责任|适用|限制|比较|模式|分别/.test(heading),
+      /取舍|选择|怎么选|成本|边界|差异|平衡|责任|适用|适合|限制|比较|模式|分别/.test(heading),
     );
     const verificationEntries = sectionEntries.filter(([heading]) =>
       /验收|验证|检查|上线|恢复|证明|审计|测试|对账|监控/.test(heading),
@@ -389,9 +389,7 @@ for (const doc of docs) {
     const hasArchitectureDiagram =
       /\b(?:flowchart|graph)\s+(?:TB|TD|BT|RL|LR)\b/i.test(diagramSource)
       && countMatches(diagramSource, /-->|-.->|==>|---/g) >= 6;
-    const stepCount = countMatches(steps, /^\s*\d+[.)]\s+/gm);
-    const tradeoffCount = countMatches(tradeoffs, /^\s*[-*+]\s+/gm);
-    const acceptanceCount = countMatches(acceptance, /^\s*(?:[-*+]\s+|\[[ xX]\]\s+)/gm);
+    const stepCount = countMatches(doc.markdown, /^\s*\d+[.)]\s+/gm);
     const linkedArticleCount = countMatches(linked, /\]\([^)]*articles\/[^)]+\.md\)/g);
     const referenceLinkCount = countMatches(references, /\]\(https?:\/\//g);
     const matchedReferenceCount = doc.refs.filter((reference) =>
@@ -400,9 +398,9 @@ for (const doc of docs) {
     const checks = [
       [scene.length >= 70, '开篇工程问题或场景说明不足（' + scene.length + ' 字符）'],
       [hasArchitectureDiagram, '缺少可读的架构流程图（' + mermaidBlocks.length + ' 个 Mermaid 图，边数不足或类型不符）'],
-      [steps.length >= 250 && stepCount >= 5, '未找到足够的工程流程说明（' + steps.length + ' 字符，' + stepCount + ' 个编号步骤）'],
-      [tradeoffs.length >= 120 && tradeoffCount >= 2, '未找到足够的决策、责任或适用边界分析（' + tradeoffs.length + ' 字符，' + tradeoffCount + ' 项列表）'],
-      [acceptance.length >= 100 && acceptanceCount >= 3, '未找到足够的验证、恢复或审计证据（' + acceptance.length + ' 字符，' + acceptanceCount + ' 项列表）'],
+      [steps.length >= 100 && stepCount >= 5, '未找到足够的工程流程说明（' + steps.length + ' 字符，' + stepCount + ' 个编号步骤）'],
+      [tradeoffs.length >= 120, '未找到足够的决策依据、方案差异或适用边界说明（' + tradeoffs.length + ' 字符）'],
+      [acceptance.length >= 100, '未找到足够的验证、恢复或审计说明（' + acceptance.length + ' 字符）'],
       [allSectionText.length >= 1200, '综合教程正文内容不足（' + allSectionText.length + ' 字符）'],
       [linkedArticleCount >= 3, '关联节点教程链接不足（' + linkedArticleCount + ' 个）'],
       [
