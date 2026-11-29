@@ -145,7 +145,7 @@ WHEN NOT MATCHED AND source.event_type <> 'DELETE' THEN
 
 如果下游按 INGESTED_AT 取最新，最终状态会从 SHIPPED 回退为 PAID。按 event_version 排序后，三条记录只选出 version 13，目标状态保持 SHIPPED。若源表同时包含多次版本更新，应在一个 Stream 消费事务中完成版本整理和 MERGE。
 
-第一次 Task 执行到 MERGE 失败并回滚，Stream offset 没有推进，重试时同一批记录仍可读；第二次 MERGE 成功提交后，目标表更新且 Stream offset 前移。若 Task 在 MERGE 成功后还要向外部系统发送通知，通知应通过 outbox 以稳定 event_id 发送，并由接收方幂等处理，避免 Task 重试时重复发信。
+第一次 Task 执行 MERGE 时失败并回滚，Stream 的读取位置没有移动，因此重试时仍能读到同一批记录；第二次 MERGE 成功提交后，目标表更新，Stream 也会把这批变更标记为已处理。若 Task 在 MERGE 成功后还要向外部系统发送通知，通知应通过 outbox 以稳定 event_id 发送，并由接收方幂等处理，避免 Task 重试时重复发信。
 
 如果 Task 连续暂停多天，运维人员还要检查 STALE_AFTER 是否已过；若 Stream 已 stale，应从原始事件归档重建，而不能假设重新启动 Task 会补回所有变更。
 
