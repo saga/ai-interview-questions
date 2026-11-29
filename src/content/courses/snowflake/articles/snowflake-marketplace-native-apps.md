@@ -1,10 +1,10 @@
 # Marketplace Listing、Clean Rooms 与 Native Apps
 
-## 本节要解决的问题
+## 消费者需要数据、联合分析还是一个可安装的应用？
 
 区分 Snowflake Marketplace Listing、Secure Data Sharing、Data Clean Rooms 和 Native Apps 的产品交付方式，并按消费者需要获得的是数据、受控联合分析还是应用能力来选型。尤其要注意 Clean Rooms 旧版 Provider/Consumer 流程已经进入退役期，不能继续按旧文档作为新项目默认方案。
 
-## 核心知识
+## Listing、Share、Clean Room 和 Native App 各自交付什么
 
 ### Listing 是分发入口，不等于一种数据处理引擎
 
@@ -24,7 +24,7 @@ Data Clean Rooms 允许多个协作者在受控环境中定义可执行的分析
 
 截至 2026-11-28，旧版 Provider/Consumer Clean Rooms 已在 2026-10-01 起停止通过旧 Web UI 创建新 Clean Room；旧 UI 将在 2027-02-01 退役，旧 Provider/Consumer API 与 Clean Rooms 将在 2027-06-01 停止访问。新项目应采用 GA 的 Collaboration API，并对既有配置评估 Migration Tool 的支持范围。迁移工具会生成新配置，不会修改原 Clean Room；旧项目应在新协作验证通过后再清理旧资源。
 
-## 工程实施步骤
+## 按消费者需求选择分发方式并验证安装
 
 1. 先确认消费者要获取的是数据副本/共享访问、受控联合分析，还是在自己账户安装运行的应用。
 2. 数据产品分发评估 Share 与 Listing；需要发布业务逻辑或用户界面时评估 Native App；要控制双方数据的分析方式时评估 Data Clean Rooms。
@@ -36,7 +36,7 @@ Data Clean Rooms 允许多个协作者在受控环境中定义可执行的分析
 8. 迁移完成后以模板数量、data offering、consumer/collaborator 状态和分析结果对账；确认业务流水已切换再安排旧资源下线。
 9. 对生产数据产品保留消费者权限审查、版本升级通知、故障响应和撤销演练。
 
-## 场景分析
+## 零售商和广告合作伙伴怎样在不交换原始客户数据的情况下分析
 
 零售商希望与广告合作伙伴分析活动触达和购买转化，但双方都不能直接看到对方原始客户明细；另一个团队希望把一套数据质量管理应用交给多个 Snowflake 客户使用。
 
@@ -44,7 +44,7 @@ Data Clean Rooms 允许多个协作者在受控环境中定义可执行的分析
 
 若已有 Clean Room 仍运行在旧 Provider/Consumer 体系，必须把 2027-02-01 UI 退役和 2027-06-01 全面退役纳入迁移计划，而不是继续依赖旧 UI 新建流程。
 
-## 常见误区
+## Listing、数据权限和应用安装不能混为一谈
 
 - **认为 Listing 本身就是数据权限。** 实际访问仍由 Share、对象 Grants、应用角色或 Clean Room 协作规则控制。
 - **用 Native App 代替所有数据共享。** 若消费者只需读取数据，Share/Listing 可能更简单。
@@ -53,7 +53,7 @@ Data Clean Rooms 允许多个协作者在受控环境中定义可执行的分析
 - **发布 Native App 后只测试发布者账户。** 消费者安装、权限授予、引用绑定和升级路径可能暴露不同问题。
 - **迁移旧 Clean Room 后马上删除原对象。** 应先验证新的协作状态、模板与结果一致性，再清理旧环境。
 
-## 完成标准
+## 数据产品与 Native App 发布验收
 
 - [ ] 能区分 Listing、Secure Data Sharing、Data Clean Rooms 与 Native Apps。
 - [ ] 能根据“数据分发、受控联合分析、应用分发”选择产品形式。
