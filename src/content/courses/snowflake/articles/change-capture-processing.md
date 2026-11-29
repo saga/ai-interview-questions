@@ -12,27 +12,27 @@
 
 如果把 Stream 想成一张永久保存所有事件的日志表，就会设计错消费者。Stream 保存的是源对象的一个 offset，并根据 Change Tracking 提供该位置之后的变更视图；它本身不保存一份完整数据副本，也不是长期审计日志。
 
-## Offset 决定消费者从哪里开始看
+## Stream 用一个位置标记记住上次处理到哪里
 
-创建 Stream 时，Snowflake 为源对象初始化一个时间位置。之后源表发生并提交 DML，Stream 就能提供 offset 之后的变更记录。
+创建 Stream 时，Snowflake 会为源表记下一个读取位置，通常称为 offset。可以把它理解成书签：它说明这个消费者已经处理到源表变更历史的哪里。源表之后发生并提交 INSERT、UPDATE 或 DELETE，Stream 就能列出书签之后的新变更。
 
 标准 Stream 会记录插入、更新和删除。更新通常表现为旧行的 DELETE 记录和新行的 INSERT 记录，两条记录都可以通过 METADATA$ISUPDATE = TRUE 识别。只看 METADATA$ACTION = 'DELETE' 就删除目标业务行，会把一次状态更新误当成真正的业务删除。
 
 如果消费者只关心新增行，可以考虑 Append-only Stream；如果需要更新和删除语义，就不能用它替代标准 Stream。
 
-## SELECT 不消费变更，提交 DML 才会推进 offset
+## 只查询不会确认处理完成；事务提交后才会移动读取位置
 
-这是 Stream 最容易被误用的地方。
+只执行 `SELECT * FROM RAW.ORDER_STREAM`，相当于把当前待处理的变更拿出来查看。Snowflake 不会因为你看过这些行，就认为它们已经处理完毕；下一次查询仍会看到同一批记录。
 
-单独执行 SELECT * FROM RAW.ORDER_STREAM 可以查看当前变更，但不会推进 offset。即使放在显式事务中，单独 SELECT 也不等于消费。只有 DML 在事务中读取 Stream，并且事务成功提交，offset 才会推进。
+真正的“消费”发生在 DML 中。DML 是会写入或修改数据的 SQL，例如 INSERT、UPDATE、DELETE 和 MERGE。当这类语句读取 Stream，且所在事务成功提交时，Snowflake 才会把读取位置向前移动。事务回滚时，目标表写入和读取位置推进都不会提交。
 
 可以把它理解为一个提交边界：
 
 | 操作 | Stream offset |
 | --- | --- |
-| 执行 SELECT 查看 Stream | 不变 |
-| DML 读取 Stream，但事务回滚 | 不推进 |
-| DML 读取 Stream，事务成功提交 | 推进到本次事务所消费的位置 |
+| 只执行 SELECT 查看 Stream | 读取位置不变，下一次查询仍能看到这批记录 |
+| DML 读取 Stream，但事务回滚 | 读取位置不变，变更仍可再次处理 |
+| DML 读取 Stream，事务成功提交 | 读取位置向前移动，这批变更不再作为待处理记录返回 |
 
 这个区别决定了失败恢复方式。若目标写入和 Stream 消费处于同一事务，失败回滚后，变更仍可以在下一次消费中处理。若把消费和目标写入拆成两个互不关联的步骤，就必须自行处理两者之间的失败窗口。
 
@@ -86,15 +86,15 @@ Task 创建后初始为 suspended，需要显式启动。执行身份、Warehous
 
 ## 容易混淆的边界
 
-- Stream 是带 offset 的变更视图，不是长期事件日志。
-- SELECT 只读取，不推进 offset；提交 DML 才消费变更。
+- Stream 根据一个读取位置提供源表变更，不是长期保存全部事件的日志。
+- SELECT 只把待处理的变更显示出来；DML 成功提交后，Snowflake 才会把读取位置向前移动。
 - UPDATE 会产生带有更新标记的旧行和新行，不能把旧行记录直接当成业务 DELETE。
 - 多个独立消费者需要独立 Stream。
 - Task 负责触发和执行，不负责替业务定义幂等、删除和审计策略。
 
 ## 自测
 
-1. 一个事务 SELECT 了 Stream，随后回滚。另一个事务还能看到这批变更吗？为什么？
+1. 运行 SELECT 查看 Stream 后没有执行任何写入，为什么下一次查询还会看到相同的记录？
 2. Stream 返回 ACTION = 'DELETE' 且 ISUPDATE = TRUE 的记录，为什么不能直接删除当前状态表中的订单？
 3. 如何设计两个独立消费者，让一个维护订单当前状态，另一个保存审计历史？
 
