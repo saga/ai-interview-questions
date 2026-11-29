@@ -27,7 +27,7 @@
 | `iceberg-schema-partition-evolution` | [Iceberg Schema/Partition Evolution 与安全迁移](../src/content/courses/snowflake/articles/iceberg-schema-partition-evolution.md) | 待逐篇审查 |
 | `iceberg-maintenance-concurrency` | [Iceberg 快照、Compaction 与并发写入运维](../src/content/courses/snowflake/articles/iceberg-maintenance-concurrency.md) | 已调整章节标题，待终审 |
 | `snowflake-git-cli-cicd` | [Snowflake Git 集成、CLI 与环境晋级](../src/content/courses/snowflake/articles/snowflake-git-cli-cicd.md) | 已调整章节标题，待终审 |
-| `snowflake-declarative-change-management` | [CREATE OR ALTER 与数据库变更管理](../src/content/courses/snowflake/articles/snowflake-declarative-change-management.md) | 待逐篇审查 |
+| `snowflake-declarative-change-management` | [CREATE OR ALTER 与数据库变更管理](../src/content/courses/snowflake/articles/snowflake-declarative-change-management.md) | 已修订，待最终复核 |
 | `snowflake-pipeline-observability` | [管道可观测性：事件、日志、Trace 与告警](../src/content/courses/snowflake/articles/snowflake-pipeline-observability.md) | 首轮审查无明显表达阻断，待技术终审 |
 | `cortex-llm-functions` | [Cortex LLM 函数、模型选择与成本治理](../src/content/courses/snowflake/articles/cortex-llm-functions.md) | 已调整章节标题，待终审 |
 | `cortex-search-rag` | [Cortex Search、混合检索与 RAG 质量](../src/content/courses/snowflake/articles/cortex-search-rag.md) | 已修订，待最终复核 |
@@ -42,12 +42,12 @@
 | `warehouse-query-diagnostics` | [Warehouse、Query Profile 与成本根因诊断](../src/content/courses/snowflake/articles/warehouse-query-diagnostics.md) | 待逐篇审查 |
 | `snowflake-stages-file-formats` | [Stage 与 File Format 基础](../src/content/courses/snowflake/articles/snowflake-stages-file-formats.md) | 已调整章节标题，待终审 |
 | `snowflake-micro-partitions` | [微分区与分区裁剪基础](../src/content/courses/snowflake/articles/snowflake-micro-partitions.md) | 已调整章节标题，待终审 |
-| `copy-into-file-format-validation` | [COPY INTO 文件匹配与加载校验](../src/content/courses/snowflake/articles/copy-into-file-format-validation.md) | 待逐篇审查 |
+| `copy-into-file-format-validation` | [COPY INTO 文件匹配与加载校验](../src/content/courses/snowflake/articles/copy-into-file-format-validation.md) | 首轮审查无明显表达阻断，待技术终审 |
 | `sql-transformations-basics` | [SQL 过滤、连接与聚合基础](../src/content/courses/snowflake/articles/sql-transformations-basics.md) | 已调整章节标题，待终审 |
 | `snowflake-query-history` | [查询历史与运行状态](../src/content/courses/snowflake/articles/snowflake-query-history.md) | 已调整章节标题，待终审 |
 | `snowflake-cli-deploy-basics` | [Snowflake CLI 连接与部署基础](../src/content/courses/snowflake/articles/snowflake-cli-deploy-basics.md) | 已调整章节标题，待终审 |
 | `iceberg-managed-external-basics` | [Snowflake-managed 与 external Iceberg 表](../src/content/courses/snowflake/articles/iceberg-managed-external-basics.md) | 已调整章节标题，待终审 |
-| `iceberg-metadata-refresh-basics` | [外部 Iceberg 表的元数据刷新](../src/content/courses/snowflake/articles/iceberg-metadata-refresh-basics.md) | 待逐篇审查 |
+| `iceberg-metadata-refresh-basics` | [外部 Iceberg 表的元数据刷新](../src/content/courses/snowflake/articles/iceberg-metadata-refresh-basics.md) | 首轮审查无明显表达阻断，待技术终审 |
 | `iceberg-schema-evolution-basics` | [Iceberg Schema 与分区演进基础](../src/content/courses/snowflake/articles/iceberg-schema-evolution-basics.md) | 已调整章节标题，待终审 |
 | `cortex-classify-summarize-basics` | [文本分类、摘要与信息抽取](../src/content/courses/snowflake/articles/cortex-classify-summarize-basics.md) | 已调整章节标题，待终审 |
 | `cortex-prompt-output-basics` | [Prompt 输入与输出格式基础](../src/content/courses/snowflake/articles/cortex-prompt-output-basics.md) | 已调整章节标题，待终审 |
@@ -73,26 +73,26 @@
 | `postgresql-wal-replication-ha` | [PostgreSQL WAL、流复制与高可用](../src/content/courses/snowflake/articles/postgresql-wal-replication-ha.md) | 已修订，待最终复核 |
 | `postgresql-connection-pooling` | [PostgreSQL 连接管理与 PgBouncer](../src/content/courses/snowflake/articles/postgresql-connection-pooling.md) | 已修订，待最终复核 |
 | `postgresql-vacuum-bloat` | [PostgreSQL VACUUM、Autovacuum 与膨胀](../src/content/courses/snowflake/articles/postgresql-vacuum-bloat.md) | 已修订，待最终复核 |
-| `postgresql-partitioning` | [PostgreSQL 分区表与生命周期管理](../src/content/courses/snowflake/articles/postgresql-partitioning.md) | 待逐篇审查 |
-| `postgresql-catalogs-logging-monitoring` | [PostgreSQL 系统目录、日志与监控](../src/content/courses/snowflake/articles/postgresql-catalogs-logging-monitoring.md) | 待逐篇审查 |
-| `postgresql-memory-parallelism` | [PostgreSQL 内存配置、I/O 与并行查询](../src/content/courses/snowflake/articles/postgresql-memory-parallelism.md) | 待逐篇审查 |
+| `postgresql-partitioning` | [PostgreSQL 分区表与生命周期管理](../src/content/courses/snowflake/articles/postgresql-partitioning.md) | 首轮审查无明显表达阻断，待技术终审 |
+| `postgresql-catalogs-logging-monitoring` | [PostgreSQL 系统目录、日志与监控](../src/content/courses/snowflake/articles/postgresql-catalogs-logging-monitoring.md) | 首轮审查无明显表达阻断，待技术终审 |
+| `postgresql-memory-parallelism` | [PostgreSQL 内存配置、I/O 与并行查询](../src/content/courses/snowflake/articles/postgresql-memory-parallelism.md) | 首轮审查无明显表达阻断，待技术终审 |
 | `postgresql-explain-plans-statistics` | [PostgreSQL EXPLAIN、统计信息与计划诊断](../src/content/courses/snowflake/articles/postgresql-explain-plans-statistics.md) | 已修订，待最终复核 |
 | `postgresql-index-strategies` | [PostgreSQL 索引类型与设计策略](../src/content/courses/snowflake/articles/postgresql-index-strategies.md) | 已修订，待最终复核 |
-| `postgresql-query-patterns-extensions` | [PostgreSQL 查询模式、全文搜索与扩展](../src/content/courses/snowflake/articles/postgresql-query-patterns-extensions.md) | 待逐篇审查 |
+| `postgresql-query-patterns-extensions` | [PostgreSQL 查询模式、全文搜索与扩展](../src/content/courses/snowflake/articles/postgresql-query-patterns-extensions.md) | 已修订，待最终复核 |
 | `enterprise-data-zones` | [Raw、Conformed 与 Curated 数据分层](../src/content/courses/snowflake/articles/enterprise-data-zones.md) | 已调整章节标题，待终审 |
 | `dimensional-modeling` | [事实粒度、维度建模与连接基数](../src/content/courses/snowflake/articles/dimensional-modeling.md) | 已调整章节标题，待终审 |
 | `historical-data-strategy` | [长期业务历史、恢复窗口与回补](../src/content/courses/snowflake/articles/historical-data-strategy.md) | 已修订，待最终复核 |
-| `semantic-layer-design` | [Snowflake 语义层与统一业务指标](../src/content/courses/snowflake/articles/semantic-layer-design.md) | 待逐篇审查 |
+| `semantic-layer-design` | [Snowflake 语义层与统一业务指标](../src/content/courses/snowflake/articles/semantic-layer-design.md) | 首轮审查无明显表达阻断，待技术终审 |
 | `data-governance-access-control` | [数据平台 RBAC、脱敏与行级治理](../src/content/courses/snowflake/articles/data-governance-access-control.md) | 已调整章节标题，待终审 |
 | `sql-release-engineering` | [SQL 定义版本控制与环境发布](../src/content/courses/snowflake/articles/sql-release-engineering.md) | 已调整章节标题，待终审 |
 | `incremental-pipeline-reliability` | [增量管道幂等、去重与迟到数据](../src/content/courses/snowflake/articles/incremental-pipeline-reliability.md) | 已修订，待最终复核 |
 | `data-quality-testing` | [分层数据质量门禁与批次对账](../src/content/courses/snowflake/articles/data-quality-testing.md) | 首轮审查无明显表达阻断，待技术终审 |
 | `warehouse-cost-optimization` | [仓库成本诊断与运行约束](../src/content/courses/snowflake/articles/warehouse-cost-optimization.md) | 已调整章节标题，待终审 |
 | `data-observability-lineage` | [数据新鲜度、执行证据与血缘](../src/content/courses/snowflake/articles/data-observability-lineage.md) | 已调整章节标题，待终审 |
-| `iceberg-external-catalog-integration` | [Iceberg Catalog、外部引擎与权限边界](../src/content/courses/snowflake/articles/iceberg-external-catalog-integration.md) | 待逐篇审查 |
+| `iceberg-external-catalog-integration` | [Iceberg Catalog、外部引擎与权限边界](../src/content/courses/snowflake/articles/iceberg-external-catalog-integration.md) | 已修订，待最终复核 |
 | `iceberg-metadata-files-manifests` | [Iceberg Metadata、Manifest 与快照读取路径](../src/content/courses/snowflake/articles/iceberg-metadata-files-manifests.md) | 已调整章节标题，待终审 |
-| `iceberg-write-mode-conflict` | [Iceberg 写入并发、提交冲突与重试策略](../src/content/courses/snowflake/articles/iceberg-write-mode-conflict.md) | 待逐篇审查 |
-| `iceberg-migration-validation` | [Iceberg 迁移验收、双读对账与回滚窗口](../src/content/courses/snowflake/articles/iceberg-migration-validation.md) | 待逐篇审查 |
+| `iceberg-write-mode-conflict` | [Iceberg 写入并发、提交冲突与重试策略](../src/content/courses/snowflake/articles/iceberg-write-mode-conflict.md) | 首轮审查无明显表达阻断，待技术终审 |
+| `iceberg-migration-validation` | [Iceberg 迁移验收、双读对账与回滚窗口](../src/content/courses/snowflake/articles/iceberg-migration-validation.md) | 已修订，待最终复核 |
 | `cortex-model-task-selection` | [Cortex 任务型函数与通用模型调用选型](../src/content/courses/snowflake/articles/cortex-model-task-selection.md) | 待逐篇审查 |
 | `cortex-sql-generation-guardrails` | [生成 SQL 的权限、成本与结果校验](../src/content/courses/snowflake/articles/cortex-sql-generation-guardrails.md) | 待逐篇审查 |
 | `cortex-embedding-model-evaluation` | [检索表示质量、召回评估与查询集设计](../src/content/courses/snowflake/articles/cortex-embedding-model-evaluation.md) | 待逐篇审查 |
