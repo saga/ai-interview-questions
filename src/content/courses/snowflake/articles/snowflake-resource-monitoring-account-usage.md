@@ -8,7 +8,7 @@
 
 ### Resource Monitor 管理 Warehouse 用量阈值
 
-Resource Monitor 可以按指定周期或日期区间统计已分配 Warehouse 的 credits，达到阈值时发送通知，或暂停 Standard Warehouse、禁用 Adaptive Warehouse。Account 级 Resource Monitor 和 Warehouse 级监控可以同时存在；单个 Warehouse 的 Resource Monitor 也有其适用范围。
+Resource Monitor 可以按指定周期或日期区间统计已分配 Warehouse 的 credits，达到阈值时发送通知，或暂停 Standard Warehouse、禁用 Adaptive Warehouse。Adaptive Warehouse 是由 Snowflake 自动管理计算规模、扩展和查询路由的仓库类型；对它执行的是 ENABLE/DISABLE，而不是 Standard Warehouse 的 SUSPEND/RESUME。Account 级 Resource Monitor 和 Warehouse 级监控可以同时存在；单个 Warehouse 的 Resource Monitor 也有其适用范围。
 
 Resource Monitor 只覆盖 Warehouse 相关用量，不跟踪 Serverless 功能和 AI 服务的消费。Snowpipe、Automatic Clustering、Materialized View Maintenance 等服务需要结合 Budgets 和相应 Usage History 监控。即使 Warehouse 被暂停，仍可能产生 Cloud Services 等其他费用；阈值触发也不保证在精确到某个 credit 的瞬间立刻停止。
 
