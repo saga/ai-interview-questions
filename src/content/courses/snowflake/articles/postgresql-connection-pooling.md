@@ -1,10 +1,10 @@
 # PostgreSQL 连接管理与 PgBouncer
 
-## 本节要解决的问题
+## 并发连接很多时，为什么提高 max_connections 反而可能变慢？
 
 在应用并发、PostgreSQL 连接进程成本和会话状态之间找到平衡。增加连接数不等于增加吞吐：每个服务端连接都有内存、进程调度和锁管理成本；当应用有大量短请求时，连接池可以复用有限的数据库连接，但不同池化模式会改变 Session 语义。
 
-## 核心知识
+## Backend、PgBouncer 和三种连接池模式如何影响会话
 
 ### PostgreSQL 连接是服务端 Backend，不是无成本的 Socket
 
@@ -28,7 +28,7 @@ Transaction pooling 下，每次事务结束后，PgBouncer 就可能把刚释�
 
 池化会引入等待队列。如果 PostgreSQL 查询变慢，池中连接被长事务占用，应用端也会出现排队。要同时观察 PgBouncer 的 cl_waiting、sv_active、sv_idle、maxwait 和 PostgreSQL 的 pg_stat_activity；仅看客户端连接数无法定位瓶颈。
 
-## 工程实施步骤
+## 按事务持续时间和会话状态选择池化模式
 
 1. 测量应用峰值请求并发、每请求事务数、SQL 平均/尾延迟和实际数据库并发，建立连接需求基线。
 2. 在应用侧使用有上限的连接池，明确 acquire timeout、idle timeout、max lifetime 和连接失效检测。
@@ -41,7 +41,7 @@ Transaction pooling 下，每次事务结束后，PgBouncer 就可能把刚释�
 9. 压测连接突增、事务长时间运行、数据库主备切换、PgBouncer 重启和连接失效，验证客户端重连与事务结果判断。
 10. 将连接池配置、数据库连接限制和应用部署规模纳入容量管理，避免多个服务各自将连接数配置到最大值后总和超过数据库承载能力。
 
-## 场景分析
+## Transaction pooling 下临时表和 Prepared Statement 为什么失效
 
 API 服务有数百个实例，每个实例配置 20 个数据库连接，导致 PostgreSQL 同时出现数千个 Backend。多数请求 SQL 很短，但实例扩容时连接激增，数据库 CPU 和内存开销显著上升。
 
@@ -49,7 +49,7 @@ API 服务有数百个实例，每个实例配置 20 个数据库连接，导致
 
 验收同时测量吞吐、p95/p99、客户端等待、服务器连接数、事务时长和故障切换恢复；单看 Backend 数下降不能证明系统性能改善。
 
-## 常见误区
+## 连接池复用连接不代表会话状态可以跨请求保留
 
 - **增加 max_connections 就能增加吞吐。** Backend 数量增加可能加重内存和调度开销。
 - **所有应用都适合 Transaction pooling。** 会话状态、临时表、LISTEN 和某些 Prepared Statement 使用方式可能不兼容。
@@ -58,7 +58,7 @@ API 服务有数百个实例，每个实例配置 20 个数据库连接，导致
 - **池中排队就是 PostgreSQL 慢。** 还要区分服务端连接不足、池等待和 SQL 执行瓶颈。
 - **Transaction pooling 自动重置所有 Session 状态。** 正确方案是避免依赖跨事务 Session 状态，而不是假设所有状态能被安全保留。
 
-## 完成标准
+## 连接数量、事务和应用会话兼容性验收
 
 - [ ] 能解释 PostgreSQL Backend 连接成本和 max_connections 的作用。
 - [ ] 能区分 PgBouncer 的 Session、Transaction 和 Statement pooling。
