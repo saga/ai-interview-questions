@@ -42,3 +42,24 @@ Linux 内存需要区分已使用、缓存、可回收内存和真正的内存�
 
 - [Technical Implementation and Operation I](https://learning.sap.com/courses/technical-implementation-and-operation-i-of-sap-s-4hana-and-sap-business-suite)：了解 SAP 技术系统运行和监控背景。
 - [Using Local Monitoring Tools](https://learning.sap.com/courses/technical-implementation-and-operation-i-of-sap-s-4hana-and-sap-business-suite/using-local-monitoring-tools)：学习本地监控工具、日志和跟踪的用途。
+
+## 常见只读诊断的思路
+
+在 Linux 环境中，常见只读观察包括进程列表、服务状态、CPU 和内存统计、文件系统容量、磁盘 I/O、网络监听和系统日志。不同发行版和企业基线使用的工具可能不同，具体命令应遵循客户操作手册。不要在生产环境随意安装工具或使用高负载扫描。
+
+诊断记录应包含命令执行时间、主机名、执行用户和输出范围。对长时间采样应先确认不会造成额外负载。敏感路径和日志可能包含用户或业务信息，分享前应按规则脱敏。
+
+## 资源异常的区分
+
+- 进程不存在：可能是服务未启动、崩溃或启动依赖失败；
+- 服务存在但端口未监听：可能是配置、启动或绑定问题；
+- 文件系统满：可能由日志增长、备份积压或临时文件造成；
+- OOM 事件：说明内存压力导致进程被终止，需检查系统和应用内存行为；
+- 磁盘延迟升高：可能与存储性能、备份活动或 I/O 争用有关。
+
+每个现象都需要关联 SAP 实例和业务时间线。不要仅凭一个命令输出决定重启或删除文件。
+
+## 变更后的验证
+
+若授权团队完成服务重启或文件系统扩容，应验证服务状态、监听端口、SAP 实例、数据库连接、关键事务和监控恢复。还要确认临时文件清理或参数调整没有影响备份、日志保留和恢复能力。
+
