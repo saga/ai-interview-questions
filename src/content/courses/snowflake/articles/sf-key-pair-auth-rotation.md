@@ -26,3 +26,7 @@ CI Runner 每天执行 Snowflake 部署。使用个人密码会把人员生命�
 
 - [Key Pair Authentication](https://docs.snowflake.com/en/user-guide/key-pair-auth)
 - [Access Control Overview](https://docs.snowflake.com/en/user-guide/security-access-control-overview)
+
+## 密钥泄露与应急撤销
+
+轮换是常规维护，泄露响应则需要立即撤销风险凭证。应急流程要能定位该密钥关联的 Snowflake 用户、运行环境和最近登录活动，撤销旧公钥后检查是否存在异常查询或权限变更。不要把密钥轮换只做成每季度换一次文件；还要监控 Secret Manager 读取行为、自动化任务使用的身份和凭证到期情况。
