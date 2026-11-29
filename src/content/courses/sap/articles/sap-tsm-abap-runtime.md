@@ -38,3 +38,16 @@ TSM 通常负责确认业务影响、收集事务和时间信息、协调 Basis/
 
 - [Technical Implementation and Operation I](https://learning.sap.com/courses/technical-implementation-and-operation-i-of-sap-s-4hana-and-sap-business-suite)：学习 SAP 系统运行、监控和故障排查。
 - [Using Local Monitoring Tools](https://learning.sap.com/courses/technical-implementation-and-operation-i-of-sap-s-4hana-and-sap-business-suite/using-local-monitoring-tools)：了解本地监控、日志和跟踪工具。
+
+## 常见等待和异常如何理解
+
+工作进程处于等待状态可能是正常的，也可能反映数据库、锁或外部调用等待。关键是查看等待类型、持续时间、请求和业务范围。短转储记录程序运行时异常，但单个短转储不一定说明系统整体故障；若相同程序在同一版本变更后大量出现，才应进一步关联变更和代码路径。
+
+## 锁与更新问题
+
+业务对象锁用于避免并发修改冲突。用户报告“对象被其他用户锁定”时，应先确认锁对应的业务对象、持有者和业务操作是否仍在执行。未经确认删除锁可能破坏正在进行的事务。更新失败也应检查业务对象是否已部分处理，避免重复执行。
+
+## 后台作业管理
+
+作业失败要检查作业日志、步骤、变体、执行用户、前置作业、授权和运行时长。取消长时间运行作业前，确认是否允许安全中断、是否已产生部分业务结果以及重跑是否幂等。作业计划应考虑业务窗口和资源竞争。
+
