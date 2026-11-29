@@ -1,12 +1,12 @@
 # Stage、文件格式与 COPY 数据加载
 
-## 本节要解决的问题
+## 文件已放进 Stage，为什么 COPY 仍然会漏列或重复加载？
 
 数据供应商每天交付一批 CSV，字段包括订单号、交易日期、金额和币种。文件偶尔出现列顺序变化、引号不闭合和金额格式错误。团队把文件上传到 Stage 后执行 COPY INTO，部分记录进入目标表，部分记录失败；一周后重跑同一文件，又产生了重复数据。
 
 Stage 解决的是文件在 Snowflake 中的存放和引用位置；File Format 定义如何解析文件；COPY INTO 负责把解析后的行写入目标表。它们不是一回事。文件上传成功不代表文件格式正确，COPY 成功也不代表业务键唯一或批次完整。
 
-## 核心知识
+## Stage 位置、文件解析、列映射、验证和加载历史
 
 ### 先按文件所在位置选择 Internal Stage 或 External Stage
 
@@ -145,7 +145,7 @@ Snowflake 会记录表加载过的文件名、文件大小、ETag/内容标识�
 
 如果供应商将相同订单拆成两个文件，文件级去重不会阻止两个文件都加载。应在 Raw 层保留原始记录，在标准化层按 event_id 或订单版本规则去重。不能仅凭 COPY 显示 Loaded 就宣布数据无重复。
 
-## 工程实施步骤
+## 从 LIST 检查到 COPY、错误隔离和批次对账
 
 1. 先确定文件源、上传主体、文件生命周期和目标表 owner，再决定使用 User、Table、Named Internal 或 External Stage。
 2. 为 External Stage 配置 Storage Integration 和最小范围 Allowed Locations；云 IAM 权限必须与 Stage 路径一致。
@@ -158,7 +158,7 @@ Snowflake 会记录表加载过的文件名、文件大小、ETag/内容标识�
 9. 重载失败文件前先核对之前的加载状态，决定使用 VALIDATE、修正文件、定向 FILES 重载还是业务键幂等 MERGE。
 10. 保留 Stage 路径、File Format 版本、COPY SQL、Query ID、文件标识和批次对账结果，供审计与重放。
 
-## 场景分析
+## CSV 列顺序变化后部分订单加载错误
 
 供应商上传了 3 个文件：
 - orders_2026-11-27_a.csv：10,000 行，金额和日期均有效；
@@ -169,7 +169,7 @@ Snowflake 会记录表加载过的文件名、文件大小、ETag/内容标识�
 
 验收不能只统计三份文件均已处理。还要确认每份文件的解析行数、拒绝行数、原始记录数、去重后的订单数和金额总额，并把错误行关联到文件名和行号。若文件重发后将金额修正，应根据业务版本决定覆盖当前状态还是保留历史事件，不能简单把修正文件再次 append 到事实表。
 
-## 常见误区
+## COPY 的短期文件去重不等于业务幂等
 
 - **把 Stage 当成业务表。** Stage 存放文件，COPY 才将解析结果写入表。
 - **把 Internal Stage 和 External Stage 的上传方式混为一谈。** 本地 PUT 面向 Internal Stage；External Stage 由云存储路径和 Integration 管理。
@@ -180,7 +180,7 @@ Snowflake 会记录表加载过的文件名、文件大小、ETag/内容标识�
 - **重跑文件前不查加载历史。** FORCE、文件修改、旧元数据过期和路径变化都可能改变跳过行为。
 - **只核对 COPY 成功状态，不核对金额和业务行数。** 文件加载成功不等于批次业务正确。
 
-## 完成标准
+## 文件摄取和重复处理验收
 
 - [ ] 能区分 User Stage、Table Stage、Named Internal Stage 和 External Stage。
 - [ ] 能为 CSV/JSON 等文件格式配置合理 File Format。
