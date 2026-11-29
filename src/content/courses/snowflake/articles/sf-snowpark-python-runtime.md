@@ -26,3 +26,7 @@ Snowpark Python 允许在 Snowflake 执行环境中用 Python 构建 DataFrame �
 
 - [Snowpark Python Overview](https://docs.snowflake.com/en/developer-guide/snowpark/python/index)
 - [Python Packages](https://docs.snowflake.com/en/developer-guide/udf/python/udf-python-packages)
+
+## 发布前的可复现性检查
+
+将 Runtime Version、包名和版本、代码 Commit、输入数据版本写入部署记录。CI 在目标 Snowflake 环境运行导入和最小执行测试，再运行代表性数据集的结果校验。若包升级导致行为变化，应先在候选环境比较输出和运行时长，而不是在生产 Procedure 中临时安装最新依赖。
