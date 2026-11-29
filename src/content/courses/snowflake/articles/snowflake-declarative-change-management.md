@@ -2,7 +2,7 @@
 
 ## 本节要解决的问题
 
-在 Snowflake 中管理对象定义变更，既要理解单对象 DDL 的更新边界，也要理解 DCM Projects 对一组对象的声明式管理。CREATE OR ALTER 解决单对象的“存在则按定义修改、不存在则创建”；DCM Projects 管理目标环境中的对象集合、授权和数据质量 Expectation。二者都不能替代有业务规则的数据迁移脚本。
+在 Snowflake 中管理对象定义变更，既要理解单对象 DDL 的更新边界，也要理解 DCM Projects 对一组对象的声明式管理。DCM 是 Declarative Change Management（声明式变更管理）：你先描述目标环境应该有哪些对象、权限和质量规则，再由 Snowflake 计算当前环境与目标定义之间的差异。CREATE OR ALTER 解决单对象的“存在则按定义修改、不存在则创建”；DCM Projects 管理一组受管对象。二者都不能替代有业务规则的数据迁移脚本。
 
 ## 核心知识
 
@@ -27,9 +27,9 @@ CREATE OR ALTER TABLE MART.ORDERS (
 
 ### DCM Projects 管理一组对象的目标状态
 
-DCM Project 由 Manifest 和一个或多个 SQL 对象定义文件组成。定义文件通过 DEFINE、GRANT、ATTACH 描述对象、授权和附加的数据质量规则；Snowflake 根据目标状态与当前环境计算差异。项目文件通常与 Git 一起版本管理，可以使用 Snowflake CLI 或 Snowsight 进行 Plan 和 Deploy。
+DCM Project 由 Manifest（项目清单文件）和一个或多个 SQL 对象定义文件组成。Manifest 告诉 Snowflake 项目包含哪些定义文件，以及它们如何组织；定义文件中的 DEFINE 用来声明要管理的对象，GRANT 声明该对象应授予谁哪些权限，ATTACH 则把数据质量 Expectation（预期值检查规则）等附加配置关联到对象。Snowflake 根据这些目标定义与当前环境计算差异。项目文件通常与 Git 一起版本管理，可以使用 Snowflake CLI 或 Snowsight 进行 PLAN 和 DEPLOY。
 
-PLAN 是 dry run：列出将创建、修改和删除的受管对象，不修改账户。DEPLOY 才会应用差异。部署时，已定义但不存在的对象会创建；已存在且不同的对象会修改；无变化的对象跳过；当前受项目管理但已从定义中移除的对象会被删除。GRANT 与 Expectation 也遵循项目声明。因此，项目定义文件的删除不是无害的清理动作，必须在 PLAN 中审查。
+PLAN 可以理解为部署前的变更预览：Snowflake 列出将创建、修改和删除的受管对象，但不会修改账户。DEPLOY 才会实际应用这些差异。部署时，已定义但不存在的对象会创建；已存在且不同的对象会修改；无变化的对象跳过；当前受项目管理但已从定义中移除的对象会被删除。GRANT 与 Expectation 也遵循项目声明。因此，项目定义文件的删除不是无害的清理动作，必须在 PLAN 中审查。
 
 ### 声明式对象管理与数据迁移应分开
 
