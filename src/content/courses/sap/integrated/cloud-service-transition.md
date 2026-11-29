@@ -96,3 +96,20 @@ Run 接管前至少确认：
 
 每月评审可包含服务可用性、关键业务性能、重大事件、重复问题、变更成功率、容量风险、备份恢复演练、安全事项、供应商行动项和客户满意度。每个问题都要有行动负责人和期限。服务评审不是供应商汇报会，而是共同确认风险和改进优先级的治理机制。
 
+## 关联知识点
+
+- **SAP S/4HANA 产品与架构** (`sap-s4hana-overview`)
+- **SAP 云服务、RISE 与共享责任模型** (`sap-tsm-cloud-service-model`)
+- **Hyperscaler 云基础与部署架构** (`sap-tsm-cloud-infrastructure`)
+- **SAP 技术生命周期、升级与迁移** (`sap-tsm-lifecycle-management`)
+- **SAP 运行监控、告警与可观测性** (`sap-tsm-operational-monitoring`)
+- **Technical Service Management 与客户技术治理** (`sap-tsm-customer-service-governance`)
+- **SAP Cloud ALM 与交付可观测性** (`sap-cloud-alm`)
+- **ITSM 与 SAP 应用运维** (`sap-itsm-operations`)
+- **项目治理与客户交付** (`sap-project-delivery`)
+
+## 参考资料
+
+- [SAP S/4HANA Cloud 官方文档](https://help.sap.com/docs/SAP_S4HANA_CLOUD) — 核对部署形态、产品能力和服务环境差异。
+- [SAP Cloud ALM](https://help.sap.com/docs/cloud-alm) — 核对监控、告警及服务运行视角。
+- [SAP Business Technology Platform](https://help.sap.com/docs/btp/sap-business-technology-platform) — 核对 BTP 服务边界和平台运行概念。
