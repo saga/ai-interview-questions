@@ -182,7 +182,7 @@ export default function ProgressPage({ profile, nodes, courseId, onGoTrain, cove
   const overview = (
     <div>
       {sessions.length === 0 ? (
-        <Card style={{ maxWidth: 720, margin: '0 auto' }}>
+        <Card>
           <Empty description="还没有训练记录">
             <Button type="primary" icon={<ThunderboltOutlined />} onClick={onGoTrain}>
               去开始第一次训练
@@ -379,7 +379,7 @@ export default function ProgressPage({ profile, nodes, courseId, onGoTrain, cove
   );
 
   return (
-    <div style={{ maxWidth: 980, margin: '0 auto' }}>
+    <div style={{ width: '100%' }}>
       <Typography.Title level={4} style={{ marginTop: 0 }}>
         <ThunderboltOutlined /> 我的进步
       </Typography.Title>
