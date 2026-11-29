@@ -26,3 +26,7 @@ Warehouse 规格影响可用计算资源，但查询性能还受扫描、Join、
 
 - [Warehouse Overview](https://docs.snowflake.com/en/user-guide/warehouses-overview)
 - [Understanding Compute Cost](https://docs.snowflake.com/en/user-guide/cost-understanding-compute)
+
+## 资源测试中的可比性控制
+
+测试前还要确认 Warehouse 没有被其他工作负载共享，避免并发干扰把结果变成随机值。对每个规格重复运行同一组查询，分别记录中位数和高分位耗时；如果测试期间数据发生变化，应重新固定快照或记录数据规模。上线后继续观察真实用户负载，因为实验室中的单查询收益未必能代表高峰并发下的整体体验。
