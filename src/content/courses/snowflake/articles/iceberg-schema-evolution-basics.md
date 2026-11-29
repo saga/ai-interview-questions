@@ -75,3 +75,7 @@ Apache Iceberg 规范定义 Schema/Partition Evolution，但实际变更命令�
 - [Apache Iceberg evolution guide](https://iceberg.apache.org/docs/latest/evolution/)
 - [Snowflake Apache Iceberg tables](https://docs.snowflake.com/en/user-guide/tables-iceberg)
 - [Automatic refresh for external Iceberg metadata](https://docs.snowflake.com/en/user-guide/tables-iceberg-auto-refresh)
+- [Apache Iceberg specification: schema evolution](https://iceberg.apache.org/spec/#schema-evolution)
+- [Apache Iceberg specification: partition evolution](https://iceberg.apache.org/spec/#partition-evolution)
+- [Create Apache Iceberg tables](https://docs.snowflake.com/en/user-guide/tables-iceberg-create)
+- [Manage Apache Iceberg tables](https://docs.snowflake.com/en/user-guide/tables-iceberg-manage)

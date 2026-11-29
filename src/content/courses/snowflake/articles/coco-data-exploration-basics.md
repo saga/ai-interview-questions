@@ -76,3 +76,4 @@ CoCo 可以解释 SHOW/DESCRIBE 结果、生成 profiling SQL、比较不同过�
 - [CoCo mode in Snowsight](https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code-snowsight/coco-mode)
 - [Query Profile and performance](https://docs.snowflake.com/en/user-guide/performance-query-exploring)
 - [Overview of Semantic Views](https://docs.snowflake.com/en/user-guide/views-semantic/overview)
+- [Working with joins](https://docs.snowflake.com/en/user-guide/querying-joins)
