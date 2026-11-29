@@ -26,3 +26,7 @@ SLO 不应只追求 100%。需要定义错误预算、告警阈值和业务降�
 
 - [Dynamic Tables Monitoring](https://docs.snowflake.com/en/user-guide/dynamic-tables/monitoring)
 - [Data Quality Introduction](https://docs.snowflake.com/en/user-guide/data-quality-intro)
+
+## SLO 例子：日终持仓数据产品
+
+可以把日终持仓 SLO 定义为：约定时间前完成刷新；关键账户覆盖率达到目标；金额与源端控制数在容差内；消费者查询在规定延迟内返回。若源系统延迟导致完整性未达标，应把产品标记为 provisional 并通知消费者。SLO 需要与业务截止时间和异常降级方案绑定，而不是只监控 Warehouse 是否在线。
