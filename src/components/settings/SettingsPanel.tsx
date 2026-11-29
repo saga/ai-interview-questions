@@ -218,7 +218,7 @@ export default function SettingsPanel({
   const visibleLogs = logs.filter((item) => logKind === 'all' || (item.kind ?? 'error') === logKind);
 
   return (
-    <Card style={{ maxWidth: 860, margin: '0 auto' }}>
+    <Card>
       <Typography.Title level={4} style={{ marginTop: 0 }}>
         AI 设置
       </Typography.Title>
