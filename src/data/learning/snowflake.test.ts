@@ -125,7 +125,7 @@ describe('Snowflake integrated engineering tutorials', () => {
     for (const tutorial of SNOWFLAKE_INTEGRATED_TUTORIALS) {
       expect(tutorial.id).toMatch(/^integrated-/);
       expect(tutorial.content.length, tutorial.id).toBeGreaterThan(1200);
-      const tutorialHeadings = [...tutorial.content.matchAll(/^##\\s+(.+?)\\s*$/gm)]
+      const tutorialHeadings = [...tutorial.content.matchAll(/^##\s+(.+?)\s*$/gm)]
         .map((match) => match[1].trim());
       const genericTutorialHeadings = new Set([
         '场景与目标', '架构与数据流', '实施步骤', '关键取舍', '验收清单',
