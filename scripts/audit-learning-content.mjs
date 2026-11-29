@@ -34,6 +34,8 @@ const boilerplatePatterns = [
   ['generic-generic-correction', /回到本知识点的输入条件、执行边界和验证证据，确认判断成立的前提/],
   ['generic-generic-misconception', /认为.+完全相同[\s\S]{0,120}业务指标必须定义分子、分母/],
   ['generic-observability-wrapper', /日志解释发生了什么，指标观察趋势，Trace 关联跨步骤执行/],
+  // Reject the two user-visible language defects that must not return in future lessons.
+  ['unexplained-stream-offset-jargon', /普通\\s*SELECT\\s*可以反复查看[^。\\n]{0,40}不推进\\s*offset/i],
 ];
 
 function normalize(text) {
@@ -322,6 +324,16 @@ for (const doc of docs) {
     }
     for (const [name, pattern] of boilerplatePatterns) {
       if (pattern.test(doc.markdown)) qualityProblems.push({ id: doc.id, path: doc.path, problem: '模板残留：' + name });
+    }
+    const speculativeRootCauseHeadings = doc.markdown
+      .split('\\n')
+      .filter((line) => /^#{2,4}\\s/.test(line) && /(?:问题可能在|问题可能出在|偶发.{0,24}可能是|故障.{0,24}可能是)/.test(line));
+    for (const heading of speculativeRootCauseHeadings) {
+      reviewNotes.push({
+        id: doc.id,
+        path: doc.path,
+        problem: '标题把未经验证的根因写成结论，需改成知识点或待排查问题：' + heading,
+      });
     }
   }
 
