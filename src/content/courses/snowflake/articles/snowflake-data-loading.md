@@ -20,7 +20,7 @@ Snowflake 的三类摄取方式看起来都能把数据写进表，但它们的�
 
 ## 文件批次：COPY INTO 仍然是最直接的控制方式
 
-COPY INTO 从内部或外部 Stage 读取文件并写入目标表。调用方决定什么时候执行、使用哪个 Warehouse、采用什么 File Format 和错误处理策略。
+COPY INTO 从 Stage 读取文件并写入目标表。Stage 是文件装载前的暂存位置，可以位于 Snowflake 内部，也可以指向外部对象存储；File Format（文件格式定义）告诉 Snowflake 应按 CSV、JSON、Parquet 等哪种规则解析文件。调用方决定什么时候执行、使用哪个 Warehouse，以及遇到坏文件或坏记录时怎样处理。
 
 ~~~sql
 COPY INTO RAW.ORDERS
@@ -46,7 +46,7 @@ Snowpipe 把一条 COPY INTO 语句放在 Pipe 对象中。外部存储通知或
 
 ## 行事件：Streaming 把文件等待从链路中移走
 
-Snowpipe Streaming 由客户端通过 SDK 或 REST API 直接发送行数据，不需要先生成文件、上传 Stage，再等待文件通知。客户端通过 Channel 组织写入流，并用 Offset Token 等进度信息支持故障后的恢复。
+Snowpipe Streaming 由客户端通过 SDK 或 REST API 直接发送行数据，不需要先生成文件、上传 Stage，再等待文件通知。Channel 是一条逻辑写入通道，用来组织客户端提交的数据。使用 Named Channel 时，客户端还可以提交 Offset Token（源端进度标记），由 Snowflake 记录这条通道已经确认写入到哪个源位置；客户端重启后可读取已提交的标记，从下一条记录继续。Elastic Channel 不提供同样的顺序和恢复保证，不能把两种通道的语义混为一谈。Offset Token 也不是业务事件 ID，去重仍需要稳定的 event_id 或业务键。
 
 同一 Channel 内可以维护有序写入，但多个 Channel 之间没有全局顺序。若业务依赖跨分区顺序，需要在数据中保留源端时间戳、分区和序列信息，在下游按业务规则处理。
 
