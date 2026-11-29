@@ -1,10 +1,10 @@
 # Agent 运行证据、评测与 MCP 集成
 
-## 本节要解决的问题
+## Agent 给错答案时，怎样还原它实际调用了哪些工具？
 
 Agent 在生产环境中给出错误答案时，不能只看最终文本。需要还原用户请求、规划、工具选择、工具输入输出、SQL 执行、响应生成和用户反馈，并判断问题发生在检索、工具执行、编排还是最终回答阶段。本节聚焦 Cortex Agent 的可观测性、离线评测和 MCP 外部工具边界。
 
-## 核心知识
+## Thread、Turn、Trace、Span、评测和 MCP 分别记录什么
 
 ### 一次用户回合对应一条 Trace，内部执行由 Span 组成
 
@@ -33,7 +33,7 @@ Cortex Agent MCP Connector 通过 API Integration 连接远端 MCP Server，并�
 
 MCP Connector 的认证、token 生命周期和远端 API 权限需要单独管理。禁用 API Integration 会使相关 token 失效并阻止工具调用；删除 Integration 会连同配置和 Secrets 一起删除。Agent Trace 会记录 MCP 工具调用，但完整输入/输出可能被脱敏。
 
-## 工程实施步骤
+## 从真实运行轨迹定位工具、SQL 和回答错误
 
 1. 为每个业务请求保存 thread_id、turn/run 标识、用户、Role、业务请求 ID 和应用版本，建立从用户操作到 Snowflake 执行记录的关联键。
 2. 在生产 Snowsight Agent Observability 中查看 Thread 和 Turn，使用 trace_id 获取本次请求的完整 Span；将计划、工具调用、SQL、错误和最终响应按时间重建。
@@ -63,7 +63,7 @@ WHERE TRACE:trace_id::STRING = '<trace-id>';
 
 实际 UDTF 参数和可见字段应按 Agent 类型及当前账户文档确认。生产分析优先使用受控视图，避免将未脱敏工具内容广泛暴露。
 
-## 场景分析
+## Search 找到旧政策，Agent 却引用了新版本
 
 客服 Agent 先检索退款政策，再通过 Analyst 查询订单，最后调用 MCP 工具创建补偿工单。用户反馈工单重复创建，但 Agent 最终回答只显示“已完成”。
 
@@ -71,7 +71,7 @@ WHERE TRACE:trace_id::STRING = '<trace-id>';
 
 将事故输入加入 Evaluation Dataset，分别评估工具选择、工具参数、执行结果和最终回答。对创建工单这类副作用操作，离线评分只能发现行为回归，仍需由工具端授权和幂等逻辑阻止重复执行。
 
-## 常见误区
+## 最终回答和一次工具调用都不足以代表完整执行证据
 
 - **只保留 Agent 最终回答。** 没有 Trace 和 Span 就无法区分计划、工具、SQL 与响应阶段的问题。
 - **把 Thread、Turn 和 Trace 当同一个对象。** Thread 包含多个 Turn，一个 Turn 对应一条 Trace，Trace 包含多个 Span。
@@ -81,7 +81,7 @@ WHERE TRACE:trace_id::STRING = '<trace-id>';
 - **认为 MONITOR 权限就能读取所有敏感工具输入输出。** 未脱敏内容还需要专门权限，必须按调查需要授权。
 - **用 LLM 评测分数代替副作用安全。** 工单、付款和权限变更仍需服务端幂等、授权和审计。
 
-## 完成标准
+## Agent 运行可观测性与离线评测验收
 
 - [ ] 能解释 Thread、Turn、Trace 和 Span 的层级关系。
 - [ ] 能通过 trace_id 重建 Cortex Agent 的一次执行路径。
