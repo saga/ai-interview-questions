@@ -27,3 +27,7 @@ Information Schema 的 Query History 函数适合较近时间窗口；Account Us
 - [Query History](https://docs.snowflake.com/en/user-guide/ui-query-history)
 - [QUERY_HISTORY Function](https://docs.snowflake.com/en/sql-reference/functions/query_history)
 - [Account Usage](https://docs.snowflake.com/en/sql-reference/account-usage)
+
+## 让告警具备业务上下文
+
+单纯告警“查询耗时超过 60 秒”会产生大量无效通知。更好的规则是把查询归属到数据产品或应用，并按基线判断异常，例如某个结算应用的扫描量突然增长三倍，或相同 Query Tag 在短时间内重复执行数百次。告警消息应附带 Query ID、用户、Role、Warehouse、时间范围和排查入口，避免值班人员再从账户总日志中盲目搜索。
