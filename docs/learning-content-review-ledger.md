@@ -162,26 +162,26 @@
 | `snowflake-role-hierarchy-grants` | [系统角色、自定义角色与授权层级](../src/content/courses/snowflake/articles/snowflake-role-hierarchy-grants.md) | 首轮审查无明显表达阻断，待技术终审 |
 | `snowflake-masking-tagging-policies` | [掩码策略、对象标签与数据分类](../src/content/courses/snowflake/articles/snowflake-masking-tagging-policies.md) | 首轮审查无明显表达阻断，待技术终审 |
 | `snowflake-resource-monitoring-account-usage` | [Resource Monitor 与 ACCOUNT_USAGE](../src/content/courses/snowflake/articles/snowflake-resource-monitoring-account-usage.md) | 首轮审查无明显表达阻断，待技术终审 |
-| `snowflake-connectors-integrations` | [Snowflake 驱动、Connector 与 Integration](../src/content/courses/snowflake/articles/snowflake-connectors-integrations.md) | 待逐篇审查 |
+| `snowflake-connectors-integrations` | [Snowflake 驱动、Connector 与 Integration](../src/content/courses/snowflake/articles/snowflake-connectors-integrations.md) | 首轮审查无明显表达阻断，待技术终审 |
 | `snowflake-data-unloading` | [COPY INTO 导出与数据卸载](../src/content/courses/snowflake/articles/snowflake-data-unloading.md) | 已调整章节标题，待终审 |
 | `snowflake-caching` | [Query Result、Metadata 与 Warehouse Cache](../src/content/courses/snowflake/articles/snowflake-caching.md) | 已调整章节标题，待终审 |
-| `snowflake-query-optimization-services` | [Clustering、Search Optimization、Query Acceleration 与 Materialized View](../src/content/courses/snowflake/articles/snowflake-query-optimization-services.md) | 待逐篇审查 |
-| `snowflake-data-sharing-reader-accounts` | [Provider、Consumer、Share 与 Reader Account](../src/content/courses/snowflake/articles/snowflake-data-sharing-reader-accounts.md) | 待逐篇审查 |
+| `snowflake-query-optimization-services` | [Clustering、Search Optimization、Query Acceleration 与 Materialized View](../src/content/courses/snowflake/articles/snowflake-query-optimization-services.md) | 首轮审查无明显表达阻断，待技术终审 |
+| `snowflake-data-sharing-reader-accounts` | [Provider、Consumer、Share 与 Reader Account](../src/content/courses/snowflake/articles/snowflake-data-sharing-reader-accounts.md) | 首轮审查无明显表达阻断，待技术终审 |
 | `snowflake-marketplace-native-apps` | [Marketplace Listing、Clean Rooms 与 Native Apps](../src/content/courses/snowflake/articles/snowflake-marketplace-native-apps.md) | 已调整章节标题，待终审 |
-| `sf-demo-notebooks-workspace` | [Snowflake Notebooks 工作区与交互执行](../src/content/courses/snowflake/articles/sf-demo-notebooks-workspace.md) | 待逐篇审查 |
+| `sf-demo-notebooks-workspace` | [Snowflake Notebooks 工作区与交互执行](../src/content/courses/snowflake/articles/sf-demo-notebooks-workspace.md) | 首轮审查无明显表达阻断，待技术终审 |
 | `sf-demo-sql-python-interop` | [SQL 与 Python 的协同分析](../src/content/courses/snowflake/articles/sf-demo-sql-python-interop.md) | 已调整章节标题，待终审 |
 | `sf-demo-snowpark-dataframe` | [Snowpark DataFrame 转换与优化](../src/content/courses/snowflake/articles/sf-demo-snowpark-dataframe.md) | 已调整章节标题，待终审 |
 | `sf-demo-data-pipeline` | [端到端数据工程管道](../src/content/courses/snowflake/articles/sf-demo-data-pipeline.md) | 已调整章节标题，待终审 |
-| `sf-demo-pipeline-observability` | [数据管道可观测性与告警](../src/content/courses/snowflake/articles/sf-demo-pipeline-observability.md) | 待逐篇审查 |
+| `sf-demo-pipeline-observability` | [数据管道可观测性与告警](../src/content/courses/snowflake/articles/sf-demo-pipeline-observability.md) | 首轮审查无明显表达阻断，待技术终审 |
 | `sf-demo-warehouse-utilization` | [Warehouse 利用率、并发与容量](../src/content/courses/snowflake/articles/sf-demo-warehouse-utilization.md) | 已调整章节标题，待终审 |
 | `sf-demo-query-profile` | [Query Profile 与 SQL 性能诊断](../src/content/courses/snowflake/articles/sf-demo-query-profile.md) | 已调整章节标题，待终审 |
 | `sf-demo-query-cost` | [Query Cost Monitoring 与费用归因](../src/content/courses/snowflake/articles/sf-demo-query-cost.md) | 已调整章节标题，待终审 |
 | `sf-demo-query-cache` | [查询缓存效果与性能验证](../src/content/courses/snowflake/articles/sf-demo-query-cache.md) | 已调整章节标题，待终审 |
 | `sf-demo-feature-store` | [Snowflake Feature Store 特征管理](../src/content/courses/snowflake/articles/sf-demo-feature-store.md) | 已调整章节标题，待终审 |
 | `sf-demo-model-registry` | [Snowflake Model Registry 与模型生命周期](../src/content/courses/snowflake/articles/sf-demo-model-registry.md) | 已调整章节标题，待终审 |
-| `sf-demo-cortex-functions` | [Cortex LLM 函数与任务选型](../src/content/courses/snowflake/articles/sf-demo-cortex-functions.md) | 待逐篇审查 |
+| `sf-demo-cortex-functions` | [Cortex LLM 函数与任务选型](../src/content/courses/snowflake/articles/sf-demo-cortex-functions.md) | 已修订，待最终复核 |
 | `sf-demo-document-ai` | [文档解析与结构化抽取](../src/content/courses/snowflake/articles/sf-demo-document-ai.md) | 已调整章节标题，待终审 |
-| `sf-demo-cortex-search-rag` | [Cortex Search、检索与 RAG](../src/content/courses/snowflake/articles/sf-demo-cortex-search-rag.md) | 待逐篇审查 |
+| `sf-demo-cortex-search-rag` | [Cortex Search、检索与 RAG](../src/content/courses/snowflake/articles/sf-demo-cortex-search-rag.md) | 已调整章节标题，待终审 |
 | `sf-demo-semantic-analyst` | [Semantic Views 与 Cortex Analyst](../src/content/courses/snowflake/articles/sf-demo-semantic-analyst.md) | 已调整章节标题，待终审 |
 | `sf-demo-cortex-agents` | [Cortex Agents 工具编排与边界](../src/content/courses/snowflake/articles/sf-demo-cortex-agents.md) | 已调整章节标题，待终审 |
 | `sf-demo-agentic-analytics` | [Agentic Analytics 端到端分析](../src/content/courses/snowflake/articles/sf-demo-agentic-analytics.md) | 已调整章节标题，待终审 |
@@ -193,13 +193,13 @@
 | `sf-demo-udf-procedure` | [UDF、存储过程与语言运行时](../src/content/courses/snowflake/articles/sf-demo-udf-procedure.md) | 已调整章节标题，待终审 |
 | `sf-demo-git-workspaces` | [Snowflake Workspaces 与 Git 协作](../src/content/courses/snowflake/articles/sf-demo-git-workspaces.md) | 已调整章节标题，待终审 |
 | `sf-demo-cicd-release` | [Snowflake CLI、CI/CD 与发布门禁](../src/content/courses/snowflake/articles/sf-demo-cicd-release.md) | 已调整章节标题，待终审 |
-| `sf-demo-container-runtime` | [Snowflake Container Runtime 与依赖管理](../src/content/courses/snowflake/articles/sf-demo-container-runtime.md) | 待逐篇审查 |
+| `sf-demo-container-runtime` | [Snowflake Container Runtime 与依赖管理](../src/content/courses/snowflake/articles/sf-demo-container-runtime.md) | 首轮审查无明显表达阻断，待技术终审 |
 | `sf-demo-schema-change` | [Schema Change Tracker 与兼容性](../src/content/courses/snowflake/articles/sf-demo-schema-change.md) | 已调整章节标题，待终审 |
 | `sf-demo-scheduled-query` | [定时查询、报告和告警调度](../src/content/courses/snowflake/articles/sf-demo-scheduled-query.md) | 已修订，待最终复核 |
-| `sf-demo-anomaly-detection` | [异常检测与 Cortex ML Functions](../src/content/courses/snowflake/articles/sf-demo-anomaly-detection.md) | 待逐篇审查 |
+| `sf-demo-anomaly-detection` | [异常检测与 Cortex ML Functions](../src/content/courses/snowflake/articles/sf-demo-anomaly-detection.md) | 已修订，待最终复核 |
 | `sf-demo-eda-visualization` | [EDA、可视化与数据故事](../src/content/courses/snowflake/articles/sf-demo-eda-visualization.md) | 已调整章节标题，待终审 |
 | `snowflake-sql-foundations` | [SQL 基础语义、类型与对象边界](../src/content/courses/snowflake/articles/snowflake-sql-foundations.md) | 已调整章节标题，待终审 |
-| `snowflake-query-joins-aggregation` | [JOIN、聚合与结果粒度](../src/content/courses/snowflake/articles/snowflake-query-joins-aggregation.md) | 待逐篇审查 |
+| `snowflake-query-joins-aggregation` | [JOIN、聚合与结果粒度](../src/content/courses/snowflake/articles/snowflake-query-joins-aggregation.md) | 已修订，待最终复核 |
 | `snowflake-window-ctes` | [窗口函数、CTE 与分阶段 SQL](../src/content/courses/snowflake/articles/snowflake-window-ctes.md) | 已调整章节标题，待终审 |
 | `snowflake-dml-data-correctness` | [DML、MERGE 与数据质量保证](../src/content/courses/snowflake/articles/snowflake-dml-data-correctness.md) | 待逐篇审查 |
 | `snowflake-transactions-concurrency` | [事务边界与并发数据修改](../src/content/courses/snowflake/articles/snowflake-transactions-concurrency.md) | 待逐篇审查 |
