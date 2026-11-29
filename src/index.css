@@ -167,7 +167,7 @@ body,
 }
 
 .app-layout > .app-header,
-.app-layout > .ant-menu-horizontal {
+.app-layout > .app-nav-scroll {
   flex: 0 0 auto;
 }
 
@@ -183,36 +183,80 @@ body,
 }
 
 .app-header {
+  display: flex;
+  justify-content: center;
+  padding: 0;
+}
+
+.app-shell-width,
+.app-page-container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
   padding-inline: 24px;
 }
 
-/* Navigation uses a content-sized bar and equal-width tabs. */
-.app-nav.ant-menu-horizontal {
+.app-header-inner {
   display: flex;
-  flex-wrap: nowrap;
-  width: fit-content;
-  max-width: 100%;
-  margin-inline: auto;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  line-height: normal;
+}
+
+.app-nav-scroll {
+  width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
-  white-space: nowrap;
+  scrollbar-width: none;
   border-bottom: 1px solid #f0f0f0;
+}
+
+.app-nav-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.app-nav-inner {
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  width: max-content;
+  min-width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.app-nav.ant-menu-horizontal {
+  display: flex;
+  flex: 0 0 auto;
+  width: max-content;
+  min-width: max-content;
+  max-width: none;
+  flex-wrap: nowrap;
+  overflow: visible;
+  white-space: nowrap;
+  border-bottom: 0;
 }
 
 .app-nav.ant-menu-horizontal > .ant-menu-item {
   box-sizing: border-box;
   display: inline-flex;
-  flex: 0 0 120px;
+  flex: 0 0 144px;
   align-items: center;
   justify-content: center;
-  width: 120px;
-  min-width: 120px;
+  width: 144px;
+  min-width: 144px;
   margin-inline: 0;
-  padding-inline: 8px;
+  padding-inline: 10px;
   white-space: nowrap;
 }
 
 .app-nav .ant-menu-title-content {
+  overflow: visible;
+  text-overflow: clip;
   white-space: nowrap;
 }
 
@@ -222,13 +266,13 @@ body,
   max-height: 100%;
   overflow-y: auto;
   overscroll-behavior-y: contain;
-  padding: 24px;
+  padding: 24px 0;
 }
 
 .training-quiz-content {
   width: 100%;
-  max-width: 1120px;
-  margin-inline: auto;
+  min-width: 0;
+  margin: 0;
 }
 
 .copilot-shell {
@@ -239,12 +283,22 @@ body,
   overscroll-behavior: contain;
 }
 
-@media (max-width: 768px) {
-  /* 375px 下 24px 内边距要吃掉 13% 的可用宽度，收到 12px。 */
-  .app-header {
-    padding-inline: 12px;
+@media (max-width: 1200px) {
+  .app-shell-width,
+  .app-page-container,
+  .app-nav-inner {
+    width: 100%;
+    max-width: none;
+    padding-inline: 16px;
   }
 
+  .app-nav-inner {
+    justify-content: flex-start;
+    margin-inline: 0;
+  }
+}
+
+@media (max-width: 768px) {
   .training-quiz-content {
     max-width: 100%;
   }
@@ -356,8 +410,8 @@ body,
 /* Learning workspace: keep navigation quiet and give the lesson the space. */
 .study-page {
   width: 100%;
-  max-width: 1680px;
-  margin: 0 auto;
+  min-width: 0;
+  margin: 0;
 }
 
 .study-toolbar {
