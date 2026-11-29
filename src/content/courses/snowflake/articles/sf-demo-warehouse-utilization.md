@@ -1,10 +1,10 @@
 # Warehouse 利用率、并发与容量
 
-## 本节要解决的问题
+## 仓库看起来很忙，究竟是查询运行还是排队？
 
 使用 Warehouse Load History、Query History 和 Metering 识别仓库过载、资源不足、启动排队和空闲浪费，并判断应该扩大规格、使用 multi-cluster、拆分负载还是调整自动暂停策略。不要把 Warehouse 利用率当作单一百分比指标。
 
-## 核心知识
+## Running、Queued、Provisioning 和 Blocked 分别代表什么
 
 ### WAREHOUSE_LOAD_HISTORY 显示运行、排队和阻塞负载
 
@@ -20,7 +20,7 @@ ACCOUNT_USAGE.WAREHOUSE_LOAD_HISTORY 按 5 分钟区间提供 AVG_RUNNING、AVG_
 
 WAREHOUSE_METERING_HISTORY 反映小时级 Warehouse credits；Query History 有查询级时间和排队字段。将二者与业务吞吐量、SLA、自动暂停时间和集群数放在一起，才能区分容量不足和资源闲置。
 
-## 工程实施步骤
+## 用负载历史判断扩容、拆分或调整并发
 
 1. 选定 Warehouse 和业务高峰时间，查询 WAREHOUSE_LOAD_HISTORY，观察 AVG_RUNNING、AVG_QUEUED_LOAD、AVG_QUEUED_PROVISIONING 与 AVG_BLOCKED。
 2. 结合 Query History 检查排队的是哪些 SQL、用户和团队，区分短查询高并发与少量长查询占满资源。
@@ -46,7 +46,7 @@ WHERE start_time >= DATEADD(day, -7, CURRENT_TIMESTAMP())
 ORDER BY start_time DESC;
 ~~~
 
-## 场景分析
+## 多个团队同时跑报表时如何区分资源瓶颈
 
 财务报表高峰期出现排队，运营团队同时抱怨查询响应变慢。平台团队看到仓库平均运行负载不高，怀疑 Warehouse 规格太小。
 
@@ -54,7 +54,7 @@ ORDER BY start_time DESC;
 
 容量方案可以是独立 BI Warehouse、Multi-cluster Auto-scale 或调整仓库规格，具体取决于证据。验收以高峰 p95、排队量、报表完成窗口和 credits 为准，不能用低日均利用率证明高峰容量充足。
 
-## 常见误区
+## Warehouse 利用率高不一定意味着 SQL 执行效率高
 
 - **只看全天平均利用率。** 高峰队列会被长时间低负载稀释，需按时间段分析。
 - **把 AVG_QUEUED_LOAD 当成 SQL 执行时间。** 它描述过载导致的队列负载，需与 Query History 的时间字段区别使用。
@@ -62,7 +62,7 @@ ORDER BY start_time DESC;
 - **忽略 provisioning 与 blocked。** 仓库启动、扩缩容和事务锁会造成等待，但原因并不是计算资源过载。
 - **只看 Load History 不看 credits。** 高利用率可能高效，也可能是昂贵的长查询；低利用率也可能伴随空闲费用。
 
-## 完成标准
+## 仓库容量和费用验证
 
 - [ ] 能解释四类 Warehouse Load 指标。
 - [ ] 能区分过载排队、provisioning 等待与事务阻塞。
