@@ -448,14 +448,20 @@ if (pendingSources.length) {
 if (sourceMissing.length) {
   console.log(`  来源元数据缺失：${sourceMissing.slice(0, 16).join(', ')}${sourceMissing.length > 16 ? ' …' : ''}`);
 }
+// Missing code/table/scenario detection is advisory: some lessons teach a
+// mechanism through prose, state transitions or a decision trace. Keep those
+// notes visible for human review, but do not force every article to add code.
+const blockingReviewNotes = reviewNotes.filter((item) =>
+  !item.problem.startsWith('未检测到可复核实例；'),
+);
 if ((strict || strictAll) && (
   duplicates.length > 0
   || structureProblems.length > 0
   || qualityProblems.length > 0
-  || reviewNotes.length > 0
+  || blockingReviewNotes.length > 0
   || pendingSources.length > 0
   || sourceMissing.length > 0
 )) {
-  console.error('学习内容质量门禁失败：存在重复、结构缺失、内容薄弱、缺少可复核实例或来源未完成核验。');
+  console.error('学习内容质量门禁失败：存在重复、结构缺失、内容薄弱、阻断级标题问题或来源未完成核验。');
   process.exit(1);
 }
