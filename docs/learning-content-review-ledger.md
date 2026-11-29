@@ -168,7 +168,7 @@
 | `snowflake-query-optimization-services` | [Clustering、Search Optimization、Query Acceleration 与 Materialized View](../src/content/courses/snowflake/articles/snowflake-query-optimization-services.md) | 已调整章节标题，待终审 |
 | `snowflake-data-sharing-reader-accounts` | [Provider、Consumer、Share 与 Reader Account](../src/content/courses/snowflake/articles/snowflake-data-sharing-reader-accounts.md) | 首轮审查无明显表达阻断，待技术终审 |
 | `snowflake-marketplace-native-apps` | [Marketplace Listing、Clean Rooms 与 Native Apps](../src/content/courses/snowflake/articles/snowflake-marketplace-native-apps.md) | 已调整章节标题，待终审 |
-| `sf-demo-notebooks-workspace` | [Snowflake Notebooks 工作区与交互执行](../src/content/courses/snowflake/articles/sf-demo-notebooks-workspace.md) | 首轮审查无明显表达阻断，待技术终审 |
+| `sf-demo-notebooks-workspace` | [Snowflake Notebooks 工作区与交互执行](../src/content/courses/snowflake/articles/sf-demo-notebooks-workspace.md) | 已调整章节标题，待终审 |
 | `sf-demo-sql-python-interop` | [SQL 与 Python 的协同分析](../src/content/courses/snowflake/articles/sf-demo-sql-python-interop.md) | 已调整章节标题，待终审 |
 | `sf-demo-snowpark-dataframe` | [Snowpark DataFrame 转换与优化](../src/content/courses/snowflake/articles/sf-demo-snowpark-dataframe.md) | 已调整章节标题，待终审 |
 | `sf-demo-data-pipeline` | [端到端数据工程管道](../src/content/courses/snowflake/articles/sf-demo-data-pipeline.md) | 已调整章节标题，待终审 |
