@@ -38,12 +38,12 @@
 | `snowflake-coco-assisted-development` | [Snowflake CoCo 的 AI 辅助探索、编码与优化](../src/content/courses/snowflake/articles/snowflake-coco-assisted-development.md) | 待逐篇审查 |
 | `cortex-document-functions` | [Cortex 文档解析、分类与结构化抽取](../src/content/courses/snowflake/articles/cortex-document-functions.md) | 待逐篇审查 |
 | `semantic-metric-governance` | [业务语义与统一指标治理](../src/content/courses/snowflake/articles/semantic-metric-governance.md) | 待逐篇审查 |
-| `object-access-governance` | [对象权限、RBAC 与数据访问治理](../object-access-governance.md) | 待逐篇审查 |
-| `warehouse-query-diagnostics` | [Warehouse、Query Profile 与成本根因诊断](../warehouse-query-diagnostics.md) | 待逐篇审查 |
+| `object-access-governance` | [对象权限、RBAC 与数据访问治理](../src/content/courses/snowflake/articles/object-access-governance.md) | 待逐篇审查 |
+| `warehouse-query-diagnostics` | [Warehouse、Query Profile 与成本根因诊断](../src/content/courses/snowflake/articles/warehouse-query-diagnostics.md) | 待逐篇审查 |
 | `snowflake-stages-file-formats` | [Stage 与 File Format 基础](../src/content/courses/snowflake/articles/snowflake-stages-file-formats.md) | 待逐篇审查 |
 | `snowflake-micro-partitions` | [微分区与分区裁剪基础](../src/content/courses/snowflake/articles/snowflake-micro-partitions.md) | 待逐篇审查 |
-| `copy-into-file-format-validation` | [COPY INTO 文件匹配与加载校验](../copy-into-file-format-validation.md) | 待逐篇审查 |
-| `sql-transformations-basics` | [SQL 过滤、连接与聚合基础](../sql-transformations-basics.md) | 待逐篇审查 |
+| `copy-into-file-format-validation` | [COPY INTO 文件匹配与加载校验](../src/content/courses/snowflake/articles/copy-into-file-format-validation.md) | 待逐篇审查 |
+| `sql-transformations-basics` | [SQL 过滤、连接与聚合基础](../src/content/courses/snowflake/articles/sql-transformations-basics.md) | 待逐篇审查 |
 | `snowflake-query-history` | [查询历史与运行状态](../src/content/courses/snowflake/articles/snowflake-query-history.md) | 待逐篇审查 |
 | `snowflake-cli-deploy-basics` | [Snowflake CLI 连接与部署基础](../src/content/courses/snowflake/articles/snowflake-cli-deploy-basics.md) | 待逐篇审查 |
 | `iceberg-managed-external-basics` | [Snowflake-managed 与 external Iceberg 表](../src/content/courses/snowflake/articles/iceberg-managed-external-basics.md) | 待逐篇审查 |
@@ -79,15 +79,15 @@
 | `postgresql-explain-plans-statistics` | [PostgreSQL EXPLAIN、统计信息与计划诊断](../src/content/courses/snowflake/articles/postgresql-explain-plans-statistics.md) | 待逐篇审查 |
 | `postgresql-index-strategies` | [PostgreSQL 索引类型与设计策略](../src/content/courses/snowflake/articles/postgresql-index-strategies.md) | 待逐篇审查 |
 | `postgresql-query-patterns-extensions` | [PostgreSQL 查询模式、全文搜索与扩展](../src/content/courses/snowflake/articles/postgresql-query-patterns-extensions.md) | 待逐篇审查 |
-| `enterprise-data-zones` | [Raw、Conformed 与 Curated 数据分层](../enterprise-data-zones.md) | 待逐篇审查 |
-| `dimensional-modeling` | [事实粒度、维度建模与连接基数](../dimensional-modeling.md) | 待逐篇审查 |
-| `historical-data-strategy` | [长期业务历史、恢复窗口与回补](../historical-data-strategy.md) | 已修订，待最终复核 |
+| `enterprise-data-zones` | [Raw、Conformed 与 Curated 数据分层](../src/content/courses/snowflake/articles/enterprise-data-zones.md) | 待逐篇审查 |
+| `dimensional-modeling` | [事实粒度、维度建模与连接基数](../src/content/courses/snowflake/articles/dimensional-modeling.md) | 待逐篇审查 |
+| `historical-data-strategy` | [长期业务历史、恢复窗口与回补](../src/content/courses/snowflake/articles/historical-data-strategy.md) | 已修订，待最终复核 |
 | `semantic-layer-design` | [Snowflake 语义层与统一业务指标](../src/content/courses/snowflake/articles/semantic-layer-design.md) | 待逐篇审查 |
 | `data-governance-access-control` | [数据平台 RBAC、脱敏与行级治理](../src/content/courses/snowflake/articles/data-governance-access-control.md) | 待逐篇审查 |
-| `sql-release-engineering` | [SQL 定义版本控制与环境发布](../sql-release-engineering.md) | 待逐篇审查 |
-| `incremental-pipeline-reliability` | [增量管道幂等、去重与迟到数据](../incremental-pipeline-reliability.md) | 已修订，待最终复核 |
+| `sql-release-engineering` | [SQL 定义版本控制与环境发布](../src/content/courses/snowflake/articles/sql-release-engineering.md) | 待逐篇审查 |
+| `incremental-pipeline-reliability` | [增量管道幂等、去重与迟到数据](../src/content/courses/snowflake/articles/incremental-pipeline-reliability.md) | 已修订，待最终复核 |
 | `data-quality-testing` | [分层数据质量门禁与批次对账](../src/content/courses/snowflake/articles/data-quality-testing.md) | 待逐篇审查 |
-| `warehouse-cost-optimization` | [仓库成本诊断与运行约束](../warehouse-cost-optimization.md) | 待逐篇审查 |
+| `warehouse-cost-optimization` | [仓库成本诊断与运行约束](../src/content/courses/snowflake/articles/warehouse-cost-optimization.md) | 待逐篇审查 |
 | `data-observability-lineage` | [数据新鲜度、执行证据与血缘](../src/content/courses/snowflake/articles/data-observability-lineage.md) | 待逐篇审查 |
 | `iceberg-external-catalog-integration` | [Iceberg Catalog、外部引擎与权限边界](../src/content/courses/snowflake/articles/iceberg-external-catalog-integration.md) | 待逐篇审查 |
 | `iceberg-metadata-files-manifests` | [Iceberg Metadata、Manifest 与快照读取路径](../src/content/courses/snowflake/articles/iceberg-metadata-files-manifests.md) | 待逐篇审查 |
