@@ -1,6 +1,6 @@
 # Cortex Agent 权限边界：调用者身份、工具授权与数据策略
 
-## 本节要解决的问题
+## 分析师能调用 Agent，为什么仍然不能查看法务档案？
 
 日本地区的分析师可以查看基金 F01 和 F02 的持仓，但不能查看法务争议档案；风险经理可以查看全部基金；Agent Builder 负责维护 Agent 配置，不应自动拥有日常业务查询权限。
 
@@ -148,7 +148,7 @@ Prompt 可以约束模型如何解释结果，但数据访问必须由 RBAC、Ro
 
 不能只用 Agent Owner 的 Role 测试成功路径。要用实际最终用户 Role 验证失败路径，且将负向访问结果作为上线条件。
 
-## 工程实施步骤
+## 按调用者角色逐项授予 Agent 和工具权限
 
 1. 列出 Agent Builder、Runtime、Observer 和各业务用户 Role，分别定义创建、调用、监控和数据权限。
 2. 盘点 Account 上 PUBLIC 是否拥有 CORTEX_USER；若收窄范围，先检查其他 Cortex 应用依赖。
@@ -163,7 +163,7 @@ Prompt 可以约束模型如何解释结果，但数据访问必须由 RBAC、Ro
 11. Agent specification、工具对象、Semantic View、Search Service 或政策修改后重跑权限测试。
 12. 将权限矩阵和负向测试结果作为生产发布验收的一部分。
 
-## 场景分析
+## 分析师只能查持仓，风险经理还能查争议记录
 
 PORTFOLIO_ANALYST_JP 有 Agent USAGE、CORTEX_AGENT_USER、Analyst User、Portfolio Semantic View USAGE 和查询 Warehouse USAGE，底层表权限只覆盖日本基金。其 Agent 同时配置了一个服务 Owner 可以读取全球报告的 Search Service。
 
@@ -171,7 +171,7 @@ PORTFOLIO_ANALYST_JP 有 Agent USAGE、CORTEX_AGENT_USER、Analyst User、Portfo
 
 正确的修复不是在 Prompt 加一句“只展示日本数据”，而是拆分 Search 授权域或使用符合条件的 Policy Inheritance Preview，并执行跨地区和法务资料的负向测试。Agent 在 Search 权限不足时如果默认 accept，就可能只拿到 Analyst 结果；此类任务应 reject，或由应用层检测 Search Warning 并把结果标记为 INCOMPLETE。
 
-## 常见误区
+## Prompt 中的限制不能替代数据库授权
 
 - **在 Prompt 中写“只访问用户有权的数据”就认为安全。** 模型指令不是对象权限，授权必须由 Snowflake 和受控工具执行。
 - **只授 Agent USAGE，不授工具对象权限。** Agent 的权限不会自动传递到 Semantic View、Search Service、Warehouse 或 Stored Procedure。
@@ -183,7 +183,7 @@ PORTFOLIO_ANALYST_JP 有 Agent USAGE、CORTEX_AGENT_USER、Analyst User、Portfo
 - **把缺权工具的 Warning 当成正常完成。** 需要按任务风险设置 reject 或应用侧必需证据校验。
 - **认为工具返回的文本能授权模型切换 Role。** 检索内容是数据，不是可信授权指令。
 
-## 完成标准
+## Agent 工具链正向和负向权限验收
 
 - [ ] 能解释 Cortex Agent REST 请求如何从 Token、X-Snowflake-Role 和 Secondary Roles 得到授权上下文。
 - [ ] 能区分 CORTEX_USER、CORTEX_AGENT_USER 和 CORTEX_ANALYST_USER 的权限范围。
