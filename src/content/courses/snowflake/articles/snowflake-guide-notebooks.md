@@ -8,7 +8,7 @@
 
 ## 先分清 Legacy Notebook 与 Workspaces Notebook
 
-当前新一代 Notebook 位于 Snowsight Workspaces，提供 Jupyter 兼容的文件工作区、终端、Git 集成和共享协作。旧版 Notebooks 已被称为 Legacy Notebooks；自 2026 年 9 月起，Snowflake 已停止创建新的 Legacy Notebook。迁移不是简单复制文件，旧 Notebook 中部分组件和依赖需要调整。
+当前新一代 Notebook 位于 Snowsight Workspaces，提供 Jupyter 兼容的文件工作区、终端、Git 集成和共享协作。旧版 Notebooks 已被称为 Legacy Notebooks。Snowflake 后来延长了迁移期限：新建 Legacy Notebook 将于 2027 年 4 月 30 日禁用，全面停用日期为 2027 年 5 月 31 日；这取代了此前的 2026 年 9 月和 11 月时间表。若账户在 2026 年 11 月 1 日之前的 60 天内没有 Legacy Notebook 活动，可能已经提前失去新建能力。现有 Notebook 仍需规划迁移，不能把延期理解为新旧运行环境完全兼容。
 
 新 Workspaces Notebook 的 Kernel 运行在 Snowpark Container Services Compute Pool 上。SQL 和 Snowpark DataFrame 计算仍可下推到 Warehouse，因此容器计算与查询 Warehouse 是两类资源。一个 Notebook Service 可以供多个 Notebook 文件使用；Service 运行时占用 Compute Pool 节点。
 
@@ -51,7 +51,11 @@ Notebooks in Workspaces 通过 Code Bundle 将 Workspace 文件打包为生产�
 
 部署不是“定时打开 Notebook”。Task 执行的是已发布到 Code Bundle 的版本。修改 Notebook 后必须再次 Deploy Changes，否则已有 Task 仍使用上一次部署的代码。
 
-生产 CI/CD 可以将 Git 仓库中的 Notebook 文件部署到内部或临时 Stage，再创建或更新 Code Bundle，最后由 Snowflake Task 调度。Code Bundle 采用 caller's rights；Database/Schema USAGE、Code Bundle USAGE、Warehouse/Compute Pool USAGE、External Access Integration 和账户级 EXECUTE TASK 都要纳入检查。Task Owner Role 还必须拥有运行代码所需的对象权限。
+生产 CI/CD 可以将 Git 仓库中的 Notebook 文件部署到内部或临时 Stage，再创建或更新 Code Bundle，最后由 Snowflake Task 调度。Code Bundle 采用 caller's rights，但 caller 指的是用户，不是当前激活的 Role。直接在 Snowsight 执行 EXECUTE CODE BUNDLE 时，Notebook 在独立 Session 中运行，使用调用用户的 Default Role 作为 Primary Role，并激活该用户的 Secondary Roles。
+
+通过 Task 调度时，默认由内部系统服务执行，并使用 Task Owner Role 的权限。Task Owner Role 需要对 Code Bundle、Database/Schema、Warehouse（USAGE 和 MONITOR）、Container Runtime 所用 Compute Pool（USAGE）及 External Access Integration（USAGE）有相应权限；调度还要求账户级 EXECUTE TASK。若 Notebook 代码自行执行 USE DATABASE 或 USE SCHEMA，Task Owner Role 也必须有相应权限。
+
+如果 Row Access Policy、Masking Policy 或审计要求必须按某个服务用户身份判断，可以在 Task 上使用 EXECUTE AS USER。需要先授予 Task Owner Role 对该用户的 IMPERSONATE，并将 Task Owner Role 授给该用户。生产调度宜使用权限受限的专用服务用户，而不是个人开发者账号。
 
 ## 一条 Notebook 作业的验收链
 
@@ -65,6 +69,8 @@ Notebooks in Workspaces 通过 Code Bundle 将 Workspace 文件打包为生产�
 6. Run History：保存运行状态、错误信息、日志、耗时和结果。
 
 Notebook 单元格显示成功只是开发证据；生产作业还要在非交互模式、真实执行身份和真实调度下验证。
+
+Run History 的可见性也要与结果权限分开。Task Owner Role 可以查看 Task 运行历史和结果；只有 Task MONITOR/OPERATE 权限的角色可以看到状态和日志，但不能读取 Notebook 输出。其他角色即使有 Code Bundle USAGE、MONITOR 或 OWNERSHIP 能查看运行历史，也不一定能看结果；查看结果还需要对实际执行用户拥有 IMPERSONATE。
 
 ## 容易踩中的迁移与运行边界
 
@@ -84,6 +90,7 @@ Notebook 单元格显示成功只是开发证据；生产作业还要在非交�
 5. 为什么能查看 Code Bundle 的运行状态，不代表一定有权限查看运行结果？
 
 ## 参考资料
+- [Disable Legacy Notebook creations](https://docs.snowflake.com/en/release-notes/bcr-bundles/un-bundled/bcr-disable-legacy-notebooks)
 
 - [Snowflake Notebooks in Workspaces](https://docs.snowflake.com/en/user-guide/ui-snowsight/notebooks-in-workspaces/notebooks-in-workspaces-overview)
 - [Migrating Legacy Notebooks to Workspaces](https://docs.snowflake.com/en/user-guide/ui-snowsight/notebooks-in-workspaces/notebooks-in-workspaces-migrate)
