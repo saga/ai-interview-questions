@@ -262,6 +262,20 @@ for (const doc of docs) {
     const genericReference = doc.refs.some((reference) =>
       /核对.+涉及的产品行为、配置边界和工程机制|用于核对本综合教程涉及的产品行为、配置边界和工程机制|用于核对本教程涉及的产品行为、配置边界和工程机制/.test(reference.relevance ?? ''),
     );
+    const referenceSection = doc.sections.get('参考资料') ?? '';
+    const canonicalUrl = (value) => value.trim().replace(/\\/+$/, '');
+    const articleReferenceUrls = new Set(
+      [...referenceSection.matchAll(/\\]\\((https?:\\/\\/[^)]+)\\)/g)]
+        .map((match) => canonicalUrl(match[1])),
+    );
+    const manifestReferenceUrls = new Set(
+      doc.refs.map((reference) => canonicalUrl(reference.url ?? '')),
+    );
+    const referencesAreConsistent =
+      articleReferenceUrls.size > 0
+      && manifestReferenceUrls.size === doc.refs.length
+      && doc.refs.every((reference) => articleReferenceUrls.has(canonicalUrl(reference.url ?? '')))
+      && [...articleReferenceUrls].every((url) => manifestReferenceUrls.has(url));
     const codeBlockCount = countMatches(
       doc.markdown,
       /(?:~~~|\x60{3})[a-z0-9_-]*\s+[\s\S]*?(?:~~~|\x60{3})/gi,
@@ -290,6 +304,7 @@ for (const doc of docs) {
       [!scenario.trim() || !scenarioHasPlaceholder, '场景分析仍是模板句式'],
       [testsAreSubstantive, '自测缺失、题目不足两道或仍是模板句式'],
       [doc.refs.length >= 1 && doc.refs.every((reference) => reference.verifiedAt !== '待核验'), '缺少已核验来源引用'],
+      [referencesAreConsistent, '正文参考资料与 manifest 来源清单不一致'],
       [!genericReference, '参考资料说明仍是通用模板，未说明与本篇的具体关系'],
     ];
     for (const [passed, message] of checks) {
