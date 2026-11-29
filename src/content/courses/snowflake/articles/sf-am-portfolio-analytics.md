@@ -208,3 +208,6 @@ Contribution 回答“哪个证券或行业贡献了组合的绝对收益”；A
 - [CFA Institute: Guide for Return Attribution Reporting (2026)](https://rpc.cfainstitute.org/research/reports/2026/guide-return-attribution-reporting)
 - [CFA Institute: Performance Attribution — History and Progress](https://www.cfainstitute.org/sites/default/files/-/media/documents/book/rf-lit-review/2019/rflr-performance-attribution.pdf)
 - [Snowpark Python DataFrames](https://docs.snowflake.com/en/developer-guide/snowpark/python/working-with-dataframes)
+- [Introduction to the GIPS Standards for Asset Owners](https://rpc.cfainstitute.org/sites/default/files/docs/codes-and-standards/introduction-to-the-gips-standards-for-asset-owners_requirements_online.pdf)
+- [Using Brinson Attribution to Explain the Differences between TWR and MWR](https://rpc.cfainstitute.org/research/cfa-digest/2017/04/using-brinson-attribution-to-explain-the-differences-between-time-weighted-twr-and-money-weigh)
+- [Querying data with joins](https://docs.snowflake.com/en/user-guide/querying-joins)
