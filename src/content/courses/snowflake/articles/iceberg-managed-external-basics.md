@@ -1,10 +1,10 @@
 # Snowflake-managed 与 External Iceberg 表
 
-## 本节要解决的问题
+## Iceberg 表的当前版本由 Snowflake 管，还是由外部 Catalog 管？
 
 选择由 Snowflake 管理 Catalog 和元数据，还是连接外部 Catalog 管理 Iceberg 表。关键差别不是“数据在 Snowflake 还是外部”，而是谁持有元数据提交权、谁负责维护快照、外部引擎如何看到写入，以及 Snowflake 访问云存储时采用何种凭证。
 
-## 核心知识
+## Snowflake-managed 与 External 表的元数据所有权
 
 ### Snowflake-managed 表由 Snowflake 管理表元数据
 
@@ -24,7 +24,7 @@ Snowflake-managed 模式下，Snowflake 负责 metadata/snapshot 更新、部分
 
 对于 Snowflake-managed Iceberg，表优化能力包括数据 Compaction、Manifest Compaction 和 Snapshot Expiry；External Catalog 表的快照过期、旧 Metadata 文件清理和数据文件 Compaction 必须由外部 Iceberg 引擎执行。不能把一套维护作业同时套用到两种管理模式。
 
-## 工程实施步骤
+## 按写入引擎、Catalog 和存储位置选择管理模式
 
 1. 说明谁是主要写入引擎、谁是 Catalog 管理方，以及哪些系统需要读取最新 Snapshot。
 2. 对 Snowflake-managed 模式配置 External Volume，检查存储区域、IAM、读写权限和元数据位置。
@@ -50,13 +50,13 @@ CREATE CATALOG INTEGRATION EXT_ICEBERG_CATALOG
 
 真实配置还需要认证、凭证下发或 External Volume 等参数，不能直接把示例 URI 当生产配置。
 
-## 场景分析
+## Spark 和 Snowflake 需要共同读写同一张 Iceberg 表
 
 数据湖由 Databricks Unity Catalog 管理，Snowflake 团队希望读取并写回部分 Iceberg 表。若仅采用只读的外部表配置，Snowflake 可以读取外部快照，但无法满足数据转换写回需求。应评估 REST Catalog Integration、credential vending 或 External Volume，并核对外部写入功能的可用性和事务限制。
 
 如果 Snowflake 是唯一写入者，Snowflake-managed 模式通常更容易将维护与刷新责任集中在 Snowflake；如果多个引擎都要写同一表，则应由共同的 Catalog 协议协调。选择结果要记录谁管理 Snapshot、谁进行 Compaction、谁刷新 Snowflake 元数据，以及谁有权清理文件。
 
-## 常见误区
+## 数据放在客户云存储不代表 Catalog 由客户管理
 
 - 认为 External Iceberg 表永远只读。当前 Snowflake 已有受限的 external catalog 写入能力。
 - 认为 Snowflake-managed 表不需要云存储权限。外部引擎仍需按存储路径和身份获得访问权。
@@ -65,7 +65,7 @@ CREATE CATALOG INTEGRATION EXT_ICEBERG_CATALOG
 - 对 Snowflake-managed 和 external table 使用同一套快照清理策略。元数据责任不同，操作权限和风险也不同。
 - 忽略 autocommit 限制。External table 写入不支持多语句事务。
 
-## 完成标准
+## Iceberg 元数据和维护责任验收
 
 - [ ] 能解释 Snowflake-managed 和 external catalog 的元数据控制权差异。
 - [ ] 能区分 External Volume、Catalog Integration 和 Catalog-vended credentials。
