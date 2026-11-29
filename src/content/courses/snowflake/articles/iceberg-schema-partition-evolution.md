@@ -1,10 +1,10 @@
 # Iceberg Schema 与 Partition Evolution 安全迁移
 
-## 本节要解决的问题
+## 增加字段或改变分区规则，会不会破坏旧文件？
 
 在数据持续写入时调整 Iceberg Schema 或 Partition Spec，并确保旧数据仍可被正确解释。Schema 演进与数据重写不是一回事；增加列通常不需要立刻重写所有旧文件，而分区规范变更也不能直接等同于传统 Hive 目录结构迁移。
 
-## 核心知识
+## Field ID 和 Partition Spec 如何保持历史兼容
 
 ### Iceberg 使用稳定 Field ID 维护列身份
 
@@ -24,7 +24,7 @@ Iceberg 规范支持 Schema Evolution（字段定义演进）和 Partition Evolu
 
 不要依据通用 Iceberg 规范推断所有 Snowflake DDL 均可执行。变更前核对当前支持文档、Catalog 模式、引擎版本和写入功能；对暂不支持的操作，使用外部 Iceberg 引擎维护，或建立新表迁移路径。
 
-## 工程实施步骤
+## 先验证新旧文件，再逐步迁移分区布局
 
 1. 记录现有 Schema ID、Field ID、Partition Spec ID、当前 Snapshot 和主要消费引擎。
 2. 对每项变更标记为 Add、Rename、Drop、Type Promotion 或 Partition Spec Update，并判断是否需要数据重写。
@@ -36,7 +36,7 @@ Iceberg 规范支持 Schema Evolution（字段定义演进）和 Partition Evolu
 8. 检查外部 Catalog 的当前 metadata location，并在变更提交后执行 Snowflake metadata refresh。
 9. 保留回滚窗口和旧 Snapshot，直到消费者通过验收；确认不再需要历史列和旧分区后再清理文件。
 
-## 场景分析
+## 订单表从按月分区改为按日和客户分桶
 
 订单表按 event_time 的月分区存储，随着查询模式变化，团队希望改为按 days(event_time) 加 bucket(customer_id)。如果直接重写整个对象存储目录，迁移成本和故障风险都很高。
 
@@ -44,7 +44,7 @@ Iceberg Partition Evolution 允许新写入文件使用新 Partition Spec，而�
 
 验收要覆盖新旧 Snapshot、分区过滤、Schema 重命名、下游 BI 字段兼容、外部引擎刷新和回滚路径。
 
-## 常见误区
+## Schema 变化不等于必须重写全部历史数据
 
 - 把 Schema 演进当成普通按名称更新列。Iceberg 使用 Field ID，重命名必须保留字段身份。
 - 增加字段后立刻要求重写所有旧文件。旧文件可依据 Schema 解释缺失列，是否重写应由性能和数据质量需求决定。
@@ -53,7 +53,7 @@ Iceberg Partition Evolution 允许新写入文件使用新 Partition Spec，而�
 - 一次变更多个字段和分区策略且不做双读。很难定位兼容性错误来源。
 - 外部 Catalog Schema 已变化但 Snowflake 未 refresh。两个引擎可能看到不同的表定义。
 
-## 完成标准
+## 多版本 Schema 和分区规范验收
 
 - [ ] 能解释 Field ID 与列名的关系。
 - [ ] 能区分 Schema Evolution 与数据文件重写。
