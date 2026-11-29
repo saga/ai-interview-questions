@@ -24,3 +24,7 @@ Database Role 不能替代账户级管理权限，也不能在任意场景中与
 
 - [Database Roles](https://docs.snowflake.com/en/user-guide/security-access-control-overview#database-roles)
 - [Access Control Privileges](https://docs.snowflake.com/en/user-guide/security-access-control-privileges)
+
+## 一个数据库交付给多个业务团队的例子
+
+CUSTOMER_DB 内部可以定义 CUSTOMER_READ、CUSTOMER_STEWARD 等 Database Role，分别封装读取和数据维护权限。账户层的 WEALTH_ANALYST、RISK_ANALYST 再组合所需 Database Role 与 Warehouse 使用权限。这样数据库内部对象调整时，外部业务角色不必逐个重新授权。需要创建 Warehouse、管理用户或执行账户级操作时，仍应由 Account Role 承担，不要把 Database Role 当作账户管理员身份。
