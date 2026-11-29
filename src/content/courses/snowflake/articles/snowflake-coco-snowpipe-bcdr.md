@@ -4,7 +4,7 @@
 
 Snowpipe 自动摄取订单文件。Snowflake 主账户所在区域发生云服务故障后，目标 Failover Group 被提升，但新账户里的 Pipe 没有继续加载。表已经复制过去，事件通知却仍发到原队列，数据管道因此停在文件已上传、Snowflake 未收到通知的状态。
 
-Snowpipe 灾备不是只复制目标表。自动摄取依赖 Stage、Pipe、Storage Integration、Notification Integration、云存储位置和消息队列；恢复时这些对象需要作为一条链路一起验证。
+Snowpipe 灾备不是只复制目标表。Stage 是文件暂存位置，Pipe 保存加载文件的 COPY 规则；Storage Integration 让 Snowflake 按授权访问云存储，Notification Integration 让 Snowflake 收到“有新文件到达”的消息。Failover Group（故障切换组）负责把选定的数据库对象及加载历史复制到另一个 Snowflake 账户。恢复时这些对象、存储和通知路径需要作为一条链路一起验证。
 
 ## 先确定复制范围和版本要求
 
@@ -16,9 +16,16 @@ Replication/Failover Group 要包含与 Pipe 相关的对象类型。External St
 
 ## 多位置韧性需要第二个存储位置和第二个队列
 
-Snowflake 的 Multi-Location Resilience for Data Pipelines 允许在目标账户预先配置第二个 Storage Location 和 Notification Queue。此能力需要 Business Critical Edition 或更高版本。对于 Amazon S3 自动摄取，Snowflake 文档要求在建立通知时选择 SNS；目标账户需要建立对应的第二条队列路径，并配置 Pipe 使用备用位置和 Queue。
+Snowflake 的 Multi-Location Resilience for Data Pipelines（数据管道多位置韧性）允许在主、备账户预先配置两套云存储位置和通知队列。这里涉及两个 Integration 对象：Multi-Location Storage Integration（MLSI，多位置存储集成）保存主/备存储路径，并用 ACTIVE 指明当前账户使用哪一个；Multi-Queue Notification Integration（MQNI，多队列通知集成）保存主/备通知队列，也用 ACTIVE 指明当前接收哪一个队列。两者都需要在主、备账户分别配置正确的活动位置。此能力需要 Business Critical Edition 或更高版本。
 
-备援不能等到事故发生后再临时创建。Failover 前应确认：
+对 Amazon S3，MQNI 通知路径使用 SNS Topic，由 Snowflake 管理的 SQS 队列订阅活动 Topic。原有 SQS-only Pipe 有单独的配置和重新绑定流程，并不是所有 S3 场景都必须直接套用同一种 SNS 改造步骤；若同一环境混用 SNS 与 SQS-only Pipe，应按 Snowflake 当前迁移指引处理。
+
+备援不能等到事故发生后再临时创建。还要先决定文件生产者如何写入两个存储位置：
+
+- **双写（dual-write）**：正常运行时就把每个文件同时写入主、备存储。备账户中的 Pipe 可以提前读取备份队列通知并记录文件；切换后根据复制过来的加载历史跳过已处理文件，加载尚未处理的文件。这是官方推荐的恢复方式，能减少人工对账。
+- **单写（single-write）**：平时只写主存储，故障时再把生产者切到备存储。故障发生时可能有文件只留在主区域，切换后需要按加载历史和文件清单补齐；回切时也要再次核对两边文件，不能把“自动切换”理解为所有文件都会自动出现。
+
+Failover 前应确认：
 
 - 目标账户已完成 Failover Group 刷新。
 - External Stage 与 Storage Integration 在目标账户可用。
@@ -55,7 +62,7 @@ ALTER PIPE ... REFRESH 只能扫描并排队最近 7 天的文件。更早的文
 
 ## Failover 与 Failback 的验收标准
 
-切换完成后，至少验证 Pipe 执行状态、Notification Integration 绑定、对象存储路径、目标表最新事件时间、批次行数、重复事件、迟到数据和 Query History。恢复服务不是只要 Pipe 显示 RUNNING；要证明故障期间未加载的文件已经被补齐，且没有重复写入。
+切换完成后，至少验证 Pipe 执行状态、MLSI 当前活动存储位置、MQNI 当前活动队列、目标表最新事件时间、批次行数、重复事件、迟到数据和 Query History。恢复服务不是只要 Pipe 显示 RUNNING；要证明故障期间未加载的文件已经被补齐，且没有重复写入。双写模式可利用复制过来的加载历史避免重复摄取；单写模式仍需按文件清单和业务键完成回补对账。
 
 Failback 也必须是一次受控的数据管道切换。确认哪个区域拥有最新文件和已提交的 Snapshot，再切换 Producer 写入目标及通知绑定。不能让两个区域在没有协调机制的情况下同时接受同一业务流写入。
 
