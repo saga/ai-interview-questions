@@ -194,7 +194,6 @@ export default function StudyPage({ trackId, nodes, questions, onGoTrain, onAskT
       setSearchParams((current) => {
         const next = new URLSearchParams(current);
         next.set('node', fallbackNodeId);
-        next.delete('tutorial');
         return next;
       }, { replace: true });
     }
