@@ -125,3 +125,23 @@ Run 阶段要监控订单处理延迟、接口积压、交货失败、开票积�
 
 客户信用管理、定价和收入确认可能受本地化、行业和产品版本影响。项目应由业务流程所有者、财务、税务、内控和技术团队共同确认规则。本文提供的是实施分析路径，不替代目标国家/地区的法定会计和税务要求，也不承诺某个标准流程在所有 S/4HANA Cloud Edition 中完全相同。
 
+## 关联知识点
+
+- **需求发现与业务分析** (`sap-discovery-requirements`)
+- **端到端企业业务流程** (`sap-business-processes`)
+- **SAP S/4HANA 产品与架构** (`sap-s4hana-overview`)
+- **Fit-to-Standard 与流程适配** (`sap-fit-to-standard`)
+- **SAP Activate 与实施方法** (`sap-activate`)
+- **配置、扩展与 Clean Core** (`sap-configuration`)
+- **SAP Fiori 与用户体验** (`sap-fiori-ux`)
+- **身份、角色与授权设计** (`sap-authorization`)
+- **SAP 集成与接口** (`sap-integration`)
+- **数据迁移与主数据** (`sap-data-migration`)
+- **测试策略与质量保障** (`sap-testing`)
+- **项目治理与客户交付** (`sap-project-delivery`)
+
+## 参考资料
+
+- [SAP S/4HANA Cloud 官方文档](https://help.sap.com/docs/SAP_S4HANA_CLOUD) — 核对 S/4HANA Cloud 的业务流程、产品功能和版本边界。
+- [Discovering SAP Activate: Implementation Tools and Methodology](https://learning.sap.com/courses/discovering-sap-activate-implementation-tools-and-methodology) — 核对实施阶段、工作流和项目工具链。
+- [SAP Fiori Overview](https://help.sap.com/docs/SAP_FIORI_OVERVIEW) — 核对 Fiori 用户任务、入口和体验相关概念。
