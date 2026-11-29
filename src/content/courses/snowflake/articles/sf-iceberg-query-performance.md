@@ -22,3 +22,7 @@ Iceberg 表在长期增量写入后产生大量小文件，Manifest 数量增加
 
 - [Iceberg Table Maintenance](https://docs.snowflake.com/en/user-guide/tables-iceberg-maintenance)
 - [Iceberg Tables](https://docs.snowflake.com/en/user-guide/tables-iceberg)
+
+## 如何区分元数据瓶颈和数据扫描瓶颈
+
+如果查询启动阶段耗时明显、Manifest 数量很多，优先检查元数据规模；若扫描大量 Parquet 文件但返回很少数据，检查分区裁剪、文件统计和查询过滤；若少数超大文件导致并行度不足，则评估文件重写。不同问题需要不同维护动作，不能把所有慢查询都归结为小文件。
