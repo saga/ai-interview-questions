@@ -26,3 +26,7 @@ Private Connectivity 涉及云平台私有端点、DNS 解析、网络路由、S
 
 - [Private Connectivity](https://docs.snowflake.com/en/user-guide/private-connectivity)
 - [Network Policies](https://docs.snowflake.com/en/user-guide/network-policies)
+
+## 网络故障定位顺序
+
+连接失败时先检查客户端 DNS 解析，再检查私有端点状态、路由和安全组，随后确认 Snowflake 账户的 Private Connectivity 配置和证书链。若 Snowsight 可用但应用驱动失败，重点检查驱动访问的辅助域名和连接参数。若查询能运行但 Stage 文件访问失败，应单独检查对象存储路径和集成网络，不要把所有故障都归结为主 SQL 连接。
