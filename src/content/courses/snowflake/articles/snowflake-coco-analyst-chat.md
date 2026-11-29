@@ -1,12 +1,12 @@
 # Cortex Analyst 与数据问答应用：从 Text-to-SQL 到 Agent 编排
 
-## 本节要解决的问题
+## 净销售额问答怎样避免生成能执行、却算错口径的 SQL？
 
 财务经理问：“2026 年第三季度，日本地区的净销售额是多少？与去年同期相比增长多少？”系统需要把自然语言问题转换为 SQL，选择正确的业务指标、地区过滤和日期范围，再展示查询结果和所用口径。
 
 如果只是把问题交给 LLM 并让它自由编写 SQL，模型可能把订单头与订单明细按错误粒度 Join，也可能把毛销售额当成净销售额。Cortex Analyst 的作用是让自然语言查询受 Semantic View 中已定义的逻辑表、关系、指标和同义词约束。
 
-截至 2026 年 8 月，Snowflake 已建议新建的自然语言数据分析应用评估 Cortex Agents。独立 Cortex Analyst REST API 仍然可用；从 Analyst API 迁移到 Agents，通常是调用和编排层的变化，不需要重建 Semantic Views 或 Verified Queries。
+Snowflake 在 2026-08-28 的发布说明中建议将 Cortex Analyst 应用逐步迁移到 Cortex Agents。独立 Cortex Analyst REST API 仍然可用，现有应用继续运行；迁移通常改变的是调用和编排层，不需要重建 Semantic Views 或 Verified Queries。
 
 ## 先把业务语义准备好，再接入自然语言
 
