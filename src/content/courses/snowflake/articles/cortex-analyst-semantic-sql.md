@@ -1,10 +1,10 @@
 # Cortex Analyst、Semantic View 与 Text-to-SQL
 
-## 本节要解决的问题
+## 自然语言问题怎样变成符合业务口径的 SQL？
 
 让用户用自然语言查询受治理的业务指标，并确保生成 SQL 遵循数据粒度、指标口径和访问权限。Cortex Analyst 并不代替业务建模：它依赖 Semantic View 或 Semantic Model 提供实体、关系和指标语义，生成 SQL 后仍需要结果验证和发布控制。
 
-## 核心知识
+## Semantic View 的定义与 Analyst 的 SQL 生成边界
 
 ### Semantic View 为 Text-to-SQL 提供业务定义
 
@@ -24,7 +24,7 @@ Verified Query Repository 保存经人工验证的问题和对应 SQL，帮助 A
 
 Cortex Analyst Evaluations 用 Verified Queries 作为 Ground Truth，执行生成 SQL 并将结果与预期查询结果比较，同时记录正确率、回归和延迟。被选中用于某次评测的 Verified Query 会从临时评测语义视图中移除，避免模型在评测时直接命中该样例，导致评估失真。
 
-## 工程实施步骤
+## 从指标定义到 SQL 验证的上线流程
 
 1. **先统一业务口径。** 让指标 Owner 确认实体、粒度、过滤条件、币种/时区、时间范围和可加性。
 2. **建立物理模型映射。** 为 Semantic View 选择逻辑表，核实唯一键、关系基数和 Join 路径，先修复物理数据问题。
@@ -58,7 +58,7 @@ Cortex Analyst Evaluations 用 Verified Queries 作为 Ground Truth，执行生�
 
 该请求只表示把业务问题交给 Analyst 生成解释或 SQL，不代表应用可以无条件执行返回语句。执行前仍需授权、SQL 检查和结果对账。
 
-## 场景分析
+## 财务和销售都问收入，但口径并不相同
 
 财务和销售都询问“本月收入”，但财务按已付款订单计算，销售按已下单订单计算；另外订单头与订单明细存在一对多关系。单靠一个名为 revenue 的 Metric 会让问题更模糊。
 
@@ -66,7 +66,7 @@ Cortex Analyst Evaluations 用 Verified Queries 作为 Ground Truth，执行生�
 
 应用执行生成 SQL 时，仍需限制用户可以访问的地区与对象；用户问题中的“全部地区”不能绕过其 Role 的行级数据策略。
 
-## 常见误区
+## 语义模型和生成 SQL 中常见的误判
 
 - **把 Semantic View 当作自然语言词典。** 它还需要逻辑表、关系、Facts、Dimensions 和 Metrics，缺少关系与指标定义就无法可靠生成 SQL。
 - **用 Prompt 代替业务指标治理。** 指标公式和过滤条件应固化在语义模型，而不是让每次提问临时决定。
@@ -75,7 +75,7 @@ Cortex Analyst Evaluations 用 Verified Queries 作为 Ground Truth，执行生�
 - **把 Verified Query 数量当作准确率。** 需要通过独立评测数据集测量 SQL 执行结果和回归。
 - **评测时让目标 Verified Query 参与生成。** 应按官方评测流程从临时语义视图移除被评估的样例，避免数据泄漏。
 
-## 完成标准
+## Text-to-SQL 应用上线检查
 
 - [ ] 能解释 Semantic View 的逻辑表、关系、Facts、Dimensions 和 Metrics。
 - [ ] 能说明 Cortex Analyst 的输入、响应类型和 SQL 生成边界。
