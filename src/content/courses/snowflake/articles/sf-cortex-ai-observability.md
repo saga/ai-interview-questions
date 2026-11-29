@@ -26,3 +26,7 @@ Trace 可能包含用户输入、检索片段和敏感数据。日志应进行�
 
 - [AI Observability](https://docs.snowflake.com/en/user-guide/snowflake-cortex/ai-observability)
 - [Monitor Cortex Agent Requests](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-monitor)
+
+## 将 Trace 与业务事件关联
+
+用户报告某个客户风险结果错误时，单独的 Agent Trace 还不够。应关联请求 ID、用户/Role、Semantic View 版本、Search 索引时间、Snowflake Query ID 和业务数据截止时间。这样才能判断错误来自模型计划、工具参数、检索版本、数据转换还是源系统。Trace 访问本身也应受控，避免调试日志成为敏感信息的新副本。
