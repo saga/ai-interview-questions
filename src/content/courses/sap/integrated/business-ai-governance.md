@@ -101,3 +101,18 @@ AI 试点至少应设置以下验收维度：
 
 模型、提示词、检索索引、工具契约和 SAP API 任一变化，都可能改变 Agent 行为。上线前应回归高风险任务、越权测试、提示注入、重复调用和结果未知场景。对关键业务操作，应保留可回滚版本，并能够临时关闭工具调用而不影响核心 SAP 流程。
 
+## 关联知识点
+
+- **SAP Business AI、Joule 与企业业务应用** (`sap-business-ai`)
+- **SAP Business Technology Platform** (`sap-btp`)
+- **身份、角色与授权设计** (`sap-authorization`)
+- **安全、审计与合规** (`sap-security-compliance`)
+- **SAP 集成与接口** (`sap-integration`)
+- **报表、分析与业务指标** (`sap-reporting-analytics`)
+- **测试策略与质量保障** (`sap-testing`)
+
+## 参考资料
+
+- [Joule Capabilities Guide](https://help.sap.com/docs/joule/capabilities-guide/transactional-capabilities) — 核对 Joule 的业务事务能力和产品范围。
+- [What Is Joule Studio?](https://help.sap.com/docs/joule-studio/joule-studio/what-is-joule-studio) — 核对定制 Agent、应用和工作流的开发能力。
+- [Generative AI Hub in SAP AI Core](https://help.sap.com/docs/sap-ai-core/sap-ai-core-service-guide/generative-ai-hub-7db524ee75e74bf8b50c167951fe34a5) — 核对模型访问、编排及 AI 生命周期管理能力。
