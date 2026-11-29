@@ -1,4 +1,4 @@
-# Snowpipe Streaming：实时写入、通道与故障恢复
+# Snowpipe Streaming 行级摄取与交付语义
 
 ## 什么时候应该直接写入行，而不是先生成文件？
 
