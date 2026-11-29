@@ -26,3 +26,7 @@ Agent 回答“客户风险评级为高”可能碰巧正确，但它调用了�
 
 - [Cortex Agent Evaluations](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-evaluations)
 - [Cortex Agents](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents)
+
+## 评测集如何覆盖真实业务风险
+
+除了常见成功问题，还要包含缺少参数、同义表达、跨域问题、权限拒绝、工具超时、旧数据和写操作确认。每个用例记录用户身份、数据版本、预期工具链和允许的答案范围。金融指标要有独立业务验收，不应只依赖 LLM Judge 对文字相似度的评分。
