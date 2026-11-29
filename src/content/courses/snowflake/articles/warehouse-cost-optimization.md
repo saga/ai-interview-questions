@@ -1,10 +1,10 @@
 # 仓库成本诊断与运行约束
 
-## 本节要解决的问题
+## Warehouse 费用增加，是计算不够还是空闲时间太长？
 
 从 Warehouse 的实际负载、查询执行阶段、缓存状态和空闲时间中定位可优化的计算成本。目标不是机械地缩小所有仓库，而是在满足延迟、并发和任务完成窗口的前提下减少浪费。
 
-## 核心知识
+## 执行时间、排队、缓存和空闲费用分别说明什么
 
 ### Warehouse Cost 同时受执行负载与空闲时间影响
 
@@ -22,7 +22,7 @@ Query History 的 execution_time、queued_overload_time、queued_provisioning_ti
 
 QUERY_ATTRIBUTION_HISTORY 归因查询执行的 Warehouse 计算 credits，不包含空闲时间、存储、数据传输、Cloud Services、Serverless 和 AI token 等。Warehouse_METERING_HISTORY 可观察仓库小时级消耗；账户级费用还需要 METERING_HISTORY 等视图核对。
 
-## 工程实施步骤
+## 用查询和负载证据决定是否扩容或调整暂停策略
 
 1. 按 Warehouse、团队、环境和 workload 建立资源所有者与 Query Tag，先解决费用不可归属的问题。
 2. 采集一段完整高峰与非高峰窗口的 Query History 和 Warehouse Load History，区分执行、过载排队、预配等待与事务阻塞。
@@ -46,7 +46,7 @@ GROUP BY warehouse_name
 ORDER BY compute_credits DESC;
 ~~~
 
-## 场景分析
+## 夜间任务不多，仓库为何仍持续消耗 credits
 
 BI 查询在高峰时排队，夜间仓库却有很长空闲时间。团队计划把 Medium 改成 X-Large，并取消 Auto Suspend 来避免冷启动。
 
@@ -54,7 +54,7 @@ BI 查询在高峰时排队，夜间仓库却有很长空闲时间。团队计�
 
 验收要覆盖高峰 p95、排队时间、夜间空闲 credits、缓存恢复体验和整体单位请求成本，不能只凭一个时段的查询响应决定全年配置。
 
-## 常见误区
+## 缩小 Warehouse 不一定能降低总成本
 
 - **所有慢查询统一扩大 Warehouse。** 排队、SQL 执行和事务阻塞有不同根因。
 - **用 Multi-cluster 修复单条 SQL 的低效计划。** 多集群主要扩展并发容量。
@@ -62,7 +62,7 @@ BI 查询在高峰时排队，夜间仓库却有很长空闲时间。团队计�
 - **把查询归因视为仓库完整费用。** 空闲与其它服务费用必须单独对账。
 - **只看总 credits，不看每单位业务产出。** 数据量和使用量增长后，总费用上涨并不一定说明效率变差。
 
-## 完成标准
+## 仓库成本优化的验收依据
 
 - [ ] 能从 Query History 和 Load History 定位成本来源。
 - [ ] 能区分单查询执行瓶颈与并发容量瓶颈。
