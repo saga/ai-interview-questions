@@ -104,3 +104,4 @@ Materialized View 不是任意 SQL 的缓存。它的定义和支持范围有限
 - [Optimizing query performance](https://docs.snowflake.com/en/user-guide/performance-query-options)
 - [Optimizing storage for performance](https://docs.snowflake.com/en/user-guide/performance-query-storage)
 - [Using the Query Acceleration Service](https://docs.snowflake.com/en/user-guide/query-acceleration-service)
+- [Search Optimization Service](https://docs.snowflake.com/en/user-guide/search-optimization-service)
