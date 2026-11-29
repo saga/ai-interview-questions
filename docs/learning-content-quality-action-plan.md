@@ -79,7 +79,7 @@
 - 已在 `AGENTS.md`、`skills/author-course-lesson/SKILL.md`、`skills/snowflake-curriculum/SKILL.md` 和 `skills/unslop/SKILL.md` 增加“懂计算机基础、但不了解当前领域”的读者标准，要求先解释术语、再使用缩写，写清执行者、动作、状态变化和结果。
 - 建立逐篇审查台账：`docs/learning-content-review-ledger.md`，共登记 194 篇节点教程和 8 篇综合教程。
 
-### 已实质修订的 10 篇节点教程
+### 已实质修订的 12 篇节点教程及 1 篇综合教程
 
 - `snowflake-guide-streamlit-runtime.md`：删除推测性事故标题，解释多用户实例、Session State、共享缓存和权限边界。
 - `incremental-pipeline-reliability.md`：用书签解释 Stream 读取位置，区分 SELECT 查看与 DML 成功提交后的消费。
@@ -91,11 +91,15 @@
 - `snowpipe-streaming.md`：按当前官方文档区分 Elastic Channel 与 Named Channel，补充 offset token 恢复和行级错误的边界。
 - `cortex-search-rag.md`：解释 RAG、Chunk、向量/关键词/混合检索、TARGET_LAG 和两阶段评测。
 - `iceberg-open-table-format.md`：解释 Snapshot、Manifest、Catalog 与对象存储各自的作用。
+- `snowflake-guide-itd.md`：解释 Stream 保存的处理位置以及 DML 成功提交后的变化。
+- `snowflake-coco-dynamic-tables.md`：用自然中文说明 Dynamic Tables 自动维护多层 SQL 转换的刷新进度。
+
+另修订综合工程教程 `integrated-cdc-real-time-pipeline.md`，分别解释 PostgreSQL LSN、CDC Connector 读取位置和 Snowflake Channel offset token。
 
 这些文章状态均为“已修订，待最终复核”，不是已通过最终验收。
 
 ### 仍未完成的工作
 
-- 台账中其余 184 篇节点教程和 8 篇综合教程仍标记为“待逐篇审查”。不能将抽样检查、搜索结果或格式审计说成完整人工审查。
+- 台账中其余 182 篇节点教程和 7 篇综合教程仍标记为“待逐篇审查”。不能将抽样检查、搜索结果或格式审计说成完整人工审查。
 - 尚未在本地运行 build、test 和严格全量内容审计；当前连接环境没有可用的仓库工作副本。部署检查也尚未对这批修改给出通过结果。
 - 每篇文章最终通过前，仍需依据当前官方来源核对产品行为、版本和限制，检查 SQL/代码/示例结果，并做一次独立中文表达终审。
