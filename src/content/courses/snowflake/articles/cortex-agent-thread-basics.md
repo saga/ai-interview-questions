@@ -6,11 +6,15 @@
 
 ## 核心知识
 
-### Thread 持久化跨轮对话，Run 处理单次请求
+### Thread 保存一段对话，Run 记录一次请求的执行过程
 
-Cortex Agent 的 Thread 表示一段持续对话，包含用户和 Agent 消息；Run 表示一次向 Agent 提交的请求。Agent API 可创建 Thread、向 Thread 追加消息并启动 Run。一个 Thread 可以有多个 Turn；一次 Turn 会生成一次 Trace，Trace 内包含规划、工具调用、SQL 执行和最终响应等 Span。
+可以把 Thread 理解为一段对话的容器：用户和 Agent 在里面来回发送消息，后续问题可以接着前面的内容继续。Message 是其中一条具体消息，标记是谁说的以及说了什么。
 
-Snowflake 可以替客户端保存 Thread 历史，应用不必每次把所有历史文本重新拼接为 Prompt。客户端仍需要保存 thread_id，并在下一轮请求中引用它。Thread 不是数据库事务，也不代表某项外部操作已经提交。
+Run 是 Agent 对一条新请求进行处理的一次运行记录。Turn 通常指对话中的一轮交互，即用户提出问题、Agent 处理并作答。Trace 是这次运行的执行轨迹，里面会记录规划、工具调用、SQL 执行和最终响应等步骤；Span 则是轨迹中的一个具体步骤，例如一次 Search 调用或一次 SQL 查询。
+
+因此，一个 Thread 可以包含多轮 Turn；每一轮请求都会有自己的 Run 和执行轨迹。应用排查某次工具调用失败时，要找对应 Run/Trace，而不是只看整段对话。
+
+Snowflake 可以替客户端保存 Thread 历史，应用不必每次把所有历史文本重新拼接为 Prompt（发给模型的输入内容）。客户端仍需要保存 `thread_id`，并在下一轮请求中引用它。Thread 只保存对话上下文，不是数据库事务，也不代表某项外部操作已经提交。
 
 ### parent_message_id 决定从哪条历史继续
 
@@ -24,7 +28,7 @@ Thread 是对话上下文，不是长期业务状态库。用户在 Thread 中�
 
 应用应把业务状态写入权威系统，并在需要时通过受控工具读取。会话恢复需要考虑 Thread 历史是否存在、用户是否仍有权访问相关数据、当前 Role 是否改变，以及 Thread 内容是否包含已过期的业务信息。
 
-Thread 和 Trace 也承担不同责任：Thread 方便恢复对话；Trace 记录单次请求的执行证据。排查某一轮工具失败时，应按 trace_id 查 Span，而不是只读取整个 Thread 的最终文本。
+Thread 和 Trace 也承担不同责任：Thread 方便恢复整段对话；Trace 记录某一轮请求实际执行了哪些步骤。排查某一次工具失败时，应按该次运行的 `trace_id` 查看对应 Span，而不是只读取整个 Thread 的最终文本。
 
 ## 工程实施步骤
 
