@@ -30,7 +30,7 @@ export default function InterviewPage({ config, profile, onStart, onGoSettings }
   };
 
   return (
-    <div style={{ maxWidth: 720, margin: '0 auto' }}>
+    <div style={{ width: '100%' }}>
       <Typography.Title level={4} style={{ marginTop: 0 }}>
         <CommentOutlined /> 模拟面试
       </Typography.Title>
