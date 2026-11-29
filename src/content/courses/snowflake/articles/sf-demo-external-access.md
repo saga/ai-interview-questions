@@ -1,12 +1,12 @@
 # 外部访问集成与端点安全
 
-## 本节要解决的问题
+## Python UDF 能访问合作方 API，怎样限制它只能访问批准的主机？
 
 数据质量团队需要在 Snowflake 中调用合作方的地址标准化 API。开发人员先在 Python UDF 里直接写了 API 地址和 Token，功能跑通了，但安全团队无法回答三个问题：函数还能访问哪些外部主机？谁可以使用这份 Token？如果合作方超时或限流，重复调用会不会造成额外费用？
 
 Snowflake 的 External Network Access 不是“给 Warehouse 开互联网”。它为 UDF 或 Stored Procedure 的 Handler 提供受控出站访问，必须明确允许的网络目的地和凭据。网络规则、Secret、External Access Integration 与函数/过程的绑定共同构成访问边界。
 
-## 核心知识
+## Network Rule、Secret、External Access Integration 和函数绑定
 
 ### Network Rule 限制允许访问的外部目的地
 
@@ -94,7 +94,7 @@ $$;
 
 如果请求会修改合作方状态，必须传送可重复使用的幂等键，或者在调用前后查询操作状态。超时可能发生在服务端已完成操作、客户端尚未收到响应的时候。
 
-## 工程实施步骤
+## 为出站主机和凭据建立最小访问范围
 
 1. 确认调用方向是 Snowflake 到外部服务的 EGRESS，而不是用户进入 Snowflake 的 INGRESS。
 2. 逐项列出主机名、端口、协议、认证方式和数据敏感级别，Network Rule 只允许必要的目标地址。
@@ -107,7 +107,7 @@ $$;
 9. 监控成功率、状态码、延迟、重试次数、凭据失效和外部服务变更；定期审查 Network Rule 与 Secret 的使用范围。
 10. 轮换凭据时先创建新 Secret、验证新凭据，再切换 Handler 绑定并撤销旧凭据，避免在生产中直接替换导致不可恢复的故障。
 
-## 场景分析
+## 地址标准化 API 超时和 429 限流时如何重试
 
 合作方地址标准化 API 允许每秒 50 次请求。一个历史回填作业要处理 200 万条客户地址。如果直接执行 SELECT lookup_partner_status(address) FROM customers，查询会产生远超合作方限额的请求，甚至多次重试同一地址。
 
@@ -115,7 +115,7 @@ $$;
 
 如果只是网络连接失败，应先区分 DNS/端点不可达、Integration 未启用、Network Rule 不匹配、Secret 未被允许以及外部 Token 失效。不能把所有错误都归为“API 不稳定”，也不能通过放开整个公网出口来绕过配置问题。
 
-## 常见误区
+## 允许网络访问不代表凭据和业务操作也安全
 
 - **把 External Access Integration 当成整个账户的互联网开关。** 它只为显式绑定它的 UDF/Procedure 提供受控出站访问。
 - **只配置 Network Rule，不配置 Secret 与 Handler 绑定。** 网络目的地和认证凭据是两条独立的控制边界。
@@ -125,7 +125,7 @@ $$;
 - **在大查询里逐行调用外部 API。** 请求数量、并发和失败重试可能远超外部服务限额，应先去重并使用批量/异步模式。
 - **认为 Private Connectivity 在所有 Edition 都可用。** 外部私有连接需要 Business Critical 或更高 Edition。
 
-## 完成标准
+## 外部访问、错误处理和审计验收
 
 - [ ] 能解释 Network Rule、Secret、External Access Integration 和 Handler 之间的关系。
 - [ ] 能配置最小范围的 EGRESS 主机和端口。
