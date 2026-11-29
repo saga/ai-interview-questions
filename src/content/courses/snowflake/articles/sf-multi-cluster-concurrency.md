@@ -28,3 +28,7 @@ ETL、BI、数据科学和 ad-hoc 查询可使用独立 Warehouse，减少互相
 
 - [Multi-cluster Warehouses](https://docs.snowflake.com/en/user-guide/warehouses-multicluster)
 - [Warehouse Overview](https://docs.snowflake.com/en/user-guide/warehouses-overview)
+
+## 容量规划与扩展策略验证
+
+先建立高峰基线：同时提交典型 BI 查询，记录队列长度、启动新集群的等待时间、查询 P95 延迟和总 Credits。随后分别测试扩大单集群规格与增加集群数，观察哪种配置改善了真实瓶颈。若查询本身扫描和 Join 计算很重，多集群可能只增加并行承载能力，并不会缩短单条 SQL 的执行时间。还要验证 Scaling Policy 在突发流量结束后能否及时收缩，避免低谷时持续支付多集群成本。
