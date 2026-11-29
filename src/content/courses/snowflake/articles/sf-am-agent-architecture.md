@@ -2,7 +2,7 @@
 
 ## 本节要解决的问题
 
-投资运营人员每天会问三类问题：
+投资运营人员每天会问三类问题。这里的 NAV（Net Asset Value，基金净资产价值）和行业敞口分别回答“基金资产价值是多少”和“资产有多少配置在某个行业”：
 
 - “基金今天的行业敞口和前十大持仓是多少？”——需要受治理的结构化数据。
 - “发行人 A 最近一次评级下调的理由是什么？”——需要检索研究报告和正式公告。
@@ -20,7 +20,7 @@ Cortex Agents 的常用工具包括：
 
 | 工具 | 处理的数据/任务 | 资产管理示例 |
 |---|---|---|
-| Cortex Analyst | 根据 Semantic View 对结构化数据生成 SQL | 持仓、NAV、行业敞口、风险限额 |
+| Cortex Analyst | 根据 Semantic View 对结构化数据生成 SQL | 持仓、NAV（基金净资产价值）、行业敞口（某行业资产占组合的比例）、风险限额 |
 | Cortex Search | 对非结构化材料执行检索 | 研究报告、政策文件、会议纪要 |
 | Code Execution | 在隔离 Python 环境中处理已返回的数据 | 对有限结果进行计算、整理或绘图 |
 | Custom Tool | 调用受控 Stored Procedure、UDF 或后端能力 | 证券标识映射、受控风险检查 |
@@ -58,7 +58,7 @@ tools:
 
 ### Agent Router 是请求路由，不是多 Agent 并行协作
 
-Agent Router（Preview）通过 agent_router 工具，将每个用户问题路由到配置的某一个子 Agent。每个子 Agent 有完整限定名和用途说明：
+Agent Router（请求路由工具，当前为 Preview）通过 agent_router 工具，根据问题选择配置中的某一个子 Agent。它不会自动让所有子 Agent 并行分析并汇总。每个子 Agent 有完整限定名和用途说明：
 
 ~~~yaml
 models:
@@ -84,7 +84,7 @@ Router 每次选择其中一个 Agent 执行；路由深度只有一层。通过
 
 Router 适合“这次请求应由哪个专业 Agent 处理”，不适合“同一个请求必须同时让三个 Agent 各自分析，再由主 Agent 对比结果”。后一种需求需要一个配置了相应工具的组合 Agent，或由应用层显式编排多次调用并保存各步输出。
 
-### Agent toolset 复用的是工具集合，不是另一个 Agent 的完整推理流程
+### Agent toolset（工具集）复用的是工具定义，不是另一个 Agent 的完整推理流程
 
 如果 Portfolio Agent、Risk Agent 和 Operations Agent 都需要查询相同的证券主数据和已批准的持仓视图，可以创建一个专门的工具集合 Agent，再由业务 Agent 引用其工具：
 
