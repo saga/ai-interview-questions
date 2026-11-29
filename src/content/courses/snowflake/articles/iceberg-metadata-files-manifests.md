@@ -1,10 +1,10 @@
 # Iceberg Metadata、Manifest 与 Snapshot 读取路径
 
-## 本节要解决的问题
+## 查询一张 Iceberg 表时，怎样从 Catalog 找到真正要扫描的文件？
 
 从 Iceberg 元数据结构理解一次查询如何找到当前数据文件，并使用 Snapshot、Manifest 和文件统计解释查询历史、时间点读取与 metadata 增长。排障时要能区分“Catalog 指向了哪个 metadata 文件”“Snapshot 包含哪些文件”和“Query 实际扫描了哪些数据”。
 
-## 核心知识
+## Metadata JSON、Snapshot、Manifest List 和 Manifest 的关系
 
 ### Metadata JSON 记录表当前状态
 
@@ -22,7 +22,7 @@ Manifest 中的分区值、列统计和文件大小可帮助引擎裁剪不相�
 
 Manifest 数量增加会提高元数据规划开销；小 Manifest 可以通过 Manifest Compaction 合并。频繁 snapshot 与大量小文件会增加元数据规模和刷新时间，需要结合写入频率与维护策略控制。
 
-## 工程实施步骤
+## 从当前元数据定位文件并检查查询扫描范围
 
 1. 用 Iceberg 元数据表或支持的 Iceberg 工具读取表的当前 metadata JSON、Snapshot、Manifest List 和 Manifest。
 2. 记录当前 Snapshot ID、提交时间、Schema ID、Partition Spec ID 和当前 metadata location。
@@ -34,7 +34,7 @@ Manifest 数量增加会提高元数据规划开销；小 Manifest 可以通过 
 8. 对外部 Catalog 表维护或 snapshot 变化后，安排 Snowflake metadata refresh 并验证其看到最新 Snapshot。
 9. 用相同查询与数据范围对比优化前后的规划时间、扫描文件数、扫描字节和总延迟。
 
-## 场景分析
+## 表中仍有旧 Parquet 文件，为什么查询不一定会读它们
 
 一个 Iceberg 表每天由多个小批次追加，数据文件从几百个增长到数十万个。Snowflake 查询本身扫描数据量不大，但编译/规划阶段开始变慢，外部 Catalog refresh 也变长。
 
@@ -42,7 +42,7 @@ Manifest 数量增加会提高元数据规划开销；小 Manifest 可以通过 
 
 验收需要比较规划耗时、刷新耗时、扫描文件数、Query Profile 执行时间和保留窗口。不要仅以对象存储中的文件总量判断当前 Snapshot 的数据量，因为过期或孤儿文件可能不属于当前表。
 
-## 常见误区
+## 对象存储目录里的文件不等于当前 Snapshot 的数据
 
 - 把 Metadata JSON 当作完整的数据文件清单。它通过 Snapshot 和 Manifest List 间接引用文件。
 - 把旧 Snapshot 等同于完整数据副本。Snapshot 通常引用共享数据文件并通过增量元数据描述状态。
@@ -51,7 +51,7 @@ Manifest 数量增加会提高元数据规划开销；小 Manifest 可以通过 
 - 只优化数据文件，不维护 Manifest 和 Snapshot。元数据膨胀也会拖慢规划和刷新。
 - 对外部表做 Snapshot Expiry 后不 refresh。Snowflake 可能仍持有旧元数据视图。
 
-## 完成标准
+## Iceberg 元数据读取路径验收
 
 - [ ] 能画出 metadata JSON、Snapshot、Manifest List、Manifest 和数据文件的引用关系。
 - [ ] 能说明 Snapshot 的时间点语义与数据文件共享。
