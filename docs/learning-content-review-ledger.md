@@ -53,7 +53,7 @@
 | `cortex-prompt-output-basics` | [Prompt 输入与输出格式基础](../src/content/courses/snowflake/articles/cortex-prompt-output-basics.md) | 待逐篇审查 |
 | `semantic-view-basics` | [Semantic View 基础组成](../src/content/courses/snowflake/articles/semantic-view-basics.md) | 待逐篇审查 |
 | `cortex-search-service-basics` | [Cortex Search 服务基础配置](../src/content/courses/snowflake/articles/cortex-search-service-basics.md) | 待逐篇审查 |
-| `cortex-agent-thread-basics` | [Agent 对话线程与上下文](../src/content/courses/snowflake/articles/cortex-agent-thread-basics.md) | 待逐篇审查 |
+| `cortex-agent-thread-basics` | [Agent 对话线程与上下文](../src/content/courses/snowflake/articles/cortex-agent-thread-basics.md) | 已修订，待最终复核 |
 | `cortex-agent-tool-types` | [Agent 中 Search 与 Analyst 的区别](../src/content/courses/snowflake/articles/cortex-agent-tool-types.md) | 待逐篇审查 |
 | `cortex-agent-result-checks` | [Agent 回答与来源核对基础](../src/content/courses/snowflake/articles/cortex-agent-result-checks.md) | 待逐篇审查 |
 | `coco-data-exploration-basics` | [CoCo 辅助数据探索基础](../src/content/courses/snowflake/articles/coco-data-exploration-basics.md) | 待逐篇审查 |
@@ -102,8 +102,8 @@
 | `semantic-view-relationship-join-path` | [Semantic View 关系路径、Join 基数与指标粒度](../src/content/courses/snowflake/articles/semantic-view-relationship-join-path.md) | 待逐篇审查 |
 | `cortex-agent-planning-tool-selection` | [Agent 任务拆分、工具选择与停止条件](../src/content/courses/snowflake/articles/cortex-agent-planning-tool-selection.md) | 待逐篇审查 |
 | `cortex-agent-state-context` | [Agent 状态、上下文压缩与可恢复执行](../src/content/courses/snowflake/articles/cortex-agent-state-context.md) | 待逐篇审查 |
-| `cortex-agent-permission-boundary` | [Agent 工具授权、用户身份与最小权限](../src/content/courses/snowflake/articles/cortex-agent-permission-boundary.md) | 待逐篇审查 |
-| `cortex-agent-evaluation` | [Agent 端到端任务评测、工具轨迹与回归](../src/content/courses/snowflake/articles/cortex-agent-evaluation.md) | 待逐篇审查 |
+| `cortex-agent-permission-boundary` | [Agent 工具授权、用户身份与最小权限](../src/content/courses/snowflake/articles/cortex-agent-permission-boundary.md) | 已修订，待最终复核 |
+| `cortex-agent-evaluation` | [Agent 端到端任务评测、工具轨迹与回归](../src/content/courses/snowflake/articles/cortex-agent-evaluation.md) | 已修订，待最终复核 |
 | `cortex-agent-failure-recovery` | [Agent 工具失败、补偿、幂等与人工接管](../src/content/courses/snowflake/articles/cortex-agent-failure-recovery.md) | 待逐篇审查 |
 | `coco-repo-context` | [CoCo 仓库上下文、对象依赖与变更范围](../src/content/courses/snowflake/articles/coco-repo-context.md) | 待逐篇审查 |
 | `coco-sql-debug-optimization` | [CoCo SQL 排障、Query Profile 与性能假设验证](../src/content/courses/snowflake/articles/coco-sql-debug-optimization.md) | 待逐篇审查 |
@@ -221,7 +221,7 @@
 
 ## 本轮已修订范围
 
-本轮实质修订了 12 篇节点教程，并完成 8 篇综合教程的首轮改写：
+本轮实质修订了 15 篇节点教程，并完成 8 篇综合教程的首轮改写：
 - `change-capture-processing.md`：已修订正文；待最终构建和独立复核。
 - `snowpipe-streaming.md`：已修订正文；待最终构建和独立复核。
 - `iceberg-open-table-format.md`：已修订正文；待最终构建和独立复核。
@@ -235,6 +235,9 @@
 
 - `snowflake-guide-itd.md`：解释 Stream 处理位置与事务提交的关系。
 - `snowflake-coco-dynamic-tables.md`：用直白中文解释 Dynamic Tables 不需要手工维护每层转换的处理进度。
+- `cortex-agent-thread-basics.md`：解释 Thread、Message、Turn、Run、Trace 和 Span 分别记录什么。
+- `cortex-agent-evaluation.md`：解释 Ground Truth、Judge、TSA/TEA 和 Reference-free 评测。
+- `cortex-agent-permission-boundary.md`：解释 Role、Secondary Roles 和 Search Owner’s Rights 的权限边界。
 - `integrated-cdc-real-time-pipeline.md`：区分 PostgreSQL LSN、Connector offset 和 Snowflake Channel offset token。
 - `integrated-enterprise-data-platform.md`：解释 CDC、WAL、读取位置和 Raw/Standardized/Curated 各层的职责。
 - `integrated-reliable-elt-pipeline.md`：解释 ELT、Stage、File Format、COPY INTO、Snowpipe 和 Streams/Tasks。
