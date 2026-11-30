@@ -41,7 +41,7 @@ Snowflake 的节点教程以 KnowledgeNode 为单位。教程自测用于阅读�
 
 现有生产入口为 `questions:manage -- blueprint`、`skills/article-to-questions/SKILL.md` 和 `skills/add-question-to-bank/SKILL.md`。事实核验入口为 `questions:manage -- verify --knowledge-id=<id> --evidence-file=<file> --gate`；按题目 ID 运行时使用 `--ids`。
 
-CI 对本次新增/修改题目执行 `cognitiveTask`、`source.materialId` 门禁；课程题还检查 `courseId` 与 `knowledgeId`，Snowflake 题另外要求 `source.section` 和至少一个 `source.relatedMaterials`。题目转换器和 `question:add --check` 使用相同约束。CI 还运行题库身份、结构、质量、覆盖和变体检查。**这些元数据门禁不等于事实核验**：逐项事实核验会检查题目登记的主来源与补充来源是否提供了真实摘录、引用能否逐字匹配；未提供证据不能判为 VERIFIED。完整校验入口为 `npm run check`；题目专项审计可用 `npm run questions:manage -- validate`、`quality`、`coverage`、`verify`。
+CI 对本次新增/修改题目执行 `cognitiveTask`、`source.materialId` 门禁；课程题还检查 `courseId` 与 `knowledgeId`，Snowflake 题另外要求 `source.section` 和至少一个 `source.relatedMaterials`。题目转换器和 `question:add --check` 使用相同约束。CI 还运行题库身份、结构、质量、覆盖和变体检查。**这些元数据门禁不等于事实核验**：逐项事实核验会检查题目登记的主来源与补充来源是否提供了真实摘录、引用能否逐字匹配；未提供证据不能判为 VERIFIED。构建/测试/变异门禁入口为 `npm run check`；题目专项审计可用 `npm run questions:manage -- validate`、`quality`、`coverage`、`verify` 与 `node scripts/questions-audit.mjs`。
 
 ## 诊断能力边界
 

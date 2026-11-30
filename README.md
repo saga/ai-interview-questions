@@ -22,7 +22,7 @@ npm install
 npm run dev                 # 启动开发服务
 npm run build               # 类型检查与生产构建
 npm run test                # 单元测试
-npm run check               # 完整检查：构建、测试、题库审计、统计/语义分析、变异测试
+npm run check               # 门禁检查：构建、测试、变异测试（不含只读审计）
 npm run questions:manage    # 查看题库维护操作
 npm run deploy              # 部署 Workers
 npm run deploy -- pages     # 部署 Cloudflare Pages

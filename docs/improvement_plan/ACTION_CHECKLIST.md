@@ -59,7 +59,7 @@
 ```bash
 npm run validate:questions          # 1308 题 / 123 节点，无 error
 npm run typecheck
-npx vitest run src/domain/coverage.test.ts src/data/bank.test.ts
+npm run check
 ```
 
 ---

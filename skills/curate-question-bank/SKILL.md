@@ -78,7 +78,7 @@ REWRITE 草稿完成后、重新验证前，必须应用 `skills/unslop/SKILL.md
    - `npm run question:quality` —— 确认该批的嫌疑信号确实减少（软信号，不阻断）
    - `npm run lint:bias`
    - `npm run question:review -- <id>`（逐题）
-   - `npx vitest run src/data/bank.test.ts`
+   - `npm run questions:manage -- validate`
    - 若改动了 `topic` / `misconceptions` / `explanation`，再跑：
      `npx vitest run src/domain/knowledge/retrieve.test.ts src/application/conversation/knowledgeCapability.test.ts`
      与 **check-question-bank-quality** 的 Level 4 检索就绪审计
