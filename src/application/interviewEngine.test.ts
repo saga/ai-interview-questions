@@ -44,7 +44,7 @@ vi.mock('../ai/provider', () => ({
       : null,
 }));
 
-const { buildSession, evaluateAnswer, evaluateSession, nextAdaptiveStep } = await import('./interviewEngine');
+const { buildSession, evaluateSession, nextAdaptiveStep } = await import('./interviewEngine');
 
 const openQ: Question = {
   id: 'o1',
@@ -80,13 +80,6 @@ function def(useAI: boolean, formats: InterviewDefinition['formats'] = ['open'])
   };
 }
 
-describe('evaluateAnswer 的 useAI 门控（ADR-020）', () => {
-  const config = {
-    providers: [{ id: 'deepseek', enabled: true, model: 'm', apiKey: 'k' }],
-    generateOpenQuestions: true,
-  } as const;
-  const sq = { question: openQ, format: 'open' as const };
-});
 
 const dualQ = (id: string): Question => ({
   id,
