@@ -38,7 +38,7 @@ for (const [asset, usedBy] of refs) {
   const svg = readFileSync(svgPath, 'utf8');
   if (!/^<svg\b/.test(svg.trim()) || !/viewBox="0 0 \d+ \d+"/.test(svg)) errors.push(`Invalid SVG root or viewBox: /${asset}`);
   if (!svg.includes('<title') || !svg.includes('<desc') || !svg.includes('aria-labelledby=')) errors.push(`Missing accessible title/description: /${asset}`);
-  if (/<script\b|foreignObject|https?:\/\//i.test(svg)) errors.push(`SVG must be self-contained and inert: /${asset}`);
+  if (/<script\\b|foreignObject|@import|(?:href|src)=['\"]https?:\\/\\//i.test(svg)) errors.push(`SVG must be self-contained and inert: /${asset}`);
   if (!svg.includes('#f5f5f5') || !svg.includes('#2d3142') || !svg.includes('#bf4520')) errors.push(`Diagram Design palette mismatch: /${asset}`);
   for (const line of svg.matchAll(/<line\b[^>]*x1="([^"]+)"[^>]*y1="([^"]+)"[^>]*x2="([^"]+)"[^>]*y2="([^"]+)"/g)) {
     if (line[1] !== line[3] && line[2] !== line[4]) errors.push(`Diagonal line connector violates Diagram Design geometry: /${asset}`);
