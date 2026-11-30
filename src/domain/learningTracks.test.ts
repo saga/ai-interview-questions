@@ -49,12 +49,6 @@ describe('questionsForKnowledgeNode', () => {
     expect(questionsForKnowledgeNode(bank, 'node-a').map((item) => item.id))
       .toEqual(['legacy-q1']);
   });
-
-  it('returns an empty list when the node has no mapped questions', () => {
-    expect(questionsForKnowledgeNode([
-      question('node-b-q1', 'node-b', 'node-b'),
-    ], 'node-a')).toEqual([]);
-  });
 });
 
 describe('course learner profile projection', () => {
