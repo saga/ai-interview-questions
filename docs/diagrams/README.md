@@ -4,7 +4,8 @@ SAP 和 Snowflake 教程中的架构、数据流、语义模型、权限与恢�
 
 ## 交付约定
 
-- `docs/diagrams/index.html` 是源文件画廊；每张图以独立 SVG 形式内嵌，便于浏览器查看和后续编辑。
+- `docs/diagrams/<diagram-id>.html` 是每张图的独立、自包含 HTML 源文件，内含 inline SVG 和响应式滚动容器。
+- `docs/diagrams/index.html` 是源文件画廊，便于集中预览。
 - `public/diagrams/*.svg` 是从 HTML 源文件中导出的矢量图，教程使用站点根路径 `/diagrams/*.svg` 引用。
 - 采用已由用户确认的 Diagram Design 默认皮肤：paper `#f5f5f5`、ink `#2d3142`、muted `#4f5d75`、accent `#bf4520`、link `#2e5aa8`。
 - 中文使用 Noto Sans SC、PingFang SC、Microsoft YaHei 系统字体栈；SVG 不依赖外部字体、脚本或远程资源。
