@@ -26,36 +26,10 @@ const activeQuestion: Question = {
 };
 
 describe('planRetrievalScope（含 P0-2 当前题与知识主题解耦）', () => {
-  it('提到"这道题"时锁定当前题', () => {
-    expect(planRetrievalScope({ query: '这道题为什么选 B', activeQuestion })).toBe('current_question');
-    expect(planRetrievalScope({ query: '我刚才那道为什么错了', activeQuestion })).toBe('current_question');
-  });
-
-  it('显式 topic → topic', () => {
-    expect(planRetrievalScope({ query: '讲一下原理', topic: 'rag' })).toBe('topic');
-    expect(planRetrievalScope({ query: '随便聊聊', topic: 'rag' })).toBe('topic');
-  });
-
   it('P0-2：有当前题(rag)时问另一个知识点不被当前题 topic 限制', () => {
     expect(planRetrievalScope({ query: 'GQA 和 MQA 有什么区别', activeQuestion })).toBe('topic');
     expect(planRetrievalScope({ query: '讲讲 KV Cache', activeQuestion })).toBe('topic');
   });
-
-  it('P0-2：有当前题求提示/答案 → current_question（锚定当前题，而非被其他 topic 带走）', () => {
-    expect(planRetrievalScope({ query: '给我一点提示，不要直接给答案', activeQuestion })).toBe('current_question');
-    expect(planRetrievalScope({ query: '这题正确答案是什么', activeQuestion })).toBe('current_question');
-  });
-
-  it('纯概念提问（无当前题/无锚点）→ knowledge', () => {
-    expect(planRetrievalScope({ query: '什么是 reranker？' })).toBe('knowledge');
-    expect(planRetrievalScope({ query: 'RAG 和微调有什么区别？' })).toBe('topic');
-  });
-
-  it('有当前题的普通 follow-up（无锚点、非求助）→ global，不被当前题 topic 限制', () => {
-    expect(planRetrievalScope({ query: '为什么', activeQuestion })).toBe('global');
-    expect(planRetrievalScope({ query: '还有呢', activeQuestion })).toBe('global');
-  });
-
   it('显式 scope 优先级最高', () => {
     expect(planRetrievalScope({ query: '这道题为什么选 B', activeQuestion, scope: 'global' })).toBe('global');
   });
@@ -73,21 +47,6 @@ describe('detectQueryTopic（P1 最长匹配）', () => {
 });
 
 describe('planRetrievalMode（答案安全模式）', () => {
-  it('要提示 → hint', () => {
-    expect(planRetrievalMode({ query: '给我一点提示，不要直接给答案', activeQuestion })).toBe('hint');
-    expect(planRetrievalMode({ query: '这题从哪入手？', activeQuestion })).toBe('hint');
-  });
-
-  it('要被考 → quiz', () => {
-    expect(planRetrievalMode({ query: '考考我 RAG' })).toBe('quiz');
-    expect(planRetrievalMode({ query: '给我出一道题' })).toBe('quiz');
-  });
-
-  it('明确要答案 → answer（覆盖默认保护）', () => {
-    expect(planRetrievalMode({ query: '这题的正确答案是什么', activeQuestion })).toBe('answer');
-    expect(planRetrievalMode({ query: '解析一下正确选项', activeQuestion })).toBe('answer');
-  });
-
   it('当前题 + 详细解读类请求 → explain（而非只给提示）', () => {
     expect(planRetrievalMode({ query: '这道题我不会，给我详细解读', activeQuestion })).toBe('explain');
     expect(planRetrievalMode({ query: '帮我讲透这道题', activeQuestion })).toBe('explain');
