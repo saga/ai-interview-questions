@@ -63,8 +63,6 @@ describe('conversation capabilities', () => {
   });
 });
 
-describe('conversation command routing (ADR-064)', () => {
-});
 
 
 describe('conversation transcript persistence by learning track', () => {
