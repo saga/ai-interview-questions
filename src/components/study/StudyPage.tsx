@@ -15,6 +15,7 @@ import {
   List,
   Progress,
   Row,
+  Select,
   Space,
   Tag,
   Tree,
@@ -108,6 +109,7 @@ export default function StudyPage({ trackId, nodes, questions, onGoTrain, onAskT
       const next = new URLSearchParams(current);
       next.set('node', nodeId);
       next.delete('tutorial');
+      next.delete('article');
       return next;
     });
   };
@@ -145,7 +147,9 @@ export default function StudyPage({ trackId, nodes, questions, onGoTrain, onAskT
 
   const selectedNode = nodes.find((node) => node.id === selectedNodeId) ?? nodes[0];
   const selectedPack = selectedNode ? contentByNode.get(selectedNode.id) : undefined;
-  const selectedArticle = selectedPack?.articles[0];
+  const requestedArticleId = searchParams.get('article');
+  const selectedArticle = selectedPack?.articles.find((article) => article.id === requestedArticleId)
+    ?? selectedPack?.articles[0];
   const selectedProgress = selectedNode
     ? progressByNode.get(selectedNode.id)
     : undefined;
@@ -509,6 +513,28 @@ export default function StudyPage({ trackId, nodes, questions, onGoTrain, onAskT
             >
               {selectedPack && selectedArticle ? (
                 <>
+                  {selectedPack.articles.length > 1 && (
+                    <div style={{ marginBottom: 16 }}>
+                      <Typography.Text strong style={{ display: 'block', marginBottom: 6 }}>本知识点的学习资料</Typography.Text>
+                      <Select
+                        showSearch
+                        optionFilterProp="label"
+                        style={{ width: '100%', maxWidth: 560 }}
+                        value={selectedArticle.id}
+                        options={selectedPack.articles.map((article) => ({
+                          value: article.id,
+                          label: `${article.title} · ${article.kind === 'core' ? '主教程' : article.kind === 'deep-dive' ? '深度专题' : '案例'} · ${article.estimatedMinutes} 分钟`,
+                        }))}
+                        onChange={(articleId) => {
+                          setSearchParams((current) => {
+                            const next = new URLSearchParams(current);
+                            next.set('article', articleId);
+                            return next;
+                          });
+                        }}
+                      />
+                    </div>
+                  )}
                   <div className="study-article">
                     <XMarkdown
                       content={articleBody}
