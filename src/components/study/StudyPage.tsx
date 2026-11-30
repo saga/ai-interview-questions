@@ -270,7 +270,6 @@ export default function StudyPage({ trackId, nodes, questions, onGoTrain, onAskT
               title: (
                 <Space size={6} wrap>
                   <Typography.Text>{node.name}</Typography.Text>
-                  {node.priority === 'P0' && <Tag color="red">P0</Tag>}
                   {done && (
                     <CheckCircleFilled
                       style={{ color: '#389e0d' }}
@@ -469,9 +468,6 @@ export default function StudyPage({ trackId, nodes, questions, onGoTrain, onAskT
                   </Typography.Title>
                   <Space wrap size={6} style={{ marginTop: 6 }}>
                     <Tag>{labelForTopic(selectedNode.topic)}</Tag>
-                    <Tag color={selectedNode.priority === 'P0' ? 'red' : 'blue'}>
-                      {selectedNode.priority}
-                    </Tag>
                     {selectedArticle && (
                       <>
                         <Tag color="success">完整教程</Tag>
