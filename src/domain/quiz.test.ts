@@ -26,6 +26,20 @@ function choiceQ(id: string): Question {
   };
 }
 
+/** 仅开放题 */
+function openQ(id: string): Question {
+  return {
+    id,
+    category: 'llm',
+    topic: 'rag',
+    tags: [],
+    difficulty: 'hard',
+    question: 'q',
+    explanation: 'e',
+    formats: { open: openFmt },
+  };
+}
+
 /** 双形态题（choice + open） */
 function dualQ(id: string): Question {
   return { ...choiceQ(id), formats: { choice: choiceFmt, open: openFmt } };
