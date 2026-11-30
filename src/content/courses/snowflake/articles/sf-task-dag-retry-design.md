@@ -1,5 +1,9 @@
 # Task DAG、重试与故障恢复设计
 
+
+![Task Graph 并行、汇合与失败恢复](/diagrams/snowflake-task-dag-recovery.svg)
+
+
 ## 一个任务失败，为什么下游任务仍可能运行
 
 每日结算依赖交易清洗、汇率转换、持仓汇总和财务报表。若只创建四个定时 Task，它们可能按各自时间触发，而不是按业务依赖顺序执行。Task Graph 通过显式 AFTER 关系表达 DAG，只有依赖关系正确，调度才符合预期。

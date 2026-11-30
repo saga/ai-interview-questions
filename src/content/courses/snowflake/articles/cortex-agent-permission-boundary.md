@@ -1,5 +1,9 @@
 # Cortex Agent 权限边界：调用者身份、工具授权与数据策略
 
+
+![Cortex Agent 调用与工具权限边界](/diagrams/snowflake-cortex-agent-permission-boundary.svg)
+
+
 ## 分析师能调用 Agent，为什么仍然不能查看法务档案？
 
 日本地区的分析师可以查看基金 F01 和 F02 的持仓，但不能查看法务争议档案；风险经理可以查看全部基金；Agent Builder 负责维护 Agent 配置，不应自动拥有日常业务查询权限。
