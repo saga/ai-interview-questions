@@ -1,12 +1,13 @@
-# KnowledgeNode 一对一教材与综合工程教程
+# KnowledgeNode 一对多教材与综合工程教程
 
-本目录严格采用 **一个 KnowledgeNode 对应一篇独立 Markdown 主教程** 的模式。
+本目录采用 **一个 KnowledgeNode 对应一篇或多篇独立 Markdown 教材** 的模式。
 
 - KnowledgeNode：**294**
-- 独立 Markdown 主教程：**294**
-- 绑定：`article.id === article.nodeId === article.knowledgeId === KnowledgeNode.id`
-- 不按 topic 共用文章；每个知识点只有自己的主教程。
-- 新增知识点必须同时新增同 ID 教程，CI 检查缺失、重复和多余文章。
+- 当前独立 Markdown 教材：**294**
+- 每篇文章通过 `nodeId` / `knowledgeId` 关联一个 KnowledgeNode；文章 `id` 独立且全局唯一。
+- 一个 KnowledgeNode 至少有一篇文章，可以继续关联多篇深度专题或案例；文章文件路径全局唯一。
+- 文章数量不要求与 KnowledgeNode 数量相等；为已有知识点增加文章不需要新增 KnowledgeNode。
+- 新增知识点至少提供一篇教材，CI 检查知识点覆盖、文章 ID 和文件路径完整性。
 
 ## 按主题统计
 
@@ -20,7 +21,7 @@
 - `snowflake-genai`：29 篇
 - `snowflake-lakehouse`：21 篇
 
-正文为 `articles/<knowledge-node-id>.md`；`index.json` 只保存文章索引、元数据和参考资料。
+正文为 `articles/<article-id>.md`；`index.json` 保存文章索引、所属 KnowledgeNode、元数据和参考资料。
 
 
 ## 综合工程教程

@@ -2,12 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { knowledgeNodes } from '../knowledgeMap';
 import {
   SNOWFLAKE_LEARNING_ARTICLES,
+  groupLearningArticlesByNode,
   SNOWFLAKE_LEARNING_CONTENT,
   SNOWFLAKE_LEARNING_OVERVIEW,
   SNOWFLAKE_INTEGRATED_TUTORIALS,
 } from './snowflake';
 
-describe('Snowflake one-to-one course tutorials', () => {
+describe('Snowflake one-to-many course tutorials', () => {
   const courseNodes = knowledgeNodes.filter((node) =>
     node.courseId === 'snowflake' || (!node.courseId && node.area === 'data-platform'),
   );
@@ -18,28 +19,29 @@ describe('Snowflake one-to-one course tutorials', () => {
     expect(SNOWFLAKE_LEARNING_OVERVIEW.roadmap.length).toBeGreaterThanOrEqual(4);
   });
 
-  it('has exactly one independent Markdown article for every KnowledgeNode', () => {
+  it('provides at least one independent Markdown article for every KnowledgeNode', () => {
     expect(courseNodes).toHaveLength(294);
-    expect(SNOWFLAKE_LEARNING_ARTICLES).toHaveLength(courseNodes.length);
+    expect(SNOWFLAKE_LEARNING_ARTICLES.length).toBeGreaterThanOrEqual(courseNodes.length);
     expect(SNOWFLAKE_LEARNING_CONTENT).toHaveLength(courseNodes.length);
 
     const nodeIds = new Set(courseNodes.map((node) => node.id));
     const articleIds = new Set(SNOWFLAKE_LEARNING_ARTICLES.map((article) => article.id));
     const articleNodeIds = new Set(SNOWFLAKE_LEARNING_ARTICLES.map((article) => article.nodeId));
 
-    expect(articleIds.size).toBe(294);
-    expect(articleNodeIds.size).toBe(294);
-    expect([...articleIds].sort()).toEqual([...nodeIds].sort());
+    expect(articleIds.size).toBe(SNOWFLAKE_LEARNING_ARTICLES.length);
     expect([...articleNodeIds].sort()).toEqual([...nodeIds].sort());
+    for (const node of courseNodes) {
+      expect(SNOWFLAKE_LEARNING_ARTICLES.filter((article) => article.nodeId === node.id).length, node.id).toBeGreaterThanOrEqual(1);
+    }
   });
 
-  it('binds article id, node id and KnowledgeNode id one-to-one', () => {
+  it('binds each article to an existing KnowledgeNode while keeping article IDs independent', () => {
     const nodeById = new Map(courseNodes.map((node) => [node.id, node]));
     const contentIssues: string[] = [];
     for (const article of SNOWFLAKE_LEARNING_ARTICLES) {
-      expect(article.id).toBe(article.nodeId);
+      expect(article.id.length).toBeGreaterThan(0);
       expect(nodeById.has(article.nodeId), article.nodeId).toBe(true);
-      expect(article.title).toBe(nodeById.get(article.nodeId)?.name);
+      if (article.kind === 'core') expect(article.title).toBe(nodeById.get(article.nodeId)?.name);
       expect(article.content.length, article.id).toBeGreaterThan(900);
       expect(article.content).toMatch(/^#\s+\S/m);
       const headings = [...article.content.matchAll(/^#{2,3}\s+(.+?)\s*$/gm)]
@@ -78,16 +80,26 @@ describe('Snowflake one-to-one course tutorials', () => {
     expect(contentIssues, 'Snowflake article content requirements').toEqual([]);
   });
 
-  it('creates exactly one article in each KnowledgeNode learning pack', () => {
+  it('groups one or more articles in each KnowledgeNode learning pack', () => {
     const packByNode = new Map(SNOWFLAKE_LEARNING_CONTENT.map((pack) => [pack.nodeId, pack]));
     expect(packByNode.size).toBe(294);
     for (const node of courseNodes) {
       const pack = packByNode.get(node.id);
       expect(pack, node.id).toBeDefined();
-      expect(pack?.articles).toHaveLength(1);
-      expect(pack?.articles[0].id).toBe(node.id);
+      expect(pack?.articles.length).toBeGreaterThanOrEqual(1);
+      expect(pack?.articles.every((article) => article.nodeId === node.id)).toBe(true);
       expect(pack?.references.length).toBeGreaterThan(0);
     }
+  });
+
+  it('supports multiple distinct articles for the same KnowledgeNode', () => {
+    const grouped = groupLearningArticlesByNode([
+      { id: 'node-a-core', nodeId: 'node-a', title: '主教程', kind: 'core', level: 'foundation', estimatedMinutes: 10, content: '主教程正文' },
+      { id: 'node-a-case', nodeId: 'node-a', title: '实践案例', kind: 'case-study', level: 'intermediate', estimatedMinutes: 15, content: '案例正文' },
+      { id: 'node-b-core', nodeId: 'node-b', title: '另一个知识点', kind: 'core', level: 'foundation', estimatedMinutes: 10, content: '正文' },
+    ]);
+    expect(grouped.get('node-a')?.map((article) => article.id)).toEqual(['node-a-core', 'node-a-case']);
+    expect(grouped.get('node-b')).toHaveLength(1);
   });
 
   it('covers all nine curriculum topics', () => {
@@ -112,9 +124,9 @@ describe('Snowflake one-to-one course tutorials', () => {
 
 
 describe('Snowflake integrated engineering tutorials', () => {
-  it('keeps eight end-to-end tutorials separate from the 294 one-to-one node tutorials', () => {
+  it('keeps eight end-to-end tutorials separate from node-linked articles', () => {
     expect(SNOWFLAKE_INTEGRATED_TUTORIALS).toHaveLength(8);
-    expect(SNOWFLAKE_LEARNING_ARTICLES).toHaveLength(294);
+    expect(SNOWFLAKE_LEARNING_ARTICLES.length).toBeGreaterThanOrEqual(294);
     expect(SNOWFLAKE_LEARNING_CONTENT).toHaveLength(294);
     expect(new Set(SNOWFLAKE_INTEGRATED_TUTORIALS.map((tutorial) => tutorial.id)).size).toBe(8);
 

@@ -16,6 +16,10 @@ Snowflake Budgets 或成本管理能力可覆盖更广的资源类别，适合�
 
 Warehouse 级设置自动暂停和 Resource Monitor；账户级监控预算与异常；外部 FinOps 平台统一汇总 Warehouse、Serverless、Storage 和 Transfer；业务 Owner 对单位成本和异常解释负责。高风险生产任务不应因单个告警被无计划地中断，阈值动作要与运行窗口和恢复策略协调。
 
+## 场景推演：生产数据中的边界与验证
+
+假设财务团队希望月度 Snowflake 费用不超过预算，Resource Monitor 的额度和通知适合控制指定 Warehouse 的 Credit 消耗，但不能把它当成覆盖所有 Serverless 服务和云服务费用的企业总预算。应先定义成本范围，再分别配置 Warehouse 监控、Account Usage 成本分析和预算告警；验证触发阈值、通知接收人及 suspend 行为，避免把告警阈值误认为实时硬性账单上限。
+
 ## 自测
 
 1. 为什么 Resource Monitor 不能保证账户总账单不超预算？

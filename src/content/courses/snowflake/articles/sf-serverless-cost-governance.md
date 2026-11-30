@@ -16,6 +16,10 @@ Warehouse Compute 与 Serverless Compute 使用不同计量路径。Storage 和 
 
 按天或小时计算基线，检测 credits、运行次数、数据量和单位成本偏离。告警要指出功能对象和责任团队，而不是只报一个账户总额。停用功能前评估其数据新鲜度、性能或业务 SLO 影响。
 
+## 场景推演：生产数据中的边界与验证
+
+假设任务、自动聚类和 Snowpipe 在夜间持续产生 Serverless Credit，Warehouse Resource Monitor 显示正常并不代表账户总成本受控。财务与平台团队应按服务类型读取 Account Usage 成本视图，建立服务、数据库、标签和业务域的归属规则，并考虑用任务历史和服务用量定位异常增长。验收时将账单周期成本与服务级用量汇总对账，明确哪些服务可暂停、哪些只能告警以及谁负责异常费用。
+
 ## 自测
 
 1. Warehouse 全部暂停后，哪些类型的 Snowflake 成本仍可能继续发生？

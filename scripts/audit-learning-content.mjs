@@ -82,7 +82,7 @@ function loadEntry(entry, baseDir) {
 }
 
 const docs = [
-  ...manifest.nodes.map((entry) => ({ ...loadEntry(entry, articleRoot), kind: 'article' })),
+  ...manifest.articles.map((entry) => ({ ...loadEntry(entry, articleRoot), kind: 'article' })),
   ...integratedManifest.tutorials.map((entry) => ({ ...loadEntry(entry, integratedRoot), kind: 'integrated' })),
 ];
 // Both node lessons and integrated tutorials use topic-specific headings.
@@ -125,7 +125,7 @@ function compareManifestEntries(previousEntries, currentEntries, signature, root
   for (const entry of currentEntries) {
     const previous = previousById.get(entry.id);
     if (!previous || signature(previous) !== signature(entry)) targets.add(rootPath + entry.file);
-    if (!previous || previous.file !== entry.file) {
+    if (!previous || previous.file !== entry.file || previous.nodeId !== entry.nodeId || previous.knowledgeId !== entry.knowledgeId) {
       if (previous?.file) mappingChanges.add(rootPath + previous.file);
       mappingChanges.add(rootPath + entry.file);
     }
@@ -137,12 +137,15 @@ function compareManifestEntries(previousEntries, currentEntries, signature, root
 if (strict && articleManifestChanged) {
   const previous = readBaseJson(articleManifestRepoPath);
   compareManifestEntries(
-    previous.nodes ?? [],
-    manifest.nodes ?? [],
+    previous.articles ?? previous.nodes ?? [],
+    manifest.articles ?? [],
     (entry) => JSON.stringify({
       id: entry.id,
+      nodeId: entry.nodeId,
+      knowledgeId: entry.knowledgeId,
       file: entry.file,
       title: entry.title,
+      kind: entry.kind,
       topic: entry.topic,
       level: entry.level,
       priority: entry.priority,
@@ -201,11 +204,18 @@ const targets = changed
 const structureProblems = [];
 const qualityProblems = [];
 const reviewNotes = [];
-if (articleManifestChanged && manifest.nodes.length !== 194) {
-  structureProblems.push({ id: 'snowflake-course', path: 'src/content/courses/snowflake/index.json', problem: `KnowledgeNode 数量应为 194，实际为 ${manifest.nodes.length}` });
-}
-if (articleManifestChanged && new Set(manifest.nodes.map((entry) => entry.file)).size !== 194) {
-  structureProblems.push({ id: 'snowflake-course', path: 'src/content/courses/snowflake/index.json', problem: '194 个 KnowledgeNode 的文章文件必须一对一且路径唯一' });
+if (articleManifestChanged) {
+  const articleIds = new Set(manifest.articles.map((entry) => entry.id));
+  const articleFiles = new Set(manifest.articles.map((entry) => entry.file));
+  if (articleIds.size !== manifest.articles.length) {
+    structureProblems.push({ id: 'snowflake-course', path: 'src/content/courses/snowflake/index.json', problem: '文章 ID 必须唯一' });
+  }
+  if (articleFiles.size !== manifest.articles.length) {
+    structureProblems.push({ id: 'snowflake-course', path: 'src/content/courses/snowflake/index.json', problem: '每篇文章必须使用独立文件；同一 KnowledgeNode 可以关联多篇文章' });
+  }
+  if (manifest.articles.some((entry) => !entry.knowledgeId || entry.nodeId !== entry.knowledgeId)) {
+    structureProblems.push({ id: 'snowflake-course', path: 'src/content/courses/snowflake/index.json', problem: '每篇文章必须明确关联一个有效的 KnowledgeNode ID' });
+  }
 }
 if (integratedManifestChanged && new Set(integratedManifest.tutorials.map((entry) => entry.file)).size !== 8) {
   structureProblems.push({ id: 'snowflake-integrated-course', path: 'src/content/courses/snowflake/integrated/index.json', problem: '8 篇串联教程的文件路径必须唯一' });
@@ -213,7 +223,7 @@ if (integratedManifestChanged && new Set(integratedManifest.tutorials.map((entry
 if (integratedManifestChanged && integratedManifest.tutorials.length !== 8) {
   structureProblems.push({ id: 'snowflake-integrated-course', path: 'src/content/courses/snowflake/integrated/index.json', problem: `综合教程数量应为 8，实际为 ${integratedManifest.tutorials.length}` });
 }
-const mappedFiles = new Set(manifest.nodes.map((entry) => entry.file));
+const mappedFiles = new Set(manifest.articles.map((entry) => entry.file));
 const mappedIntegratedFiles = new Set(integratedManifest.tutorials.map((entry) => entry.file));
 for (const file of readdirSync(resolve(root, articleRoot)).filter((name) => name.endsWith('.md'))) {
   const filePath = articleRoot + file;
@@ -240,6 +250,8 @@ for (const doc of docs) {
   const headingsToIndex = [...doc.sections.keys()];
   for (const heading of headingsToIndex) {
     const sectionContent = doc.sections.get(heading) ?? '';
+    // Reference lists are intentionally reusable across lessons; shared source links are not duplicated lesson content.
+    if (heading.trim() === '参考资料') continue;
     if (isTarget && doc.kind === 'integrated' && (!sectionContent.trim())) {
       structureProblems.push({ id: doc.id, path: doc.path, problem: `缺少内容章节：${heading}` });
     }

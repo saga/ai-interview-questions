@@ -28,7 +28,7 @@ export interface LearningReference {
 
 export interface KnowledgeLearningPack {
   nodeId: string;
-  articles: [LearningArticle];
+  articles: LearningArticle[];
   references: LearningReference[];
 }
 
@@ -43,7 +43,7 @@ interface ArticleManifestEntry extends Omit<LearningArticle, 'content'> {
 
 interface LearningManifest {
   schemaVersion: number;
-  binding: 'one-article-per-knowledge-node';
+  binding: 'one-or-more-articles-per-knowledge-node';
   overview: {
     introduction: string;
     audience: string;
@@ -51,12 +51,12 @@ interface LearningManifest {
     roadmap: string[];
     notes: string;
   };
-  nodes: ArticleManifestEntry[];
+  articles: ArticleManifestEntry[];
 }
 
 const typedManifest = manifest as LearningManifest;
-if (typedManifest.schemaVersion !== 2 || typedManifest.binding !== 'one-article-per-knowledge-node') {
-  throw new Error('课程教材索引版本或一对一绑定声明无效');
+if (typedManifest.schemaVersion !== 3 || typedManifest.binding !== 'one-or-more-articles-per-knowledge-node') {
+  throw new Error('课程教材索引版本或一对多绑定声明无效');
 }
 
 const markdownModules = import.meta.glob('../../content/courses/snowflake/articles/*.md', {
@@ -71,58 +71,81 @@ const courseNodes = knowledgeNodes.filter((node) =>
   node.courseId === 'snowflake' || (!node.courseId && node.area === 'data-platform'),
 );
 const nodeById = new Map(courseNodes.map((node) => [node.id, node]));
-const manifestByNodeId = new Map(typedManifest.nodes.map((entry) => [entry.knowledgeId, entry]));
-if (manifestByNodeId.size !== typedManifest.nodes.length) {
-  throw new Error('教材索引存在重复 KnowledgeNode ID');
-}
-if (manifestByNodeId.size !== courseNodes.length) {
-  throw new Error(`教材与知识点数量不一致：articles=${manifestByNodeId.size}, nodes=${courseNodes.length}`);
+
+export function groupLearningArticlesByNode(
+  articles: LearningArticle[],
+): Map<string, LearningArticle[]> {
+  const grouped = new Map<string, LearningArticle[]>();
+  for (const article of articles) {
+    const current = grouped.get(article.nodeId) ?? [];
+    current.push(article);
+    grouped.set(article.nodeId, current);
+  }
+  return grouped;
 }
 
-export const SNOWFLAKE_LEARNING_ARTICLES: LearningArticle[] = typedManifest.nodes.map((entry) => {
-  if (entry.id !== entry.nodeId || entry.id !== entry.knowledgeId) {
-    throw new Error(`教程必须与 KnowledgeNode 一对一绑定：${entry.id}`);
+const articleIds = new Set<string>();
+const loadedArticles: LearningArticle[] = [];
+const referencesByNodeId = new Map<string, LearningReference[]>();
+
+for (const entry of typedManifest.articles) {
+  if (articleIds.has(entry.id)) {
+    throw new Error(`教材索引存在重复文章 ID：${entry.id}`);
+  }
+  articleIds.add(entry.id);
+  if (entry.nodeId !== entry.knowledgeId) {
+    throw new Error(`文章的 nodeId 与 knowledgeId 不一致：${entry.id}`);
   }
   const node = nodeById.get(entry.knowledgeId);
   if (!node) {
     throw new Error(`教程引用了不存在的 KnowledgeNode：${entry.knowledgeId}`);
   }
-  if (entry.title !== node.name || entry.topic !== node.topic) {
-    throw new Error(`教程标题或主题与 KnowledgeNode 不一致：${entry.knowledgeId}`);
+  if (entry.kind === 'core' && entry.title !== node.name) {
+    throw new Error(`主教程标题与 KnowledgeNode 不一致：${entry.knowledgeId}`);
+  }
+  if (entry.topic !== node.topic) {
+    throw new Error(`教程主题与 KnowledgeNode 不一致：${entry.knowledgeId}`);
   }
   const key = `../../content/courses/snowflake/articles/${entry.file}`;
   const content = markdownModules[key];
   if (typeof content !== 'string') {
     throw new Error(`课程文章未找到：${entry.file}`);
   }
-  return {
+  loadedArticles.push({
     id: entry.id,
-    nodeId: entry.nodeId,
+    nodeId: entry.knowledgeId,
     title: entry.title,
     kind: entry.kind,
     level: entry.level,
     estimatedMinutes: entry.estimatedMinutes,
     content,
-  };
-});
+  });
 
-const articleByNodeId = new Map(SNOWFLAKE_LEARNING_ARTICLES.map((article) => [article.nodeId, article]));
-if (articleByNodeId.size !== SNOWFLAKE_LEARNING_ARTICLES.length) {
-  throw new Error('主教程存在重复 KnowledgeNode 绑定');
+  const nodeReferences = referencesByNodeId.get(node.id) ?? [];
+  const knownReferenceIds = new Set(nodeReferences.map((reference) => reference.id));
+  for (const reference of entry.references) {
+    if (!knownReferenceIds.has(reference.id)) {
+      nodeReferences.push(reference);
+      knownReferenceIds.add(reference.id);
+    }
+  }
+  referencesByNodeId.set(node.id, nodeReferences);
 }
 
-export const SNOWFLAKE_LEARNING_CONTENT: KnowledgeLearningPack[] = courseNodes.map((node) => {
-  const entry = manifestByNodeId.get(node.id);
-  const article = articleByNodeId.get(node.id);
-  if (!entry || !article || article.id !== node.id) {
-    throw new Error(`KnowledgeNode 缺少唯一主教程：${node.id}`);
+export const SNOWFLAKE_LEARNING_ARTICLES: LearningArticle[] = loadedArticles;
+const articlesByNodeId = groupLearningArticlesByNode(loadedArticles);
+
+for (const node of courseNodes) {
+  if (!articlesByNodeId.has(node.id)) {
+    throw new Error(`KnowledgeNode 缺少学习文章：${node.id}`);
   }
-  return {
-    nodeId: node.id,
-    articles: [article],
-    references: entry.references,
-  };
-});
+}
+
+export const SNOWFLAKE_LEARNING_CONTENT: KnowledgeLearningPack[] = courseNodes.map((node) => ({
+  nodeId: node.id,
+  articles: articlesByNodeId.get(node.id) ?? [],
+  references: referencesByNodeId.get(node.id) ?? [],
+}));
 
 
 export interface IntegratedLearningTutorial {
