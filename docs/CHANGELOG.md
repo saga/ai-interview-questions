@@ -1,3 +1,7 @@
+## 2026-11-30 · 修复 npm run check 构建失败
+- `vite.config.ts` 关闭 `build.emptyOutDir`，避免 WorkBuddy 沙箱 safe-delete 守卫拦截 Vite 清空 `dist/assets` 时导致 `npm run check` 构建阶段失败。
+- `docs/ARCHITECTURE.md` 记录该踩坑；原生终端与 CI 无行为差异。
+
 ## 2026-11-28 · 教材改为 194 个知识点一对一
 
 - 为全部 194 个 KnowledgeNode 建立独立 Markdown 主教程，Article ID 与 KnowledgeNode ID 相同。

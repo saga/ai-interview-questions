@@ -732,6 +732,10 @@ Zod 4 作为**数据边界的 runtime contract**，不进入 domain 业务层。
 
 ## 技术栈注意点
 
+- **Vite 不清空 dist/assets（踩坑 2026-11-30）**：WorkBuddy 沙箱的 safe-delete 守卫会拦截
+  Vite 构建时一次性清空 `dist/assets`（>50 个文件），使 `npm run build` / `npm run check`
+  在构建阶段直接失败。`vite.config.ts` 已设 `build.emptyOutDir: false`；
+  `index.html` 只引用本次生成的 hash 文件，旧产物残留不影响运行，CI/原生终端无副作用。
 - **Git LFS 路径模式必须覆盖真实目录（踩坑 2026-09-11）**：`.gitattributes` 曾写
   `models/**/*.onnx`，而模型实际在 `analysis/models/`——`git check-attr` 对该路径返回空，
   导致新 clone 永远只拿到 134 字节指针，`--semantic` 报 protobuf 解析失败。
