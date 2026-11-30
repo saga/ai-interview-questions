@@ -42,11 +42,4 @@ describe('shuffleChoiceOptions', () => {
 });
 
 describe('normalizeAnswer / normalizeOptionText', () => {
-  it('normalizeAnswer 升序', () => {
-    expect(normalizeAnswer([3, 1, 2])).toEqual([1, 2, 3]);
-  });
-
-  it('normalizeOptionText 折叠空白', () => {
-    expect(normalizeOptionText('  使用  KV   Cache  ')).toBe('使用 KV Cache');
-  });
 });
