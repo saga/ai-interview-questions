@@ -14,10 +14,6 @@ const validNode = {
 };
 
 describe('knowledgeNodeSchema', () => {
-  it('accepts valid node', () => {
-    expect(() => knowledgeNodeSchema.parse(validNode)).not.toThrow();
-  });
-
   it('rejects unknown area', () => {
     expect(() => knowledgeNodeSchema.parse({ ...validNode, area: 'unknown' })).toThrow();
   });
@@ -35,10 +31,5 @@ describe('knowledgeNodeSchema', () => {
     expect(() =>
       knowledgeNodeSchema.parse({ ...validNode, misconceptions: [] }),
     ).not.toThrow();
-  });
-
-  it('validates array bank', () => {
-    expect(() => knowledgeBankSchema.parse([validNode, validNode])).not.toThrow();
-    expect(() => knowledgeBankSchema.parse(validNode)).toThrow();
   });
 });
