@@ -2,7 +2,7 @@
 // 顺序变化保证、多选题答案归一化、文本规范化。
 
 import { describe, expect, it } from 'vitest';
-import { shuffleChoiceOptions, normalizeAnswer, normalizeOptionText } from './options';
+import { shuffleChoiceOptions } from './options';
 
 describe('shuffleChoiceOptions', () => {
   it('rng=0 时确定性重排且正确答案经索引重映射仍对应原正确文本', () => {
@@ -41,5 +41,3 @@ describe('shuffleChoiceOptions', () => {
   });
 });
 
-describe('normalizeAnswer / normalizeOptionText', () => {
-});
