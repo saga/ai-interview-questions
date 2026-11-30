@@ -1,0 +1,2402 @@
+[
+  {
+    "id": "sf-enterprise-data-domain-ownership",
+    "courseId": "snowflake",
+    "name": "企业数据域与数据责任边界",
+    "area": "data-platform",
+    "topic": "data-architecture",
+    "priority": "P1",
+    "summary": "按客户、账户、交易、风险等业务域划分数据定义、质量、发布和平台责任。",
+    "required": [
+      "按客户、账户、交易、风险等业务域划分数据定义、质量、发布和平台责任。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释企业数据域与数据责任边界的实际机制。",
+      "能够识别企业数据域与数据责任边界的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把企业数据域与数据责任边界简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-data-product-contracts",
+    "courseId": "snowflake",
+    "name": "数据产品契约、版本与兼容性",
+    "area": "data-platform",
+    "topic": "data-architecture",
+    "priority": "P1",
+    "summary": "定义数据产品字段、粒度、时间语义、质量、时效、权限和破坏性变更规则。",
+    "required": [
+      "定义数据产品字段、粒度、时间语义、质量、时效、权限和破坏性变更规则。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释数据产品契约、版本与兼容性的实际机制。",
+      "能够识别数据产品契约、版本与兼容性的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把数据产品契约、版本与兼容性简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-fsi-data-classification",
+    "courseId": "snowflake",
+    "name": "金融数据分类、敏感级别与控制映射",
+    "area": "data-platform",
+    "topic": "data-architecture",
+    "priority": "P1",
+    "summary": "把数据元素的敏感级别映射到标签、角色、脱敏、行级策略和生命周期控制。",
+    "required": [
+      "把数据元素的敏感级别映射到标签、角色、脱敏、行级策略和生命周期控制。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释金融数据分类、敏感级别与控制映射的实际机制。",
+      "能够识别金融数据分类、敏感级别与控制映射的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把金融数据分类、敏感级别与控制映射简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-tokenization-vs-masking",
+    "courseId": "snowflake",
+    "name": "Tokenization、动态脱敏与匿名化的边界",
+    "area": "data-platform",
+    "topic": "data-architecture",
+    "priority": "P2",
+    "summary": "区分查询时脱敏、可控替代标识和降低重识别风险的匿名化方法。",
+    "required": [
+      "区分查询时脱敏、可控替代标识和降低重识别风险的匿名化方法。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Tokenization、动态脱敏与匿名化的边界的实际机制。",
+      "能够识别Tokenization、动态脱敏与匿名化的边界的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Tokenization、动态脱敏与匿名化的边界简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-row-access-entitlement-design",
+    "courseId": "snowflake",
+    "name": "Row Access Policy 与金融数据授权模型",
+    "area": "data-platform",
+    "topic": "data-architecture",
+    "priority": "P2",
+    "summary": "把客户、账户、地区和有效期等业务 Entitlement 转化为可测试的行级访问策略。",
+    "required": [
+      "把客户、账户、地区和有效期等业务 Entitlement 转化为可测试的行级访问策略。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Row Access Policy 与金融数据授权模型的实际机制。",
+      "能够识别Row Access Policy 与金融数据授权模型的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Row Access Policy 与金融数据授权模型简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-masking-policy-lifecycle",
+    "courseId": "snowflake",
+    "name": "Masking Policy 的设计、继承与变更",
+    "area": "data-platform",
+    "topic": "data-architecture",
+    "priority": "P2",
+    "summary": "设计列级动态脱敏、Tag-based Policy、策略继承和安全替换流程。",
+    "required": [
+      "设计列级动态脱敏、Tag-based Policy、策略继承和安全替换流程。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Masking Policy 的设计、继承与变更的实际机制。",
+      "能够识别Masking Policy 的设计、继承与变更的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Masking Policy 的设计、继承与变更简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-access-history-audit",
+    "courseId": "snowflake",
+    "name": "Access History 与数据访问审计",
+    "area": "data-platform",
+    "topic": "data-architecture",
+    "priority": "P2",
+    "summary": "结合 Query History、Access History、登录和授权证据开展可复核的数据访问调查。",
+    "required": [
+      "结合 Query History、Access History、登录和授权证据开展可复核的数据访问调查。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Access History 与数据访问审计的实际机制。",
+      "能够识别Access History 与数据访问审计的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Access History 与数据访问审计简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-retention-deletion-governance",
+    "courseId": "snowflake",
+    "name": "数据保留、删除与 Time Travel 的治理边界",
+    "area": "data-platform",
+    "topic": "data-architecture",
+    "priority": "P2",
+    "summary": "区分业务不可见、逻辑删除、恢复窗口结束和全链路处置完成。",
+    "required": [
+      "区分业务不可见、逻辑删除、恢复窗口结束和全链路处置完成。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释数据保留、删除与 Time Travel 的治理边界的实际机制。",
+      "能够识别数据保留、删除与 Time Travel 的治理边界的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把数据保留、删除与 Time Travel 的治理边界简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-lineage-impact-analysis",
+    "courseId": "snowflake",
+    "name": "数据血缘、对象依赖与变更影响分析",
+    "area": "data-platform",
+    "topic": "data-architecture",
+    "priority": "P1",
+    "summary": "结合静态对象依赖、运行访问历史和消费者登记评估变更影响。",
+    "required": [
+      "结合静态对象依赖、运行访问历史和消费者登记评估变更影响。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释数据血缘、对象依赖与变更影响分析的实际机制。",
+      "能够识别数据血缘、对象依赖与变更影响分析的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把数据血缘、对象依赖与变更影响分析简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-data-quality-expectations",
+    "courseId": "snowflake",
+    "name": "数据质量 Expectations 与持续质量监控",
+    "area": "data-platform",
+    "topic": "data-architecture",
+    "priority": "P1",
+    "summary": "把完整性、唯一性、有效性、时效和对账要求转成持续质量规则与异常闭环。",
+    "required": [
+      "把完整性、唯一性、有效性、时效和对账要求转成持续质量规则与异常闭环。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释数据质量 Expectations 与持续质量监控的实际机制。",
+      "能够识别数据质量 Expectations 与持续质量监控的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把数据质量 Expectations 与持续质量监控简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-fact-grain-and-additivity",
+    "courseId": "snowflake",
+    "name": "事实表粒度、可加性与指标正确性",
+    "area": "data-platform",
+    "topic": "data-architecture",
+    "priority": "P1",
+    "summary": "明确事实表一行的业务含义，区分可加、半可加和不可加指标。",
+    "required": [
+      "明确事实表一行的业务含义，区分可加、半可加和不可加指标。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释事实表粒度、可加性与指标正确性的实际机制。",
+      "能够识别事实表粒度、可加性与指标正确性的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把事实表粒度、可加性与指标正确性简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-slowly-changing-dimensions",
+    "courseId": "snowflake",
+    "name": "缓慢变化维度与历史客户属性",
+    "area": "data-platform",
+    "topic": "data-architecture",
+    "priority": "P1",
+    "summary": "使用 Type 1/2/3 管理客户属性变化，保证历史事实关联到正确维度版本。",
+    "required": [
+      "使用 Type 1/2/3 管理客户属性变化，保证历史事实关联到正确维度版本。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释缓慢变化维度与历史客户属性的实际机制。",
+      "能够识别缓慢变化维度与历史客户属性的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把缓慢变化维度与历史客户属性简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-late-arriving-facts",
+    "courseId": "snowflake",
+    "name": "迟到事实、事件时间与业务日期",
+    "area": "data-platform",
+    "topic": "data-architecture",
+    "priority": "P1",
+    "summary": "区分事件、到达和处理时间，设计迟到事实回补和业务日关闭机制。",
+    "required": [
+      "区分事件、到达和处理时间，设计迟到事实回补和业务日关闭机制。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释迟到事实、事件时间与业务日期的实际机制。",
+      "能够识别迟到事实、事件时间与业务日期的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把迟到事实、事件时间与业务日期简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-bitemporal-data-modeling",
+    "courseId": "snowflake",
+    "name": "双时态数据模型：业务有效时间与系统记录时间",
+    "area": "data-platform",
+    "topic": "data-architecture",
+    "priority": "P2",
+    "summary": "同时保存业务有效时间和系统知晓时间，以支持历史重演与审计。",
+    "required": [
+      "同时保存业务有效时间和系统知晓时间，以支持历史重演与审计。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释双时态数据模型：业务有效时间与系统记录时间的实际机制。",
+      "能够识别双时态数据模型：业务有效时间与系统记录时间的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把双时态数据模型：业务有效时间与系统记录时间简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-reference-master-data",
+    "courseId": "snowflake",
+    "name": "参考数据与主数据管理",
+    "area": "data-platform",
+    "topic": "data-architecture",
+    "priority": "P1",
+    "summary": "构建稳定业务标识、来源映射、有效期和跨系统主数据治理。",
+    "required": [
+      "构建稳定业务标识、来源映射、有效期和跨系统主数据治理。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释参考数据与主数据管理的实际机制。",
+      "能够识别参考数据与主数据管理的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把参考数据与主数据管理简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-financial-reconciliation-patterns",
+    "courseId": "snowflake",
+    "name": "金融数据对账与控制总额设计",
+    "area": "data-platform",
+    "topic": "data-architecture",
+    "priority": "P1",
+    "summary": "通过行数、金额、币种、业务键和批次控制总额验证金融数据完整性。",
+    "required": [
+      "通过行数、金额、币种、业务键和批次控制总额验证金融数据完整性。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释金融数据对账与控制总额设计的实际机制。",
+      "能够识别金融数据对账与控制总额设计的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把金融数据对账与控制总额设计简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-data-vault-vs-star-schema",
+    "courseId": "snowflake",
+    "name": "Data Vault 与星型模型的职责边界",
+    "area": "data-platform",
+    "topic": "data-architecture",
+    "priority": "P1",
+    "summary": "比较可追溯多源整合模型与面向分析消费的星型模型。",
+    "required": [
+      "比较可追溯多源整合模型与面向分析消费的星型模型。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Data Vault 与星型模型的职责边界的实际机制。",
+      "能够识别Data Vault 与星型模型的职责边界的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Data Vault 与星型模型的职责边界简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-medallion-layer-design",
+    "courseId": "snowflake",
+    "name": "Raw、Curated、Product 分层与数据质量边界",
+    "area": "data-platform",
+    "topic": "data-architecture",
+    "priority": "P1",
+    "summary": "明确原始证据、可复用整合和稳定业务接口各层的职责。",
+    "required": [
+      "明确原始证据、可复用整合和稳定业务接口各层的职责。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Raw、Curated、Product 分层与数据质量边界的实际机制。",
+      "能够识别Raw、Curated、Product 分层与数据质量边界的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Raw、Curated、Product 分层与数据质量边界简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-multi-tenant-data-isolation",
+    "courseId": "snowflake",
+    "name": "多租户数据隔离：共享表还是独立 Schema",
+    "area": "data-platform",
+    "topic": "data-architecture",
+    "priority": "P2",
+    "summary": "比较共享表行级隔离、独立 Schema 和独立 Database 的安全与运营取舍。",
+    "required": [
+      "比较共享表行级隔离、独立 Schema 和独立 Database 的安全与运营取舍。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释多租户数据隔离：共享表还是独立 Schema的实际机制。",
+      "能够识别多租户数据隔离：共享表还是独立 Schema的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把多租户数据隔离：共享表还是独立 Schema简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-cross-domain-data-sharing-contract",
+    "courseId": "snowflake",
+    "name": "跨域数据共享与消费者责任",
+    "area": "data-platform",
+    "topic": "data-architecture",
+    "priority": "P1",
+    "summary": "定义数据提供方和消费者在用途、质量、变更、派生副本和终止时的责任。",
+    "required": [
+      "定义数据提供方和消费者在用途、质量、变更、派生副本和终止时的责任。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释跨域数据共享与消费者责任的实际机制。",
+      "能够识别跨域数据共享与消费者责任的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把跨域数据共享与消费者责任简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-cdc-source-consistency",
+    "courseId": "snowflake",
+    "name": "CDC 源端一致性与变更捕获边界",
+    "area": "data-platform",
+    "topic": "data-engineering",
+    "priority": "P2",
+    "summary": "区分源快照、事务日志和业务事件，处理乱序、重复和日志窗口过期。",
+    "required": [
+      "区分源快照、事务日志和业务事件，处理乱序、重复和日志窗口过期。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释CDC 源端一致性与变更捕获边界的实际机制。",
+      "能够识别CDC 源端一致性与变更捕获边界的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把CDC 源端一致性与变更捕获边界简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-ingestion-idempotency",
+    "courseId": "snowflake",
+    "name": "数据摄取幂等、重放与重复文件控制",
+    "area": "data-platform",
+    "topic": "data-engineering",
+    "priority": "P1",
+    "summary": "使用批次标识、业务键、文件元数据和 MERGE 实现可重放摄取。",
+    "required": [
+      "使用批次标识、业务键、文件元数据和 MERGE 实现可重放摄取。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释数据摄取幂等、重放与重复文件控制的实际机制。",
+      "能够识别数据摄取幂等、重放与重复文件控制的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把数据摄取幂等、重放与重复文件控制简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-event-time-late-data",
+    "courseId": "snowflake",
+    "name": "事件时间、水位线与迟到数据处理",
+    "area": "data-platform",
+    "topic": "data-engineering",
+    "priority": "P2",
+    "summary": "构建事件时间完整性、窗口关闭、迟到回补和结果版本机制。",
+    "required": [
+      "构建事件时间完整性、窗口关闭、迟到回补和结果版本机制。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释事件时间、水位线与迟到数据处理的实际机制。",
+      "能够识别事件时间、水位线与迟到数据处理的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把事件时间、水位线与迟到数据处理简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-schema-evolution-controls",
+    "courseId": "snowflake",
+    "name": "Schema Evolution 与数据契约兼容控制",
+    "area": "data-platform",
+    "topic": "data-engineering",
+    "priority": "P1",
+    "summary": "区分结构自动演进和业务语义兼容，建立字段分类、审核和发布门禁。",
+    "required": [
+      "区分结构自动演进和业务语义兼容，建立字段分类、审核和发布门禁。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Schema Evolution 与数据契约兼容控制的实际机制。",
+      "能够识别Schema Evolution 与数据契约兼容控制的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Schema Evolution 与数据契约兼容控制简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-pipe-load-history-diagnostics",
+    "courseId": "snowflake",
+    "name": "Snowpipe 加载历史与失败诊断",
+    "area": "data-platform",
+    "topic": "data-engineering",
+    "priority": "P1",
+    "summary": "沿文件交付、通知、Pipe、目标表四段链路定位自动摄取故障。",
+    "required": [
+      "沿文件交付、通知、Pipe、目标表四段链路定位自动摄取故障。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Snowpipe 加载历史与失败诊断的实际机制。",
+      "能够识别Snowpipe 加载历史与失败诊断的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Snowpipe 加载历史与失败诊断简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-stream-staleness-recovery",
+    "courseId": "snowflake",
+    "name": "Stream Staleness、Offset 与恢复",
+    "area": "data-platform",
+    "topic": "data-engineering",
+    "priority": "P2",
+    "summary": "理解 Stream offset 推进、变更跟踪窗口和 Stale 后的快照重建。",
+    "required": [
+      "理解 Stream offset 推进、变更跟踪窗口和 Stale 后的快照重建。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Stream Staleness、Offset 与恢复的实际机制。",
+      "能够识别Stream Staleness、Offset 与恢复的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Stream Staleness、Offset 与恢复简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-task-dag-retry-design",
+    "courseId": "snowflake",
+    "name": "Task DAG、重试与故障恢复设计",
+    "area": "data-platform",
+    "topic": "data-engineering",
+    "priority": "P1",
+    "summary": "使用显式依赖图、幂等写入和运行标识设计可靠任务编排。",
+    "required": [
+      "使用显式依赖图、幂等写入和运行标识设计可靠任务编排。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Task DAG、重试与故障恢复设计的实际机制。",
+      "能够识别Task DAG、重试与故障恢复设计的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Task DAG、重试与故障恢复设计简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-dynamic-table-refresh-modes",
+    "courseId": "snowflake",
+    "name": "Dynamic Tables 增量刷新与全量刷新选型",
+    "area": "data-platform",
+    "topic": "data-engineering",
+    "priority": "P2",
+    "summary": "根据查询结构、刷新模式和新鲜度目标判断增量或全量刷新。",
+    "required": [
+      "根据查询结构、刷新模式和新鲜度目标判断增量或全量刷新。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Dynamic Tables 增量刷新与全量刷新选型的实际机制。",
+      "能够识别Dynamic Tables 增量刷新与全量刷新选型的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Dynamic Tables 增量刷新与全量刷新选型简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-incremental-processing-patterns",
+    "courseId": "snowflake",
+    "name": "增量处理模式：MERGE、Streams 与 Dynamic Tables",
+    "area": "data-platform",
+    "topic": "data-engineering",
+    "priority": "P1",
+    "summary": "比较显式 MERGE、Stream+Task 和声明式 Dynamic Table 的适用边界。",
+    "required": [
+      "比较显式 MERGE、Stream+Task 和声明式 Dynamic Table 的适用边界。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释增量处理模式：MERGE、Streams 与 Dynamic Tables的实际机制。",
+      "能够识别增量处理模式：MERGE、Streams 与 Dynamic Tables的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把增量处理模式：MERGE、Streams 与 Dynamic Tables简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-micro-partition-pruning-diagnostics",
+    "courseId": "snowflake",
+    "name": "微分区裁剪与扫描量诊断",
+    "area": "data-platform",
+    "topic": "snowflake",
+    "priority": "P1",
+    "summary": "通过微分区元数据、过滤条件和 Query Profile 判断扫描范围是否合理。",
+    "required": [
+      "通过微分区元数据、过滤条件和 Query Profile 判断扫描范围是否合理。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释微分区裁剪与扫描量诊断的实际机制。",
+      "能够识别微分区裁剪与扫描量诊断的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把微分区裁剪与扫描量诊断简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-query-profile-reading",
+    "courseId": "snowflake",
+    "name": "Query Profile 阅读与瓶颈定位",
+    "area": "data-platform",
+    "topic": "snowflake",
+    "priority": "P1",
+    "summary": "从扫描、Join、排队、溢写和缓存证据定位查询瓶颈。",
+    "required": [
+      "从扫描、Join、排队、溢写和缓存证据定位查询瓶颈。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Query Profile 阅读与瓶颈定位的实际机制。",
+      "能够识别Query Profile 阅读与瓶颈定位的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Query Profile 阅读与瓶颈定位简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-join-cardinality-explosion",
+    "courseId": "snowflake",
+    "name": "Join 基数膨胀与重复累计诊断",
+    "area": "data-platform",
+    "topic": "snowflake",
+    "priority": "P1",
+    "summary": "用唯一性、时间关系和执行计划识别 Join 行数放大及金额重复累计。",
+    "required": [
+      "用唯一性、时间关系和执行计划识别 Join 行数放大及金额重复累计。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Join 基数膨胀与重复累计诊断的实际机制。",
+      "能够识别Join 基数膨胀与重复累计诊断的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Join 基数膨胀与重复累计诊断简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-warehouse-sizing-benchmark",
+    "courseId": "snowflake",
+    "name": "Warehouse 规格选择与可重复基准测试",
+    "area": "data-platform",
+    "topic": "snowflake",
+    "priority": "P1",
+    "summary": "区分单查询资源不足和并发排队，建立冷/热缓存及单位成本基准。",
+    "required": [
+      "区分单查询资源不足和并发排队，建立冷/热缓存及单位成本基准。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Warehouse 规格选择与可重复基准测试的实际机制。",
+      "能够识别Warehouse 规格选择与可重复基准测试的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Warehouse 规格选择与可重复基准测试简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-multi-cluster-concurrency",
+    "courseId": "snowflake",
+    "name": "Multi-cluster Warehouse 与并发隔离",
+    "area": "data-platform",
+    "topic": "snowflake",
+    "priority": "P1",
+    "summary": "根据并发队列和单查询性能选择扩容、扩集群或工作负载隔离。",
+    "required": [
+      "根据并发队列和单查询性能选择扩容、扩集群或工作负载隔离。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Multi-cluster Warehouse 与并发隔离的实际机制。",
+      "能够识别Multi-cluster Warehouse 与并发隔离的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Multi-cluster Warehouse 与并发隔离简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-result-cache-vs-warehouse-cache",
+    "courseId": "snowflake",
+    "name": "Result Cache、Warehouse Cache 与本地缓存的区别",
+    "area": "data-platform",
+    "topic": "snowflake",
+    "priority": "P1",
+    "summary": "区分结果复用与仓库本地数据缓存，设计可信的性能测试。",
+    "required": [
+      "区分结果复用与仓库本地数据缓存，设计可信的性能测试。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Result Cache、Warehouse Cache 与本地缓存的区别的实际机制。",
+      "能够识别Result Cache、Warehouse Cache 与本地缓存的区别的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Result Cache、Warehouse Cache 与本地缓存的区别简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-search-optimization-service",
+    "courseId": "snowflake",
+    "name": "Search Optimization Service 的适用场景",
+    "area": "data-platform",
+    "topic": "snowflake",
+    "priority": "P2",
+    "summary": "识别高选择性点查的优化机会，并评估搜索结构的维护成本。",
+    "required": [
+      "识别高选择性点查的优化机会，并评估搜索结构的维护成本。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Search Optimization Service 的适用场景的实际机制。",
+      "能够识别Search Optimization Service 的适用场景的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Search Optimization Service 的适用场景简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-clustering-depth-management",
+    "courseId": "snowflake",
+    "name": "Clustering Key、Depth 与自动聚簇治理",
+    "area": "data-platform",
+    "topic": "snowflake",
+    "priority": "P2",
+    "summary": "依据查询过滤模式、聚簇深度和维护费用决定是否使用聚簇键。",
+    "required": [
+      "依据查询过滤模式、聚簇深度和维护费用决定是否使用聚簇键。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Clustering Key、Depth 与自动聚簇治理的实际机制。",
+      "能够识别Clustering Key、Depth 与自动聚簇治理的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Clustering Key、Depth 与自动聚簇治理简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-materialized-view-cost-tradeoff",
+    "courseId": "snowflake",
+    "name": "Materialized View 的刷新成本与选型",
+    "area": "data-platform",
+    "topic": "snowflake",
+    "priority": "P2",
+    "summary": "比较普通 View、Materialized View、Dynamic Table 和预聚合表。",
+    "required": [
+      "比较普通 View、Materialized View、Dynamic Table 和预聚合表。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Materialized View 的刷新成本与选型的实际机制。",
+      "能够识别Materialized View 的刷新成本与选型的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Materialized View 的刷新成本与选型简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-query-acceleration-service",
+    "courseId": "snowflake",
+    "name": "Query Acceleration Service 的收益边界",
+    "area": "data-platform",
+    "topic": "snowflake",
+    "priority": "P2",
+    "summary": "识别 QAS 可加速的查询类型，并比较延迟改善与额外 Credits。",
+    "required": [
+      "识别 QAS 可加速的查询类型，并比较延迟改善与额外 Credits。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Query Acceleration Service 的收益边界的实际机制。",
+      "能够识别Query Acceleration Service 的收益边界的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Query Acceleration Service 的收益边界简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-workload-isolation-patterns",
+    "courseId": "snowflake",
+    "name": "ETL、BI 与临时分析的工作负载隔离",
+    "area": "data-platform",
+    "topic": "snowflake-devops",
+    "priority": "P1",
+    "summary": "使用专用 Warehouse 和 Role 隔离批处理、BI、数据科学与临时查询。",
+    "required": [
+      "使用专用 Warehouse 和 Role 隔离批处理、BI、数据科学与临时查询。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释ETL、BI 与临时分析的工作负载隔离的实际机制。",
+      "能够识别ETL、BI 与临时分析的工作负载隔离的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把ETL、BI 与临时分析的工作负载隔离简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-cost-attribution-tags",
+    "courseId": "snowflake",
+    "name": "Snowflake 成本归属与标签治理",
+    "area": "data-platform",
+    "topic": "snowflake-devops",
+    "priority": "P2",
+    "summary": "关联 Warehouse、Serverless、Storage 和 Transfer 计量到业务域与数据产品。",
+    "required": [
+      "关联 Warehouse、Serverless、Storage 和 Transfer 计量到业务域与数据产品。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Snowflake 成本归属与标签治理的实际机制。",
+      "能够识别Snowflake 成本归属与标签治理的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Snowflake 成本归属与标签治理简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-resource-monitor-vs-budget",
+    "courseId": "snowflake",
+    "name": "Resource Monitor 与预算控制的区别",
+    "area": "data-platform",
+    "topic": "snowflake-devops",
+    "priority": "P1",
+    "summary": "理解 Warehouse Resource Monitor 与账户级预算能力的覆盖差异。",
+    "required": [
+      "理解 Warehouse Resource Monitor 与账户级预算能力的覆盖差异。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Resource Monitor 与预算控制的区别的实际机制。",
+      "能够识别Resource Monitor 与预算控制的区别的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Resource Monitor 与预算控制的区别简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-serverless-cost-governance",
+    "courseId": "snowflake",
+    "name": "Serverless 功能成本与责任治理",
+    "area": "data-platform",
+    "topic": "snowflake-devops",
+    "priority": "P2",
+    "summary": "识别 Warehouse 之外的 Serverless 成本并建立对象级责任和异常监控。",
+    "required": [
+      "识别 Warehouse 之外的 Serverless 成本并建立对象级责任和异常监控。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Serverless 功能成本与责任治理的实际机制。",
+      "能够识别Serverless 功能成本与责任治理的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Serverless 功能成本与责任治理简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-storage-time-travel-cost",
+    "courseId": "snowflake",
+    "name": "存储成本、Time Travel 与数据保留优化",
+    "area": "data-platform",
+    "topic": "snowflake-devops",
+    "priority": "P1",
+    "summary": "分析当前数据、历史版本、克隆和 Stage 文件对存储成本的影响。",
+    "required": [
+      "分析当前数据、历史版本、克隆和 Stage 文件对存储成本的影响。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释存储成本、Time Travel 与数据保留优化的实际机制。",
+      "能够识别存储成本、Time Travel 与数据保留优化的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把存储成本、Time Travel 与数据保留优化简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-replication-transfer-cost",
+    "courseId": "snowflake",
+    "name": "复制、跨区域传输与成本评估",
+    "area": "data-platform",
+    "topic": "snowflake-devops",
+    "priority": "P2",
+    "summary": "估算复制刷新、跨区域传输、目标存储和灾备演练成本。",
+    "required": [
+      "估算复制刷新、跨区域传输、目标存储和灾备演练成本。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释复制、跨区域传输与成本评估的实际机制。",
+      "能够识别复制、跨区域传输与成本评估的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把复制、跨区域传输与成本评估简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-chargeback-unit-economics",
+    "courseId": "snowflake",
+    "name": "成本分摊、Showback 与单位经济性",
+    "area": "data-platform",
+    "topic": "snowflake-devops",
+    "priority": "P1",
+    "summary": "建立透明的成本归属规则，并用每百万行、每次查询等单位成本衡量效率。",
+    "required": [
+      "建立透明的成本归属规则，并用每百万行、每次查询等单位成本衡量效率。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释成本分摊、Showback 与单位经济性的实际机制。",
+      "能够识别成本分摊、Showback 与单位经济性的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把成本分摊、Showback 与单位经济性简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-performance-regression-baselines",
+    "courseId": "snowflake",
+    "name": "查询性能回归基线与发布门禁",
+    "area": "data-platform",
+    "topic": "snowflake-devops",
+    "priority": "P2",
+    "summary": "固定数据、参数、仓库和缓存条件，建立查询性能与成本回归门禁。",
+    "required": [
+      "固定数据、参数、仓库和缓存条件，建立查询性能与成本回归门禁。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释查询性能回归基线与发布门禁的实际机制。",
+      "能够识别查询性能回归基线与发布门禁的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把查询性能回归基线与发布门禁简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-query-history-monitoring",
+    "courseId": "snowflake",
+    "name": "Query History 监控与成本异常发现",
+    "area": "data-platform",
+    "topic": "snowflake-devops",
+    "priority": "P1",
+    "summary": "区分近期查询历史与长期计量数据，监控失败、排队、频率和扫描异常。",
+    "required": [
+      "区分近期查询历史与长期计量数据，监控失败、排队、频率和扫描异常。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Query History 监控与成本异常发现的实际机制。",
+      "能够识别Query History 监控与成本异常发现的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Query History 监控与成本异常发现简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-warehouse-automation",
+    "courseId": "snowflake",
+    "name": "Warehouse 自动暂停、恢复与运行窗口",
+    "area": "data-platform",
+    "topic": "snowflake-devops",
+    "priority": "P1",
+    "summary": "结合业务 SLO、首次查询延迟和空闲成本配置自动暂停与恢复。",
+    "required": [
+      "结合业务 SLO、首次查询延迟和空闲成本配置自动暂停与恢复。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Warehouse 自动暂停、恢复与运行窗口的实际机制。",
+      "能够识别Warehouse 自动暂停、恢复与运行窗口的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Warehouse 自动暂停、恢复与运行窗口简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-role-hierarchy-design",
+    "courseId": "snowflake",
+    "name": "Role Hierarchy 与最小权限设计",
+    "area": "data-platform",
+    "topic": "snowflake-devops",
+    "priority": "P1",
+    "summary": "按业务操作和数据边界分层 Role，减少直接授权和过度权限。",
+    "required": [
+      "按业务操作和数据边界分层 Role，减少直接授权和过度权限。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Role Hierarchy 与最小权限设计的实际机制。",
+      "能够识别Role Hierarchy 与最小权限设计的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Role Hierarchy 与最小权限设计简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-future-grants-governance",
+    "courseId": "snowflake",
+    "name": "Future Grants 与新增对象授权治理",
+    "area": "data-platform",
+    "topic": "snowflake-devops",
+    "priority": "P2",
+    "summary": "用 Future Grants 管理新对象授权，并识别历史对象和授权优先级边界。",
+    "required": [
+      "用 Future Grants 管理新对象授权，并识别历史对象和授权优先级边界。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Future Grants 与新增对象授权治理的实际机制。",
+      "能够识别Future Grants 与新增对象授权治理的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Future Grants 与新增对象授权治理简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-managed-access-schema",
+    "courseId": "snowflake",
+    "name": "Managed Access Schema 与授权集中管理",
+    "area": "data-platform",
+    "topic": "snowflake-devops",
+    "priority": "P2",
+    "summary": "通过 Managed Access Schema 集中对象授权决策并保持职责分离。",
+    "required": [
+      "通过 Managed Access Schema 集中对象授权决策并保持职责分离。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Managed Access Schema 与授权集中管理的实际机制。",
+      "能够识别Managed Access Schema 与授权集中管理的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Managed Access Schema 与授权集中管理简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-database-roles-vs-account-roles",
+    "courseId": "snowflake",
+    "name": "Database Role 与 Account Role 的边界",
+    "area": "data-platform",
+    "topic": "snowflake-devops",
+    "priority": "P1",
+    "summary": "用 Database Role 封装数据库内权限，再由 Account Role 组合账户级能力。",
+    "required": [
+      "用 Database Role 封装数据库内权限，再由 Account Role 组合账户级能力。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Database Role 与 Account Role 的边界的实际机制。",
+      "能够识别Database Role 与 Account Role 的边界的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Database Role 与 Account Role 的边界简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-network-policy-design",
+    "courseId": "snowflake",
+    "name": "Network Policy 与客户端访问边界",
+    "area": "data-platform",
+    "topic": "snowflake-devops",
+    "priority": "P1",
+    "summary": "将网络准入与认证、对象授权和数据策略分开设计。",
+    "required": [
+      "将网络准入与认证、对象授权和数据策略分开设计。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Network Policy 与客户端访问边界的实际机制。",
+      "能够识别Network Policy 与客户端访问边界的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Network Policy 与客户端访问边界简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-key-pair-auth-rotation",
+    "courseId": "snowflake",
+    "name": "Key Pair Authentication 与密钥轮换",
+    "area": "data-platform",
+    "topic": "snowflake-devops",
+    "priority": "P1",
+    "summary": "为自动化工作负载使用独立密钥身份，并设计无中断轮换和撤销。",
+    "required": [
+      "为自动化工作负载使用独立密钥身份，并设计无中断轮换和撤销。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Key Pair Authentication 与密钥轮换的实际机制。",
+      "能够识别Key Pair Authentication 与密钥轮换的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Key Pair Authentication 与密钥轮换简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-workload-identity-federation",
+    "courseId": "snowflake",
+    "name": "Workload Identity Federation 与短期身份",
+    "area": "data-platform",
+    "topic": "snowflake-devops",
+    "priority": "P2",
+    "summary": "使用云工作负载身份建立短期认证，并限制 Issuer、Audience 和目标身份。",
+    "required": [
+      "使用云工作负载身份建立短期认证，并限制 Issuer、Audience 和目标身份。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Workload Identity Federation 与短期身份的实际机制。",
+      "能够识别Workload Identity Federation 与短期身份的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Workload Identity Federation 与短期身份简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-private-connectivity",
+    "courseId": "snowflake",
+    "name": "Private Connectivity 与数据平台网络架构",
+    "area": "data-platform",
+    "topic": "snowflake-devops",
+    "priority": "P2",
+    "summary": "规划私有端点、DNS、路由、客户端和外部依赖的端到端连接路径。",
+    "required": [
+      "规划私有端点、DNS、路由、客户端和外部依赖的端到端连接路径。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Private Connectivity 与数据平台网络架构的实际机制。",
+      "能够识别Private Connectivity 与数据平台网络架构的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Private Connectivity 与数据平台网络架构简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-external-access-integrations",
+    "courseId": "snowflake",
+    "name": "External Access Integration 与出站访问控制",
+    "area": "data-platform",
+    "topic": "snowflake-devops",
+    "priority": "P2",
+    "summary": "用 Network Rule、Secret 和 External Access Integration 限制处理程序出站访问。",
+    "required": [
+      "用 Network Rule、Secret 和 External Access Integration 限制处理程序出站访问。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释External Access Integration 与出站访问控制的实际机制。",
+      "能够识别External Access Integration 与出站访问控制的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把External Access Integration 与出站访问控制简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-sso-security-integration",
+    "courseId": "snowflake",
+    "name": "SSO、Security Integration 与身份生命周期",
+    "area": "data-platform",
+    "topic": "snowflake-devops",
+    "priority": "P1",
+    "summary": "分离 IdP 认证、Snowflake 授权和用户/服务身份的入转离生命周期。",
+    "required": [
+      "分离 IdP 认证、Snowflake 授权和用户/服务身份的入转离生命周期。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释SSO、Security Integration 与身份生命周期的实际机制。",
+      "能够识别SSO、Security Integration 与身份生命周期的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把SSO、Security Integration 与身份生命周期简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-disaster-recovery-rpo-rto",
+    "courseId": "snowflake",
+    "name": "RPO、RTO 与 Snowflake 灾备目标",
+    "area": "data-platform",
+    "topic": "snowflake-devops",
+    "priority": "P2",
+    "summary": "把业务恢复目标映射到数据、计算、身份、网络、集成和消费者恢复步骤。",
+    "required": [
+      "把业务恢复目标映射到数据、计算、身份、网络、集成和消费者恢复步骤。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释RPO、RTO 与 Snowflake 灾备目标的实际机制。",
+      "能够识别RPO、RTO 与 Snowflake 灾备目标的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把RPO、RTO 与 Snowflake 灾备目标简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-replication-failover-groups",
+    "courseId": "snowflake",
+    "name": "Replication Group 与 Failover Group 设计",
+    "area": "data-platform",
+    "topic": "snowflake-devops",
+    "priority": "P2",
+    "summary": "设计复制对象范围、刷新、提升、回切和外部依赖恢复。",
+    "required": [
+      "设计复制对象范围、刷新、提升、回切和外部依赖恢复。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Replication Group 与 Failover Group 设计的实际机制。",
+      "能够识别Replication Group 与 Failover Group 设计的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Replication Group 与 Failover Group 设计简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-cross-region-governance",
+    "courseId": "snowflake",
+    "name": "跨区域数据治理与数据驻留",
+    "area": "data-platform",
+    "topic": "snowflake-devops",
+    "priority": "P2",
+    "summary": "将区域复制和共享能力与数据驻留、业务目的和访问范围审批结合。",
+    "required": [
+      "将区域复制和共享能力与数据驻留、业务目的和访问范围审批结合。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释跨区域数据治理与数据驻留的实际机制。",
+      "能够识别跨区域数据治理与数据驻留的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把跨区域数据治理与数据驻留简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-time-travel-recovery-runbook",
+    "courseId": "snowflake",
+    "name": "Time Travel 数据恢复 Runbook",
+    "area": "data-platform",
+    "topic": "snowflake-devops",
+    "priority": "P1",
+    "summary": "通过 Query ID、恢复点和影响范围执行受控恢复并验证下游一致性。",
+    "required": [
+      "通过 Query ID、恢复点和影响范围执行受控恢复并验证下游一致性。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Time Travel 数据恢复 Runbook的实际机制。",
+      "能够识别Time Travel 数据恢复 Runbook的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Time Travel 数据恢复 Runbook简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-clone-based-release",
+    "courseId": "snowflake",
+    "name": "Zero-copy Clone 在测试与发布中的使用",
+    "area": "data-platform",
+    "topic": "snowflake-devops",
+    "priority": "P1",
+    "summary": "利用 Clone 建立候选测试环境，同时管理敏感数据、后续存储和回滚边界。",
+    "required": [
+      "利用 Clone 建立候选测试环境，同时管理敏感数据、后续存储和回滚边界。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Zero-copy Clone 在测试与发布中的使用的实际机制。",
+      "能够识别Zero-copy Clone 在测试与发布中的使用的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Zero-copy Clone 在测试与发布中的使用简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-backup-recovery-testing",
+    "courseId": "snowflake",
+    "name": "备份恢复测试与恢复证据",
+    "area": "data-platform",
+    "topic": "snowflake-devops",
+    "priority": "P2",
+    "summary": "区分 Time Travel、Fail-safe、Clone 和复制，并演练完整恢复链。",
+    "required": [
+      "区分 Time Travel、Fail-safe、Clone 和复制，并演练完整恢复链。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释备份恢复测试与恢复证据的实际机制。",
+      "能够识别备份恢复测试与恢复证据的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把备份恢复测试与恢复证据简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-data-residency-region-design",
+    "courseId": "snowflake",
+    "name": "Region 选择与数据驻留架构",
+    "area": "data-platform",
+    "topic": "snowflake-devops",
+    "priority": "P2",
+    "summary": "从数据驻留、功能支持、跨区成本、用户位置和灾备目标选择 Region。",
+    "required": [
+      "从数据驻留、功能支持、跨区成本、用户位置和灾备目标选择 Region。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Region 选择与数据驻留架构的实际机制。",
+      "能够识别Region 选择与数据驻留架构的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Region 选择与数据驻留架构简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-failover-readiness-test",
+    "courseId": "snowflake",
+    "name": "Failover Readiness 与切换演练",
+    "area": "data-platform",
+    "topic": "snowflake-devops",
+    "priority": "P2",
+    "summary": "验证复制延迟、目标端身份、网络、应用连接、数据对账和回切流程。",
+    "required": [
+      "验证复制延迟、目标端身份、网络、应用连接、数据对账和回切流程。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Failover Readiness 与切换演练的实际机制。",
+      "能够识别Failover Readiness 与切换演练的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Failover Readiness 与切换演练简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-incident-runbook-snowflake",
+    "courseId": "snowflake",
+    "name": "Snowflake 生产事件响应与 Runbook",
+    "area": "data-platform",
+    "topic": "snowflake-devops",
+    "priority": "P1",
+    "summary": "建立查询、摄取、Stream、Task、权限和成本异常的证据驱动响应流程。",
+    "required": [
+      "建立查询、摄取、Stream、Task、权限和成本异常的证据驱动响应流程。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Snowflake 生产事件响应与 Runbook的实际机制。",
+      "能够识别Snowflake 生产事件响应与 Runbook的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Snowflake 生产事件响应与 Runbook简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-operational-slo-data-platform",
+    "courseId": "snowflake",
+    "name": "数据平台 SLO、数据新鲜度与服务责任",
+    "area": "data-platform",
+    "topic": "snowflake-devops",
+    "priority": "P1",
+    "summary": "用可用性、新鲜度、完整性、正确性和延迟定义数据产品 SLO。",
+    "required": [
+      "用可用性、新鲜度、完整性、正确性和延迟定义数据产品 SLO。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释数据平台 SLO、数据新鲜度与服务责任的实际机制。",
+      "能够识别数据平台 SLO、数据新鲜度与服务责任的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把数据平台 SLO、数据新鲜度与服务责任简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-iceberg-catalog-choice",
+    "courseId": "snowflake",
+    "name": "Iceberg Catalog 选择与元数据责任",
+    "area": "data-platform",
+    "topic": "snowflake-lakehouse",
+    "priority": "P2",
+    "summary": "比较 Snowflake Catalog 与外部 Catalog 对元数据、并发和权限的影响。",
+    "required": [
+      "比较 Snowflake Catalog 与外部 Catalog 对元数据、并发和权限的影响。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Iceberg Catalog 选择与元数据责任的实际机制。",
+      "能够识别Iceberg Catalog 选择与元数据责任的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Iceberg Catalog 选择与元数据责任简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-iceberg-external-volume",
+    "courseId": "snowflake",
+    "name": "Iceberg External Volume 与对象存储访问",
+    "area": "data-platform",
+    "topic": "snowflake-lakehouse",
+    "priority": "P2",
+    "summary": "设计 Snowflake、云 IAM、对象存储路径和加密密钥之间的访问信任。",
+    "required": [
+      "设计 Snowflake、云 IAM、对象存储路径和加密密钥之间的访问信任。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Iceberg External Volume 与对象存储访问的实际机制。",
+      "能够识别Iceberg External Volume 与对象存储访问的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Iceberg External Volume 与对象存储访问简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-iceberg-snapshot-maintenance",
+    "courseId": "snowflake",
+    "name": "Iceberg Snapshot、过期与文件维护",
+    "area": "data-platform",
+    "topic": "snowflake-lakehouse",
+    "priority": "P2",
+    "summary": "理解 Snapshot、过期和孤儿文件清理对历史读取与存储的影响。",
+    "required": [
+      "理解 Snapshot、过期和孤儿文件清理对历史读取与存储的影响。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Iceberg Snapshot、过期与文件维护的实际机制。",
+      "能够识别Iceberg Snapshot、过期与文件维护的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Iceberg Snapshot、过期与文件维护简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-iceberg-partition-evolution",
+    "courseId": "snowflake",
+    "name": "Iceberg Partition Evolution 与查询裁剪",
+    "area": "data-platform",
+    "topic": "snowflake-lakehouse",
+    "priority": "P2",
+    "summary": "利用 Partition Spec 演进分区策略，并验证新旧文件共同读取。",
+    "required": [
+      "利用 Partition Spec 演进分区策略，并验证新旧文件共同读取。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Iceberg Partition Evolution 与查询裁剪的实际机制。",
+      "能够识别Iceberg Partition Evolution 与查询裁剪的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Iceberg Partition Evolution 与查询裁剪简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-iceberg-schema-evolution",
+    "courseId": "snowflake",
+    "name": "Iceberg Schema Evolution 与字段标识",
+    "area": "data-platform",
+    "topic": "snowflake-lakehouse",
+    "priority": "P2",
+    "summary": "理解字段 ID、Schema 演进和多引擎读取兼容性。",
+    "required": [
+      "理解字段 ID、Schema 演进和多引擎读取兼容性。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Iceberg Schema Evolution 与字段标识的实际机制。",
+      "能够识别Iceberg Schema Evolution 与字段标识的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Iceberg Schema Evolution 与字段标识简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-iceberg-concurrent-writes",
+    "courseId": "snowflake",
+    "name": "Iceberg 并发写入与 Commit 冲突",
+    "area": "data-platform",
+    "topic": "snowflake-lakehouse",
+    "priority": "P2",
+    "summary": "理解基于 Snapshot 的提交和乐观并发冲突，设计幂等重试。",
+    "required": [
+      "理解基于 Snapshot 的提交和乐观并发冲突，设计幂等重试。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Iceberg 并发写入与 Commit 冲突的实际机制。",
+      "能够识别Iceberg 并发写入与 Commit 冲突的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Iceberg 并发写入与 Commit 冲突简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-iceberg-access-control",
+    "courseId": "snowflake",
+    "name": "Iceberg 表的权限与跨引擎安全边界",
+    "area": "data-platform",
+    "topic": "snowflake-lakehouse",
+    "priority": "P2",
+    "summary": "区分 Snowflake Role、Catalog、对象存储 IAM 和外部引擎身份。",
+    "required": [
+      "区分 Snowflake Role、Catalog、对象存储 IAM 和外部引擎身份。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Iceberg 表的权限与跨引擎安全边界的实际机制。",
+      "能够识别Iceberg 表的权限与跨引擎安全边界的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Iceberg 表的权限与跨引擎安全边界简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-lakehouse-migration-strategy",
+    "courseId": "snowflake",
+    "name": "从传统数据湖迁移到 Snowflake Iceberg",
+    "area": "data-platform",
+    "topic": "snowflake-lakehouse",
+    "priority": "P2",
+    "summary": "规划 Catalog、数据、写入、权限、兼容性、切换和回滚迁移路径。",
+    "required": [
+      "规划 Catalog、数据、写入、权限、兼容性、切换和回滚迁移路径。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释从传统数据湖迁移到 Snowflake Iceberg的实际机制。",
+      "能够识别从传统数据湖迁移到 Snowflake Iceberg的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把从传统数据湖迁移到 Snowflake Iceberg简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-iceberg-query-performance",
+    "courseId": "snowflake",
+    "name": "Iceberg 查询性能与文件布局治理",
+    "area": "data-platform",
+    "topic": "snowflake-lakehouse",
+    "priority": "P2",
+    "summary": "从小文件、Manifest、Snapshot 和文件重写分析 Iceberg 查询性能。",
+    "required": [
+      "从小文件、Manifest、Snapshot 和文件重写分析 Iceberg 查询性能。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Iceberg 查询性能与文件布局治理的实际机制。",
+      "能够识别Iceberg 查询性能与文件布局治理的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Iceberg 查询性能与文件布局治理简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-cross-engine-interoperability",
+    "courseId": "snowflake",
+    "name": "Iceberg 多引擎互操作与兼容性验证",
+    "area": "data-platform",
+    "topic": "snowflake-lakehouse",
+    "priority": "P2",
+    "summary": "构建覆盖读写、删除、演进、快照和并发的跨引擎测试矩阵。",
+    "required": [
+      "构建覆盖读写、删除、演进、快照和并发的跨引擎测试矩阵。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Iceberg 多引擎互操作与兼容性验证的实际机制。",
+      "能够识别Iceberg 多引擎互操作与兼容性验证的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Iceberg 多引擎互操作与兼容性验证简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-secure-sharing-governance",
+    "courseId": "snowflake",
+    "name": "Secure Data Sharing 的权限与治理",
+    "area": "data-platform",
+    "topic": "snowflake-data-products",
+    "priority": "P1",
+    "summary": "设计 Share、消费者 Role、Secure View 和提供方/消费者责任。",
+    "required": [
+      "设计 Share、消费者 Role、Secure View 和提供方/消费者责任。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Secure Data Sharing 的权限与治理的实际机制。",
+      "能够识别Secure Data Sharing 的权限与治理的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Secure Data Sharing 的权限与治理简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-marketplace-listing-lifecycle",
+    "courseId": "snowflake",
+    "name": "Marketplace Listing 的发布与生命周期",
+    "area": "data-platform",
+    "topic": "snowflake-data-products",
+    "priority": "P1",
+    "summary": "管理 Listing 的产品准备、许可、消费者通知、版本和终止流程。",
+    "required": [
+      "管理 Listing 的产品准备、许可、消费者通知、版本和终止流程。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Marketplace Listing 的发布与生命周期的实际机制。",
+      "能够识别Marketplace Listing 的发布与生命周期的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Marketplace Listing 的发布与生命周期简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-streamlit-app-security",
+    "courseId": "snowflake",
+    "name": "Streamlit in Snowflake 的应用安全",
+    "area": "data-platform",
+    "topic": "snowflake-data-products",
+    "priority": "P1",
+    "summary": "理解 Streamlit 执行上下文，并把服务端授权与 UI 交互分离。",
+    "required": [
+      "理解 Streamlit 执行上下文，并把服务端授权与 UI 交互分离。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Streamlit in Snowflake 的应用安全的实际机制。",
+      "能够识别Streamlit in Snowflake 的应用安全的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Streamlit in Snowflake 的应用安全简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-native-app-provider-consumer",
+    "courseId": "snowflake",
+    "name": "Native App Provider 与 Consumer 安全责任",
+    "area": "data-platform",
+    "topic": "snowflake-data-products",
+    "priority": "P2",
+    "summary": "区分应用提供方、消费者、Application Role、引用对象和升级权限。",
+    "required": [
+      "区分应用提供方、消费者、Application Role、引用对象和升级权限。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Native App Provider 与 Consumer 安全责任的实际机制。",
+      "能够识别Native App Provider 与 Consumer 安全责任的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Native App Provider 与 Consumer 安全责任简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-data-product-versioning-deprecation",
+    "courseId": "snowflake",
+    "name": "数据产品版本、弃用与消费者迁移",
+    "area": "data-platform",
+    "topic": "snowflake-data-products",
+    "priority": "P1",
+    "summary": "结合对象依赖、访问历史和消费者登记管理版本迁移与弃用。",
+    "required": [
+      "结合对象依赖、访问历史和消费者登记管理版本迁移与弃用。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释数据产品版本、弃用与消费者迁移的实际机制。",
+      "能够识别数据产品版本、弃用与消费者迁移的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把数据产品版本、弃用与消费者迁移简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-semantic-view-modeling",
+    "courseId": "snowflake",
+    "name": "Semantic View 建模：从业务指标到可查询语义",
+    "area": "data-platform",
+    "topic": "snowflake-genai",
+    "priority": "P2",
+    "summary": "建模 Logical Table、Dimension、Metric 和 Relationship，避免自然语言问数口径漂移。",
+    "required": [
+      "建模 Logical Table、Dimension、Metric 和 Relationship，避免自然语言问数口径漂移。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Semantic View 建模：从业务指标到可查询语义的实际机制。",
+      "能够识别Semantic View 建模：从业务指标到可查询语义的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Semantic View 建模：从业务指标到可查询语义简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-metric-definition-grain",
+    "courseId": "snowflake",
+    "name": "Metric 定义、粒度与非可加指标",
+    "area": "data-platform",
+    "topic": "snowflake-genai",
+    "priority": "P2",
+    "summary": "明确指标分子分母、去重键、时间窗口和可加性，建立业务批准的指标定义。",
+    "required": [
+      "明确指标分子分母、去重键、时间窗口和可加性，建立业务批准的指标定义。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Metric 定义、粒度与非可加指标的实际机制。",
+      "能够识别Metric 定义、粒度与非可加指标的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Metric 定义、粒度与非可加指标简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-verified-query-repository",
+    "courseId": "snowflake",
+    "name": "Verified Query Repository 与黄金问题集",
+    "area": "data-platform",
+    "topic": "snowflake-genai",
+    "priority": "P2",
+    "summary": "维护经业务核验的问题与 SQL，并避免评测集与运行时提示相互泄漏。",
+    "required": [
+      "维护经业务核验的问题与 SQL，并避免评测集与运行时提示相互泄漏。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Verified Query Repository 与黄金问题集的实际机制。",
+      "能够识别Verified Query Repository 与黄金问题集的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Verified Query Repository 与黄金问题集简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-cortex-analyst-text-to-sql",
+    "courseId": "snowflake",
+    "name": "Cortex Analyst Text-to-SQL 的执行边界",
+    "area": "data-platform",
+    "topic": "snowflake-genai",
+    "priority": "P2",
+    "summary": "理解自然语言到 SQL 的链路，并在执行前验证身份、权限和业务口径。",
+    "required": [
+      "理解自然语言到 SQL 的链路，并在执行前验证身份、权限和业务口径。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Cortex Analyst Text-to-SQL 的执行边界的实际机制。",
+      "能够识别Cortex Analyst Text-to-SQL 的执行边界的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Cortex Analyst Text-to-SQL 的执行边界简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-cortex-search-chunking",
+    "courseId": "snowflake",
+    "name": "Cortex Search 文档切分与检索质量",
+    "area": "data-platform",
+    "topic": "snowflake-genai",
+    "priority": "P1",
+    "summary": "通过 Chunk、元数据和评测集改善政策文档检索召回和引用质量。",
+    "required": [
+      "通过 Chunk、元数据和评测集改善政策文档检索召回和引用质量。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Cortex Search 文档切分与检索质量的实际机制。",
+      "能够识别Cortex Search 文档切分与检索质量的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Cortex Search 文档切分与检索质量简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-cortex-search-index-refresh",
+    "courseId": "snowflake",
+    "name": "Cortex Search 索引刷新与数据新鲜度",
+    "area": "data-platform",
+    "topic": "snowflake-genai",
+    "priority": "P2",
+    "summary": "区分源数据更新时间、索引刷新和请求过滤，治理政策版本。",
+    "required": [
+      "区分源数据更新时间、索引刷新和请求过滤，治理政策版本。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Cortex Search 索引刷新与数据新鲜度的实际机制。",
+      "能够识别Cortex Search 索引刷新与数据新鲜度的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Cortex Search 索引刷新与数据新鲜度简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-cortex-retrieval-security",
+    "courseId": "snowflake",
+    "name": "Cortex Search 检索权限与文档级授权",
+    "area": "data-platform",
+    "topic": "snowflake-genai",
+    "priority": "P2",
+    "summary": "把可信身份、访问域和文档元数据过滤结合，避免越权检索。",
+    "required": [
+      "把可信身份、访问域和文档元数据过滤结合，避免越权检索。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Cortex Search 检索权限与文档级授权的实际机制。",
+      "能够识别Cortex Search 检索权限与文档级授权的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Cortex Search 检索权限与文档级授权简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-document-ai-extraction-pipeline",
+    "courseId": "snowflake",
+    "name": "Document AI 文档解析与结构化抽取",
+    "area": "data-platform",
+    "topic": "snowflake-genai",
+    "priority": "P1",
+    "summary": "建立从原始文档、解析、字段抽取、校验到人工复核的可审计流程。",
+    "required": [
+      "建立从原始文档、解析、字段抽取、校验到人工复核的可审计流程。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Document AI 文档解析与结构化抽取的实际机制。",
+      "能够识别Document AI 文档解析与结构化抽取的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Document AI 文档解析与结构化抽取简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-cortex-agent-tool-design",
+    "courseId": "snowflake",
+    "name": "Cortex Agent 工具设计与职责拆分",
+    "area": "data-platform",
+    "topic": "snowflake-agent-ml",
+    "priority": "P2",
+    "summary": "为 Analyst、Search 和自定义工具定义职责、输入输出契约及副作用边界。",
+    "required": [
+      "为 Analyst、Search 和自定义工具定义职责、输入输出契约及副作用边界。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Cortex Agent 工具设计与职责拆分的实际机制。",
+      "能够识别Cortex Agent 工具设计与职责拆分的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Cortex Agent 工具设计与职责拆分简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-cortex-agent-authorization",
+    "courseId": "snowflake",
+    "name": "Cortex Agent 执行身份与权限继承",
+    "area": "data-platform",
+    "topic": "snowflake-agent-ml",
+    "priority": "P2",
+    "summary": "追踪终端用户、应用、Agent、工具和 Snowflake Role 的身份授权链。",
+    "required": [
+      "追踪终端用户、应用、Agent、工具和 Snowflake Role 的身份授权链。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Cortex Agent 执行身份与权限继承的实际机制。",
+      "能够识别Cortex Agent 执行身份与权限继承的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Cortex Agent 执行身份与权限继承简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-cortex-agent-evaluation",
+    "courseId": "snowflake",
+    "name": "Cortex Agent Evaluation 与质量门禁",
+    "area": "data-platform",
+    "topic": "snowflake-agent-ml",
+    "priority": "P2",
+    "summary": "按目标理解、工具选择、工具执行和最终答案建立 Agent 评测与发布门禁。",
+    "required": [
+      "按目标理解、工具选择、工具执行和最终答案建立 Agent 评测与发布门禁。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Cortex Agent Evaluation 与质量门禁的实际机制。",
+      "能够识别Cortex Agent Evaluation 与质量门禁的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Cortex Agent Evaluation 与质量门禁简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-cortex-ai-observability",
+    "courseId": "snowflake",
+    "name": "Cortex AI Observability 与 Trace 诊断",
+    "area": "data-platform",
+    "topic": "snowflake-agent-ml",
+    "priority": "P2",
+    "summary": "关联 Agent Trace、工具调用、Query ID 和检索证据，定位回答错误根因。",
+    "required": [
+      "关联 Agent Trace、工具调用、Query ID 和检索证据，定位回答错误根因。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Cortex AI Observability 与 Trace 诊断的实际机制。",
+      "能够识别Cortex AI Observability 与 Trace 诊断的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Cortex AI Observability 与 Trace 诊断简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-snowpark-python-runtime",
+    "courseId": "snowflake",
+    "name": "Snowpark Python Runtime 与依赖管理",
+    "area": "data-platform",
+    "topic": "snowflake-agent-ml",
+    "priority": "P1",
+    "summary": "管理 Snowpark Python Runtime、包版本、依赖来源和可复现部署。",
+    "required": [
+      "管理 Snowpark Python Runtime、包版本、依赖来源和可复现部署。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Snowpark Python Runtime 与依赖管理的实际机制。",
+      "能够识别Snowpark Python Runtime 与依赖管理的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Snowpark Python Runtime 与依赖管理简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-snowpark-udf-procedure-boundaries",
+    "courseId": "snowflake",
+    "name": "UDF、Stored Procedure 与 Snowpark 的选择",
+    "area": "data-platform",
+    "topic": "snowflake-agent-ml",
+    "priority": "P1",
+    "summary": "按值转换、多步骤过程和关系型数据转换选择 UDF、Procedure 或 Snowpark。",
+    "required": [
+      "按值转换、多步骤过程和关系型数据转换选择 UDF、Procedure 或 Snowpark。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释UDF、Stored Procedure 与 Snowpark 的选择的实际机制。",
+      "能够识别UDF、Stored Procedure 与 Snowpark 的选择的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把UDF、Stored Procedure 与 Snowpark 的选择简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-snowpark-container-services",
+    "courseId": "snowflake",
+    "name": "Snowpark Container Services 的应用边界",
+    "area": "data-platform",
+    "topic": "snowflake-agent-ml",
+    "priority": "P2",
+    "summary": "理解 Compute Pool、容器镜像、Service 和网络权限的运行责任。",
+    "required": [
+      "理解 Compute Pool、容器镜像、Service 和网络权限的运行责任。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Snowpark Container Services 的应用边界的实际机制。",
+      "能够识别Snowpark Container Services 的应用边界的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Snowpark Container Services 的应用边界简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "sf-snowflake-ml-model-lifecycle",
+    "courseId": "snowflake",
+    "name": "Snowflake ML 模型生命周期与生产监控",
+    "area": "data-platform",
+    "topic": "snowflake-agent-ml",
+    "priority": "P2",
+    "summary": "管理特征、训练、评估、模型版本、生产监控和回滚依赖。",
+    "required": [
+      "管理特征、训练、评估、模型版本、生产监控和回滚依赖。",
+      "能够结合 Snowflake 对象、SQL 或运行证据解释Snowflake ML 模型生命周期与生产监控的实际机制。",
+      "能够识别Snowflake ML 模型生命周期与生产监控的适用边界、失败信号和验证方法。"
+    ],
+    "misconceptions": [
+      "把Snowflake ML 模型生命周期与生产监控简化为单一配置项，忽略身份、数据和运行上下文。",
+      "把任务或 SQL 执行成功当成业务语义、权限和数据结果均正确的证明。"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  }
+]

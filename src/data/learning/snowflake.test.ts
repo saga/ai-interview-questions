@@ -19,7 +19,7 @@ describe('Snowflake one-to-one course tutorials', () => {
   });
 
   it('has exactly one independent Markdown article for every KnowledgeNode', () => {
-    expect(courseNodes).toHaveLength(194);
+    expect(courseNodes).toHaveLength(294);
     expect(SNOWFLAKE_LEARNING_ARTICLES).toHaveLength(courseNodes.length);
     expect(SNOWFLAKE_LEARNING_CONTENT).toHaveLength(courseNodes.length);
 
@@ -27,8 +27,8 @@ describe('Snowflake one-to-one course tutorials', () => {
     const articleIds = new Set(SNOWFLAKE_LEARNING_ARTICLES.map((article) => article.id));
     const articleNodeIds = new Set(SNOWFLAKE_LEARNING_ARTICLES.map((article) => article.nodeId));
 
-    expect(articleIds.size).toBe(194);
-    expect(articleNodeIds.size).toBe(194);
+    expect(articleIds.size).toBe(294);
+    expect(articleNodeIds.size).toBe(294);
     expect([...articleIds].sort()).toEqual([...nodeIds].sort());
     expect([...articleNodeIds].sort()).toEqual([...nodeIds].sort());
   });
@@ -80,7 +80,7 @@ describe('Snowflake one-to-one course tutorials', () => {
 
   it('creates exactly one article in each KnowledgeNode learning pack', () => {
     const packByNode = new Map(SNOWFLAKE_LEARNING_CONTENT.map((pack) => [pack.nodeId, pack]));
-    expect(packByNode.size).toBe(194);
+    expect(packByNode.size).toBe(294);
     for (const node of courseNodes) {
       const pack = packByNode.get(node.id);
       expect(pack, node.id).toBeDefined();
@@ -112,10 +112,10 @@ describe('Snowflake one-to-one course tutorials', () => {
 
 
 describe('Snowflake integrated engineering tutorials', () => {
-  it('keeps eight end-to-end tutorials separate from the 194 one-to-one node tutorials', () => {
+  it('keeps eight end-to-end tutorials separate from the 294 one-to-one node tutorials', () => {
     expect(SNOWFLAKE_INTEGRATED_TUTORIALS).toHaveLength(8);
-    expect(SNOWFLAKE_LEARNING_ARTICLES).toHaveLength(194);
-    expect(SNOWFLAKE_LEARNING_CONTENT).toHaveLength(194);
+    expect(SNOWFLAKE_LEARNING_ARTICLES).toHaveLength(294);
+    expect(SNOWFLAKE_LEARNING_CONTENT).toHaveLength(294);
     expect(new Set(SNOWFLAKE_INTEGRATED_TUTORIALS.map((tutorial) => tutorial.id)).size).toBe(8);
 
     const knownNodeIds = new Set(knowledgeNodes

@@ -363,3 +363,52 @@ flowchart TD
 | 企业 AI 数据应用 | Cortex Search、Analyst、RAG、Agent 工具、权限与评测 |
 
 综合教程以 `integrated-*` 独立 ID 存储在 `src/content/courses/snowflake/integrated/`，通过单独索引加载。它们不创建 KnowledgeNode，不合并节点文章，也不计入 194 篇节点教材阅读进度。每篇都保留指向原节点教程的关联入口。
+
+
+## 17. Snowflake 企业级架构与生产工程扩展（2026-11-30）
+
+新增 100 个 KnowledgeNode 与 100 篇独立 Markdown 主教程，课程总量由 194 增至 294。每篇教程均有自己的知识节点、学习目标和官方文档引用，继续保持一对一绑定。
+
+新增覆盖：
+- 企业数据架构与治理：数据域、数据产品契约、金融数据分类、Tokenization/Masking、行列级授权、审计、保留删除、血缘、质量、事实粒度、历史维度、双时态、主数据、对账和多租户。
+- 数据工程：CDC 一致性、幂等摄取、事件时间、Schema Evolution、Snowpipe 诊断、Stream Staleness、Task DAG、Dynamic Tables 刷新模式和增量处理。
+- 查询性能与成本：微分区裁剪、Query Profile、Join 基数、Warehouse 规格与并发、缓存、Search Optimization、Clustering、Materialized View、QAS、成本归属和 Serverless 费用。
+- 安全、运维与韧性：Role、Future Grants、Managed Access Schema、身份联邦、密钥轮换、私有连接、出站访问、RPO/RTO、复制切换、数据驻留、恢复演练、事件 Runbook 和数据 SLO。
+- Lakehouse、数据产品与 AI：Iceberg Catalog/External Volume/Snapshot/Schema/Partition/并发/互操作；Secure Sharing、Marketplace、Streamlit、Native Apps；Semantic Views、VQR、Cortex Analyst/Search/Document AI/Agents、Snowpark 和 Snowflake ML。
+
+新增教程目录：`src/content/courses/snowflake/articles/`；知识节点：`src/data/knowledge/snowflake-in-depth-100.json`；索引：`src/content/courses/snowflake/index.json`。知识节点与教程 ID 完全一致。
+
+### 新增官方文档 ID
+
+- `docs-access-control` — Access Control Overview: https://docs.snowflake.com/en/user-guide/security-access-control-overview
+- `docs-snowflake-architecture` — Snowflake Architecture: https://docs.snowflake.com/en/user-guide/intro-key-concepts
+- `docs-network-policy` — Network Policies: https://docs.snowflake.com/en/user-guide/network-policies
+- `docs-query-history` — Query History: https://docs.snowflake.com/en/user-guide/ui-query-history
+- `docs-time-travel` — Time Travel: https://docs.snowflake.com/en/user-guide/data-time-travel
+- `docs-snowflake-cloning` — Cloning: https://docs.snowflake.com/en/user-guide/object-clone
+- `docs-dynamic-tables` — Dynamic Tables: https://docs.snowflake.com/en/user-guide/dynamic-tables/overview
+- `docs-sql-query-constructs` — SQL Query Constructs: https://docs.snowflake.com/en/sql-reference/constructs
+- `docs-semantic-views` — Semantic Views: https://docs.snowflake.com/en/user-guide/views-semantic/overview
+- `docs-streams-tasks` — Streams and Tasks: https://docs.snowflake.com/en/user-guide/streams-intro
+- `docs-data-loading` — Data Loading Overview: https://docs.snowflake.com/en/user-guide/data-load-overview
+- `docs-snowpipe-streaming` — Snowpipe Streaming: https://docs.snowflake.com/en/user-guide/snowpipe-streaming/snowpipe-streaming-overview
+- `docs-snowpipe` — Snowpipe: https://docs.snowflake.com/en/user-guide/data-load-snowpipe-intro
+- `docs-sql-merge` — MERGE: https://docs.snowflake.com/en/sql-reference/sql/merge
+- `docs-micro-partitions` — Micro-partitions and Clustering: https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions
+- `docs-performance-query-exploring` — Query Profile: https://docs.snowflake.com/en/user-guide/ui-query-profile
+- `docs-warehouses` — Virtual Warehouses: https://docs.snowflake.com/en/user-guide/warehouses-overview
+- `docs-cost-controls` — Cost Controls: https://docs.snowflake.com/en/user-guide/cost-controlling-controls
+- `docs-warehouse-cache` — Warehouse Cache: https://docs.snowflake.com/en/user-guide/performance-query-warehouse-cache
+- `docs-persisted-query-results` — Persisted Query Results: https://docs.snowflake.com/en/user-guide/querying-persisted-results
+- `docs-search-optimization` — Search Optimization Service: https://docs.snowflake.com/en/user-guide/search-optimization-service
+- `docs-performance-query-options` — Query Performance Options: https://docs.snowflake.com/en/user-guide/performance-query-options
+- `docs-clustering-keys` — Clustering Keys: https://docs.snowflake.com/en/user-guide/tables-clustering-keys
+- `docs-iceberg` — Iceberg Tables: https://docs.snowflake.com/en/user-guide/tables-iceberg
+- `docs-iceberg-maintenance` — Iceberg Table Maintenance: https://docs.snowflake.com/en/user-guide/tables-iceberg-maintenance
+- `docs-snowflake-streamlit-runtime` — Streamlit in Snowflake: https://docs.snowflake.com/en/developer-guide/streamlit/about-streamlit
+- `docs-snowflake-native-app-streamlit` — Snowflake Native Apps: https://docs.snowflake.com/en/developer-guide/native-apps/introduction
+- `docs-cortex-analyst` — Cortex Analyst: https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst
+- `docs-cortex-search` — Cortex Search: https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-search/cortex-search-overview
+- `docs-cortex-functions` — Cortex AI Functions: https://docs.snowflake.com/en/user-guide/snowflake-cortex/aisql
+- `docs-cortex-agents` — Cortex Agents: https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents
+- `docs-cli` — Snowflake CLI: https://docs.snowflake.com/en/developer-guide/snowflake-cli/index

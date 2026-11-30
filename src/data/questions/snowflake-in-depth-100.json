@@ -1,0 +1,5702 @@
+[
+  {
+    "id": "sf-in-depth-100-sf-enterprise-data-domain-ownership",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-enterprise-data-domain-ownership",
+    "subtopic": "sf-enterprise-data-domain-ownership",
+    "knowledgeId": "sf-enterprise-data-domain-ownership",
+    "tags": [
+      "snowflake",
+      "data-architecture",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "system-design",
+    "cognitiveTask": "evaluate",
+    "assessment": {
+      "target": "判断企业数据域与数据责任边界在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合企业数据域与数据责任边界的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“按客户、账户、交易、风险等业务域划分数据定义、质量、发布和平台责任。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 A。按客户、账户、交易、风险等业务域划分数据定义、质量、发布和平台责任。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。"
+        ],
+        "answer": [
+          0
+        ],
+        "misconceptionMap": [
+          null,
+          2,
+          0,
+          1
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 A。按客户、账户、交易、风险等业务域划分数据定义、质量、发布和平台责任。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-access-control",
+      "section": "企业数据域与数据责任边界",
+      "relatedMaterials": [
+        "docs-snowflake-architecture"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-data-product-contracts",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-data-product-contracts",
+    "subtopic": "sf-data-product-contracts",
+    "knowledgeId": "sf-data-product-contracts",
+    "tags": [
+      "snowflake",
+      "data-architecture",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "system-design",
+    "cognitiveTask": "evaluate",
+    "assessment": {
+      "target": "判断数据产品契约、版本与兼容性在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合数据产品契约、版本与兼容性的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“定义数据产品字段、粒度、时间语义、质量、时效、权限和破坏性变更规则。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 B。定义数据产品字段、粒度、时间语义、质量、时效、权限和破坏性变更规则。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。"
+        ],
+        "answer": [
+          1
+        ],
+        "misconceptionMap": [
+          1,
+          null,
+          2,
+          0
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 B。定义数据产品字段、粒度、时间语义、质量、时效、权限和破坏性变更规则。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-snowflake-architecture",
+      "section": "数据产品契约、版本与兼容性",
+      "relatedMaterials": [
+        "docs-access-control"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-fsi-data-classification",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-fsi-data-classification",
+    "subtopic": "sf-fsi-data-classification",
+    "knowledgeId": "sf-fsi-data-classification",
+    "tags": [
+      "snowflake",
+      "data-architecture",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "system-design",
+    "cognitiveTask": "evaluate",
+    "assessment": {
+      "target": "判断金融数据分类、敏感级别与控制映射在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合金融数据分类、敏感级别与控制映射的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“把数据元素的敏感级别映射到标签、角色、脱敏、行级策略和生命周期控制。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 C。把数据元素的敏感级别映射到标签、角色、脱敏、行级策略和生命周期控制。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。"
+        ],
+        "answer": [
+          2
+        ],
+        "misconceptionMap": [
+          0,
+          1,
+          null,
+          2
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 C。把数据元素的敏感级别映射到标签、角色、脱敏、行级策略和生命周期控制。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-access-control",
+      "section": "金融数据分类、敏感级别与控制映射",
+      "relatedMaterials": [
+        "docs-network-policy"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-tokenization-vs-masking",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-tokenization-vs-masking",
+    "subtopic": "sf-tokenization-vs-masking",
+    "knowledgeId": "sf-tokenization-vs-masking",
+    "tags": [
+      "snowflake",
+      "data-architecture",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "system-design",
+    "cognitiveTask": "evaluate",
+    "assessment": {
+      "target": "判断Tokenization、动态脱敏与匿名化的边界在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Tokenization、动态脱敏与匿名化的边界的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“区分查询时脱敏、可控替代标识和降低重识别风险的匿名化方法。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 D。区分查询时脱敏、可控替代标识和降低重识别风险的匿名化方法。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。"
+        ],
+        "answer": [
+          3
+        ],
+        "misconceptionMap": [
+          2,
+          0,
+          1,
+          null
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 D。区分查询时脱敏、可控替代标识和降低重识别风险的匿名化方法。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-access-control",
+      "section": "Tokenization、动态脱敏与匿名化的边界",
+      "relatedMaterials": [
+        "docs-snowflake-architecture"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-row-access-entitlement-design",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-row-access-entitlement-design",
+    "subtopic": "sf-row-access-entitlement-design",
+    "knowledgeId": "sf-row-access-entitlement-design",
+    "tags": [
+      "snowflake",
+      "data-architecture",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "system-design",
+    "cognitiveTask": "evaluate",
+    "assessment": {
+      "target": "判断Row Access Policy 与金融数据授权模型在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Row Access Policy 与金融数据授权模型的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“把客户、账户、地区和有效期等业务 Entitlement 转化为可测试的行级访问策略。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 A。把客户、账户、地区和有效期等业务 Entitlement 转化为可测试的行级访问策略。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。"
+        ],
+        "answer": [
+          0
+        ],
+        "misconceptionMap": [
+          null,
+          2,
+          0,
+          1
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 A。把客户、账户、地区和有效期等业务 Entitlement 转化为可测试的行级访问策略。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-access-control",
+      "section": "Row Access Policy 与金融数据授权模型",
+      "relatedMaterials": [
+        "docs-network-policy"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-masking-policy-lifecycle",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-masking-policy-lifecycle",
+    "subtopic": "sf-masking-policy-lifecycle",
+    "knowledgeId": "sf-masking-policy-lifecycle",
+    "tags": [
+      "snowflake",
+      "data-architecture",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "system-design",
+    "cognitiveTask": "evaluate",
+    "assessment": {
+      "target": "判断Masking Policy 的设计、继承与变更在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Masking Policy 的设计、继承与变更的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“设计列级动态脱敏、Tag-based Policy、策略继承和安全替换流程。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 B。设计列级动态脱敏、Tag-based Policy、策略继承和安全替换流程。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。"
+        ],
+        "answer": [
+          1
+        ],
+        "misconceptionMap": [
+          1,
+          null,
+          2,
+          0
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 B。设计列级动态脱敏、Tag-based Policy、策略继承和安全替换流程。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-access-control",
+      "section": "Masking Policy 的设计、继承与变更",
+      "relatedMaterials": [
+        "docs-network-policy"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-access-history-audit",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-access-history-audit",
+    "subtopic": "sf-access-history-audit",
+    "knowledgeId": "sf-access-history-audit",
+    "tags": [
+      "snowflake",
+      "data-architecture",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "system-design",
+    "cognitiveTask": "evaluate",
+    "assessment": {
+      "target": "判断Access History 与数据访问审计在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Access History 与数据访问审计的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“结合 Query History、Access History、登录和授权证据开展可复核的数据访问调查。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 C。结合 Query History、Access History、登录和授权证据开展可复核的数据访问调查。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。"
+        ],
+        "answer": [
+          2
+        ],
+        "misconceptionMap": [
+          0,
+          1,
+          null,
+          2
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 C。结合 Query History、Access History、登录和授权证据开展可复核的数据访问调查。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-query-history",
+      "section": "Access History 与数据访问审计",
+      "relatedMaterials": [
+        "docs-access-control"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-retention-deletion-governance",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-retention-deletion-governance",
+    "subtopic": "sf-retention-deletion-governance",
+    "knowledgeId": "sf-retention-deletion-governance",
+    "tags": [
+      "snowflake",
+      "data-architecture",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "system-design",
+    "cognitiveTask": "evaluate",
+    "assessment": {
+      "target": "判断数据保留、删除与 Time Travel 的治理边界在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合数据保留、删除与 Time Travel 的治理边界的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“区分业务不可见、逻辑删除、恢复窗口结束和全链路处置完成。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 D。区分业务不可见、逻辑删除、恢复窗口结束和全链路处置完成。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。"
+        ],
+        "answer": [
+          3
+        ],
+        "misconceptionMap": [
+          2,
+          0,
+          1,
+          null
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 D。区分业务不可见、逻辑删除、恢复窗口结束和全链路处置完成。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-time-travel",
+      "section": "数据保留、删除与 Time Travel 的治理边界",
+      "relatedMaterials": [
+        "docs-snowflake-cloning"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-lineage-impact-analysis",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-lineage-impact-analysis",
+    "subtopic": "sf-lineage-impact-analysis",
+    "knowledgeId": "sf-lineage-impact-analysis",
+    "tags": [
+      "snowflake",
+      "data-architecture",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "system-design",
+    "cognitiveTask": "evaluate",
+    "assessment": {
+      "target": "判断数据血缘、对象依赖与变更影响分析在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合数据血缘、对象依赖与变更影响分析的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“结合静态对象依赖、运行访问历史和消费者登记评估变更影响。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 A。结合静态对象依赖、运行访问历史和消费者登记评估变更影响。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。"
+        ],
+        "answer": [
+          0
+        ],
+        "misconceptionMap": [
+          null,
+          2,
+          0,
+          1
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 A。结合静态对象依赖、运行访问历史和消费者登记评估变更影响。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-query-history",
+      "section": "数据血缘、对象依赖与变更影响分析",
+      "relatedMaterials": [
+        "docs-snowflake-architecture"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-data-quality-expectations",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-data-quality-expectations",
+    "subtopic": "sf-data-quality-expectations",
+    "knowledgeId": "sf-data-quality-expectations",
+    "tags": [
+      "snowflake",
+      "data-architecture",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "system-design",
+    "cognitiveTask": "evaluate",
+    "assessment": {
+      "target": "判断数据质量 Expectations 与持续质量监控在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合数据质量 Expectations 与持续质量监控的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“把完整性、唯一性、有效性、时效和对账要求转成持续质量规则与异常闭环。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 B。把完整性、唯一性、有效性、时效和对账要求转成持续质量规则与异常闭环。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。"
+        ],
+        "answer": [
+          1
+        ],
+        "misconceptionMap": [
+          1,
+          null,
+          2,
+          0
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 B。把完整性、唯一性、有效性、时效和对账要求转成持续质量规则与异常闭环。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-snowflake-architecture",
+      "section": "数据质量 Expectations 与持续质量监控",
+      "relatedMaterials": [
+        "docs-dynamic-tables"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-fact-grain-and-additivity",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-fact-grain-and-additivity",
+    "subtopic": "sf-fact-grain-and-additivity",
+    "knowledgeId": "sf-fact-grain-and-additivity",
+    "tags": [
+      "snowflake",
+      "data-architecture",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "system-design",
+    "cognitiveTask": "evaluate",
+    "assessment": {
+      "target": "判断事实表粒度、可加性与指标正确性在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合事实表粒度、可加性与指标正确性的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“明确事实表一行的业务含义，区分可加、半可加和不可加指标。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 C。明确事实表一行的业务含义，区分可加、半可加和不可加指标。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。"
+        ],
+        "answer": [
+          2
+        ],
+        "misconceptionMap": [
+          0,
+          1,
+          null,
+          2
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 C。明确事实表一行的业务含义，区分可加、半可加和不可加指标。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-sql-query-constructs",
+      "section": "事实表粒度、可加性与指标正确性",
+      "relatedMaterials": [
+        "docs-semantic-views"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-slowly-changing-dimensions",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-slowly-changing-dimensions",
+    "subtopic": "sf-slowly-changing-dimensions",
+    "knowledgeId": "sf-slowly-changing-dimensions",
+    "tags": [
+      "snowflake",
+      "data-architecture",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "system-design",
+    "cognitiveTask": "evaluate",
+    "assessment": {
+      "target": "判断缓慢变化维度与历史客户属性在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合缓慢变化维度与历史客户属性的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“使用 Type 1/2/3 管理客户属性变化，保证历史事实关联到正确维度版本。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 D。使用 Type 1/2/3 管理客户属性变化，保证历史事实关联到正确维度版本。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。"
+        ],
+        "answer": [
+          3
+        ],
+        "misconceptionMap": [
+          2,
+          0,
+          1,
+          null
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 D。使用 Type 1/2/3 管理客户属性变化，保证历史事实关联到正确维度版本。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-sql-query-constructs",
+      "section": "缓慢变化维度与历史客户属性",
+      "relatedMaterials": [
+        "docs-time-travel"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-late-arriving-facts",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-late-arriving-facts",
+    "subtopic": "sf-late-arriving-facts",
+    "knowledgeId": "sf-late-arriving-facts",
+    "tags": [
+      "snowflake",
+      "data-architecture",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "system-design",
+    "cognitiveTask": "evaluate",
+    "assessment": {
+      "target": "判断迟到事实、事件时间与业务日期在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合迟到事实、事件时间与业务日期的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“区分事件、到达和处理时间，设计迟到事实回补和业务日关闭机制。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 A。区分事件、到达和处理时间，设计迟到事实回补和业务日关闭机制。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。"
+        ],
+        "answer": [
+          0
+        ],
+        "misconceptionMap": [
+          null,
+          2,
+          0,
+          1
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 A。区分事件、到达和处理时间，设计迟到事实回补和业务日关闭机制。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-sql-query-constructs",
+      "section": "迟到事实、事件时间与业务日期",
+      "relatedMaterials": [
+        "docs-streams-tasks"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-bitemporal-data-modeling",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-bitemporal-data-modeling",
+    "subtopic": "sf-bitemporal-data-modeling",
+    "knowledgeId": "sf-bitemporal-data-modeling",
+    "tags": [
+      "snowflake",
+      "data-architecture",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "system-design",
+    "cognitiveTask": "evaluate",
+    "assessment": {
+      "target": "判断双时态数据模型：业务有效时间与系统记录时间在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合双时态数据模型：业务有效时间与系统记录时间的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“同时保存业务有效时间和系统知晓时间，以支持历史重演与审计。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 B。同时保存业务有效时间和系统知晓时间，以支持历史重演与审计。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。"
+        ],
+        "answer": [
+          1
+        ],
+        "misconceptionMap": [
+          1,
+          null,
+          2,
+          0
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 B。同时保存业务有效时间和系统知晓时间，以支持历史重演与审计。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-sql-query-constructs",
+      "section": "双时态数据模型：业务有效时间与系统记录时间",
+      "relatedMaterials": [
+        "docs-time-travel"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-reference-master-data",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-reference-master-data",
+    "subtopic": "sf-reference-master-data",
+    "knowledgeId": "sf-reference-master-data",
+    "tags": [
+      "snowflake",
+      "data-architecture",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "system-design",
+    "cognitiveTask": "evaluate",
+    "assessment": {
+      "target": "判断参考数据与主数据管理在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合参考数据与主数据管理的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“构建稳定业务标识、来源映射、有效期和跨系统主数据治理。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 C。构建稳定业务标识、来源映射、有效期和跨系统主数据治理。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。"
+        ],
+        "answer": [
+          2
+        ],
+        "misconceptionMap": [
+          0,
+          1,
+          null,
+          2
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 C。构建稳定业务标识、来源映射、有效期和跨系统主数据治理。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-streams-tasks",
+      "section": "参考数据与主数据管理",
+      "relatedMaterials": [
+        "docs-dynamic-tables"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-financial-reconciliation-patterns",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-financial-reconciliation-patterns",
+    "subtopic": "sf-financial-reconciliation-patterns",
+    "knowledgeId": "sf-financial-reconciliation-patterns",
+    "tags": [
+      "snowflake",
+      "data-architecture",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "system-design",
+    "cognitiveTask": "evaluate",
+    "assessment": {
+      "target": "判断金融数据对账与控制总额设计在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合金融数据对账与控制总额设计的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“通过行数、金额、币种、业务键和批次控制总额验证金融数据完整性。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 D。通过行数、金额、币种、业务键和批次控制总额验证金融数据完整性。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。"
+        ],
+        "answer": [
+          3
+        ],
+        "misconceptionMap": [
+          2,
+          0,
+          1,
+          null
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 D。通过行数、金额、币种、业务键和批次控制总额验证金融数据完整性。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-sql-query-constructs",
+      "section": "金融数据对账与控制总额设计",
+      "relatedMaterials": [
+        "docs-query-history"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-data-vault-vs-star-schema",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-data-vault-vs-star-schema",
+    "subtopic": "sf-data-vault-vs-star-schema",
+    "knowledgeId": "sf-data-vault-vs-star-schema",
+    "tags": [
+      "snowflake",
+      "data-architecture",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "system-design",
+    "cognitiveTask": "evaluate",
+    "assessment": {
+      "target": "判断Data Vault 与星型模型的职责边界在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Data Vault 与星型模型的职责边界的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“比较可追溯多源整合模型与面向分析消费的星型模型。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 A。比较可追溯多源整合模型与面向分析消费的星型模型。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。"
+        ],
+        "answer": [
+          0
+        ],
+        "misconceptionMap": [
+          null,
+          2,
+          0,
+          1
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 A。比较可追溯多源整合模型与面向分析消费的星型模型。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-sql-query-constructs",
+      "section": "Data Vault 与星型模型的职责边界",
+      "relatedMaterials": [
+        "docs-semantic-views"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-medallion-layer-design",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-medallion-layer-design",
+    "subtopic": "sf-medallion-layer-design",
+    "knowledgeId": "sf-medallion-layer-design",
+    "tags": [
+      "snowflake",
+      "data-architecture",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "system-design",
+    "cognitiveTask": "evaluate",
+    "assessment": {
+      "target": "判断Raw、Curated、Product 分层与数据质量边界在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Raw、Curated、Product 分层与数据质量边界的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“明确原始证据、可复用整合和稳定业务接口各层的职责。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 B。明确原始证据、可复用整合和稳定业务接口各层的职责。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。"
+        ],
+        "answer": [
+          1
+        ],
+        "misconceptionMap": [
+          1,
+          null,
+          2,
+          0
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 B。明确原始证据、可复用整合和稳定业务接口各层的职责。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-data-loading",
+      "section": "Raw、Curated、Product 分层与数据质量边界",
+      "relatedMaterials": [
+        "docs-dynamic-tables"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-multi-tenant-data-isolation",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-multi-tenant-data-isolation",
+    "subtopic": "sf-multi-tenant-data-isolation",
+    "knowledgeId": "sf-multi-tenant-data-isolation",
+    "tags": [
+      "snowflake",
+      "data-architecture",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "system-design",
+    "cognitiveTask": "evaluate",
+    "assessment": {
+      "target": "判断多租户数据隔离：共享表还是独立 Schema在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合多租户数据隔离：共享表还是独立 Schema的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“比较共享表行级隔离、独立 Schema 和独立 Database 的安全与运营取舍。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 C。比较共享表行级隔离、独立 Schema 和独立 Database 的安全与运营取舍。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。"
+        ],
+        "answer": [
+          2
+        ],
+        "misconceptionMap": [
+          0,
+          1,
+          null,
+          2
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 C。比较共享表行级隔离、独立 Schema 和独立 Database 的安全与运营取舍。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-access-control",
+      "section": "多租户数据隔离：共享表还是独立 Schema",
+      "relatedMaterials": [
+        "docs-network-policy"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-cross-domain-data-sharing-contract",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-cross-domain-data-sharing-contract",
+    "subtopic": "sf-cross-domain-data-sharing-contract",
+    "knowledgeId": "sf-cross-domain-data-sharing-contract",
+    "tags": [
+      "snowflake",
+      "data-architecture",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "system-design",
+    "cognitiveTask": "evaluate",
+    "assessment": {
+      "target": "判断跨域数据共享与消费者责任在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合跨域数据共享与消费者责任的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“定义数据提供方和消费者在用途、质量、变更、派生副本和终止时的责任。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 D。定义数据提供方和消费者在用途、质量、变更、派生副本和终止时的责任。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。"
+        ],
+        "answer": [
+          3
+        ],
+        "misconceptionMap": [
+          2,
+          0,
+          1,
+          null
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 D。定义数据提供方和消费者在用途、质量、变更、派生副本和终止时的责任。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-access-control",
+      "section": "跨域数据共享与消费者责任",
+      "relatedMaterials": [
+        "docs-snowflake-architecture"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-cdc-source-consistency",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-cdc-source-consistency",
+    "subtopic": "sf-cdc-source-consistency",
+    "knowledgeId": "sf-cdc-source-consistency",
+    "tags": [
+      "snowflake",
+      "data-engineering",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "debugging",
+    "cognitiveTask": "diagnose",
+    "assessment": {
+      "target": "判断CDC 源端一致性与变更捕获边界在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合CDC 源端一致性与变更捕获边界的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“区分源快照、事务日志和业务事件，处理乱序、重复和日志窗口过期。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 A。区分源快照、事务日志和业务事件，处理乱序、重复和日志窗口过期。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。"
+        ],
+        "answer": [
+          0
+        ],
+        "misconceptionMap": [
+          null,
+          2,
+          0,
+          1
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 A。区分源快照、事务日志和业务事件，处理乱序、重复和日志窗口过期。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-streams-tasks",
+      "section": "CDC 源端一致性与变更捕获边界",
+      "relatedMaterials": [
+        "docs-snowpipe-streaming"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-ingestion-idempotency",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-ingestion-idempotency",
+    "subtopic": "sf-ingestion-idempotency",
+    "knowledgeId": "sf-ingestion-idempotency",
+    "tags": [
+      "snowflake",
+      "data-engineering",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "debugging",
+    "cognitiveTask": "diagnose",
+    "assessment": {
+      "target": "判断数据摄取幂等、重放与重复文件控制在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合数据摄取幂等、重放与重复文件控制的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“使用批次标识、业务键、文件元数据和 MERGE 实现可重放摄取。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 B。使用批次标识、业务键、文件元数据和 MERGE 实现可重放摄取。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。"
+        ],
+        "answer": [
+          1
+        ],
+        "misconceptionMap": [
+          1,
+          null,
+          2,
+          0
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 B。使用批次标识、业务键、文件元数据和 MERGE 实现可重放摄取。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-data-loading",
+      "section": "数据摄取幂等、重放与重复文件控制",
+      "relatedMaterials": [
+        "docs-snowpipe"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-event-time-late-data",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-event-time-late-data",
+    "subtopic": "sf-event-time-late-data",
+    "knowledgeId": "sf-event-time-late-data",
+    "tags": [
+      "snowflake",
+      "data-engineering",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "debugging",
+    "cognitiveTask": "diagnose",
+    "assessment": {
+      "target": "判断事件时间、水位线与迟到数据处理在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合事件时间、水位线与迟到数据处理的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“构建事件时间完整性、窗口关闭、迟到回补和结果版本机制。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 C。构建事件时间完整性、窗口关闭、迟到回补和结果版本机制。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。"
+        ],
+        "answer": [
+          2
+        ],
+        "misconceptionMap": [
+          0,
+          1,
+          null,
+          2
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 C。构建事件时间完整性、窗口关闭、迟到回补和结果版本机制。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-streams-tasks",
+      "section": "事件时间、水位线与迟到数据处理",
+      "relatedMaterials": [
+        "docs-dynamic-tables"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-schema-evolution-controls",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-schema-evolution-controls",
+    "subtopic": "sf-schema-evolution-controls",
+    "knowledgeId": "sf-schema-evolution-controls",
+    "tags": [
+      "snowflake",
+      "data-engineering",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "debugging",
+    "cognitiveTask": "diagnose",
+    "assessment": {
+      "target": "判断Schema Evolution 与数据契约兼容控制在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Schema Evolution 与数据契约兼容控制的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“区分结构自动演进和业务语义兼容，建立字段分类、审核和发布门禁。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 D。区分结构自动演进和业务语义兼容，建立字段分类、审核和发布门禁。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。"
+        ],
+        "answer": [
+          3
+        ],
+        "misconceptionMap": [
+          2,
+          0,
+          1,
+          null
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 D。区分结构自动演进和业务语义兼容，建立字段分类、审核和发布门禁。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-data-loading",
+      "section": "Schema Evolution 与数据契约兼容控制",
+      "relatedMaterials": [
+        "docs-snowpipe"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-pipe-load-history-diagnostics",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-pipe-load-history-diagnostics",
+    "subtopic": "sf-pipe-load-history-diagnostics",
+    "knowledgeId": "sf-pipe-load-history-diagnostics",
+    "tags": [
+      "snowflake",
+      "data-engineering",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "debugging",
+    "cognitiveTask": "diagnose",
+    "assessment": {
+      "target": "判断Snowpipe 加载历史与失败诊断在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Snowpipe 加载历史与失败诊断的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“沿文件交付、通知、Pipe、目标表四段链路定位自动摄取故障。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 A。沿文件交付、通知、Pipe、目标表四段链路定位自动摄取故障。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。"
+        ],
+        "answer": [
+          0
+        ],
+        "misconceptionMap": [
+          null,
+          2,
+          0,
+          1
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 A。沿文件交付、通知、Pipe、目标表四段链路定位自动摄取故障。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-snowpipe",
+      "section": "Snowpipe 加载历史与失败诊断",
+      "relatedMaterials": [
+        "docs-query-history"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-stream-staleness-recovery",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-stream-staleness-recovery",
+    "subtopic": "sf-stream-staleness-recovery",
+    "knowledgeId": "sf-stream-staleness-recovery",
+    "tags": [
+      "snowflake",
+      "data-engineering",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "debugging",
+    "cognitiveTask": "diagnose",
+    "assessment": {
+      "target": "判断Stream Staleness、Offset 与恢复在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Stream Staleness、Offset 与恢复的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“理解 Stream offset 推进、变更跟踪窗口和 Stale 后的快照重建。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 B。理解 Stream offset 推进、变更跟踪窗口和 Stale 后的快照重建。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。"
+        ],
+        "answer": [
+          1
+        ],
+        "misconceptionMap": [
+          1,
+          null,
+          2,
+          0
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 B。理解 Stream offset 推进、变更跟踪窗口和 Stale 后的快照重建。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-streams-tasks",
+      "section": "Stream Staleness、Offset 与恢复",
+      "relatedMaterials": [
+        "docs-dynamic-tables"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-task-dag-retry-design",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-task-dag-retry-design",
+    "subtopic": "sf-task-dag-retry-design",
+    "knowledgeId": "sf-task-dag-retry-design",
+    "tags": [
+      "snowflake",
+      "data-engineering",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "debugging",
+    "cognitiveTask": "diagnose",
+    "assessment": {
+      "target": "判断Task DAG、重试与故障恢复设计在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Task DAG、重试与故障恢复设计的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“使用显式依赖图、幂等写入和运行标识设计可靠任务编排。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 C。使用显式依赖图、幂等写入和运行标识设计可靠任务编排。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。"
+        ],
+        "answer": [
+          2
+        ],
+        "misconceptionMap": [
+          0,
+          1,
+          null,
+          2
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 C。使用显式依赖图、幂等写入和运行标识设计可靠任务编排。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-streams-tasks",
+      "section": "Task DAG、重试与故障恢复设计",
+      "relatedMaterials": [
+        "docs-query-history"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-dynamic-table-refresh-modes",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-dynamic-table-refresh-modes",
+    "subtopic": "sf-dynamic-table-refresh-modes",
+    "knowledgeId": "sf-dynamic-table-refresh-modes",
+    "tags": [
+      "snowflake",
+      "data-engineering",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "debugging",
+    "cognitiveTask": "diagnose",
+    "assessment": {
+      "target": "判断Dynamic Tables 增量刷新与全量刷新选型在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Dynamic Tables 增量刷新与全量刷新选型的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“根据查询结构、刷新模式和新鲜度目标判断增量或全量刷新。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 D。根据查询结构、刷新模式和新鲜度目标判断增量或全量刷新。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。"
+        ],
+        "answer": [
+          3
+        ],
+        "misconceptionMap": [
+          2,
+          0,
+          1,
+          null
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 D。根据查询结构、刷新模式和新鲜度目标判断增量或全量刷新。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-dynamic-tables",
+      "section": "Dynamic Tables 增量刷新与全量刷新选型",
+      "relatedMaterials": [
+        "docs-query-history"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-incremental-processing-patterns",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-incremental-processing-patterns",
+    "subtopic": "sf-incremental-processing-patterns",
+    "knowledgeId": "sf-incremental-processing-patterns",
+    "tags": [
+      "snowflake",
+      "data-engineering",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "debugging",
+    "cognitiveTask": "diagnose",
+    "assessment": {
+      "target": "判断增量处理模式：MERGE、Streams 与 Dynamic Tables在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合增量处理模式：MERGE、Streams 与 Dynamic Tables的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“比较显式 MERGE、Stream+Task 和声明式 Dynamic Table 的适用边界。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 A。比较显式 MERGE、Stream+Task 和声明式 Dynamic Table 的适用边界。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。"
+        ],
+        "answer": [
+          0
+        ],
+        "misconceptionMap": [
+          null,
+          2,
+          0,
+          1
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 A。比较显式 MERGE、Stream+Task 和声明式 Dynamic Table 的适用边界。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-sql-merge",
+      "section": "增量处理模式：MERGE、Streams 与 Dynamic Tables",
+      "relatedMaterials": [
+        "docs-streams-tasks"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-micro-partition-pruning-diagnostics",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-micro-partition-pruning-diagnostics",
+    "subtopic": "sf-micro-partition-pruning-diagnostics",
+    "knowledgeId": "sf-micro-partition-pruning-diagnostics",
+    "tags": [
+      "snowflake",
+      "snowflake",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "diagnosis",
+    "cognitiveTask": "diagnose",
+    "assessment": {
+      "target": "判断微分区裁剪与扫描量诊断在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合微分区裁剪与扫描量诊断的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“通过微分区元数据、过滤条件和 Query Profile 判断扫描范围是否合理。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 B。通过微分区元数据、过滤条件和 Query Profile 判断扫描范围是否合理。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。"
+        ],
+        "answer": [
+          1
+        ],
+        "misconceptionMap": [
+          1,
+          null,
+          2,
+          0
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 B。通过微分区元数据、过滤条件和 Query Profile 判断扫描范围是否合理。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-micro-partitions",
+      "section": "微分区裁剪与扫描量诊断",
+      "relatedMaterials": [
+        "docs-performance-query-exploring"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-query-profile-reading",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-query-profile-reading",
+    "subtopic": "sf-query-profile-reading",
+    "knowledgeId": "sf-query-profile-reading",
+    "tags": [
+      "snowflake",
+      "snowflake",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "diagnosis",
+    "cognitiveTask": "diagnose",
+    "assessment": {
+      "target": "判断Query Profile 阅读与瓶颈定位在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Query Profile 阅读与瓶颈定位的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“从扫描、Join、排队、溢写和缓存证据定位查询瓶颈。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 C。从扫描、Join、排队、溢写和缓存证据定位查询瓶颈。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。"
+        ],
+        "answer": [
+          2
+        ],
+        "misconceptionMap": [
+          0,
+          1,
+          null,
+          2
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 C。从扫描、Join、排队、溢写和缓存证据定位查询瓶颈。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-performance-query-exploring",
+      "section": "Query Profile 阅读与瓶颈定位",
+      "relatedMaterials": [
+        "docs-query-history"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-join-cardinality-explosion",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-join-cardinality-explosion",
+    "subtopic": "sf-join-cardinality-explosion",
+    "knowledgeId": "sf-join-cardinality-explosion",
+    "tags": [
+      "snowflake",
+      "snowflake",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "diagnosis",
+    "cognitiveTask": "diagnose",
+    "assessment": {
+      "target": "判断Join 基数膨胀与重复累计诊断在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Join 基数膨胀与重复累计诊断的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“用唯一性、时间关系和执行计划识别 Join 行数放大及金额重复累计。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 D。用唯一性、时间关系和执行计划识别 Join 行数放大及金额重复累计。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。"
+        ],
+        "answer": [
+          3
+        ],
+        "misconceptionMap": [
+          2,
+          0,
+          1,
+          null
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 D。用唯一性、时间关系和执行计划识别 Join 行数放大及金额重复累计。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-performance-query-exploring",
+      "section": "Join 基数膨胀与重复累计诊断",
+      "relatedMaterials": [
+        "docs-sql-query-constructs"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-warehouse-sizing-benchmark",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-warehouse-sizing-benchmark",
+    "subtopic": "sf-warehouse-sizing-benchmark",
+    "knowledgeId": "sf-warehouse-sizing-benchmark",
+    "tags": [
+      "snowflake",
+      "snowflake",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "diagnosis",
+    "cognitiveTask": "diagnose",
+    "assessment": {
+      "target": "判断Warehouse 规格选择与可重复基准测试在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Warehouse 规格选择与可重复基准测试的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“区分单查询资源不足和并发排队，建立冷/热缓存及单位成本基准。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 A。区分单查询资源不足和并发排队，建立冷/热缓存及单位成本基准。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。"
+        ],
+        "answer": [
+          0
+        ],
+        "misconceptionMap": [
+          null,
+          2,
+          0,
+          1
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 A。区分单查询资源不足和并发排队，建立冷/热缓存及单位成本基准。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-warehouses",
+      "section": "Warehouse 规格选择与可重复基准测试",
+      "relatedMaterials": [
+        "docs-cost-controls"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-multi-cluster-concurrency",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-multi-cluster-concurrency",
+    "subtopic": "sf-multi-cluster-concurrency",
+    "knowledgeId": "sf-multi-cluster-concurrency",
+    "tags": [
+      "snowflake",
+      "snowflake",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "diagnosis",
+    "cognitiveTask": "diagnose",
+    "assessment": {
+      "target": "判断Multi-cluster Warehouse 与并发隔离在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Multi-cluster Warehouse 与并发隔离的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“根据并发队列和单查询性能选择扩容、扩集群或工作负载隔离。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 B。根据并发队列和单查询性能选择扩容、扩集群或工作负载隔离。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。"
+        ],
+        "answer": [
+          1
+        ],
+        "misconceptionMap": [
+          1,
+          null,
+          2,
+          0
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 B。根据并发队列和单查询性能选择扩容、扩集群或工作负载隔离。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-warehouses",
+      "section": "Multi-cluster Warehouse 与并发隔离",
+      "relatedMaterials": [
+        "docs-cost-controls"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-result-cache-vs-warehouse-cache",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-result-cache-vs-warehouse-cache",
+    "subtopic": "sf-result-cache-vs-warehouse-cache",
+    "knowledgeId": "sf-result-cache-vs-warehouse-cache",
+    "tags": [
+      "snowflake",
+      "snowflake",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "diagnosis",
+    "cognitiveTask": "diagnose",
+    "assessment": {
+      "target": "判断Result Cache、Warehouse Cache 与本地缓存的区别在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Result Cache、Warehouse Cache 与本地缓存的区别的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“区分结果复用与仓库本地数据缓存，设计可信的性能测试。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 C。区分结果复用与仓库本地数据缓存，设计可信的性能测试。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。"
+        ],
+        "answer": [
+          2
+        ],
+        "misconceptionMap": [
+          0,
+          1,
+          null,
+          2
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 C。区分结果复用与仓库本地数据缓存，设计可信的性能测试。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-warehouse-cache",
+      "section": "Result Cache、Warehouse Cache 与本地缓存的区别",
+      "relatedMaterials": [
+        "docs-persisted-query-results"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-search-optimization-service",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-search-optimization-service",
+    "subtopic": "sf-search-optimization-service",
+    "knowledgeId": "sf-search-optimization-service",
+    "tags": [
+      "snowflake",
+      "snowflake",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "diagnosis",
+    "cognitiveTask": "diagnose",
+    "assessment": {
+      "target": "判断Search Optimization Service 的适用场景在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Search Optimization Service 的适用场景的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“识别高选择性点查的优化机会，并评估搜索结构的维护成本。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 D。识别高选择性点查的优化机会，并评估搜索结构的维护成本。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。"
+        ],
+        "answer": [
+          3
+        ],
+        "misconceptionMap": [
+          2,
+          0,
+          1,
+          null
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 D。识别高选择性点查的优化机会，并评估搜索结构的维护成本。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-search-optimization",
+      "section": "Search Optimization Service 的适用场景",
+      "relatedMaterials": [
+        "docs-performance-query-options"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-clustering-depth-management",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-clustering-depth-management",
+    "subtopic": "sf-clustering-depth-management",
+    "knowledgeId": "sf-clustering-depth-management",
+    "tags": [
+      "snowflake",
+      "snowflake",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "diagnosis",
+    "cognitiveTask": "diagnose",
+    "assessment": {
+      "target": "判断Clustering Key、Depth 与自动聚簇治理在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Clustering Key、Depth 与自动聚簇治理的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“依据查询过滤模式、聚簇深度和维护费用决定是否使用聚簇键。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 A。依据查询过滤模式、聚簇深度和维护费用决定是否使用聚簇键。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。"
+        ],
+        "answer": [
+          0
+        ],
+        "misconceptionMap": [
+          null,
+          2,
+          0,
+          1
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 A。依据查询过滤模式、聚簇深度和维护费用决定是否使用聚簇键。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-clustering-keys",
+      "section": "Clustering Key、Depth 与自动聚簇治理",
+      "relatedMaterials": [
+        "docs-micro-partitions"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-materialized-view-cost-tradeoff",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-materialized-view-cost-tradeoff",
+    "subtopic": "sf-materialized-view-cost-tradeoff",
+    "knowledgeId": "sf-materialized-view-cost-tradeoff",
+    "tags": [
+      "snowflake",
+      "snowflake",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "diagnosis",
+    "cognitiveTask": "diagnose",
+    "assessment": {
+      "target": "判断Materialized View 的刷新成本与选型在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Materialized View 的刷新成本与选型的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“比较普通 View、Materialized View、Dynamic Table 和预聚合表。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 B。比较普通 View、Materialized View、Dynamic Table 和预聚合表。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。"
+        ],
+        "answer": [
+          1
+        ],
+        "misconceptionMap": [
+          1,
+          null,
+          2,
+          0
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 B。比较普通 View、Materialized View、Dynamic Table 和预聚合表。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-performance-query-options",
+      "section": "Materialized View 的刷新成本与选型",
+      "relatedMaterials": [
+        "docs-dynamic-tables"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-query-acceleration-service",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-query-acceleration-service",
+    "subtopic": "sf-query-acceleration-service",
+    "knowledgeId": "sf-query-acceleration-service",
+    "tags": [
+      "snowflake",
+      "snowflake",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "diagnosis",
+    "cognitiveTask": "diagnose",
+    "assessment": {
+      "target": "判断Query Acceleration Service 的收益边界在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Query Acceleration Service 的收益边界的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“识别 QAS 可加速的查询类型，并比较延迟改善与额外 Credits。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 C。识别 QAS 可加速的查询类型，并比较延迟改善与额外 Credits。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。"
+        ],
+        "answer": [
+          2
+        ],
+        "misconceptionMap": [
+          0,
+          1,
+          null,
+          2
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 C。识别 QAS 可加速的查询类型，并比较延迟改善与额外 Credits。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-performance-query-options",
+      "section": "Query Acceleration Service 的收益边界",
+      "relatedMaterials": [
+        "docs-warehouses"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-workload-isolation-patterns",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-workload-isolation-patterns",
+    "subtopic": "sf-workload-isolation-patterns",
+    "knowledgeId": "sf-workload-isolation-patterns",
+    "tags": [
+      "snowflake",
+      "snowflake-devops",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "scenario",
+    "cognitiveTask": "diagnose",
+    "assessment": {
+      "target": "判断ETL、BI 与临时分析的工作负载隔离在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合ETL、BI 与临时分析的工作负载隔离的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“使用专用 Warehouse 和 Role 隔离批处理、BI、数据科学与临时查询。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 D。使用专用 Warehouse 和 Role 隔离批处理、BI、数据科学与临时查询。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。"
+        ],
+        "answer": [
+          3
+        ],
+        "misconceptionMap": [
+          2,
+          0,
+          1,
+          null
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 D。使用专用 Warehouse 和 Role 隔离批处理、BI、数据科学与临时查询。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-warehouses",
+      "section": "ETL、BI 与临时分析的工作负载隔离",
+      "relatedMaterials": [
+        "docs-cost-controls"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-cost-attribution-tags",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-cost-attribution-tags",
+    "subtopic": "sf-cost-attribution-tags",
+    "knowledgeId": "sf-cost-attribution-tags",
+    "tags": [
+      "snowflake",
+      "snowflake-devops",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "scenario",
+    "cognitiveTask": "diagnose",
+    "assessment": {
+      "target": "判断Snowflake 成本归属与标签治理在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Snowflake 成本归属与标签治理的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“关联 Warehouse、Serverless、Storage 和 Transfer 计量到业务域与数据产品。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 A。关联 Warehouse、Serverless、Storage 和 Transfer 计量到业务域与数据产品。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。"
+        ],
+        "answer": [
+          0
+        ],
+        "misconceptionMap": [
+          null,
+          2,
+          0,
+          1
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 A。关联 Warehouse、Serverless、Storage 和 Transfer 计量到业务域与数据产品。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-cost-controls",
+      "section": "Snowflake 成本归属与标签治理",
+      "relatedMaterials": [
+        "docs-query-history"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-resource-monitor-vs-budget",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-resource-monitor-vs-budget",
+    "subtopic": "sf-resource-monitor-vs-budget",
+    "knowledgeId": "sf-resource-monitor-vs-budget",
+    "tags": [
+      "snowflake",
+      "snowflake-devops",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "scenario",
+    "cognitiveTask": "diagnose",
+    "assessment": {
+      "target": "判断Resource Monitor 与预算控制的区别在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Resource Monitor 与预算控制的区别的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“理解 Warehouse Resource Monitor 与账户级预算能力的覆盖差异。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 B。理解 Warehouse Resource Monitor 与账户级预算能力的覆盖差异。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。"
+        ],
+        "answer": [
+          1
+        ],
+        "misconceptionMap": [
+          1,
+          null,
+          2,
+          0
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 B。理解 Warehouse Resource Monitor 与账户级预算能力的覆盖差异。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-cost-controls",
+      "section": "Resource Monitor 与预算控制的区别",
+      "relatedMaterials": [
+        "docs-warehouses"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-serverless-cost-governance",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-serverless-cost-governance",
+    "subtopic": "sf-serverless-cost-governance",
+    "knowledgeId": "sf-serverless-cost-governance",
+    "tags": [
+      "snowflake",
+      "snowflake-devops",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "scenario",
+    "cognitiveTask": "diagnose",
+    "assessment": {
+      "target": "判断Serverless 功能成本与责任治理在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Serverless 功能成本与责任治理的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“识别 Warehouse 之外的 Serverless 成本并建立对象级责任和异常监控。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 C。识别 Warehouse 之外的 Serverless 成本并建立对象级责任和异常监控。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。"
+        ],
+        "answer": [
+          2
+        ],
+        "misconceptionMap": [
+          0,
+          1,
+          null,
+          2
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 C。识别 Warehouse 之外的 Serverless 成本并建立对象级责任和异常监控。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-cost-controls",
+      "section": "Serverless 功能成本与责任治理",
+      "relatedMaterials": [
+        "docs-snowpipe"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-storage-time-travel-cost",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-storage-time-travel-cost",
+    "subtopic": "sf-storage-time-travel-cost",
+    "knowledgeId": "sf-storage-time-travel-cost",
+    "tags": [
+      "snowflake",
+      "snowflake-devops",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "scenario",
+    "cognitiveTask": "diagnose",
+    "assessment": {
+      "target": "判断存储成本、Time Travel 与数据保留优化在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合存储成本、Time Travel 与数据保留优化的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“分析当前数据、历史版本、克隆和 Stage 文件对存储成本的影响。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 D。分析当前数据、历史版本、克隆和 Stage 文件对存储成本的影响。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。"
+        ],
+        "answer": [
+          3
+        ],
+        "misconceptionMap": [
+          2,
+          0,
+          1,
+          null
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 D。分析当前数据、历史版本、克隆和 Stage 文件对存储成本的影响。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-time-travel",
+      "section": "存储成本、Time Travel 与数据保留优化",
+      "relatedMaterials": [
+        "docs-snowflake-cloning"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-replication-transfer-cost",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-replication-transfer-cost",
+    "subtopic": "sf-replication-transfer-cost",
+    "knowledgeId": "sf-replication-transfer-cost",
+    "tags": [
+      "snowflake",
+      "snowflake-devops",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "scenario",
+    "cognitiveTask": "diagnose",
+    "assessment": {
+      "target": "判断复制、跨区域传输与成本评估在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合复制、跨区域传输与成本评估的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“估算复制刷新、跨区域传输、目标存储和灾备演练成本。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 A。估算复制刷新、跨区域传输、目标存储和灾备演练成本。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。"
+        ],
+        "answer": [
+          0
+        ],
+        "misconceptionMap": [
+          null,
+          2,
+          0,
+          1
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 A。估算复制刷新、跨区域传输、目标存储和灾备演练成本。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-time-travel",
+      "section": "复制、跨区域传输与成本评估",
+      "relatedMaterials": [
+        "docs-warehouses"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-chargeback-unit-economics",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-chargeback-unit-economics",
+    "subtopic": "sf-chargeback-unit-economics",
+    "knowledgeId": "sf-chargeback-unit-economics",
+    "tags": [
+      "snowflake",
+      "snowflake-devops",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "scenario",
+    "cognitiveTask": "diagnose",
+    "assessment": {
+      "target": "判断成本分摊、Showback 与单位经济性在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合成本分摊、Showback 与单位经济性的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“建立透明的成本归属规则，并用每百万行、每次查询等单位成本衡量效率。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 B。建立透明的成本归属规则，并用每百万行、每次查询等单位成本衡量效率。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。"
+        ],
+        "answer": [
+          1
+        ],
+        "misconceptionMap": [
+          1,
+          null,
+          2,
+          0
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 B。建立透明的成本归属规则，并用每百万行、每次查询等单位成本衡量效率。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-cost-controls",
+      "section": "成本分摊、Showback 与单位经济性",
+      "relatedMaterials": [
+        "docs-query-history"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-performance-regression-baselines",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-performance-regression-baselines",
+    "subtopic": "sf-performance-regression-baselines",
+    "knowledgeId": "sf-performance-regression-baselines",
+    "tags": [
+      "snowflake",
+      "snowflake-devops",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "scenario",
+    "cognitiveTask": "diagnose",
+    "assessment": {
+      "target": "判断查询性能回归基线与发布门禁在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合查询性能回归基线与发布门禁的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“固定数据、参数、仓库和缓存条件，建立查询性能与成本回归门禁。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 C。固定数据、参数、仓库和缓存条件，建立查询性能与成本回归门禁。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。"
+        ],
+        "answer": [
+          2
+        ],
+        "misconceptionMap": [
+          0,
+          1,
+          null,
+          2
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 C。固定数据、参数、仓库和缓存条件，建立查询性能与成本回归门禁。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-performance-query-exploring",
+      "section": "查询性能回归基线与发布门禁",
+      "relatedMaterials": [
+        "docs-query-history"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-query-history-monitoring",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-query-history-monitoring",
+    "subtopic": "sf-query-history-monitoring",
+    "knowledgeId": "sf-query-history-monitoring",
+    "tags": [
+      "snowflake",
+      "snowflake-devops",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "scenario",
+    "cognitiveTask": "diagnose",
+    "assessment": {
+      "target": "判断Query History 监控与成本异常发现在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Query History 监控与成本异常发现的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“区分近期查询历史与长期计量数据，监控失败、排队、频率和扫描异常。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 D。区分近期查询历史与长期计量数据，监控失败、排队、频率和扫描异常。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。"
+        ],
+        "answer": [
+          3
+        ],
+        "misconceptionMap": [
+          2,
+          0,
+          1,
+          null
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 D。区分近期查询历史与长期计量数据，监控失败、排队、频率和扫描异常。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-query-history",
+      "section": "Query History 监控与成本异常发现",
+      "relatedMaterials": [
+        "docs-cost-controls"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-warehouse-automation",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-warehouse-automation",
+    "subtopic": "sf-warehouse-automation",
+    "knowledgeId": "sf-warehouse-automation",
+    "tags": [
+      "snowflake",
+      "snowflake-devops",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "scenario",
+    "cognitiveTask": "diagnose",
+    "assessment": {
+      "target": "判断Warehouse 自动暂停、恢复与运行窗口在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Warehouse 自动暂停、恢复与运行窗口的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“结合业务 SLO、首次查询延迟和空闲成本配置自动暂停与恢复。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 A。结合业务 SLO、首次查询延迟和空闲成本配置自动暂停与恢复。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。"
+        ],
+        "answer": [
+          0
+        ],
+        "misconceptionMap": [
+          null,
+          2,
+          0,
+          1
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 A。结合业务 SLO、首次查询延迟和空闲成本配置自动暂停与恢复。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-warehouses",
+      "section": "Warehouse 自动暂停、恢复与运行窗口",
+      "relatedMaterials": [
+        "docs-cost-controls"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-role-hierarchy-design",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-role-hierarchy-design",
+    "subtopic": "sf-role-hierarchy-design",
+    "knowledgeId": "sf-role-hierarchy-design",
+    "tags": [
+      "snowflake",
+      "snowflake-devops",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "scenario",
+    "cognitiveTask": "diagnose",
+    "assessment": {
+      "target": "判断Role Hierarchy 与最小权限设计在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Role Hierarchy 与最小权限设计的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“按业务操作和数据边界分层 Role，减少直接授权和过度权限。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 B。按业务操作和数据边界分层 Role，减少直接授权和过度权限。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。"
+        ],
+        "answer": [
+          1
+        ],
+        "misconceptionMap": [
+          1,
+          null,
+          2,
+          0
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 B。按业务操作和数据边界分层 Role，减少直接授权和过度权限。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-access-control",
+      "section": "Role Hierarchy 与最小权限设计",
+      "relatedMaterials": [
+        "docs-network-policy"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-future-grants-governance",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-future-grants-governance",
+    "subtopic": "sf-future-grants-governance",
+    "knowledgeId": "sf-future-grants-governance",
+    "tags": [
+      "snowflake",
+      "snowflake-devops",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "scenario",
+    "cognitiveTask": "diagnose",
+    "assessment": {
+      "target": "判断Future Grants 与新增对象授权治理在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Future Grants 与新增对象授权治理的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“用 Future Grants 管理新对象授权，并识别历史对象和授权优先级边界。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 C。用 Future Grants 管理新对象授权，并识别历史对象和授权优先级边界。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。"
+        ],
+        "answer": [
+          2
+        ],
+        "misconceptionMap": [
+          0,
+          1,
+          null,
+          2
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 C。用 Future Grants 管理新对象授权，并识别历史对象和授权优先级边界。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-access-control",
+      "section": "Future Grants 与新增对象授权治理",
+      "relatedMaterials": [
+        "docs-network-policy"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-managed-access-schema",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-managed-access-schema",
+    "subtopic": "sf-managed-access-schema",
+    "knowledgeId": "sf-managed-access-schema",
+    "tags": [
+      "snowflake",
+      "snowflake-devops",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "scenario",
+    "cognitiveTask": "diagnose",
+    "assessment": {
+      "target": "判断Managed Access Schema 与授权集中管理在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Managed Access Schema 与授权集中管理的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“通过 Managed Access Schema 集中对象授权决策并保持职责分离。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 D。通过 Managed Access Schema 集中对象授权决策并保持职责分离。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。"
+        ],
+        "answer": [
+          3
+        ],
+        "misconceptionMap": [
+          2,
+          0,
+          1,
+          null
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 D。通过 Managed Access Schema 集中对象授权决策并保持职责分离。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-access-control",
+      "section": "Managed Access Schema 与授权集中管理",
+      "relatedMaterials": [
+        "docs-network-policy"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-database-roles-vs-account-roles",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-database-roles-vs-account-roles",
+    "subtopic": "sf-database-roles-vs-account-roles",
+    "knowledgeId": "sf-database-roles-vs-account-roles",
+    "tags": [
+      "snowflake",
+      "snowflake-devops",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "scenario",
+    "cognitiveTask": "diagnose",
+    "assessment": {
+      "target": "判断Database Role 与 Account Role 的边界在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Database Role 与 Account Role 的边界的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“用 Database Role 封装数据库内权限，再由 Account Role 组合账户级能力。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 A。用 Database Role 封装数据库内权限，再由 Account Role 组合账户级能力。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。"
+        ],
+        "answer": [
+          0
+        ],
+        "misconceptionMap": [
+          null,
+          2,
+          0,
+          1
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 A。用 Database Role 封装数据库内权限，再由 Account Role 组合账户级能力。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-access-control",
+      "section": "Database Role 与 Account Role 的边界",
+      "relatedMaterials": [
+        "docs-network-policy"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-network-policy-design",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-network-policy-design",
+    "subtopic": "sf-network-policy-design",
+    "knowledgeId": "sf-network-policy-design",
+    "tags": [
+      "snowflake",
+      "snowflake-devops",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "scenario",
+    "cognitiveTask": "diagnose",
+    "assessment": {
+      "target": "判断Network Policy 与客户端访问边界在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Network Policy 与客户端访问边界的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“将网络准入与认证、对象授权和数据策略分开设计。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 B。将网络准入与认证、对象授权和数据策略分开设计。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。"
+        ],
+        "answer": [
+          1
+        ],
+        "misconceptionMap": [
+          1,
+          null,
+          2,
+          0
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 B。将网络准入与认证、对象授权和数据策略分开设计。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-network-policy",
+      "section": "Network Policy 与客户端访问边界",
+      "relatedMaterials": [
+        "docs-access-control"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-key-pair-auth-rotation",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-key-pair-auth-rotation",
+    "subtopic": "sf-key-pair-auth-rotation",
+    "knowledgeId": "sf-key-pair-auth-rotation",
+    "tags": [
+      "snowflake",
+      "snowflake-devops",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "scenario",
+    "cognitiveTask": "diagnose",
+    "assessment": {
+      "target": "判断Key Pair Authentication 与密钥轮换在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Key Pair Authentication 与密钥轮换的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“为自动化工作负载使用独立密钥身份，并设计无中断轮换和撤销。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 C。为自动化工作负载使用独立密钥身份，并设计无中断轮换和撤销。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。"
+        ],
+        "answer": [
+          2
+        ],
+        "misconceptionMap": [
+          0,
+          1,
+          null,
+          2
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 C。为自动化工作负载使用独立密钥身份，并设计无中断轮换和撤销。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-network-policy",
+      "section": "Key Pair Authentication 与密钥轮换",
+      "relatedMaterials": [
+        "docs-access-control"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-workload-identity-federation",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-workload-identity-federation",
+    "subtopic": "sf-workload-identity-federation",
+    "knowledgeId": "sf-workload-identity-federation",
+    "tags": [
+      "snowflake",
+      "snowflake-devops",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "scenario",
+    "cognitiveTask": "diagnose",
+    "assessment": {
+      "target": "判断Workload Identity Federation 与短期身份在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Workload Identity Federation 与短期身份的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“使用云工作负载身份建立短期认证，并限制 Issuer、Audience 和目标身份。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 D。使用云工作负载身份建立短期认证，并限制 Issuer、Audience 和目标身份。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。"
+        ],
+        "answer": [
+          3
+        ],
+        "misconceptionMap": [
+          2,
+          0,
+          1,
+          null
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 D。使用云工作负载身份建立短期认证，并限制 Issuer、Audience 和目标身份。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-access-control",
+      "section": "Workload Identity Federation 与短期身份",
+      "relatedMaterials": [
+        "docs-network-policy"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-private-connectivity",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-private-connectivity",
+    "subtopic": "sf-private-connectivity",
+    "knowledgeId": "sf-private-connectivity",
+    "tags": [
+      "snowflake",
+      "snowflake-devops",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "scenario",
+    "cognitiveTask": "diagnose",
+    "assessment": {
+      "target": "判断Private Connectivity 与数据平台网络架构在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Private Connectivity 与数据平台网络架构的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“规划私有端点、DNS、路由、客户端和外部依赖的端到端连接路径。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 A。规划私有端点、DNS、路由、客户端和外部依赖的端到端连接路径。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。"
+        ],
+        "answer": [
+          0
+        ],
+        "misconceptionMap": [
+          null,
+          2,
+          0,
+          1
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 A。规划私有端点、DNS、路由、客户端和外部依赖的端到端连接路径。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-network-policy",
+      "section": "Private Connectivity 与数据平台网络架构",
+      "relatedMaterials": [
+        "docs-access-control"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-external-access-integrations",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-external-access-integrations",
+    "subtopic": "sf-external-access-integrations",
+    "knowledgeId": "sf-external-access-integrations",
+    "tags": [
+      "snowflake",
+      "snowflake-devops",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "scenario",
+    "cognitiveTask": "diagnose",
+    "assessment": {
+      "target": "判断External Access Integration 与出站访问控制在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合External Access Integration 与出站访问控制的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“用 Network Rule、Secret 和 External Access Integration 限制处理程序出站访问。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 B。用 Network Rule、Secret 和 External Access Integration 限制处理程序出站访问。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。"
+        ],
+        "answer": [
+          1
+        ],
+        "misconceptionMap": [
+          1,
+          null,
+          2,
+          0
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 B。用 Network Rule、Secret 和 External Access Integration 限制处理程序出站访问。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-network-policy",
+      "section": "External Access Integration 与出站访问控制",
+      "relatedMaterials": [
+        "docs-access-control"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-sso-security-integration",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-sso-security-integration",
+    "subtopic": "sf-sso-security-integration",
+    "knowledgeId": "sf-sso-security-integration",
+    "tags": [
+      "snowflake",
+      "snowflake-devops",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "scenario",
+    "cognitiveTask": "diagnose",
+    "assessment": {
+      "target": "判断SSO、Security Integration 与身份生命周期在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合SSO、Security Integration 与身份生命周期的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“分离 IdP 认证、Snowflake 授权和用户/服务身份的入转离生命周期。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 C。分离 IdP 认证、Snowflake 授权和用户/服务身份的入转离生命周期。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。"
+        ],
+        "answer": [
+          2
+        ],
+        "misconceptionMap": [
+          0,
+          1,
+          null,
+          2
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 C。分离 IdP 认证、Snowflake 授权和用户/服务身份的入转离生命周期。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-access-control",
+      "section": "SSO、Security Integration 与身份生命周期",
+      "relatedMaterials": [
+        "docs-network-policy"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-disaster-recovery-rpo-rto",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-disaster-recovery-rpo-rto",
+    "subtopic": "sf-disaster-recovery-rpo-rto",
+    "knowledgeId": "sf-disaster-recovery-rpo-rto",
+    "tags": [
+      "snowflake",
+      "snowflake-devops",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "scenario",
+    "cognitiveTask": "diagnose",
+    "assessment": {
+      "target": "判断RPO、RTO 与 Snowflake 灾备目标在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合RPO、RTO 与 Snowflake 灾备目标的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“把业务恢复目标映射到数据、计算、身份、网络、集成和消费者恢复步骤。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 D。把业务恢复目标映射到数据、计算、身份、网络、集成和消费者恢复步骤。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。"
+        ],
+        "answer": [
+          3
+        ],
+        "misconceptionMap": [
+          2,
+          0,
+          1,
+          null
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 D。把业务恢复目标映射到数据、计算、身份、网络、集成和消费者恢复步骤。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-time-travel",
+      "section": "RPO、RTO 与 Snowflake 灾备目标",
+      "relatedMaterials": [
+        "docs-snowflake-cloning"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-replication-failover-groups",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-replication-failover-groups",
+    "subtopic": "sf-replication-failover-groups",
+    "knowledgeId": "sf-replication-failover-groups",
+    "tags": [
+      "snowflake",
+      "snowflake-devops",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "scenario",
+    "cognitiveTask": "diagnose",
+    "assessment": {
+      "target": "判断Replication Group 与 Failover Group 设计在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Replication Group 与 Failover Group 设计的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“设计复制对象范围、刷新、提升、回切和外部依赖恢复。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 A。设计复制对象范围、刷新、提升、回切和外部依赖恢复。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。"
+        ],
+        "answer": [
+          0
+        ],
+        "misconceptionMap": [
+          null,
+          2,
+          0,
+          1
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 A。设计复制对象范围、刷新、提升、回切和外部依赖恢复。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-time-travel",
+      "section": "Replication Group 与 Failover Group 设计",
+      "relatedMaterials": [
+        "docs-snowflake-cloning"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-cross-region-governance",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-cross-region-governance",
+    "subtopic": "sf-cross-region-governance",
+    "knowledgeId": "sf-cross-region-governance",
+    "tags": [
+      "snowflake",
+      "snowflake-devops",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "scenario",
+    "cognitiveTask": "diagnose",
+    "assessment": {
+      "target": "判断跨区域数据治理与数据驻留在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合跨区域数据治理与数据驻留的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“将区域复制和共享能力与数据驻留、业务目的和访问范围审批结合。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 B。将区域复制和共享能力与数据驻留、业务目的和访问范围审批结合。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。"
+        ],
+        "answer": [
+          1
+        ],
+        "misconceptionMap": [
+          1,
+          null,
+          2,
+          0
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 B。将区域复制和共享能力与数据驻留、业务目的和访问范围审批结合。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-time-travel",
+      "section": "跨区域数据治理与数据驻留",
+      "relatedMaterials": [
+        "docs-access-control"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-time-travel-recovery-runbook",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-time-travel-recovery-runbook",
+    "subtopic": "sf-time-travel-recovery-runbook",
+    "knowledgeId": "sf-time-travel-recovery-runbook",
+    "tags": [
+      "snowflake",
+      "snowflake-devops",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "scenario",
+    "cognitiveTask": "diagnose",
+    "assessment": {
+      "target": "判断Time Travel 数据恢复 Runbook在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Time Travel 数据恢复 Runbook的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“通过 Query ID、恢复点和影响范围执行受控恢复并验证下游一致性。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 C。通过 Query ID、恢复点和影响范围执行受控恢复并验证下游一致性。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。"
+        ],
+        "answer": [
+          2
+        ],
+        "misconceptionMap": [
+          0,
+          1,
+          null,
+          2
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 C。通过 Query ID、恢复点和影响范围执行受控恢复并验证下游一致性。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-time-travel",
+      "section": "Time Travel 数据恢复 Runbook",
+      "relatedMaterials": [
+        "docs-snowflake-cloning"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-clone-based-release",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-clone-based-release",
+    "subtopic": "sf-clone-based-release",
+    "knowledgeId": "sf-clone-based-release",
+    "tags": [
+      "snowflake",
+      "snowflake-devops",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "scenario",
+    "cognitiveTask": "diagnose",
+    "assessment": {
+      "target": "判断Zero-copy Clone 在测试与发布中的使用在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Zero-copy Clone 在测试与发布中的使用的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“利用 Clone 建立候选测试环境，同时管理敏感数据、后续存储和回滚边界。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 D。利用 Clone 建立候选测试环境，同时管理敏感数据、后续存储和回滚边界。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。"
+        ],
+        "answer": [
+          3
+        ],
+        "misconceptionMap": [
+          2,
+          0,
+          1,
+          null
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 D。利用 Clone 建立候选测试环境，同时管理敏感数据、后续存储和回滚边界。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-snowflake-cloning",
+      "section": "Zero-copy Clone 在测试与发布中的使用",
+      "relatedMaterials": [
+        "docs-time-travel"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-backup-recovery-testing",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-backup-recovery-testing",
+    "subtopic": "sf-backup-recovery-testing",
+    "knowledgeId": "sf-backup-recovery-testing",
+    "tags": [
+      "snowflake",
+      "snowflake-devops",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "scenario",
+    "cognitiveTask": "diagnose",
+    "assessment": {
+      "target": "判断备份恢复测试与恢复证据在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合备份恢复测试与恢复证据的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“区分 Time Travel、Fail-safe、Clone 和复制，并演练完整恢复链。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 A。区分 Time Travel、Fail-safe、Clone 和复制，并演练完整恢复链。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。"
+        ],
+        "answer": [
+          0
+        ],
+        "misconceptionMap": [
+          null,
+          2,
+          0,
+          1
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 A。区分 Time Travel、Fail-safe、Clone 和复制，并演练完整恢复链。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-time-travel",
+      "section": "备份恢复测试与恢复证据",
+      "relatedMaterials": [
+        "docs-snowflake-cloning"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-data-residency-region-design",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-data-residency-region-design",
+    "subtopic": "sf-data-residency-region-design",
+    "knowledgeId": "sf-data-residency-region-design",
+    "tags": [
+      "snowflake",
+      "snowflake-devops",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "scenario",
+    "cognitiveTask": "diagnose",
+    "assessment": {
+      "target": "判断Region 选择与数据驻留架构在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Region 选择与数据驻留架构的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“从数据驻留、功能支持、跨区成本、用户位置和灾备目标选择 Region。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 B。从数据驻留、功能支持、跨区成本、用户位置和灾备目标选择 Region。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。"
+        ],
+        "answer": [
+          1
+        ],
+        "misconceptionMap": [
+          1,
+          null,
+          2,
+          0
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 B。从数据驻留、功能支持、跨区成本、用户位置和灾备目标选择 Region。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-access-control",
+      "section": "Region 选择与数据驻留架构",
+      "relatedMaterials": [
+        "docs-time-travel"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-failover-readiness-test",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-failover-readiness-test",
+    "subtopic": "sf-failover-readiness-test",
+    "knowledgeId": "sf-failover-readiness-test",
+    "tags": [
+      "snowflake",
+      "snowflake-devops",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "scenario",
+    "cognitiveTask": "diagnose",
+    "assessment": {
+      "target": "判断Failover Readiness 与切换演练在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Failover Readiness 与切换演练的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“验证复制延迟、目标端身份、网络、应用连接、数据对账和回切流程。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 C。验证复制延迟、目标端身份、网络、应用连接、数据对账和回切流程。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。"
+        ],
+        "answer": [
+          2
+        ],
+        "misconceptionMap": [
+          0,
+          1,
+          null,
+          2
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 C。验证复制延迟、目标端身份、网络、应用连接、数据对账和回切流程。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-time-travel",
+      "section": "Failover Readiness 与切换演练",
+      "relatedMaterials": [
+        "docs-snowflake-cloning"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-incident-runbook-snowflake",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-incident-runbook-snowflake",
+    "subtopic": "sf-incident-runbook-snowflake",
+    "knowledgeId": "sf-incident-runbook-snowflake",
+    "tags": [
+      "snowflake",
+      "snowflake-devops",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "scenario",
+    "cognitiveTask": "diagnose",
+    "assessment": {
+      "target": "判断Snowflake 生产事件响应与 Runbook在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Snowflake 生产事件响应与 Runbook的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“建立查询、摄取、Stream、Task、权限和成本异常的证据驱动响应流程。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 D。建立查询、摄取、Stream、Task、权限和成本异常的证据驱动响应流程。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。"
+        ],
+        "answer": [
+          3
+        ],
+        "misconceptionMap": [
+          2,
+          0,
+          1,
+          null
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 D。建立查询、摄取、Stream、Task、权限和成本异常的证据驱动响应流程。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-query-history",
+      "section": "Snowflake 生产事件响应与 Runbook",
+      "relatedMaterials": [
+        "docs-streams-tasks"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-operational-slo-data-platform",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-operational-slo-data-platform",
+    "subtopic": "sf-operational-slo-data-platform",
+    "knowledgeId": "sf-operational-slo-data-platform",
+    "tags": [
+      "snowflake",
+      "snowflake-devops",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "scenario",
+    "cognitiveTask": "diagnose",
+    "assessment": {
+      "target": "判断数据平台 SLO、数据新鲜度与服务责任在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合数据平台 SLO、数据新鲜度与服务责任的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“用可用性、新鲜度、完整性、正确性和延迟定义数据产品 SLO。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 A。用可用性、新鲜度、完整性、正确性和延迟定义数据产品 SLO。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。"
+        ],
+        "answer": [
+          0
+        ],
+        "misconceptionMap": [
+          null,
+          2,
+          0,
+          1
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 A。用可用性、新鲜度、完整性、正确性和延迟定义数据产品 SLO。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-dynamic-tables",
+      "section": "数据平台 SLO、数据新鲜度与服务责任",
+      "relatedMaterials": [
+        "docs-query-history"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-iceberg-catalog-choice",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-iceberg-catalog-choice",
+    "subtopic": "sf-iceberg-catalog-choice",
+    "knowledgeId": "sf-iceberg-catalog-choice",
+    "tags": [
+      "snowflake",
+      "snowflake-lakehouse",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "tradeoff",
+    "cognitiveTask": "evaluate",
+    "assessment": {
+      "target": "判断Iceberg Catalog 选择与元数据责任在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Iceberg Catalog 选择与元数据责任的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“比较 Snowflake Catalog 与外部 Catalog 对元数据、并发和权限的影响。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 B。比较 Snowflake Catalog 与外部 Catalog 对元数据、并发和权限的影响。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。"
+        ],
+        "answer": [
+          1
+        ],
+        "misconceptionMap": [
+          1,
+          null,
+          2,
+          0
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 B。比较 Snowflake Catalog 与外部 Catalog 对元数据、并发和权限的影响。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-iceberg",
+      "section": "Iceberg Catalog 选择与元数据责任",
+      "relatedMaterials": [
+        "docs-iceberg-maintenance"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-iceberg-external-volume",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-iceberg-external-volume",
+    "subtopic": "sf-iceberg-external-volume",
+    "knowledgeId": "sf-iceberg-external-volume",
+    "tags": [
+      "snowflake",
+      "snowflake-lakehouse",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "tradeoff",
+    "cognitiveTask": "evaluate",
+    "assessment": {
+      "target": "判断Iceberg External Volume 与对象存储访问在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Iceberg External Volume 与对象存储访问的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“设计 Snowflake、云 IAM、对象存储路径和加密密钥之间的访问信任。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 C。设计 Snowflake、云 IAM、对象存储路径和加密密钥之间的访问信任。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。"
+        ],
+        "answer": [
+          2
+        ],
+        "misconceptionMap": [
+          0,
+          1,
+          null,
+          2
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 C。设计 Snowflake、云 IAM、对象存储路径和加密密钥之间的访问信任。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-iceberg",
+      "section": "Iceberg External Volume 与对象存储访问",
+      "relatedMaterials": [
+        "docs-access-control"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-iceberg-snapshot-maintenance",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-iceberg-snapshot-maintenance",
+    "subtopic": "sf-iceberg-snapshot-maintenance",
+    "knowledgeId": "sf-iceberg-snapshot-maintenance",
+    "tags": [
+      "snowflake",
+      "snowflake-lakehouse",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "tradeoff",
+    "cognitiveTask": "evaluate",
+    "assessment": {
+      "target": "判断Iceberg Snapshot、过期与文件维护在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Iceberg Snapshot、过期与文件维护的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“理解 Snapshot、过期和孤儿文件清理对历史读取与存储的影响。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 D。理解 Snapshot、过期和孤儿文件清理对历史读取与存储的影响。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。"
+        ],
+        "answer": [
+          3
+        ],
+        "misconceptionMap": [
+          2,
+          0,
+          1,
+          null
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 D。理解 Snapshot、过期和孤儿文件清理对历史读取与存储的影响。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-iceberg-maintenance",
+      "section": "Iceberg Snapshot、过期与文件维护",
+      "relatedMaterials": [
+        "docs-iceberg"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-iceberg-partition-evolution",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-iceberg-partition-evolution",
+    "subtopic": "sf-iceberg-partition-evolution",
+    "knowledgeId": "sf-iceberg-partition-evolution",
+    "tags": [
+      "snowflake",
+      "snowflake-lakehouse",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "tradeoff",
+    "cognitiveTask": "evaluate",
+    "assessment": {
+      "target": "判断Iceberg Partition Evolution 与查询裁剪在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Iceberg Partition Evolution 与查询裁剪的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“利用 Partition Spec 演进分区策略，并验证新旧文件共同读取。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 A。利用 Partition Spec 演进分区策略，并验证新旧文件共同读取。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。"
+        ],
+        "answer": [
+          0
+        ],
+        "misconceptionMap": [
+          null,
+          2,
+          0,
+          1
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 A。利用 Partition Spec 演进分区策略，并验证新旧文件共同读取。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-iceberg",
+      "section": "Iceberg Partition Evolution 与查询裁剪",
+      "relatedMaterials": [
+        "docs-iceberg-maintenance"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-iceberg-schema-evolution",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-iceberg-schema-evolution",
+    "subtopic": "sf-iceberg-schema-evolution",
+    "knowledgeId": "sf-iceberg-schema-evolution",
+    "tags": [
+      "snowflake",
+      "snowflake-lakehouse",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "tradeoff",
+    "cognitiveTask": "evaluate",
+    "assessment": {
+      "target": "判断Iceberg Schema Evolution 与字段标识在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Iceberg Schema Evolution 与字段标识的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“理解字段 ID、Schema 演进和多引擎读取兼容性。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 B。理解字段 ID、Schema 演进和多引擎读取兼容性。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。"
+        ],
+        "answer": [
+          1
+        ],
+        "misconceptionMap": [
+          1,
+          null,
+          2,
+          0
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 B。理解字段 ID、Schema 演进和多引擎读取兼容性。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-iceberg",
+      "section": "Iceberg Schema Evolution 与字段标识",
+      "relatedMaterials": [
+        "docs-iceberg-maintenance"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-iceberg-concurrent-writes",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-iceberg-concurrent-writes",
+    "subtopic": "sf-iceberg-concurrent-writes",
+    "knowledgeId": "sf-iceberg-concurrent-writes",
+    "tags": [
+      "snowflake",
+      "snowflake-lakehouse",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "tradeoff",
+    "cognitiveTask": "evaluate",
+    "assessment": {
+      "target": "判断Iceberg 并发写入与 Commit 冲突在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Iceberg 并发写入与 Commit 冲突的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“理解基于 Snapshot 的提交和乐观并发冲突，设计幂等重试。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 C。理解基于 Snapshot 的提交和乐观并发冲突，设计幂等重试。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。"
+        ],
+        "answer": [
+          2
+        ],
+        "misconceptionMap": [
+          0,
+          1,
+          null,
+          2
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 C。理解基于 Snapshot 的提交和乐观并发冲突，设计幂等重试。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-iceberg",
+      "section": "Iceberg 并发写入与 Commit 冲突",
+      "relatedMaterials": [
+        "docs-iceberg-maintenance"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-iceberg-access-control",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-iceberg-access-control",
+    "subtopic": "sf-iceberg-access-control",
+    "knowledgeId": "sf-iceberg-access-control",
+    "tags": [
+      "snowflake",
+      "snowflake-lakehouse",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "tradeoff",
+    "cognitiveTask": "evaluate",
+    "assessment": {
+      "target": "判断Iceberg 表的权限与跨引擎安全边界在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Iceberg 表的权限与跨引擎安全边界的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“区分 Snowflake Role、Catalog、对象存储 IAM 和外部引擎身份。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 D。区分 Snowflake Role、Catalog、对象存储 IAM 和外部引擎身份。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。"
+        ],
+        "answer": [
+          3
+        ],
+        "misconceptionMap": [
+          2,
+          0,
+          1,
+          null
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 D。区分 Snowflake Role、Catalog、对象存储 IAM 和外部引擎身份。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-iceberg",
+      "section": "Iceberg 表的权限与跨引擎安全边界",
+      "relatedMaterials": [
+        "docs-access-control"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-lakehouse-migration-strategy",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-lakehouse-migration-strategy",
+    "subtopic": "sf-lakehouse-migration-strategy",
+    "knowledgeId": "sf-lakehouse-migration-strategy",
+    "tags": [
+      "snowflake",
+      "snowflake-lakehouse",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "tradeoff",
+    "cognitiveTask": "evaluate",
+    "assessment": {
+      "target": "判断从传统数据湖迁移到 Snowflake Iceberg在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合从传统数据湖迁移到 Snowflake Iceberg的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“规划 Catalog、数据、写入、权限、兼容性、切换和回滚迁移路径。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 A。规划 Catalog、数据、写入、权限、兼容性、切换和回滚迁移路径。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。"
+        ],
+        "answer": [
+          0
+        ],
+        "misconceptionMap": [
+          null,
+          2,
+          0,
+          1
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 A。规划 Catalog、数据、写入、权限、兼容性、切换和回滚迁移路径。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-iceberg",
+      "section": "从传统数据湖迁移到 Snowflake Iceberg",
+      "relatedMaterials": [
+        "docs-iceberg-maintenance"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-iceberg-query-performance",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-iceberg-query-performance",
+    "subtopic": "sf-iceberg-query-performance",
+    "knowledgeId": "sf-iceberg-query-performance",
+    "tags": [
+      "snowflake",
+      "snowflake-lakehouse",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "tradeoff",
+    "cognitiveTask": "evaluate",
+    "assessment": {
+      "target": "判断Iceberg 查询性能与文件布局治理在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Iceberg 查询性能与文件布局治理的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“从小文件、Manifest、Snapshot 和文件重写分析 Iceberg 查询性能。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 B。从小文件、Manifest、Snapshot 和文件重写分析 Iceberg 查询性能。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。"
+        ],
+        "answer": [
+          1
+        ],
+        "misconceptionMap": [
+          1,
+          null,
+          2,
+          0
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 B。从小文件、Manifest、Snapshot 和文件重写分析 Iceberg 查询性能。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-iceberg-maintenance",
+      "section": "Iceberg 查询性能与文件布局治理",
+      "relatedMaterials": [
+        "docs-iceberg"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-cross-engine-interoperability",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-cross-engine-interoperability",
+    "subtopic": "sf-cross-engine-interoperability",
+    "knowledgeId": "sf-cross-engine-interoperability",
+    "tags": [
+      "snowflake",
+      "snowflake-lakehouse",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "tradeoff",
+    "cognitiveTask": "evaluate",
+    "assessment": {
+      "target": "判断Iceberg 多引擎互操作与兼容性验证在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Iceberg 多引擎互操作与兼容性验证的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“构建覆盖读写、删除、演进、快照和并发的跨引擎测试矩阵。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 C。构建覆盖读写、删除、演进、快照和并发的跨引擎测试矩阵。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。"
+        ],
+        "answer": [
+          2
+        ],
+        "misconceptionMap": [
+          0,
+          1,
+          null,
+          2
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 C。构建覆盖读写、删除、演进、快照和并发的跨引擎测试矩阵。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-iceberg",
+      "section": "Iceberg 多引擎互操作与兼容性验证",
+      "relatedMaterials": [
+        "docs-iceberg-maintenance"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-secure-sharing-governance",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-secure-sharing-governance",
+    "subtopic": "sf-secure-sharing-governance",
+    "knowledgeId": "sf-secure-sharing-governance",
+    "tags": [
+      "snowflake",
+      "snowflake-data-products",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "scenario",
+    "cognitiveTask": "evaluate",
+    "assessment": {
+      "target": "判断Secure Data Sharing 的权限与治理在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Secure Data Sharing 的权限与治理的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“设计 Share、消费者 Role、Secure View 和提供方/消费者责任。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 D。设计 Share、消费者 Role、Secure View 和提供方/消费者责任。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。"
+        ],
+        "answer": [
+          3
+        ],
+        "misconceptionMap": [
+          2,
+          0,
+          1,
+          null
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 D。设计 Share、消费者 Role、Secure View 和提供方/消费者责任。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-access-control",
+      "section": "Secure Data Sharing 的权限与治理",
+      "relatedMaterials": [
+        "docs-snowflake-architecture"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-marketplace-listing-lifecycle",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-marketplace-listing-lifecycle",
+    "subtopic": "sf-marketplace-listing-lifecycle",
+    "knowledgeId": "sf-marketplace-listing-lifecycle",
+    "tags": [
+      "snowflake",
+      "snowflake-data-products",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "scenario",
+    "cognitiveTask": "evaluate",
+    "assessment": {
+      "target": "判断Marketplace Listing 的发布与生命周期在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Marketplace Listing 的发布与生命周期的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“管理 Listing 的产品准备、许可、消费者通知、版本和终止流程。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 A。管理 Listing 的产品准备、许可、消费者通知、版本和终止流程。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。"
+        ],
+        "answer": [
+          0
+        ],
+        "misconceptionMap": [
+          null,
+          2,
+          0,
+          1
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 A。管理 Listing 的产品准备、许可、消费者通知、版本和终止流程。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-access-control",
+      "section": "Marketplace Listing 的发布与生命周期",
+      "relatedMaterials": [
+        "docs-snowflake-architecture"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-streamlit-app-security",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-streamlit-app-security",
+    "subtopic": "sf-streamlit-app-security",
+    "knowledgeId": "sf-streamlit-app-security",
+    "tags": [
+      "snowflake",
+      "snowflake-data-products",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "scenario",
+    "cognitiveTask": "evaluate",
+    "assessment": {
+      "target": "判断Streamlit in Snowflake 的应用安全在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Streamlit in Snowflake 的应用安全的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“理解 Streamlit 执行上下文，并把服务端授权与 UI 交互分离。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 B。理解 Streamlit 执行上下文，并把服务端授权与 UI 交互分离。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。"
+        ],
+        "answer": [
+          1
+        ],
+        "misconceptionMap": [
+          1,
+          null,
+          2,
+          0
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 B。理解 Streamlit 执行上下文，并把服务端授权与 UI 交互分离。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-snowflake-streamlit-runtime",
+      "section": "Streamlit in Snowflake 的应用安全",
+      "relatedMaterials": [
+        "docs-access-control"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-native-app-provider-consumer",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-native-app-provider-consumer",
+    "subtopic": "sf-native-app-provider-consumer",
+    "knowledgeId": "sf-native-app-provider-consumer",
+    "tags": [
+      "snowflake",
+      "snowflake-data-products",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "scenario",
+    "cognitiveTask": "evaluate",
+    "assessment": {
+      "target": "判断Native App Provider 与 Consumer 安全责任在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Native App Provider 与 Consumer 安全责任的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“区分应用提供方、消费者、Application Role、引用对象和升级权限。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 C。区分应用提供方、消费者、Application Role、引用对象和升级权限。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。"
+        ],
+        "answer": [
+          2
+        ],
+        "misconceptionMap": [
+          0,
+          1,
+          null,
+          2
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 C。区分应用提供方、消费者、Application Role、引用对象和升级权限。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-snowflake-native-app-streamlit",
+      "section": "Native App Provider 与 Consumer 安全责任",
+      "relatedMaterials": [
+        "docs-access-control"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-data-product-versioning-deprecation",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-data-product-versioning-deprecation",
+    "subtopic": "sf-data-product-versioning-deprecation",
+    "knowledgeId": "sf-data-product-versioning-deprecation",
+    "tags": [
+      "snowflake",
+      "snowflake-data-products",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "scenario",
+    "cognitiveTask": "evaluate",
+    "assessment": {
+      "target": "判断数据产品版本、弃用与消费者迁移在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合数据产品版本、弃用与消费者迁移的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“结合对象依赖、访问历史和消费者登记管理版本迁移与弃用。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 D。结合对象依赖、访问历史和消费者登记管理版本迁移与弃用。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。"
+        ],
+        "answer": [
+          3
+        ],
+        "misconceptionMap": [
+          2,
+          0,
+          1,
+          null
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 D。结合对象依赖、访问历史和消费者登记管理版本迁移与弃用。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-query-history",
+      "section": "数据产品版本、弃用与消费者迁移",
+      "relatedMaterials": [
+        "docs-access-control"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-semantic-view-modeling",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-semantic-view-modeling",
+    "subtopic": "sf-semantic-view-modeling",
+    "knowledgeId": "sf-semantic-view-modeling",
+    "tags": [
+      "snowflake",
+      "snowflake-genai",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "design",
+    "cognitiveTask": "evaluate",
+    "assessment": {
+      "target": "判断Semantic View 建模：从业务指标到可查询语义在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Semantic View 建模：从业务指标到可查询语义的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“建模 Logical Table、Dimension、Metric 和 Relationship，避免自然语言问数口径漂移。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 A。建模 Logical Table、Dimension、Metric 和 Relationship，避免自然语言问数口径漂移。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。"
+        ],
+        "answer": [
+          0
+        ],
+        "misconceptionMap": [
+          null,
+          2,
+          0,
+          1
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 A。建模 Logical Table、Dimension、Metric 和 Relationship，避免自然语言问数口径漂移。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-semantic-views",
+      "section": "Semantic View 建模：从业务指标到可查询语义",
+      "relatedMaterials": [
+        "docs-cortex-analyst"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-metric-definition-grain",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-metric-definition-grain",
+    "subtopic": "sf-metric-definition-grain",
+    "knowledgeId": "sf-metric-definition-grain",
+    "tags": [
+      "snowflake",
+      "snowflake-genai",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "design",
+    "cognitiveTask": "evaluate",
+    "assessment": {
+      "target": "判断Metric 定义、粒度与非可加指标在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Metric 定义、粒度与非可加指标的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“明确指标分子分母、去重键、时间窗口和可加性，建立业务批准的指标定义。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 B。明确指标分子分母、去重键、时间窗口和可加性，建立业务批准的指标定义。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。"
+        ],
+        "answer": [
+          1
+        ],
+        "misconceptionMap": [
+          1,
+          null,
+          2,
+          0
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 B。明确指标分子分母、去重键、时间窗口和可加性，建立业务批准的指标定义。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-semantic-views",
+      "section": "Metric 定义、粒度与非可加指标",
+      "relatedMaterials": [
+        "docs-cortex-analyst"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-verified-query-repository",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-verified-query-repository",
+    "subtopic": "sf-verified-query-repository",
+    "knowledgeId": "sf-verified-query-repository",
+    "tags": [
+      "snowflake",
+      "snowflake-genai",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "design",
+    "cognitiveTask": "evaluate",
+    "assessment": {
+      "target": "判断Verified Query Repository 与黄金问题集在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Verified Query Repository 与黄金问题集的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“维护经业务核验的问题与 SQL，并避免评测集与运行时提示相互泄漏。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 C。维护经业务核验的问题与 SQL，并避免评测集与运行时提示相互泄漏。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。"
+        ],
+        "answer": [
+          2
+        ],
+        "misconceptionMap": [
+          0,
+          1,
+          null,
+          2
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 C。维护经业务核验的问题与 SQL，并避免评测集与运行时提示相互泄漏。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-semantic-views",
+      "section": "Verified Query Repository 与黄金问题集",
+      "relatedMaterials": [
+        "docs-cortex-analyst"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-cortex-analyst-text-to-sql",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-cortex-analyst-text-to-sql",
+    "subtopic": "sf-cortex-analyst-text-to-sql",
+    "knowledgeId": "sf-cortex-analyst-text-to-sql",
+    "tags": [
+      "snowflake",
+      "snowflake-genai",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "design",
+    "cognitiveTask": "evaluate",
+    "assessment": {
+      "target": "判断Cortex Analyst Text-to-SQL 的执行边界在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Cortex Analyst Text-to-SQL 的执行边界的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“理解自然语言到 SQL 的链路，并在执行前验证身份、权限和业务口径。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 D。理解自然语言到 SQL 的链路，并在执行前验证身份、权限和业务口径。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。"
+        ],
+        "answer": [
+          3
+        ],
+        "misconceptionMap": [
+          2,
+          0,
+          1,
+          null
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 D。理解自然语言到 SQL 的链路，并在执行前验证身份、权限和业务口径。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-cortex-analyst",
+      "section": "Cortex Analyst Text-to-SQL 的执行边界",
+      "relatedMaterials": [
+        "docs-semantic-views"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-cortex-search-chunking",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-cortex-search-chunking",
+    "subtopic": "sf-cortex-search-chunking",
+    "knowledgeId": "sf-cortex-search-chunking",
+    "tags": [
+      "snowflake",
+      "snowflake-genai",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "design",
+    "cognitiveTask": "evaluate",
+    "assessment": {
+      "target": "判断Cortex Search 文档切分与检索质量在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Cortex Search 文档切分与检索质量的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“通过 Chunk、元数据和评测集改善政策文档检索召回和引用质量。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 A。通过 Chunk、元数据和评测集改善政策文档检索召回和引用质量。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。"
+        ],
+        "answer": [
+          0
+        ],
+        "misconceptionMap": [
+          null,
+          2,
+          0,
+          1
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 A。通过 Chunk、元数据和评测集改善政策文档检索召回和引用质量。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-cortex-search",
+      "section": "Cortex Search 文档切分与检索质量",
+      "relatedMaterials": [
+        "docs-cortex-functions"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-cortex-search-index-refresh",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-cortex-search-index-refresh",
+    "subtopic": "sf-cortex-search-index-refresh",
+    "knowledgeId": "sf-cortex-search-index-refresh",
+    "tags": [
+      "snowflake",
+      "snowflake-genai",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "design",
+    "cognitiveTask": "evaluate",
+    "assessment": {
+      "target": "判断Cortex Search 索引刷新与数据新鲜度在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Cortex Search 索引刷新与数据新鲜度的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“区分源数据更新时间、索引刷新和请求过滤，治理政策版本。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 B。区分源数据更新时间、索引刷新和请求过滤，治理政策版本。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。"
+        ],
+        "answer": [
+          1
+        ],
+        "misconceptionMap": [
+          1,
+          null,
+          2,
+          0
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 B。区分源数据更新时间、索引刷新和请求过滤，治理政策版本。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-cortex-search",
+      "section": "Cortex Search 索引刷新与数据新鲜度",
+      "relatedMaterials": [
+        "docs-cortex-functions"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-cortex-retrieval-security",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-cortex-retrieval-security",
+    "subtopic": "sf-cortex-retrieval-security",
+    "knowledgeId": "sf-cortex-retrieval-security",
+    "tags": [
+      "snowflake",
+      "snowflake-genai",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "design",
+    "cognitiveTask": "evaluate",
+    "assessment": {
+      "target": "判断Cortex Search 检索权限与文档级授权在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Cortex Search 检索权限与文档级授权的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“把可信身份、访问域和文档元数据过滤结合，避免越权检索。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 C。把可信身份、访问域和文档元数据过滤结合，避免越权检索。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。"
+        ],
+        "answer": [
+          2
+        ],
+        "misconceptionMap": [
+          0,
+          1,
+          null,
+          2
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 C。把可信身份、访问域和文档元数据过滤结合，避免越权检索。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-cortex-search",
+      "section": "Cortex Search 检索权限与文档级授权",
+      "relatedMaterials": [
+        "docs-access-control"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-document-ai-extraction-pipeline",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-document-ai-extraction-pipeline",
+    "subtopic": "sf-document-ai-extraction-pipeline",
+    "knowledgeId": "sf-document-ai-extraction-pipeline",
+    "tags": [
+      "snowflake",
+      "snowflake-genai",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "design",
+    "cognitiveTask": "evaluate",
+    "assessment": {
+      "target": "判断Document AI 文档解析与结构化抽取在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Document AI 文档解析与结构化抽取的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“建立从原始文档、解析、字段抽取、校验到人工复核的可审计流程。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 D。建立从原始文档、解析、字段抽取、校验到人工复核的可审计流程。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。"
+        ],
+        "answer": [
+          3
+        ],
+        "misconceptionMap": [
+          2,
+          0,
+          1,
+          null
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 D。建立从原始文档、解析、字段抽取、校验到人工复核的可审计流程。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-cortex-functions",
+      "section": "Document AI 文档解析与结构化抽取",
+      "relatedMaterials": [
+        "docs-cortex-search"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-cortex-agent-tool-design",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-cortex-agent-tool-design",
+    "subtopic": "sf-cortex-agent-tool-design",
+    "knowledgeId": "sf-cortex-agent-tool-design",
+    "tags": [
+      "snowflake",
+      "snowflake-agent-ml",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "system-design",
+    "cognitiveTask": "evaluate",
+    "assessment": {
+      "target": "判断Cortex Agent 工具设计与职责拆分在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Cortex Agent 工具设计与职责拆分的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“为 Analyst、Search 和自定义工具定义职责、输入输出契约及副作用边界。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 A。为 Analyst、Search 和自定义工具定义职责、输入输出契约及副作用边界。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。"
+        ],
+        "answer": [
+          0
+        ],
+        "misconceptionMap": [
+          null,
+          2,
+          0,
+          1
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 A。为 Analyst、Search 和自定义工具定义职责、输入输出契约及副作用边界。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-cortex-agents",
+      "section": "Cortex Agent 工具设计与职责拆分",
+      "relatedMaterials": [
+        "docs-cortex-analyst"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-cortex-agent-authorization",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-cortex-agent-authorization",
+    "subtopic": "sf-cortex-agent-authorization",
+    "knowledgeId": "sf-cortex-agent-authorization",
+    "tags": [
+      "snowflake",
+      "snowflake-agent-ml",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "system-design",
+    "cognitiveTask": "evaluate",
+    "assessment": {
+      "target": "判断Cortex Agent 执行身份与权限继承在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Cortex Agent 执行身份与权限继承的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“追踪终端用户、应用、Agent、工具和 Snowflake Role 的身份授权链。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 B。追踪终端用户、应用、Agent、工具和 Snowflake Role 的身份授权链。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。"
+        ],
+        "answer": [
+          1
+        ],
+        "misconceptionMap": [
+          1,
+          null,
+          2,
+          0
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 B。追踪终端用户、应用、Agent、工具和 Snowflake Role 的身份授权链。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-cortex-agents",
+      "section": "Cortex Agent 执行身份与权限继承",
+      "relatedMaterials": [
+        "docs-access-control"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-cortex-agent-evaluation",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-cortex-agent-evaluation",
+    "subtopic": "sf-cortex-agent-evaluation",
+    "knowledgeId": "sf-cortex-agent-evaluation",
+    "tags": [
+      "snowflake",
+      "snowflake-agent-ml",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "system-design",
+    "cognitiveTask": "evaluate",
+    "assessment": {
+      "target": "判断Cortex Agent Evaluation 与质量门禁在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Cortex Agent Evaluation 与质量门禁的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“按目标理解、工具选择、工具执行和最终答案建立 Agent 评测与发布门禁。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 C。按目标理解、工具选择、工具执行和最终答案建立 Agent 评测与发布门禁。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。"
+        ],
+        "answer": [
+          2
+        ],
+        "misconceptionMap": [
+          0,
+          1,
+          null,
+          2
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 C。按目标理解、工具选择、工具执行和最终答案建立 Agent 评测与发布门禁。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-cortex-agents",
+      "section": "Cortex Agent Evaluation 与质量门禁",
+      "relatedMaterials": [
+        "docs-cortex-analyst"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-cortex-ai-observability",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-cortex-ai-observability",
+    "subtopic": "sf-cortex-ai-observability",
+    "knowledgeId": "sf-cortex-ai-observability",
+    "tags": [
+      "snowflake",
+      "snowflake-agent-ml",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "system-design",
+    "cognitiveTask": "evaluate",
+    "assessment": {
+      "target": "判断Cortex AI Observability 与 Trace 诊断在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Cortex AI Observability 与 Trace 诊断的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“关联 Agent Trace、工具调用、Query ID 和检索证据，定位回答错误根因。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 D。关联 Agent Trace、工具调用、Query ID 和检索证据，定位回答错误根因。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。"
+        ],
+        "answer": [
+          3
+        ],
+        "misconceptionMap": [
+          2,
+          0,
+          1,
+          null
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 D。关联 Agent Trace、工具调用、Query ID 和检索证据，定位回答错误根因。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-cortex-agents",
+      "section": "Cortex AI Observability 与 Trace 诊断",
+      "relatedMaterials": [
+        "docs-query-history"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-snowpark-python-runtime",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-snowpark-python-runtime",
+    "subtopic": "sf-snowpark-python-runtime",
+    "knowledgeId": "sf-snowpark-python-runtime",
+    "tags": [
+      "snowflake",
+      "snowflake-agent-ml",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "system-design",
+    "cognitiveTask": "evaluate",
+    "assessment": {
+      "target": "判断Snowpark Python Runtime 与依赖管理在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Snowpark Python Runtime 与依赖管理的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“管理 Snowpark Python Runtime、包版本、依赖来源和可复现部署。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 A。管理 Snowpark Python Runtime、包版本、依赖来源和可复现部署。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。"
+        ],
+        "answer": [
+          0
+        ],
+        "misconceptionMap": [
+          null,
+          2,
+          0,
+          1
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 A。管理 Snowpark Python Runtime、包版本、依赖来源和可复现部署。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-snowflake-architecture",
+      "section": "Snowpark Python Runtime 与依赖管理",
+      "relatedMaterials": [
+        "docs-cli"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-snowpark-udf-procedure-boundaries",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-snowpark-udf-procedure-boundaries",
+    "subtopic": "sf-snowpark-udf-procedure-boundaries",
+    "knowledgeId": "sf-snowpark-udf-procedure-boundaries",
+    "tags": [
+      "snowflake",
+      "snowflake-agent-ml",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "system-design",
+    "cognitiveTask": "evaluate",
+    "assessment": {
+      "target": "判断UDF、Stored Procedure 与 Snowpark 的选择在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合UDF、Stored Procedure 与 Snowpark 的选择的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“按值转换、多步骤过程和关系型数据转换选择 UDF、Procedure 或 Snowpark。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 B。按值转换、多步骤过程和关系型数据转换选择 UDF、Procedure 或 Snowpark。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。"
+        ],
+        "answer": [
+          1
+        ],
+        "misconceptionMap": [
+          1,
+          null,
+          2,
+          0
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 B。按值转换、多步骤过程和关系型数据转换选择 UDF、Procedure 或 Snowpark。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-snowflake-architecture",
+      "section": "UDF、Stored Procedure 与 Snowpark 的选择",
+      "relatedMaterials": [
+        "docs-cli"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-snowpark-container-services",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-snowpark-container-services",
+    "subtopic": "sf-snowpark-container-services",
+    "knowledgeId": "sf-snowpark-container-services",
+    "tags": [
+      "snowflake",
+      "snowflake-agent-ml",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "system-design",
+    "cognitiveTask": "evaluate",
+    "assessment": {
+      "target": "判断Snowpark Container Services 的应用边界在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Snowpark Container Services 的应用边界的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“理解 Compute Pool、容器镜像、Service 和网络权限的运行责任。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 C。理解 Compute Pool、容器镜像、Service 和网络权限的运行责任。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。",
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。"
+        ],
+        "answer": [
+          2
+        ],
+        "misconceptionMap": [
+          0,
+          1,
+          null,
+          2
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 C。理解 Compute Pool、容器镜像、Service 和网络权限的运行责任。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-snowflake-architecture",
+      "section": "Snowpark Container Services 的应用边界",
+      "relatedMaterials": [
+        "docs-cli"
+      ]
+    }
+  },
+  {
+    "id": "sf-in-depth-100-sf-snowflake-ml-model-lifecycle",
+    "courseId": "snowflake",
+    "category": "snowflake",
+    "topic": "sf-snowflake-ml-model-lifecycle",
+    "subtopic": "sf-snowflake-ml-model-lifecycle",
+    "knowledgeId": "sf-snowflake-ml-model-lifecycle",
+    "tags": [
+      "snowflake",
+      "snowflake-agent-ml",
+      "in-depth-100"
+    ],
+    "difficulty": "medium",
+    "angle": "system-design",
+    "cognitiveTask": "evaluate",
+    "assessment": {
+      "target": "判断Snowflake ML 模型生命周期与生产监控在金融机构 Snowflake 生产环境中的正确设计原则。",
+      "reasoningGoal": "结合Snowflake ML 模型生命周期与生产监控的业务场景，识别适用机制、权限边界和验证证据，排除仅靠客户端约定或忽略恢复审计的方案。"
+    },
+    "question": "某金融机构正在建设 Snowflake 数据平台，需要处理“管理特征、训练、评估、模型版本、生产监控和回滚依赖。”。架构评审时，以下哪项做法最合理？",
+    "explanation": "正确答案 D。管理特征、训练、评估、模型版本、生产监控和回滚依赖。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。",
+    "misconceptions": [
+      "把关键规则只放在报表或客户端，认为所有消费者都会遵守。",
+      "把 SQL 或任务执行成功等同于业务语义正确、权限合规和数据完整。",
+      "异常发生后覆盖结果，忽略批次追踪、审计和恢复验证。"
+    ],
+    "formats": {
+      "choice": {
+        "type": "single",
+        "options": [
+          "异常后直接覆盖结果，不保留批次、审计和恢复证据。",
+          "只在报表端约束查询，不在数据服务端统一执行规则。",
+          "只确认任务运行成功，不核对业务语义、权限和数据结果。",
+          "按业务定义配置平台机制，并用真实数据与权限测试验证。"
+        ],
+        "answer": [
+          3
+        ],
+        "misconceptionMap": [
+          2,
+          0,
+          1,
+          null
+        ]
+      },
+      "open": {
+        "referenceAnswer": "正确答案 D。管理特征、训练、评估、模型版本、生产监控和回滚依赖。判断时需要把业务定义、Snowflake 机制和运行责任放在一起验证。其他方案分别把规则留在消费端、把任务成功误当作业务正确，或丢失批次追踪与恢复证据。"
+      }
+    },
+    "source": {
+      "materialId": "docs-snowflake-architecture",
+      "section": "Snowflake ML 模型生命周期与生产监控",
+      "relatedMaterials": [
+        "docs-query-history"
+      ]
+    }
+  }
+]

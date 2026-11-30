@@ -1,21 +1,21 @@
 # 教材一对一映射复核
 
-更新日期：2026-11-28
+更新日期：2026-11-30
 
-当前知识库包含 **194 个 KnowledgeNode**，本次生成 **194 篇独立 Markdown 主教程**。每篇文章的 `article.id`、`article.nodeId`、`article.knowledgeId` 都等于对应 KnowledgeNode.id。
+当前知识库包含 **294 个 KnowledgeNode**，对应 **294 篇独立 Markdown 主教程**。每篇文章的 `article.id`、`article.nodeId`、`article.knowledgeId` 都等于对应 KnowledgeNode.id。
 
 | Topic | KnowledgeNode / 教程数 |
 |---|---:|
-| `data-architecture` | 22 |
-| `data-engineering` | 27 |
+| `data-architecture` | 42 |
+| `data-engineering` | 36 |
 | `postgresql` | 20 |
-| `snowflake` | 29 |
-| `snowflake-agent-ml` | 36 |
-| `snowflake-data-products` | 8 |
-| `snowflake-devops` | 20 |
-| `snowflake-genai` | 21 |
-| `snowflake-lakehouse` | 11 |
-| **合计** | **194** |
+| `snowflake` | 39 |
+| `snowflake-agent-ml` | 44 |
+| `snowflake-data-products` | 13 |
+| `snowflake-devops` | 50 |
+| `snowflake-genai` | 29 |
+| `snowflake-lakehouse` | 21 |
+| **合计** | **294** |
 
 ## 旧实现为什么只有 5 / 37 篇
 
@@ -27,10 +27,17 @@
 
 ## 本次修正
 
-- 生成 194 篇 `articles/<knowledge-node-id>.md`。
+- 生成 294 篇 `articles/<knowledge-node-id>.md`。
 - Article ID 与 KnowledgeNode ID 完全相同。
 - 每个 Learning Pack 恰好只有一篇教程。
 - 移除旧的 37 篇主题文章，不作为课程教材保留。
 - 测试验证数量、ID、节点绑定、文章结构和来源资料。
 
 新增 KnowledgeNode 时必须同时新增同 ID Markdown 文件和索引记录；缺失、重复、错误绑定或额外文章应使测试失败。
+
+
+## 2026-11-30 扩展批次
+
+新增 100 个 KnowledgeNode 与 100 篇主教程，课程总量为 294。新增文件为 `src/data/knowledge/snowflake-in-depth-100.json`，文章位于 `src/content/courses/snowflake/articles/`，索引继续采用 `article.id === article.nodeId === article.knowledgeId === KnowledgeNode.id`。
+
+新增主题分布：data-architecture 20、data-engineering 9、snowflake 10、snowflake-devops 30、snowflake-lakehouse 10、snowflake-data-products 5、snowflake-genai 8、snowflake-agent-ml 8。
