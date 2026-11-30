@@ -250,6 +250,8 @@ for (const doc of docs) {
   const headingsToIndex = [...doc.sections.keys()];
   for (const heading of headingsToIndex) {
     const sectionContent = doc.sections.get(heading) ?? '';
+    // Reference lists are intentionally reusable across lessons; shared source links are not duplicated lesson content.
+    if (heading.trim() === '参考资料') continue;
     if (isTarget && doc.kind === 'integrated' && (!sectionContent.trim())) {
       structureProblems.push({ id: doc.id, path: doc.path, problem: `缺少内容章节：${heading}` });
     }
