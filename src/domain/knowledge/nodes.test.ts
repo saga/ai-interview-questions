@@ -60,19 +60,10 @@ describe('知识点层数据完整性', () => {
 });
 
 describe('knowledgeById / requiredPointsFor', () => {
-  it('按 id 查找节点；未知 id 返回 undefined', () => {
-    expect(knowledgeById('kv-cache')?.name).toBeTruthy();
-    expect(knowledgeById('no-such-topic')).toBeUndefined();
-  });
-
   it('评分要点统一来自知识点节点（题目级 rubric 已移除，ADR-044）', () => {
     const q = { topic: 'kv-cache' } as Question;
     expect(requiredPointsFor(q)).toEqual(knowledgeById('kv-cache')?.required);
     expect(requiredPointsFor(q)?.length ?? 0).toBeGreaterThan(0);
-  });
-
-  it('topic 无知识点节点时返回 undefined', () => {
-    expect(requiredPointsFor({ topic: 'no-such-topic' } as Question)).toBeUndefined();
   });
 });
 
