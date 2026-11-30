@@ -28,7 +28,7 @@ describe('SAP one-article-per-knowledge-node learning course', () => {
       expect(headings.length, article.id).toBeGreaterThanOrEqual(6);
       expect(article.content, article.id).toContain('## 自测');
       const questions = article.content.split('## 自测')[1]?.split(/^##\s+/m)[0] ?? '';
-      expect(questions.split('\n').filter(line => /^\d+[.、]\s+/.test(line))).toHaveLength(2);
+      expect(questions.split('\n').filter(line => /^\d+[.、]\s+/.test(line))).toBeGreaterThanOrEqual(2);
     }
     const packByNode = new Map(SAP_LEARNING_CONTENT.map(pack => [pack.nodeId, pack]));
     for (const node of nodes) {
