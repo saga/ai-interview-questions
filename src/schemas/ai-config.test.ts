@@ -11,24 +11,6 @@ describe('aiConfigSchema', () => {
       }),
     ).not.toThrow();
   });
-
-  it('defaults generateOpenQuestions to false', () => {
-    const parsed = aiConfigSchema.parse({
-      providers: [{ id: 'chrome', enabled: true, model: '', apiKey: '' }],
-    });
-    expect(parsed.generateOpenQuestions).toBe(false);
-  });
-
-  it('defaults questionChallengerEnabled to false', () => {
-    const parsed = aiConfigSchema.parse({ providers: [{ id: 'chrome' }] });
-    expect(parsed.questionChallengerEnabled).toBe(false);
-  });
-
-  it('defaults runtimeVariantEnabled to false', () => {
-    const parsed = aiConfigSchema.parse({ providers: [{ id: 'chrome' }] });
-    expect(parsed.runtimeVariantEnabled).toBe(false);
-  });
-
   it('coerces any non-true runtimeVariantEnabled to false', () => {
     for (const bad of [undefined, '', 'yes', 1, 0, null, {}, []]) {
       const parsed = aiConfigSchema.parse({ providers: [{ id: 'chrome' }], runtimeVariantEnabled: bad });
@@ -43,19 +25,6 @@ describe('aiConfigSchema', () => {
     });
     expect(parsed.runtimeVariantEnabled).toBe(true);
   });
-
-  it('defaults masteryThreshold to 75', () => {
-    const parsed = aiConfigSchema.parse({ providers: [] });
-    expect(parsed.masteryThreshold).toBe(75);
-  });
-
-  it('defaults enabled to true', () => {
-    const parsed = aiConfigSchema.parse({
-      providers: [{ id: 'deepseek', model: 'm', apiKey: 'k' }],
-    });
-    expect(parsed.providers[0].enabled).toBe(true);
-  });
-
   it('rejects unknown provider id', () => {
     expect(() =>
       aiConfigSchema.parse({

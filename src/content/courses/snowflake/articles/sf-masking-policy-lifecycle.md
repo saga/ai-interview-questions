@@ -1,6 +1,6 @@
 # Masking Policy 的设计、继承与变更
 
-## 本节要解决的问题
+## 新增敏感列后，如何避免 Masking Policy 漏配？
 
 新增一列敏感字段后，为什么旧列的 Masking Policy 不一定会自动保护它？
 

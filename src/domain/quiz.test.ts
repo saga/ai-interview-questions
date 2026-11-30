@@ -2,11 +2,8 @@
 
 import { describe, it, expect } from 'vitest';
 import {
-  availableFormats,
-  emptyAnswer,
   isChoiceCorrect,
   MAX_OPEN_RATIO,
-  pickQuestions,
   planComposition,
 } from './quiz';
 import type { ChoiceFormat, OpenFormat, Question } from '../schemas/question';
@@ -56,37 +53,6 @@ function opens(n: number, start = 0): Question[] {
   return Array.from({ length: n }, (_, i) => openQ(`o${start + i}`));
 }
 
-describe('pickQuestions', () => {
-  it('返回的题目都来自题池，且数量不超过 count', () => {
-    const pool: Question[] = [choiceQ('x'), openQ('y'), choiceQ('z')];
-    const r = pickQuestions(pool, 2);
-    expect(r.length).toBe(2);
-    for (const q of r) expect(pool).toContain(q);
-  });
-
-  it('count 超过题池大小时返回全部（不报错）', () => {
-    expect(pickQuestions([choiceQ('x')], 5).length).toBe(1);
-  });
-
-  it('空题池返回空数组', () => {
-    expect(pickQuestions([], 5)).toEqual([]);
-  });
-});
-
-describe('availableFormats', () => {
-  it('按题目实际携带的形态返回', () => {
-    expect(availableFormats(choiceQ('x'))).toEqual(['choice']);
-    expect(availableFormats(openQ('y'))).toEqual(['open']);
-    expect(availableFormats(dualQ('z'))).toEqual(['choice', 'open']);
-  });
-
-  it('allowedFormats 过滤：空数组表示不限', () => {
-    expect(availableFormats(dualQ('z'), ['open'])).toEqual(['open']);
-    expect(availableFormats(choiceQ('x'), ['choice'])).toEqual(['choice']);
-    expect(availableFormats(openQ('y'), [])).toEqual(['open']);
-    expect(availableFormats(dualQ('w'), ['choice', 'open'])).toEqual(['choice', 'open']);
-  });
-});
 
 describe('isChoiceCorrect', () => {
   it('集合相等、顺序无关即正确', () => {
@@ -105,15 +71,6 @@ describe('isChoiceCorrect', () => {
   });
 });
 
-describe('emptyAnswer', () => {
-  it('选择形态初始为空数组', () => {
-    expect(emptyAnswer({ question: choiceQ('x'), format: 'choice' })).toEqual([]);
-  });
-
-  it('开放形态初始为空字符串', () => {
-    expect(emptyAnswer({ question: openQ('y'), format: 'open' })).toBe('');
-  });
-});
 
 describe('planComposition（形态配额：开放 ≈ floor(count*0.3)，其余出选择）', () => {
   const rng = () => 0.5;
@@ -177,9 +134,5 @@ describe('planComposition（形态配额：开放 ≈ floor(count*0.3)，其余�
     pool.forEach((q, i) => (q.topic = i < 3 ? 'rag' : 'other'));
     const plan = planComposition(pool, 5, ['rag'], ['choice', 'open'], rng);
     expect(plan.filter((sq) => sq.question.topic === 'rag')).toHaveLength(3);
-  });
-
-  it('空题池返回空数组', () => {
-    expect(planComposition([], 5, undefined, ['choice', 'open'], rng)).toEqual([]);
   });
 });

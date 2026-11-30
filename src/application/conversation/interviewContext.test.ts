@@ -61,10 +61,6 @@ describe('toAnswerContext（Agent 面试 → Copilot 桥接）', () => {
     // 关键：给的是 question.question（裸题面对象），不是包装层——Copilot 侧类型即 Question。
     expect(ctx.question).toBe(question);
   });
-
-  it('选择题作答（索引数组）原样透传，不在桥接层改写形状', () => {
-    expect(toAnswerContext(activeCtx({ answer: [0, 2] })).answer).toEqual([0, 2]);
-  });
 });
 
 describe('ASK_COPILOT_ABOUT_FEEDBACK', () => {

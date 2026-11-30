@@ -22,6 +22,10 @@ Schema Evolution 关注列增加、列顺序和文件结构变化等受支持场
 
 把自动 Schema Evolution 当成数据治理；允许敏感字段自动进入分析层；认为新增字段一定向后兼容；只检查加载成功而不检查下游指标。
 
+## 场景推演：生产数据中的边界与验证
+
+假设源系统把 CUSTOMER_STATUS 从三个枚举值扩展为五个，并新增 STATUS_EFFECTIVE_AT。字段新增看似向后兼容，但下游 CASE 表达式可能把新状态归入 NULL，增量任务也可能未捕获新列。发布前应比较旧新 Schema，检查消费 SQL、动态表和数据产品契约，对新增值执行样例查询，并让消费者确认未知状态的处理方式；不能只以 ALTER TABLE 成功作为兼容性验收。
+
 ## 自测
 
 1. 上游新增 TAX_RESIDENCY 字段，Schema Evolution 成功后还需要哪些审批？

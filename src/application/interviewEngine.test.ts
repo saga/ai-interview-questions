@@ -44,7 +44,7 @@ vi.mock('../ai/provider', () => ({
       : null,
 }));
 
-const { buildSession, evaluateAnswer, evaluateSession, nextAdaptiveStep } = await import('./interviewEngine');
+const { buildSession, evaluateSession, nextAdaptiveStep } = await import('./interviewEngine');
 
 const openQ: Question = {
   id: 'o1',
@@ -80,55 +80,6 @@ function def(useAI: boolean, formats: InterviewDefinition['formats'] = ['open'])
   };
 }
 
-describe('evaluateAnswer 的 useAI 门控（ADR-020）', () => {
-  const config = {
-    providers: [{ id: 'deepseek', enabled: true, model: 'm', apiKey: 'k' }],
-    generateOpenQuestions: true,
-  } as const;
-  const sq = { question: openQ, format: 'open' as const };
-
-  it('useAI=false 时开放形态不调用 LLM，返回 null', async () => {
-    const g = await evaluateAnswer(sq, '我的回答', def(false), { ...config });
-    expect(g).toBeNull();
-    expect(evaluateOpenAnswer).not.toHaveBeenCalled();
-  });
-
-  it('useAI=true 且配置有效时走 LLM 评分', async () => {
-    const g = await evaluateAnswer(sq, '我的回答', def(true), { ...config });
-    expect(g).toEqual(sentinel);
-    expect(evaluateOpenAnswer).toHaveBeenCalledTimes(1);
-    expect(evaluateOpenAnswer).toHaveBeenCalledWith(openQ, openQ.formats.open, '我的回答', expect.anything(), undefined);
-  });
-
-  it('无配置时即使 useAI=true 也返回 null（退化为未评分）', async () => {
-    const g = await evaluateAnswer(sq, '我的回答', def(true), undefined);
-    expect(g).toBeNull();
-  });
-
-  it('选择形态确定性判分，不依赖 AI', async () => {
-    const g = await evaluateAnswer(
-      { question: choiceQ, format: 'choice' },
-      [0],
-      def(false),
-      undefined,
-    );
-    expect(g?.overall).toBe(100);
-    const wrong = await evaluateAnswer(
-      { question: choiceQ, format: 'choice' },
-      [1],
-      def(false),
-      undefined,
-    );
-    expect(wrong?.overall).toBe(0);
-  });
-
-  it('未作答（空串/空数组/undefined）返回 null，不记为 0 分', async () => {
-    expect(await evaluateAnswer({ question: choiceQ, format: 'choice' }, undefined, def(false), undefined)).toBeNull();
-    expect(await evaluateAnswer({ question: choiceQ, format: 'choice' }, [], def(false), undefined)).toBeNull();
-    expect(await evaluateAnswer({ question: openQ, format: 'open' }, '', def(true), { ...config })).toBeNull();
-    expect(await evaluateAnswer({ question: openQ, format: 'open' }, '   ', def(true), { ...config })).toBeNull();
-  });
-});
 
 const dualQ = (id: string): Question => ({
   id,

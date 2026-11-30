@@ -1,8 +1,8 @@
 {
-  "schemaVersion": 2,
-  "binding": "one-article-per-knowledge-node",
+  "schemaVersion": 3,
+  "binding": "one-or-more-articles-per-knowledge-node",
   "overview": {
-    "introduction": "本课程采用严格的一对一教材模型：每个 KnowledgeNode 对应且只对应一篇独立 Markdown 主教程。Snowflake 与 PostgreSQL 内容分别依据各自产品语义讲解。",
+    "introduction": "本课程采用一对多教材模型：每个 KnowledgeNode 至少对应一篇独立 Markdown 教材；可按概念、深度专题和案例增加多篇文章。Snowflake 与 PostgreSQL 内容分别依据各自产品语义讲解。",
     "audience": "适合数据工程师、分析工程师、数据平台工程师、数据库工程师和 Solution Architect。可按知识点独立学习，也可沿课程主题和知识依赖连续学习。",
     "objectives": [
       "理解每个知识点的核心概念、机制、边界和适用条件。",
@@ -11,14 +11,14 @@
       "把学习进度精确记录到 KnowledgeNode。"
     ],
     "roadmap": [
-      "逐个学习知识点的独立主教程，教程 Article ID 与 KnowledgeNode ID 一致。",
+      "按知识点学习关联文章；Article ID 独立于 KnowledgeNode ID，同一知识点可关联多篇文章。",
       "先掌握基础节点，再按业务需要学习进阶专题节点。",
       "阅读后完成本节自测，再进入对应知识点的专项训练。",
       "PostgreSQL 教程使用 PostgreSQL 自身机制，不与 Snowflake 平台实现混用。"
     ],
-    "notes": "当前共 294 个 KnowledgeNode，对应 294 篇独立 Markdown 主教程。每个节点只有自己的主教程，不通过 topic 共用文章。新增知识点必须同时新增同 ID 教程。"
+    "notes": "当前课程包含 294 个 KnowledgeNode，现有 294 篇文章。每个节点至少关联一篇文章；同一节点可关联多篇独立文章，文章 ID 与文件路径全局唯一。新增知识点至少提供一篇文章，也可为已有节点增加深度专题或案例文章。"
   },
-  "nodes": [
+  "articles": [
     {
       "id": "snowflake-architecture",
       "nodeId": "snowflake-architecture",
@@ -10620,22 +10620,20 @@
       "summary": "按客户、账户、交易、风险等业务域划分数据定义、质量、发布和平台责任。",
       "references": [
         {
-          "id": "docs-access-control",
+          "id": "source-sf-enterprise-data-domain-ownership-1",
           "type": "official",
-          "title": "Access Control Overview",
-          "url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+          "title": "Snowflake Access Control Overview",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“企业数据域与数据责任边界”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+          "relevance": "用于核对企业数据域与数据责任边界中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         },
         {
-          "id": "docs-snowflake-architecture",
+          "id": "source-sf-enterprise-data-domain-ownership-2",
           "type": "official",
-          "title": "Snowflake Architecture",
-          "url": "https://docs.snowflake.com/en/user-guide/intro-key-concepts",
+          "title": "Database, Schema, and Object Overview",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“企业数据域与数据责任边界”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/intro-summary",
+          "relevance": "用于核对企业数据域与数据责任边界中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         }
       ]
     },
@@ -10653,22 +10651,20 @@
       "summary": "定义数据产品字段、粒度、时间语义、质量、时效、权限和破坏性变更规则。",
       "references": [
         {
-          "id": "docs-snowflake-architecture",
+          "id": "source-sf-data-product-contracts-1",
           "type": "official",
-          "title": "Snowflake Architecture",
-          "url": "https://docs.snowflake.com/en/user-guide/intro-key-concepts",
+          "title": "Snowflake Constraints",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“数据产品契约、版本与兼容性”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/sql-reference/constraints",
+          "relevance": "用于核对数据产品契约、版本与兼容性中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         },
         {
-          "id": "docs-access-control",
+          "id": "source-sf-data-product-contracts-2",
           "type": "official",
-          "title": "Access Control Overview",
-          "url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+          "title": "Object Dependencies",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“数据产品契约、版本与兼容性”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/object-dependencies",
+          "relevance": "用于核对数据产品契约、版本与兼容性中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         }
       ]
     },
@@ -10686,22 +10682,20 @@
       "summary": "把数据元素的敏感级别映射到标签、角色、脱敏、行级策略和生命周期控制。",
       "references": [
         {
-          "id": "docs-access-control",
+          "id": "source-sf-fsi-data-classification-1",
           "type": "official",
-          "title": "Access Control Overview",
-          "url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+          "title": "Object Tagging",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“金融数据分类、敏感级别与控制映射”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/object-tagging/introduction",
+          "relevance": "用于核对金融数据分类、敏感级别与控制映射中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         },
         {
-          "id": "docs-network-policy",
+          "id": "source-sf-fsi-data-classification-2",
           "type": "official",
-          "title": "Network Policies",
-          "url": "https://docs.snowflake.com/en/user-guide/network-policies",
+          "title": "Column-level Security",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“金融数据分类、敏感级别与控制映射”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/security-column-intro",
+          "relevance": "用于核对金融数据分类、敏感级别与控制映射中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         }
       ]
     },
@@ -10719,22 +10713,20 @@
       "summary": "区分查询时脱敏、可控替代标识和降低重识别风险的匿名化方法。",
       "references": [
         {
-          "id": "docs-access-control",
+          "id": "source-sf-tokenization-vs-masking-1",
           "type": "official",
-          "title": "Access Control Overview",
-          "url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+          "title": "Column-level Security",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Tokenization、动态脱敏与匿名化的边界”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/security-column-intro",
+          "relevance": "用于核对Tokenization、动态脱敏与匿名化的边界中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         },
         {
-          "id": "docs-snowflake-architecture",
+          "id": "source-sf-tokenization-vs-masking-2",
           "type": "official",
-          "title": "Snowflake Architecture",
-          "url": "https://docs.snowflake.com/en/user-guide/intro-key-concepts",
+          "title": "Secure Data Sharing",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Tokenization、动态脱敏与匿名化的边界”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/data-sharing-intro",
+          "relevance": "用于核对Tokenization、动态脱敏与匿名化的边界中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         }
       ]
     },
@@ -10752,22 +10744,20 @@
       "summary": "把客户、账户、地区和有效期等业务 Entitlement 转化为可测试的行级访问策略。",
       "references": [
         {
-          "id": "docs-access-control",
+          "id": "source-sf-row-access-entitlement-design-1",
           "type": "official",
-          "title": "Access Control Overview",
-          "url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+          "title": "Understanding Row Access Policies",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Row Access Policy 与金融数据授权模型”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/security-row-intro",
+          "relevance": "用于核对Row Access Policy 与金融数据授权模型中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         },
         {
-          "id": "docs-network-policy",
+          "id": "source-sf-row-access-entitlement-design-2",
           "type": "official",
-          "title": "Network Policies",
-          "url": "https://docs.snowflake.com/en/user-guide/network-policies",
+          "title": "Policy Context Function",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Row Access Policy 与金融数据授权模型”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/sql-reference/functions/policy_context",
+          "relevance": "用于核对Row Access Policy 与金融数据授权模型中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         }
       ]
     },
@@ -10785,22 +10775,20 @@
       "summary": "设计列级动态脱敏、Tag-based Policy、策略继承和安全替换流程。",
       "references": [
         {
-          "id": "docs-access-control",
+          "id": "source-sf-masking-policy-lifecycle-1",
           "type": "official",
-          "title": "Access Control Overview",
-          "url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+          "title": "Column-level Security",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Masking Policy 的设计、继承与变更”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/security-column-intro",
+          "relevance": "用于核对Masking Policy 的设计、继承与变更中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         },
         {
-          "id": "docs-network-policy",
+          "id": "source-sf-masking-policy-lifecycle-2",
           "type": "official",
-          "title": "Network Policies",
-          "url": "https://docs.snowflake.com/en/user-guide/network-policies",
+          "title": "Tag-based Masking Policies",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Masking Policy 的设计、继承与变更”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/tag-based-masking-policies",
+          "relevance": "用于核对Masking Policy 的设计、继承与变更中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         }
       ]
     },
@@ -10818,22 +10806,20 @@
       "summary": "结合 Query History、Access History、登录和授权证据开展可复核的数据访问调查。",
       "references": [
         {
-          "id": "docs-query-history",
+          "id": "source-sf-access-history-audit-1",
           "type": "official",
-          "title": "Query History",
-          "url": "https://docs.snowflake.com/en/user-guide/ui-query-history",
+          "title": "Access History",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Access History 与数据访问审计”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/access-history",
+          "relevance": "用于核对Access History 与数据访问审计中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         },
         {
-          "id": "docs-access-control",
+          "id": "source-sf-access-history-audit-2",
           "type": "official",
-          "title": "Access Control Overview",
-          "url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+          "title": "Query History",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Access History 与数据访问审计”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/ui-query-history",
+          "relevance": "用于核对Access History 与数据访问审计中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         }
       ]
     },
@@ -10851,22 +10837,20 @@
       "summary": "区分业务不可见、逻辑删除、恢复窗口结束和全链路处置完成。",
       "references": [
         {
-          "id": "docs-time-travel",
+          "id": "source-sf-retention-deletion-governance-1",
           "type": "official",
           "title": "Time Travel",
-          "url": "https://docs.snowflake.com/en/user-guide/data-time-travel",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“数据保留、删除与 Time Travel 的治理边界”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/data-time-travel",
+          "relevance": "用于核对数据保留、删除与 Time Travel 的治理边界中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         },
         {
-          "id": "docs-snowflake-cloning",
+          "id": "source-sf-retention-deletion-governance-2",
           "type": "official",
-          "title": "Cloning",
-          "url": "https://docs.snowflake.com/en/user-guide/object-clone",
+          "title": "Fail-safe",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“数据保留、删除与 Time Travel 的治理边界”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/data-failsafe",
+          "relevance": "用于核对数据保留、删除与 Time Travel 的治理边界中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         }
       ]
     },
@@ -10884,22 +10868,20 @@
       "summary": "结合静态对象依赖、运行访问历史和消费者登记评估变更影响。",
       "references": [
         {
-          "id": "docs-query-history",
+          "id": "source-sf-lineage-impact-analysis-1",
           "type": "official",
-          "title": "Query History",
-          "url": "https://docs.snowflake.com/en/user-guide/ui-query-history",
+          "title": "Object Dependencies",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“数据血缘、对象依赖与变更影响分析”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/object-dependencies",
+          "relevance": "用于核对数据血缘、对象依赖与变更影响分析中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         },
         {
-          "id": "docs-snowflake-architecture",
+          "id": "source-sf-lineage-impact-analysis-2",
           "type": "official",
-          "title": "Snowflake Architecture",
-          "url": "https://docs.snowflake.com/en/user-guide/intro-key-concepts",
+          "title": "Access History",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“数据血缘、对象依赖与变更影响分析”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/access-history",
+          "relevance": "用于核对数据血缘、对象依赖与变更影响分析中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         }
       ]
     },
@@ -10917,22 +10899,20 @@
       "summary": "把完整性、唯一性、有效性、时效和对账要求转成持续质量规则与异常闭环。",
       "references": [
         {
-          "id": "docs-snowflake-architecture",
+          "id": "source-sf-data-quality-expectations-1",
           "type": "official",
-          "title": "Snowflake Architecture",
-          "url": "https://docs.snowflake.com/en/user-guide/intro-key-concepts",
+          "title": "Data Quality Introduction",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“数据质量 Expectations 与持续质量监控”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/data-quality-intro",
+          "relevance": "用于核对数据质量 Expectations 与持续质量监控中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         },
         {
-          "id": "docs-dynamic-tables",
+          "id": "source-sf-data-quality-expectations-2",
           "type": "official",
-          "title": "Dynamic Tables",
-          "url": "https://docs.snowflake.com/en/user-guide/dynamic-tables/overview",
+          "title": "Data Quality Expectations",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“数据质量 Expectations 与持续质量监控”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/data-quality-expectations",
+          "relevance": "用于核对数据质量 Expectations 与持续质量监控中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         }
       ]
     },
@@ -10950,22 +10930,20 @@
       "summary": "明确事实表一行的业务含义，区分可加、半可加和不可加指标。",
       "references": [
         {
-          "id": "docs-sql-query-constructs",
+          "id": "source-sf-fact-grain-and-additivity-1",
           "type": "official",
-          "title": "SQL Query Constructs",
-          "url": "https://docs.snowflake.com/en/sql-reference/constructs",
+          "title": "Snowflake Constraints",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“事实表粒度、可加性与指标正确性”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/sql-reference/constraints",
+          "relevance": "用于核对事实表粒度、可加性与指标正确性中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         },
         {
-          "id": "docs-semantic-views",
+          "id": "source-sf-fact-grain-and-additivity-2",
           "type": "official",
-          "title": "Semantic Views",
-          "url": "https://docs.snowflake.com/en/user-guide/views-semantic/overview",
+          "title": "Semantic Views Overview",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“事实表粒度、可加性与指标正确性”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/views-semantic/overview",
+          "relevance": "用于核对事实表粒度、可加性与指标正确性中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         }
       ]
     },
@@ -10983,22 +10961,20 @@
       "summary": "使用 Type 1/2/3 管理客户属性变化，保证历史事实关联到正确维度版本。",
       "references": [
         {
-          "id": "docs-sql-query-constructs",
+          "id": "source-sf-slowly-changing-dimensions-1",
           "type": "official",
-          "title": "SQL Query Constructs",
-          "url": "https://docs.snowflake.com/en/sql-reference/constructs",
+          "title": "Snowflake SQL Reference",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“缓慢变化维度与历史客户属性”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/sql-reference",
+          "relevance": "用于核对缓慢变化维度与历史客户属性中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         },
         {
-          "id": "docs-time-travel",
+          "id": "source-sf-slowly-changing-dimensions-2",
           "type": "official",
-          "title": "Time Travel",
-          "url": "https://docs.snowflake.com/en/user-guide/data-time-travel",
+          "title": "Streams and Tasks",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“缓慢变化维度与历史客户属性”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/streams-intro",
+          "relevance": "用于核对缓慢变化维度与历史客户属性中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         }
       ]
     },
@@ -11016,22 +10992,20 @@
       "summary": "区分事件、到达和处理时间，设计迟到事实回补和业务日关闭机制。",
       "references": [
         {
-          "id": "docs-sql-query-constructs",
+          "id": "source-sf-late-arriving-facts-1",
           "type": "official",
-          "title": "SQL Query Constructs",
-          "url": "https://docs.snowflake.com/en/sql-reference/constructs",
+          "title": "Date and Time Data Types",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“迟到事实、事件时间与业务日期”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/sql-reference/data-types-datetime",
+          "relevance": "用于核对迟到事实、事件时间与业务日期中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         },
         {
-          "id": "docs-streams-tasks",
+          "id": "source-sf-late-arriving-facts-2",
           "type": "official",
-          "title": "Streams and Tasks",
-          "url": "https://docs.snowflake.com/en/user-guide/streams-intro",
+          "title": "Streams Introduction",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“迟到事实、事件时间与业务日期”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/streams-intro",
+          "relevance": "用于核对迟到事实、事件时间与业务日期中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         }
       ]
     },
@@ -11049,22 +11023,20 @@
       "summary": "同时保存业务有效时间和系统知晓时间，以支持历史重演与审计。",
       "references": [
         {
-          "id": "docs-sql-query-constructs",
+          "id": "source-sf-bitemporal-data-modeling-1",
           "type": "official",
-          "title": "SQL Query Constructs",
-          "url": "https://docs.snowflake.com/en/sql-reference/constructs",
+          "title": "Date and Time Data Types",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“双时态数据模型：业务有效时间与系统记录时间”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/sql-reference/data-types-datetime",
+          "relevance": "用于核对双时态数据模型：业务有效时间与系统记录时间中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         },
         {
-          "id": "docs-time-travel",
+          "id": "source-sf-bitemporal-data-modeling-2",
           "type": "official",
           "title": "Time Travel",
-          "url": "https://docs.snowflake.com/en/user-guide/data-time-travel",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“双时态数据模型：业务有效时间与系统记录时间”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/data-time-travel",
+          "relevance": "用于核对双时态数据模型：业务有效时间与系统记录时间中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         }
       ]
     },
@@ -11115,22 +11087,20 @@
       "summary": "通过行数、金额、币种、业务键和批次控制总额验证金融数据完整性。",
       "references": [
         {
-          "id": "docs-sql-query-constructs",
+          "id": "source-sf-financial-reconciliation-patterns-1",
           "type": "official",
-          "title": "SQL Query Constructs",
-          "url": "https://docs.snowflake.com/en/sql-reference/constructs",
+          "title": "Data Quality Introduction",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“金融数据对账与控制总额设计”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/data-quality-intro",
+          "relevance": "用于核对金融数据对账与控制总额设计中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         },
         {
-          "id": "docs-query-history",
+          "id": "source-sf-financial-reconciliation-patterns-2",
           "type": "official",
           "title": "Query History",
-          "url": "https://docs.snowflake.com/en/user-guide/ui-query-history",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“金融数据对账与控制总额设计”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/ui-query-history",
+          "relevance": "用于核对金融数据对账与控制总额设计中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         }
       ]
     },
@@ -11148,22 +11118,20 @@
       "summary": "比较可追溯多源整合模型与面向分析消费的星型模型。",
       "references": [
         {
-          "id": "docs-sql-query-constructs",
+          "id": "source-sf-data-vault-vs-star-schema-1",
           "type": "official",
-          "title": "SQL Query Constructs",
-          "url": "https://docs.snowflake.com/en/sql-reference/constructs",
+          "title": "Snowflake Data Modeling",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Data Vault 与星型模型的职责边界”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/data-modeling",
+          "relevance": "用于核对Data Vault 与星型模型的职责边界中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         },
         {
-          "id": "docs-semantic-views",
+          "id": "source-sf-data-vault-vs-star-schema-2",
           "type": "official",
-          "title": "Semantic Views",
-          "url": "https://docs.snowflake.com/en/user-guide/views-semantic/overview",
+          "title": "Micro-partitions and Data Clustering",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Data Vault 与星型模型的职责边界”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions",
+          "relevance": "用于核对Data Vault 与星型模型的职责边界中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         }
       ]
     },
@@ -11214,22 +11182,28 @@
       "summary": "比较共享表行级隔离、独立 Schema 和独立 Database 的安全与运营取舍。",
       "references": [
         {
-          "id": "docs-access-control",
+          "id": "source-sf-multi-tenant-data-isolation-1",
           "type": "official",
-          "title": "Access Control Overview",
-          "url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+          "title": "Row Access Policies",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“多租户数据隔离：共享表还是独立 Schema”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/security-row-intro",
+          "relevance": "用于核对多租户数据隔离：共享表还是独立 Schema中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         },
         {
-          "id": "docs-network-policy",
+          "id": "source-sf-multi-tenant-data-isolation-2",
           "type": "official",
-          "title": "Network Policies",
-          "url": "https://docs.snowflake.com/en/user-guide/network-policies",
+          "title": "Secure Data Sharing",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“多租户数据隔离：共享表还是独立 Schema”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/data-sharing-intro",
+          "relevance": "用于核对多租户数据隔离：共享表还是独立 Schema中涉及的 Snowflake 产品能力、配置边界和实施机制。"
+        },
+        {
+          "id": "source-sf-multi-tenant-data-isolation-3",
+          "type": "official",
+          "title": "Access Control Overview",
+          "publisher": "Snowflake Documentation",
+          "url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+          "relevance": "用于核对多租户数据隔离：共享表还是独立 Schema中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         }
       ]
     },
@@ -11247,22 +11221,28 @@
       "summary": "定义数据提供方和消费者在用途、质量、变更、派生副本和终止时的责任。",
       "references": [
         {
-          "id": "docs-access-control",
+          "id": "source-sf-cross-domain-data-sharing-contract-1",
           "type": "official",
-          "title": "Access Control Overview",
-          "url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+          "title": "Secure Data Sharing",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“跨域数据共享与消费者责任”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/data-sharing-intro",
+          "relevance": "用于核对跨域数据共享与消费者责任中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         },
         {
-          "id": "docs-snowflake-architecture",
+          "id": "source-sf-cross-domain-data-sharing-contract-2",
           "type": "official",
-          "title": "Snowflake Architecture",
-          "url": "https://docs.snowflake.com/en/user-guide/intro-key-concepts",
+          "title": "Secure Views",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“跨域数据共享与消费者责任”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/views-secure",
+          "relevance": "用于核对跨域数据共享与消费者责任中涉及的 Snowflake 产品能力、配置边界和实施机制。"
+        },
+        {
+          "id": "source-sf-cross-domain-data-sharing-contract-3",
+          "type": "official",
+          "title": "Share Data Across Regions and Cloud Platforms",
+          "publisher": "Snowflake Documentation",
+          "url": "https://docs.snowflake.com/en/user-guide/secure-data-sharing-across-regions-platforms",
+          "relevance": "用于核对跨域数据共享与消费者责任中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         }
       ]
     },
@@ -11280,22 +11260,20 @@
       "summary": "区分源快照、事务日志和业务事件，处理乱序、重复和日志窗口过期。",
       "references": [
         {
-          "id": "docs-streams-tasks",
+          "id": "source-sf-cdc-source-consistency-1",
           "type": "official",
-          "title": "Streams and Tasks",
-          "url": "https://docs.snowflake.com/en/user-guide/streams-intro",
+          "title": "Streams Introduction",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“CDC 源端一致性与变更捕获边界”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/streams-intro",
+          "relevance": "用于核对CDC 源端一致性与变更捕获边界中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         },
         {
-          "id": "docs-snowpipe-streaming",
+          "id": "source-sf-cdc-source-consistency-2",
           "type": "official",
-          "title": "Snowpipe Streaming",
-          "url": "https://docs.snowflake.com/en/user-guide/snowpipe-streaming/snowpipe-streaming-overview",
+          "title": "Streams Management",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“CDC 源端一致性与变更捕获边界”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/streams-manage",
+          "relevance": "用于核对CDC 源端一致性与变更捕获边界中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         }
       ]
     },
@@ -11313,22 +11291,20 @@
       "summary": "使用批次标识、业务键、文件元数据和 MERGE 实现可重放摄取。",
       "references": [
         {
-          "id": "docs-data-loading",
+          "id": "source-sf-ingestion-idempotency-1",
           "type": "official",
-          "title": "Data Loading Overview",
-          "url": "https://docs.snowflake.com/en/user-guide/data-load-overview",
+          "title": "COPY INTO Table",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“数据摄取幂等、重放与重复文件控制”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table",
+          "relevance": "用于核对数据摄取幂等、重放与重复文件控制中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         },
         {
-          "id": "docs-snowpipe",
+          "id": "source-sf-ingestion-idempotency-2",
           "type": "official",
-          "title": "Snowpipe",
-          "url": "https://docs.snowflake.com/en/user-guide/data-load-snowpipe-intro",
+          "title": "Snowpipe Overview",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“数据摄取幂等、重放与重复文件控制”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/data-load-snowpipe-intro",
+          "relevance": "用于核对数据摄取幂等、重放与重复文件控制中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         }
       ]
     },
@@ -11379,22 +11355,20 @@
       "summary": "区分结构自动演进和业务语义兼容，建立字段分类、审核和发布门禁。",
       "references": [
         {
-          "id": "docs-data-loading",
+          "id": "source-sf-schema-evolution-controls-1",
           "type": "official",
-          "title": "Data Loading Overview",
-          "url": "https://docs.snowflake.com/en/user-guide/data-load-overview",
+          "title": "Schema Evolution",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Schema Evolution 与数据契约兼容控制”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/data-load-schema-evolution",
+          "relevance": "用于核对Schema Evolution 与数据契约兼容控制中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         },
         {
-          "id": "docs-snowpipe",
+          "id": "source-sf-schema-evolution-controls-2",
           "type": "official",
-          "title": "Snowpipe",
-          "url": "https://docs.snowflake.com/en/user-guide/data-load-snowpipe-intro",
+          "title": "COPY INTO Table",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Schema Evolution 与数据契约兼容控制”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table",
+          "relevance": "用于核对Schema Evolution 与数据契约兼容控制中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         }
       ]
     },
@@ -11412,22 +11386,20 @@
       "summary": "沿文件交付、通知、Pipe、目标表四段链路定位自动摄取故障。",
       "references": [
         {
-          "id": "docs-snowpipe",
+          "id": "source-sf-pipe-load-history-diagnostics-1",
           "type": "official",
-          "title": "Snowpipe",
-          "url": "https://docs.snowflake.com/en/user-guide/data-load-snowpipe-intro",
+          "title": "Snowpipe Introduction",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Snowpipe 加载历史与失败诊断”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/data-load-snowpipe-intro",
+          "relevance": "用于核对Snowpipe 加载历史与失败诊断中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         },
         {
-          "id": "docs-query-history",
+          "id": "source-sf-pipe-load-history-diagnostics-2",
           "type": "official",
-          "title": "Query History",
-          "url": "https://docs.snowflake.com/en/user-guide/ui-query-history",
+          "title": "Load History",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Snowpipe 加载历史与失败诊断”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/data-load-determining-load-status",
+          "relevance": "用于核对Snowpipe 加载历史与失败诊断中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         }
       ]
     },
@@ -11445,22 +11417,20 @@
       "summary": "理解 Stream offset 推进、变更跟踪窗口和 Stale 后的快照重建。",
       "references": [
         {
-          "id": "docs-streams-tasks",
+          "id": "source-sf-stream-staleness-recovery-1",
           "type": "official",
-          "title": "Streams and Tasks",
-          "url": "https://docs.snowflake.com/en/user-guide/streams-intro",
+          "title": "Streams Introduction",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Stream Staleness、Offset 与恢复”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/streams-intro",
+          "relevance": "用于核对Stream Staleness、Offset 与恢复中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         },
         {
-          "id": "docs-dynamic-tables",
+          "id": "source-sf-stream-staleness-recovery-2",
           "type": "official",
-          "title": "Dynamic Tables",
-          "url": "https://docs.snowflake.com/en/user-guide/dynamic-tables/overview",
+          "title": "Manage Streams",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Stream Staleness、Offset 与恢复”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/streams-manage",
+          "relevance": "用于核对Stream Staleness、Offset 与恢复中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         }
       ]
     },
@@ -11478,22 +11448,20 @@
       "summary": "使用显式依赖图、幂等写入和运行标识设计可靠任务编排。",
       "references": [
         {
-          "id": "docs-streams-tasks",
+          "id": "source-sf-task-dag-retry-design-1",
           "type": "official",
-          "title": "Streams and Tasks",
-          "url": "https://docs.snowflake.com/en/user-guide/streams-intro",
+          "title": "Introduction to Tasks",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Task DAG、重试与故障恢复设计”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/tasks-intro",
+          "relevance": "用于核对Task DAG、重试与故障恢复设计中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         },
         {
-          "id": "docs-query-history",
+          "id": "source-sf-task-dag-retry-design-2",
           "type": "official",
-          "title": "Query History",
-          "url": "https://docs.snowflake.com/en/user-guide/ui-query-history",
+          "title": "Task Graphs",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Task DAG、重试与故障恢复设计”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/tasks-graphs",
+          "relevance": "用于核对Task DAG、重试与故障恢复设计中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         }
       ]
     },
@@ -11511,22 +11479,28 @@
       "summary": "根据查询结构、刷新模式和新鲜度目标判断增量或全量刷新。",
       "references": [
         {
-          "id": "docs-dynamic-tables",
+          "id": "source-sf-dynamic-table-refresh-modes-1",
           "type": "official",
-          "title": "Dynamic Tables",
-          "url": "https://docs.snowflake.com/en/user-guide/dynamic-tables/overview",
+          "title": "Dynamic Tables Overview",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Dynamic Tables 增量刷新与全量刷新选型”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/dynamic-tables/overview",
+          "relevance": "用于核对Dynamic Tables 增量刷新与全量刷新选型中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         },
         {
-          "id": "docs-query-history",
+          "id": "source-sf-dynamic-table-refresh-modes-2",
           "type": "official",
-          "title": "Query History",
-          "url": "https://docs.snowflake.com/en/user-guide/ui-query-history",
+          "title": "Refresh Modes",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Dynamic Tables 增量刷新与全量刷新选型”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/dynamic-tables/refresh-modes",
+          "relevance": "用于核对Dynamic Tables 增量刷新与全量刷新选型中涉及的 Snowflake 产品能力、配置边界和实施机制。"
+        },
+        {
+          "id": "source-sf-dynamic-table-refresh-modes-3",
+          "type": "official",
+          "title": "Monitor Dynamic Tables",
+          "publisher": "Snowflake Documentation",
+          "url": "https://docs.snowflake.com/en/user-guide/dynamic-tables/monitoring",
+          "relevance": "用于核对Dynamic Tables 增量刷新与全量刷新选型中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         }
       ]
     },
@@ -11544,22 +11518,28 @@
       "summary": "比较显式 MERGE、Stream+Task 和声明式 Dynamic Table 的适用边界。",
       "references": [
         {
-          "id": "docs-sql-merge",
+          "id": "source-sf-incremental-processing-patterns-1",
           "type": "official",
           "title": "MERGE",
-          "url": "https://docs.snowflake.com/en/sql-reference/sql/merge",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“增量处理模式：MERGE、Streams 与 Dynamic Tables”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/sql-reference/sql/merge",
+          "relevance": "用于核对增量处理模式：MERGE、Streams 与 Dynamic Tables中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         },
         {
-          "id": "docs-streams-tasks",
+          "id": "source-sf-incremental-processing-patterns-2",
           "type": "official",
-          "title": "Streams and Tasks",
-          "url": "https://docs.snowflake.com/en/user-guide/streams-intro",
+          "title": "Streams Introduction",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“增量处理模式：MERGE、Streams 与 Dynamic Tables”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/streams-intro",
+          "relevance": "用于核对增量处理模式：MERGE、Streams 与 Dynamic Tables中涉及的 Snowflake 产品能力、配置边界和实施机制。"
+        },
+        {
+          "id": "source-sf-incremental-processing-patterns-3",
+          "type": "official",
+          "title": "Dynamic Tables",
+          "publisher": "Snowflake Documentation",
+          "url": "https://docs.snowflake.com/en/user-guide/dynamic-tables/overview",
+          "relevance": "用于核对增量处理模式：MERGE、Streams 与 Dynamic Tables中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         }
       ]
     },
@@ -11643,22 +11623,20 @@
       "summary": "用唯一性、时间关系和执行计划识别 Join 行数放大及金额重复累计。",
       "references": [
         {
-          "id": "docs-performance-query-exploring",
+          "id": "source-sf-join-cardinality-explosion-1",
           "type": "official",
           "title": "Query Profile",
-          "url": "https://docs.snowflake.com/en/user-guide/ui-query-profile",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Join 基数膨胀与重复累计诊断”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/ui-query-profile",
+          "relevance": "用于核对Join 基数膨胀与重复累计诊断中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         },
         {
-          "id": "docs-sql-query-constructs",
+          "id": "source-sf-join-cardinality-explosion-2",
           "type": "official",
-          "title": "SQL Query Constructs",
-          "url": "https://docs.snowflake.com/en/sql-reference/constructs",
+          "title": "Object Dependencies",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Join 基数膨胀与重复累计诊断”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/object-dependencies",
+          "relevance": "用于核对Join 基数膨胀与重复累计诊断中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         }
       ]
     },
@@ -11676,22 +11654,20 @@
       "summary": "区分单查询资源不足和并发排队，建立冷/热缓存及单位成本基准。",
       "references": [
         {
-          "id": "docs-warehouses",
+          "id": "source-sf-warehouse-sizing-benchmark-1",
           "type": "official",
-          "title": "Virtual Warehouses",
-          "url": "https://docs.snowflake.com/en/user-guide/warehouses-overview",
+          "title": "Warehouse Overview",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Warehouse 规格选择与可重复基准测试”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/warehouses-overview",
+          "relevance": "用于核对Warehouse 规格选择与可重复基准测试中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         },
         {
-          "id": "docs-cost-controls",
+          "id": "source-sf-warehouse-sizing-benchmark-2",
           "type": "official",
-          "title": "Cost Controls",
-          "url": "https://docs.snowflake.com/en/user-guide/cost-controlling-controls",
+          "title": "Understanding Compute Cost",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Warehouse 规格选择与可重复基准测试”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/cost-understanding-compute",
+          "relevance": "用于核对Warehouse 规格选择与可重复基准测试中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         }
       ]
     },
@@ -11709,22 +11685,20 @@
       "summary": "根据并发队列和单查询性能选择扩容、扩集群或工作负载隔离。",
       "references": [
         {
-          "id": "docs-warehouses",
+          "id": "source-sf-multi-cluster-concurrency-1",
           "type": "official",
-          "title": "Virtual Warehouses",
-          "url": "https://docs.snowflake.com/en/user-guide/warehouses-overview",
+          "title": "Multi-cluster Warehouses",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Multi-cluster Warehouse 与并发隔离”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/warehouses-multicluster",
+          "relevance": "用于核对Multi-cluster Warehouse 与并发隔离中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         },
         {
-          "id": "docs-cost-controls",
+          "id": "source-sf-multi-cluster-concurrency-2",
           "type": "official",
-          "title": "Cost Controls",
-          "url": "https://docs.snowflake.com/en/user-guide/cost-controlling-controls",
+          "title": "Warehouse Overview",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Multi-cluster Warehouse 与并发隔离”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/warehouses-overview",
+          "relevance": "用于核对Multi-cluster Warehouse 与并发隔离中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         }
       ]
     },
@@ -11742,22 +11716,20 @@
       "summary": "区分结果复用与仓库本地数据缓存，设计可信的性能测试。",
       "references": [
         {
-          "id": "docs-warehouse-cache",
-          "type": "official",
-          "title": "Warehouse Cache",
-          "url": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-cache",
-          "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Result Cache、Warehouse Cache 与本地缓存的区别”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
-        },
-        {
-          "id": "docs-persisted-query-results",
+          "id": "source-sf-result-cache-vs-warehouse-cache-1",
           "type": "official",
           "title": "Persisted Query Results",
-          "url": "https://docs.snowflake.com/en/user-guide/querying-persisted-results",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Result Cache、Warehouse Cache 与本地缓存的区别”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/querying-persisted-results",
+          "relevance": "用于核对Result Cache、Warehouse Cache 与本地缓存的区别中涉及的 Snowflake 产品能力、配置边界和实施机制。"
+        },
+        {
+          "id": "source-sf-result-cache-vs-warehouse-cache-2",
+          "type": "official",
+          "title": "Warehouse Cache",
+          "publisher": "Snowflake Documentation",
+          "url": "https://docs.snowflake.com/en/user-guide/warehouses-considerations",
+          "relevance": "用于核对Result Cache、Warehouse Cache 与本地缓存的区别中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         }
       ]
     },
@@ -11775,22 +11747,12 @@
       "summary": "识别高选择性点查的优化机会，并评估搜索结构的维护成本。",
       "references": [
         {
-          "id": "docs-search-optimization",
+          "id": "source-sf-search-optimization-service-1",
           "type": "official",
           "title": "Search Optimization Service",
+          "publisher": "Snowflake Documentation",
           "url": "https://docs.snowflake.com/en/user-guide/search-optimization-service",
-          "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Search Optimization Service 的适用场景”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
-        },
-        {
-          "id": "docs-performance-query-options",
-          "type": "official",
-          "title": "Query Performance Options",
-          "url": "https://docs.snowflake.com/en/user-guide/performance-query-options",
-          "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Search Optimization Service 的适用场景”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "relevance": "用于核对Search Optimization Service 的适用场景中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         }
       ]
     },
@@ -11841,22 +11803,20 @@
       "summary": "比较普通 View、Materialized View、Dynamic Table 和预聚合表。",
       "references": [
         {
-          "id": "docs-performance-query-options",
+          "id": "source-sf-materialized-view-cost-tradeoff-1",
           "type": "official",
-          "title": "Query Performance Options",
-          "url": "https://docs.snowflake.com/en/user-guide/performance-query-options",
+          "title": "Materialized Views",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Materialized View 的刷新成本与选型”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/views-materialized",
+          "relevance": "用于核对Materialized View 的刷新成本与选型中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         },
         {
-          "id": "docs-dynamic-tables",
+          "id": "source-sf-materialized-view-cost-tradeoff-2",
           "type": "official",
           "title": "Dynamic Tables",
-          "url": "https://docs.snowflake.com/en/user-guide/dynamic-tables/overview",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Materialized View 的刷新成本与选型”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/dynamic-tables/overview",
+          "relevance": "用于核对Materialized View 的刷新成本与选型中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         }
       ]
     },
@@ -11874,22 +11834,20 @@
       "summary": "识别 QAS 可加速的查询类型，并比较延迟改善与额外 Credits。",
       "references": [
         {
-          "id": "docs-performance-query-options",
+          "id": "source-sf-query-acceleration-service-1",
           "type": "official",
-          "title": "Query Performance Options",
-          "url": "https://docs.snowflake.com/en/user-guide/performance-query-options",
+          "title": "Query Acceleration Service",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Query Acceleration Service 的收益边界”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/query-acceleration-service",
+          "relevance": "用于核对Query Acceleration Service 的收益边界中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         },
         {
-          "id": "docs-warehouses",
+          "id": "source-sf-query-acceleration-service-2",
           "type": "official",
-          "title": "Virtual Warehouses",
-          "url": "https://docs.snowflake.com/en/user-guide/warehouses-overview",
+          "title": "Query Profile",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Query Acceleration Service 的收益边界”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/ui-query-profile",
+          "relevance": "用于核对Query Acceleration Service 的收益边界中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         }
       ]
     },
@@ -11907,22 +11865,20 @@
       "summary": "使用专用 Warehouse 和 Role 隔离批处理、BI、数据科学与临时查询。",
       "references": [
         {
-          "id": "docs-warehouses",
+          "id": "source-sf-workload-isolation-patterns-1",
           "type": "official",
-          "title": "Virtual Warehouses",
-          "url": "https://docs.snowflake.com/en/user-guide/warehouses-overview",
+          "title": "Warehouse Overview",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“ETL、BI 与临时分析的工作负载隔离”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/warehouses-overview",
+          "relevance": "用于核对ETL、BI 与临时分析的工作负载隔离中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         },
         {
-          "id": "docs-cost-controls",
+          "id": "source-sf-workload-isolation-patterns-2",
           "type": "official",
-          "title": "Cost Controls",
-          "url": "https://docs.snowflake.com/en/user-guide/cost-controlling-controls",
+          "title": "Multi-cluster Warehouses",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“ETL、BI 与临时分析的工作负载隔离”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/warehouses-multicluster",
+          "relevance": "用于核对ETL、BI 与临时分析的工作负载隔离中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         }
       ]
     },
@@ -11940,22 +11896,28 @@
       "summary": "关联 Warehouse、Serverless、Storage 和 Transfer 计量到业务域与数据产品。",
       "references": [
         {
-          "id": "docs-cost-controls",
+          "id": "source-sf-cost-attribution-tags-1",
           "type": "official",
-          "title": "Cost Controls",
-          "url": "https://docs.snowflake.com/en/user-guide/cost-controlling-controls",
+          "title": "Cost Management",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Snowflake 成本归属与标签治理”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/cost-management",
+          "relevance": "用于核对Snowflake 成本归属与标签治理中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         },
         {
-          "id": "docs-query-history",
+          "id": "source-sf-cost-attribution-tags-2",
           "type": "official",
-          "title": "Query History",
-          "url": "https://docs.snowflake.com/en/user-guide/ui-query-history",
+          "title": "Understanding Compute Cost",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Snowflake 成本归属与标签治理”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/cost-understanding-compute",
+          "relevance": "用于核对Snowflake 成本归属与标签治理中涉及的 Snowflake 产品能力、配置边界和实施机制。"
+        },
+        {
+          "id": "source-sf-cost-attribution-tags-3",
+          "type": "official",
+          "title": "Account Usage",
+          "publisher": "Snowflake Documentation",
+          "url": "https://docs.snowflake.com/en/sql-reference/account-usage",
+          "relevance": "用于核对Snowflake 成本归属与标签治理中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         }
       ]
     },
@@ -11973,22 +11935,28 @@
       "summary": "理解 Warehouse Resource Monitor 与账户级预算能力的覆盖差异。",
       "references": [
         {
-          "id": "docs-cost-controls",
+          "id": "source-sf-resource-monitor-vs-budget-1",
           "type": "official",
-          "title": "Cost Controls",
-          "url": "https://docs.snowflake.com/en/user-guide/cost-controlling-controls",
+          "title": "Resource Monitors",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Resource Monitor 与预算控制的区别”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/resource-monitors",
+          "relevance": "用于核对Resource Monitor 与预算控制的区别中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         },
         {
-          "id": "docs-warehouses",
+          "id": "source-sf-resource-monitor-vs-budget-2",
           "type": "official",
-          "title": "Virtual Warehouses",
-          "url": "https://docs.snowflake.com/en/user-guide/warehouses-overview",
+          "title": "Budgets",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Resource Monitor 与预算控制的区别”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/budgets",
+          "relevance": "用于核对Resource Monitor 与预算控制的区别中涉及的 Snowflake 产品能力、配置边界和实施机制。"
+        },
+        {
+          "id": "source-sf-resource-monitor-vs-budget-3",
+          "type": "official",
+          "title": "Cost Management",
+          "publisher": "Snowflake Documentation",
+          "url": "https://docs.snowflake.com/en/user-guide/cost-management",
+          "relevance": "用于核对Resource Monitor 与预算控制的区别中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         }
       ]
     },
@@ -12006,22 +11974,28 @@
       "summary": "识别 Warehouse 之外的 Serverless 成本并建立对象级责任和异常监控。",
       "references": [
         {
-          "id": "docs-cost-controls",
+          "id": "source-sf-serverless-cost-governance-1",
           "type": "official",
-          "title": "Cost Controls",
-          "url": "https://docs.snowflake.com/en/user-guide/cost-controlling-controls",
+          "title": "Cost Management",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Serverless 功能成本与责任治理”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/cost-management",
+          "relevance": "用于核对Serverless 功能成本与责任治理中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         },
         {
-          "id": "docs-snowpipe",
+          "id": "source-sf-serverless-cost-governance-2",
+          "type": "official",
+          "title": "Serverless Tasks",
+          "publisher": "Snowflake Documentation",
+          "url": "https://docs.snowflake.com/en/user-guide/tasks-intro",
+          "relevance": "用于核对Serverless 功能成本与责任治理中涉及的 Snowflake 产品能力、配置边界和实施机制。"
+        },
+        {
+          "id": "source-sf-serverless-cost-governance-3",
           "type": "official",
           "title": "Snowpipe",
-          "url": "https://docs.snowflake.com/en/user-guide/data-load-snowpipe-intro",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Serverless 功能成本与责任治理”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/data-load-snowpipe-intro",
+          "relevance": "用于核对Serverless 功能成本与责任治理中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         }
       ]
     },
@@ -12039,22 +12013,28 @@
       "summary": "分析当前数据、历史版本、克隆和 Stage 文件对存储成本的影响。",
       "references": [
         {
-          "id": "docs-time-travel",
+          "id": "source-sf-storage-time-travel-cost-1",
           "type": "official",
-          "title": "Time Travel",
-          "url": "https://docs.snowflake.com/en/user-guide/data-time-travel",
+          "title": "Storage Cost",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“存储成本、Time Travel 与数据保留优化”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/cost-understanding-storage",
+          "relevance": "用于核对存储成本、Time Travel 与数据保留优化中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         },
         {
-          "id": "docs-snowflake-cloning",
+          "id": "source-sf-storage-time-travel-cost-2",
           "type": "official",
-          "title": "Cloning",
-          "url": "https://docs.snowflake.com/en/user-guide/object-clone",
+          "title": "Time Travel",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“存储成本、Time Travel 与数据保留优化”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/data-time-travel",
+          "relevance": "用于核对存储成本、Time Travel 与数据保留优化中涉及的 Snowflake 产品能力、配置边界和实施机制。"
+        },
+        {
+          "id": "source-sf-storage-time-travel-cost-3",
+          "type": "official",
+          "title": "Table Types",
+          "publisher": "Snowflake Documentation",
+          "url": "https://docs.snowflake.com/en/user-guide/tables-temp-transient",
+          "relevance": "用于核对存储成本、Time Travel 与数据保留优化中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         }
       ]
     },
@@ -12072,22 +12052,20 @@
       "summary": "估算复制刷新、跨区域传输、目标存储和灾备演练成本。",
       "references": [
         {
-          "id": "docs-time-travel",
+          "id": "source-sf-replication-transfer-cost-1",
           "type": "official",
-          "title": "Time Travel",
-          "url": "https://docs.snowflake.com/en/user-guide/data-time-travel",
+          "title": "Database Replication",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“复制、跨区域传输与成本评估”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/database-replication-intro",
+          "relevance": "用于核对复制、跨区域传输与成本评估中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         },
         {
-          "id": "docs-warehouses",
+          "id": "source-sf-replication-transfer-cost-2",
           "type": "official",
-          "title": "Virtual Warehouses",
-          "url": "https://docs.snowflake.com/en/user-guide/warehouses-overview",
+          "title": "Failover Groups",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“复制、跨区域传输与成本评估”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/account-replication-failover",
+          "relevance": "用于核对复制、跨区域传输与成本评估中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         }
       ]
     },
@@ -12105,22 +12083,20 @@
       "summary": "建立透明的成本归属规则，并用每百万行、每次查询等单位成本衡量效率。",
       "references": [
         {
-          "id": "docs-cost-controls",
+          "id": "source-sf-chargeback-unit-economics-1",
           "type": "official",
-          "title": "Cost Controls",
-          "url": "https://docs.snowflake.com/en/user-guide/cost-controlling-controls",
+          "title": "Cost Management",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“成本分摊、Showback 与单位经济性”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/cost-management",
+          "relevance": "用于核对成本分摊、Showback 与单位经济性中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         },
         {
-          "id": "docs-query-history",
+          "id": "source-sf-chargeback-unit-economics-2",
           "type": "official",
-          "title": "Query History",
-          "url": "https://docs.snowflake.com/en/user-guide/ui-query-history",
+          "title": "Query Attribution",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“成本分摊、Showback 与单位经济性”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/cost-attributing",
+          "relevance": "用于核对成本分摊、Showback 与单位经济性中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         }
       ]
     },
@@ -12171,22 +12147,28 @@
       "summary": "区分近期查询历史与长期计量数据，监控失败、排队、频率和扫描异常。",
       "references": [
         {
-          "id": "docs-query-history",
+          "id": "source-sf-query-history-monitoring-1",
           "type": "official",
           "title": "Query History",
-          "url": "https://docs.snowflake.com/en/user-guide/ui-query-history",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Query History 监控与成本异常发现”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/ui-query-history",
+          "relevance": "用于核对Query History 监控与成本异常发现中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         },
         {
-          "id": "docs-cost-controls",
+          "id": "source-sf-query-history-monitoring-2",
           "type": "official",
-          "title": "Cost Controls",
-          "url": "https://docs.snowflake.com/en/user-guide/cost-controlling-controls",
+          "title": "QUERY_HISTORY Function",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Query History 监控与成本异常发现”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/sql-reference/functions/query_history",
+          "relevance": "用于核对Query History 监控与成本异常发现中涉及的 Snowflake 产品能力、配置边界和实施机制。"
+        },
+        {
+          "id": "source-sf-query-history-monitoring-3",
+          "type": "official",
+          "title": "Account Usage",
+          "publisher": "Snowflake Documentation",
+          "url": "https://docs.snowflake.com/en/sql-reference/account-usage",
+          "relevance": "用于核对Query History 监控与成本异常发现中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         }
       ]
     },
@@ -12204,22 +12186,20 @@
       "summary": "结合业务 SLO、首次查询延迟和空闲成本配置自动暂停与恢复。",
       "references": [
         {
-          "id": "docs-warehouses",
+          "id": "source-sf-warehouse-automation-1",
           "type": "official",
-          "title": "Virtual Warehouses",
-          "url": "https://docs.snowflake.com/en/user-guide/warehouses-overview",
+          "title": "Working with Warehouses",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Warehouse 自动暂停、恢复与运行窗口”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/warehouses-tasks",
+          "relevance": "用于核对Warehouse 自动暂停、恢复与运行窗口中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         },
         {
-          "id": "docs-cost-controls",
+          "id": "source-sf-warehouse-automation-2",
           "type": "official",
-          "title": "Cost Controls",
-          "url": "https://docs.snowflake.com/en/user-guide/cost-controlling-controls",
+          "title": "Warehouse Considerations",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Warehouse 自动暂停、恢复与运行窗口”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/warehouses-considerations",
+          "relevance": "用于核对Warehouse 自动暂停、恢复与运行窗口中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         }
       ]
     },
@@ -12237,22 +12217,20 @@
       "summary": "按业务操作和数据边界分层 Role，减少直接授权和过度权限。",
       "references": [
         {
-          "id": "docs-access-control",
+          "id": "source-sf-role-hierarchy-design-1",
           "type": "official",
           "title": "Access Control Overview",
-          "url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Role Hierarchy 与最小权限设计”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+          "relevance": "用于核对Role Hierarchy 与最小权限设计中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         },
         {
-          "id": "docs-network-policy",
+          "id": "source-sf-role-hierarchy-design-2",
           "type": "official",
-          "title": "Network Policies",
-          "url": "https://docs.snowflake.com/en/user-guide/network-policies",
+          "title": "Overview of Access Control Privileges",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Role Hierarchy 与最小权限设计”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/security-access-control-privileges",
+          "relevance": "用于核对Role Hierarchy 与最小权限设计中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         }
       ]
     },
@@ -12270,22 +12248,20 @@
       "summary": "用 Future Grants 管理新对象授权，并识别历史对象和授权优先级边界。",
       "references": [
         {
-          "id": "docs-access-control",
+          "id": "source-sf-future-grants-governance-1",
           "type": "official",
-          "title": "Access Control Overview",
-          "url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+          "title": "Privileges for Future Objects",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Future Grants 与新增对象授权治理”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/security-access-control-configure#label-grant-privileges-future-objects",
+          "relevance": "用于核对Future Grants 与新增对象授权治理中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         },
         {
-          "id": "docs-network-policy",
+          "id": "source-sf-future-grants-governance-2",
           "type": "official",
-          "title": "Network Policies",
-          "url": "https://docs.snowflake.com/en/user-guide/network-policies",
+          "title": "Managed Access Schemas",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Future Grants 与新增对象授权治理”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/security-access-control-configure#label-managed-access-schemas",
+          "relevance": "用于核对Future Grants 与新增对象授权治理中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         }
       ]
     },
@@ -12303,22 +12279,20 @@
       "summary": "通过 Managed Access Schema 集中对象授权决策并保持职责分离。",
       "references": [
         {
-          "id": "docs-access-control",
+          "id": "source-sf-managed-access-schema-1",
           "type": "official",
-          "title": "Access Control Overview",
-          "url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+          "title": "Managed Access Schemas",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Managed Access Schema 与授权集中管理”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/security-access-control-configure#label-managed-access-schemas",
+          "relevance": "用于核对Managed Access Schema 与授权集中管理中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         },
         {
-          "id": "docs-network-policy",
+          "id": "source-sf-managed-access-schema-2",
           "type": "official",
-          "title": "Network Policies",
-          "url": "https://docs.snowflake.com/en/user-guide/network-policies",
+          "title": "Access Control Overview",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Managed Access Schema 与授权集中管理”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+          "relevance": "用于核对Managed Access Schema 与授权集中管理中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         }
       ]
     },
@@ -12336,22 +12310,20 @@
       "summary": "用 Database Role 封装数据库内权限，再由 Account Role 组合账户级能力。",
       "references": [
         {
-          "id": "docs-access-control",
+          "id": "source-sf-database-roles-vs-account-roles-1",
           "type": "official",
-          "title": "Access Control Overview",
-          "url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+          "title": "Database Roles",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Database Role 与 Account Role 的边界”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#database-roles",
+          "relevance": "用于核对Database Role 与 Account Role 的边界中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         },
         {
-          "id": "docs-network-policy",
+          "id": "source-sf-database-roles-vs-account-roles-2",
           "type": "official",
-          "title": "Network Policies",
-          "url": "https://docs.snowflake.com/en/user-guide/network-policies",
+          "title": "Access Control Privileges",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Database Role 与 Account Role 的边界”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/security-access-control-privileges",
+          "relevance": "用于核对Database Role 与 Account Role 的边界中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         }
       ]
     },
@@ -12369,22 +12341,20 @@
       "summary": "将网络准入与认证、对象授权和数据策略分开设计。",
       "references": [
         {
-          "id": "docs-network-policy",
+          "id": "source-sf-network-policy-design-1",
           "type": "official",
           "title": "Network Policies",
-          "url": "https://docs.snowflake.com/en/user-guide/network-policies",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Network Policy 与客户端访问边界”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/network-policies",
+          "relevance": "用于核对Network Policy 与客户端访问边界中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         },
         {
-          "id": "docs-access-control",
+          "id": "source-sf-network-policy-design-2",
           "type": "official",
-          "title": "Access Control Overview",
-          "url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+          "title": "Authentication Policies",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Network Policy 与客户端访问边界”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/authentication-policies",
+          "relevance": "用于核对Network Policy 与客户端访问边界中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         }
       ]
     },
@@ -12402,22 +12372,20 @@
       "summary": "为自动化工作负载使用独立密钥身份，并设计无中断轮换和撤销。",
       "references": [
         {
-          "id": "docs-network-policy",
+          "id": "source-sf-key-pair-auth-rotation-1",
           "type": "official",
-          "title": "Network Policies",
-          "url": "https://docs.snowflake.com/en/user-guide/network-policies",
+          "title": "Key Pair Authentication",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Key Pair Authentication 与密钥轮换”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/key-pair-auth",
+          "relevance": "用于核对Key Pair Authentication 与密钥轮换中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         },
         {
-          "id": "docs-access-control",
+          "id": "source-sf-key-pair-auth-rotation-2",
           "type": "official",
           "title": "Access Control Overview",
-          "url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Key Pair Authentication 与密钥轮换”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+          "relevance": "用于核对Key Pair Authentication 与密钥轮换中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         }
       ]
     },
@@ -12435,22 +12403,20 @@
       "summary": "使用云工作负载身份建立短期认证，并限制 Issuer、Audience 和目标身份。",
       "references": [
         {
-          "id": "docs-access-control",
+          "id": "source-sf-workload-identity-federation-1",
           "type": "official",
-          "title": "Access Control Overview",
-          "url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+          "title": "Workload Identity Federation",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Workload Identity Federation 与短期身份”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/workload-identity-federation",
+          "relevance": "用于核对Workload Identity Federation 与短期身份中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         },
         {
-          "id": "docs-network-policy",
+          "id": "source-sf-workload-identity-federation-2",
           "type": "official",
-          "title": "Network Policies",
-          "url": "https://docs.snowflake.com/en/user-guide/network-policies",
+          "title": "Authentication Policies",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Workload Identity Federation 与短期身份”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/authentication-policies",
+          "relevance": "用于核对Workload Identity Federation 与短期身份中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         }
       ]
     },
@@ -12468,22 +12434,20 @@
       "summary": "规划私有端点、DNS、路由、客户端和外部依赖的端到端连接路径。",
       "references": [
         {
-          "id": "docs-network-policy",
+          "id": "source-sf-private-connectivity-1",
           "type": "official",
-          "title": "Network Policies",
-          "url": "https://docs.snowflake.com/en/user-guide/network-policies",
+          "title": "Private Connectivity",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Private Connectivity 与数据平台网络架构”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/private-connectivity",
+          "relevance": "用于核对Private Connectivity 与数据平台网络架构中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         },
         {
-          "id": "docs-access-control",
+          "id": "source-sf-private-connectivity-2",
           "type": "official",
-          "title": "Access Control Overview",
-          "url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+          "title": "Network Policies",
           "publisher": "Snowflake Documentation",
-          "relevance": "用于核对“Private Connectivity 与数据平台网络架构”涉及的产品机制、权限边界或运行限制。",
-          "verifiedAt": "2026-11-30"
+          "url": "https://docs.snowflake.com/en/user-guide/network-policies",
+          "relevance": "用于核对Private Connectivity 与数据平台网络架构中涉及的 Snowflake 产品能力、配置边界和实施机制。"
         }
       ]
     },

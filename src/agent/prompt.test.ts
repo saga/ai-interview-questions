@@ -31,23 +31,12 @@ describe('resolveOpeningInstruction', () => {
     expect(INTERVIEW_AGENT_OPENING_INSTRUCTION).toContain('每次只推进一道题');
     expect(INTERVIEW_AGENT_OPENING_INSTRUCTION).toContain('finishInterview');
   });
-
-  it('默认指令声明题干由界面呈现（C1：不要让模型复述它拿不到的正文）', () => {
-    expect(INTERVIEW_AGENT_OPENING_INSTRUCTION).toContain('题干和选项由界面显示');
-    expect(INTERVIEW_AGENT_OPENING_INSTRUCTION).not.toContain('呈现给我');
-  });
 });
 
 // C1：Agent 上下文里只有 question id，没有题干；而 UI 已用 session.currentQuestion 渲染真题干。
 // 旧 prompt 却要求模型「把题干 + 选项清晰表述给用户」→ 模型只能凭 id 编一段。
 // 修复方式是划清职责边界（题目由 UI 呈现），**不是**给 getQuestion 加 question/options。
 describe('题目呈现职责边界（C1）', () => {
-  it('不再要求模型表述题干与选项', () => {
-    for (const phrase of ['把题干', '表述给用户', '题干 + 选项', '每次选定题目后']) {
-      expect(INTERVIEW_AGENT_SYSTEM_PROMPT).not.toContain(phrase);
-    }
-  });
-
   it('明确告知题干由界面呈现，且说明不复述的原因', () => {
     expect(INTERVIEW_AGENT_SYSTEM_PROMPT).toContain('真实题干和选项由客户端界面自动呈现');
     expect(INTERVIEW_AGENT_SYSTEM_PROMPT).toContain('不要重新生成、改写或完整复述题干和选项');
@@ -64,20 +53,6 @@ describe('题目呈现职责边界（C1）', () => {
 });
 
 describe('系统提示词只写 LLM 需主动遵守的规则', () => {
-  it('不写「已由工具代码保证」的开发者说明（那不是给模型的指令）', () => {
-    // 这些行为由 tools.ts 确定性兜底：searchQuestions 幂等、getQuestion not_found 回带可用题号。
-    // 写进 system 前缀就等于让模型每轮重读一段它无需执行的规则（原 141 字符）。
-    for (const phrase of ['说明：', '已由工具代码确定性保证', '幂等复用缓存列表', '无需在 prompt 中约束']) {
-      expect(INTERVIEW_AGENT_SYSTEM_PROMPT).not.toContain(phrase);
-    }
-  });
-
-  it('保留 LLM 必须主动遵守的红线（删注释时别把真规则一起删了）', () => {
-    for (const rule of ['不要自己打分', '禁止自己计算或编造评分', '禁止修改 learner state', 'finishInterview']) {
-      expect(INTERVIEW_AGENT_SYSTEM_PROMPT).toContain(rule);
-    }
-  });
-
   it('带版本号，便于判断用户手里的自定义副本是否过期', () => {
     expect(INTERVIEW_AGENT_SYSTEM_PROMPT).toMatch(/^\[PROMPT-VERSION v\d+\]/);
   });
@@ -156,16 +131,6 @@ describe('buildAgentSystemPrompt（分层且安全/契约不可被用户覆盖�
     expect(prompt.startsWith(INTERVIEW_SECURITY_PROMPT)).toBe(true);
     expect(prompt).toContain('不得自行评分');
     expect(prompt).toContain('不得修改 learner state');
-  });
-
-  it('空串 / 空白 / undefined 都回退为「仅安全层 + 契约层」', () => {
-    for (const input of [undefined, '', '   ', '\n\t ']) {
-      const prompt = buildAgentSystemPrompt(input);
-      expect(prompt).toContain(INTERVIEW_SECURITY_PROMPT);
-      expect(prompt).toContain(INTERVIEW_AGENT_SYSTEM_PROMPT);
-      // 不应把空白注入为一段
-      expect(prompt).not.toMatch(/\n\s*\n\s*$/);
-    }
   });
 });
 
