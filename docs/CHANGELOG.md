@@ -1,3 +1,11 @@
+## 2026-11-30 · 修复答案位置倾斜
+- `campus-employment-company-2026-03.json` 36/36 答案为 A、`sap-technical-service-manager.json` 19/20 为 A；重排选项并同步答案索引后分别为 12/8/8/8 与 5/6/5/4。
+- 仅调整不满足长度门禁的题保持原位；新增/修改的 38 道题通过 `lint-length --changed`（0 命中）。不改题干、解析、知识点或答案语义。
+
+## 2026-11-30 · 修复学习内容审计门禁
+- Snowflake `index.json`：把 38 篇深潜教程的 `references` 同步为正文「参考资料」实际列出的来源，补齐发布方、具体相关性与核验日期；`npm run learning:content-check` 从 38 处质量问题降为 0。
+- SAP 8 篇教程的 Markdown 一级标题改为与索引/KnowledgeNode 一致的标题；`sap-tsm-cloud-infrastructure` 的来源说明补足与本篇相关的具体用途。
+
 ## 2026-11-30 · 修复 npm run check 构建失败
 - `vite.config.ts` 关闭 `build.emptyOutDir`，避免 WorkBuddy 沙箱 safe-delete 守卫拦截 Vite 清空 `dist/assets` 时导致 `npm run check` 构建阶段失败。
 - `docs/ARCHITECTURE.md` 记录该踩坑；原生终端与 CI 无行为差异。

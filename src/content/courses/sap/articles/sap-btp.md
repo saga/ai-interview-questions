@@ -1,4 +1,4 @@
-# SAP Business Technology Platform（BTP）
+# SAP Business Technology Platform
 
 SAP Business Technology Platform（BTP）为企业提供应用开发、集成、自动化、数据和分析等平台能力。它不是一个单一产品，也不是所有 SAP 扩展都必须部署的地方。架构设计应从业务需求、现有系统、目标产品能力和运行责任出发，选择合适的服务组合。
 

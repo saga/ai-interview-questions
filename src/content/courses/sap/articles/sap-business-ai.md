@@ -1,4 +1,4 @@
-# SAP Business AI、Joule 与企业应用场景
+# SAP Business AI、Joule 与企业业务应用
 
 SAP Business AI 的价值不在于把聊天窗口放进 ERP，而在于让 AI 能在明确的业务上下文、权限和流程约束下帮助用户完成工作。评估 AI 能力时，必须同时考虑业务收益、数据质量、用户体验、授权、可解释性、风险和运行治理。
 

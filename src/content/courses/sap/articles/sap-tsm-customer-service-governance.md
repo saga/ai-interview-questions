@@ -1,4 +1,4 @@
-# 客户服务治理与技术服务管理
+# Technical Service Management 与客户技术治理
 
 Technical Service Manager（TSM）的工作不只是追踪技术工单。TSM 需要确保 SAP 技术服务满足业务约定，协调客户、SAP、云服务商和实施伙伴，管理服务风险，并推动持续改进。服务治理把技术运行、合同承诺和业务结果连接起来。
 
