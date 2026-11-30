@@ -35,3 +35,18 @@ WHERE POSTING_DATE >= '2026-11-01'
 
 - [Micro-partitions and Data Clustering](https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions)
 - [Query Profile](https://docs.snowflake.com/en/user-guide/ui-query-profile)
+## 用 Query Profile 找到“扫描多”的具体原因
+
+Query Profile 中的 TableScan 节点可以帮助判断扫描量和分区裁剪效果。Partitions scanned 与 partitions total 的比例只是一个线索：如果扫描比例高，可能是过滤范围本来就覆盖大部分数据，也可能是数据分布让微分区重叠严重。不能只凭比例就认定表需要聚簇。
+
+先确认查询是否真正使用了预期过滤列，谓词是否可下推，过滤值的数据类型是否一致。然后检查扫描字节、返回行数和过滤前后行数。如果查询筛选一天的数据，却扫描了大部分五年历史数据，才值得进一步分析写入顺序和微分区重叠。
+
+## Clustering Key 不是默认修复动作
+
+Clustering Key 可能改善特定大型表和高频过滤模式的裁剪，但维护本身会产生成本。评估前要确认查询负载稳定、表规模和数据变化频率适合聚簇，并比较维护成本与查询节省。对于持续追加且查询条件分散的表，人工聚簇未必值得。
+
+先尝试减少不必要的列和时间范围，避免在过滤列上套不必要的转换，检查数据装载顺序和查询模式，再考虑 Clustering 或 Search Optimization。若瓶颈是 Join 或 Warehouse 排队，应回到对应的执行阶段分析。
+
+## 建立可比较的诊断记录
+
+保存 SQL、参数、Query ID、Warehouse、数据规模、Partitions Scanned/Total、Bytes Scanned、执行时间和 Credits。优化前后要使用相同或可比的查询和数据窗口，并记录缓存状态。否则一次查询变快可能只是缓存命中或数据量变小，并不能证明物理布局已经改善。
