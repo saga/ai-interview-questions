@@ -2,11 +2,8 @@
 
 import { describe, it, expect } from 'vitest';
 import {
-  availableFormats,
-  emptyAnswer,
   isChoiceCorrect,
   MAX_OPEN_RATIO,
-  pickQuestions,
   planComposition,
 } from './quiz';
 import type { ChoiceFormat, OpenFormat, Question } from '../schemas/question';
@@ -29,20 +26,6 @@ function choiceQ(id: string): Question {
   };
 }
 
-/** 仅开放题 */
-function openQ(id: string): Question {
-  return {
-    id,
-    category: 'llm',
-    topic: 'rag',
-    tags: [],
-    difficulty: 'hard',
-    question: 'q',
-    explanation: 'e',
-    formats: { open: openFmt },
-  };
-}
-
 /** 双形态题（choice + open） */
 function dualQ(id: string): Question {
   return { ...choiceQ(id), formats: { choice: choiceFmt, open: openFmt } };
@@ -56,11 +39,6 @@ function opens(n: number, start = 0): Question[] {
   return Array.from({ length: n }, (_, i) => openQ(`o${start + i}`));
 }
 
-describe('pickQuestions', () => {
-});
-
-describe('availableFormats', () => {
-});
 
 describe('isChoiceCorrect', () => {
   it('集合相等、顺序无关即正确', () => {
@@ -79,8 +57,6 @@ describe('isChoiceCorrect', () => {
   });
 });
 
-describe('emptyAnswer', () => {
-});
 
 describe('planComposition（形态配额：开放 ≈ floor(count*0.3)，其余出选择）', () => {
   const rng = () => 0.5;
