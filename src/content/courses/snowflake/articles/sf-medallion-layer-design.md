@@ -1,5 +1,9 @@
 # Raw、Curated、Product 分层与数据质量边界
 
+
+![Raw、Curated 与 Product 分层](/diagrams/snowflake-medallion-pipeline.svg)
+
+
 ## 为什么所有表都叫 CLEAN 不代表数据真的干净
 
 一个项目把数据分成 RAW、CLEAN 和 FINAL 三层，但三层都只是复制表。Raw 已经覆盖源值，Clean 没有质量规则，Final 又把业务逻辑写进 BI SQL。层次存在，却没有明确责任。

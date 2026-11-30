@@ -1,5 +1,9 @@
 # Semantic View 基础组成
 
+
+![Semantic View 逻辑模型与关系](/diagrams/snowflake-semantic-view-model.svg)
+
+
 ## 为什么自然语言问数不能只靠数据库列名？
 
 理解 Snowflake Semantic View 如何把物理表组织成可查询的业务模型，让 BI、Cortex Analyst 和其他消费者使用统一的实体、关系、维度和指标。Semantic View 不是普通 View 的改名，也不是自由文本提示集合；它有明确的逻辑对象结构。

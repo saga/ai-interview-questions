@@ -1,5 +1,9 @@
 # Snowflake 平台分层与计算存储分离
 
+
+![Snowflake 架构与服务责任边界](/diagrams/snowflake-architecture-boundaries.svg)
+
+
 ## 先从一次查询的故障说起
 
 订单表同时供 ETL 作业和 BI 看板使用。早上批量任务启动后，看板开始变慢。有人建议把 Warehouse 调大，有人建议复制一张订单表，还有人怀疑是 Snowflake 服务层出了问题。
