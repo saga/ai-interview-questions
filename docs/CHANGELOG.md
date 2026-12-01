@@ -1,3 +1,8 @@
+## 2026-12-01 · 修复 check 在新环境中的失败
+- `node_modules` 缺少 `devDependencies` 中的 `@microsoft/copilot-sdk@2.0.4`，`tsc -b` 报 TS2307；执行 `npm install` 恢复依赖，package.json / package-lock.json 无变化。
+- 全量测试在多个 Agent / IDE 进程同时满载时，知识检索相关用例单跑 <1s 却触发 20s 超时；`vitest.config.ts` 的 `testTimeout` / `hookTimeout` 提升到 60s。
+- 验证：`npm run check` exit 0，653/653 测试通过，变异门禁 11/11 捕获。
+
 ## 2026-11-30 · 精简测试与 check 门禁
 - 删除 100 个低价值/重复测试：题库与课程静态数据断言、schema 镜像校验、代码围栏/选项工具等；学习地图只保留 topic 去重这一条核心断言。测试数 747 → 647，变异门禁仍 11/11 全部捕获。
 - `npm run check` 只保留 `build`、`test`、`mutation-check`；`questions-audit.mjs` 与 Python 语义分析改为按需单独运行，不再拖慢门禁。README、AGENTS、相关 skills 与文档同步。
