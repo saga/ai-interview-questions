@@ -407,7 +407,7 @@ export default function App() {
           height: isMobile ? 'auto' : 64,
           minHeight: isMobile ? 56 : 64,
           lineHeight: isMobile ? 1.4 : '64px',
-          paddingBlock: isMobile ? 10 : 0,
+          paddingBlock: isMobile ? 'calc(10px + env(safe-area-inset-top)) 10px' : 0,
         }}
       >
         <div className="app-shell-width app-header-inner">
