@@ -228,28 +228,14 @@ export default function SettingsPanel({
   }, []);
 
   const visibleLogs = logs.filter((item) => logKind === 'all' || (item.kind ?? 'error') === logKind);
+  const visibleProviders = draft.providers.filter((provider) => providerDetection[provider.id]?.state !== 'unavailable');
 
   return (
     <Card>
       <Typography.Title level={4} style={{ marginTop: 0 }}>
         AI 设置
       </Typography.Title>
-      <Alert
-        type="info"
-        showIcon
-        closable
-        style={{ marginBottom: 16 }}
-        message="设置说明"
-        description={
-          <>
-            基础设置管理出题选项和 AI 引擎；提示词与常规设置修改后自动保存。只有批量修改或导入导出完整配置时，才需要使用“高级 JSON”。配置保存在本机浏览器。
-            <br />
-            引擎列表是可配置项，不代表当前可调用。每项分别显示配置开关和环境检测结果：云端检查模型与密钥是否填写；Copilot 检查 SDK 运行状态及 GitHub 登录；CodeBuddy 检查 CLI / SDK 环境，CLI 登录态由首次调用验证；本地服务检查模型列表；Chrome 检查模型是否已就绪。
-            <br />
-            浏览器侧密钥并非安全机密，请勿使用高权限生产密钥。
-          </>
-        }
-      />
+      <Alert type="info" showIcon closable style={{ marginBottom: 12 }} message="配置自动保存；不可用的引擎会自动隐藏。" />
       {availability && availability !== 'unavailable' && (
         <Alert
           type={AVAILABILITY_TEXT[availability].type}
@@ -320,6 +306,40 @@ export default function SettingsPanel({
           <Typography.Paragraph type="secondary" style={{ marginBottom: 0 }}>
             不需要手动调整计算参数。学习记录增加后，进度和复习建议会自动更新。
           </Typography.Paragraph>
+      <Divider />
+      <Space style={{ width: '100%', justifyContent: 'space-between', alignItems: 'center' }} wrap>
+        <div>
+          <Typography.Text strong>学习数据</Typography.Text>
+          <div>
+            <Typography.Text type="secondary">
+              清空所有练习记录、掌握度与薄弱项，回到首次使用的干净状态（Agent 面试将重新随机探索）。不可撤销。
+            </Typography.Text>
+          </div>
+        </div>
+        <Popconfirm
+          title="确认清空全部学习数据？"
+          description="将删除所有练习记录、掌握度与薄弱项，无法恢复。"
+          okText="清空"
+          cancelText="取消"
+          okButtonProps={{ danger: true }}
+          onConfirm={async () => {
+            await resetLearnerData();
+            await recordLog({
+              kind: 'audit',
+              event: 'learner_data_reset',
+              level: 'warning',
+              scope: 'settings',
+              message: '学习数据已重置',
+            });
+            onResetLearner?.();
+            message.success('学习数据已重置');
+          }}
+        >
+          <Button danger icon={<ClearOutlined />}>
+            重置学习数据
+          </Button>
+        </Popconfirm>
+      </Space>
         </Space>
       ) : activeTab === 'json' ? (
         <Space direction="vertical" style={{ width: '100%' }} size={16}>
@@ -452,9 +472,9 @@ export default function SettingsPanel({
         </Space>
       </Space>
       <Typography.Title level={5}>AI 引擎</Typography.Title>
-      <Collapse
+      {visibleProviders.length > 0 ? (<Collapse
         style={{ marginBottom: 16 }}
-        items={draft.providers.map((provider, index) => ({
+        items={visibleProviders.map((provider) => { const index = draft.providers.findIndex((item) => item.id === provider.id); return ({
           key: provider.id,
           label: (
             // wrap：这一行塞了 Switch + 引擎名 + 状态 Tag + 上下移两个按钮，
@@ -522,45 +542,12 @@ export default function SettingsPanel({
               )}
             </Space>
           ),
-        })).filter((item) => item.key !== 'local' || providerDetection.local?.state === 'ready')}
-      />
-      <Typography.Text type="secondary">状态每 15 秒刷新。云端只检查配置完整性，不发送测试请求；Copilot 检查实际登录状态；CodeBuddy 不为检测而发起模型调用，CLI 登录态在首次调用时验证。不可用的本地服务会自动隐藏。</Typography.Text>
+        }); })}
+      />)
+ : <Empty description="当前环境没有可用的 AI 引擎" image={Empty.PRESENTED_IMAGE_SIMPLE} />}
+      <Typography.Text type="secondary">不可用引擎自动隐藏；云端密钥在实际调用时验证。</Typography.Text>
         </>
       )}
-      <Divider />
-      <Space style={{ width: '100%', justifyContent: 'space-between', alignItems: 'center' }} wrap>
-        <div>
-          <Typography.Text strong>学习数据</Typography.Text>
-          <div>
-            <Typography.Text type="secondary">
-              清空所有练习记录、掌握度与薄弱项，回到首次使用的干净状态（Agent 面试将重新随机探索）。不可撤销。
-            </Typography.Text>
-          </div>
-        </div>
-        <Popconfirm
-          title="确认清空全部学习数据？"
-          description="将删除所有练习记录、掌握度与薄弱项，无法恢复。"
-          okText="清空"
-          cancelText="取消"
-          okButtonProps={{ danger: true }}
-          onConfirm={async () => {
-            await resetLearnerData();
-            await recordLog({
-              kind: 'audit',
-              event: 'learner_data_reset',
-              level: 'warning',
-              scope: 'settings',
-              message: '学习数据已重置',
-            });
-            onResetLearner?.();
-            message.success('学习数据已重置');
-          }}
-        >
-          <Button danger icon={<ClearOutlined />}>
-            重置学习数据
-          </Button>
-        </Popconfirm>
-      </Space>
     </Card>
   );
 }

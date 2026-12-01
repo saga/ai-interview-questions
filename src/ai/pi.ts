@@ -98,6 +98,7 @@ export async function callCopilotSDKCompletion(
   user: string,
   history: CopilotSDKMessage[] = [],
 ): Promise<string> {
+  if (!import.meta.env.DEV) throw new Error('GitHub Copilot SDK 仅在本机开发环境提供；当前部署站点没有本地 SDK 服务。');
   const runtime = globalThis as unknown as { location?: { origin: string } };
   const origin = runtime.location?.origin;
   if (!origin) {
@@ -140,6 +141,7 @@ export async function callCodeBuddySDKCompletion(
   history: CodeBuddySDKMessage[] = [],
   onUsage?: (usage: LLMUsage) => void,
 ): Promise<string> {
+  if (!import.meta.env.DEV) throw new Error('CodeBuddy Agent SDK 仅在本机开发环境提供；当前部署站点没有本地 SDK 服务。');
   const runtime = globalThis as unknown as { location?: { origin: string } };
   const origin = runtime.location?.origin;
   if (!origin) throw new Error('CodeBuddy Agent SDK Provider 需要通过 `npm run dev` 启动 Vite。');
