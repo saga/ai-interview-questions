@@ -12,11 +12,8 @@ export interface PromptDraft {
 }
 
 /**
- * 设置页的「未保存草稿」编辑态。
- * 提升到 App 层与 useAgentInterview / useTrainingSession 同思路：切 tab（如去训练/进度页）
- * 再切回设置时，正在编辑的 provider、熟练度、提示词、JSON 草稿不丢失。
- * config 仅在主动保存时变化，因此 useEffect([config]) 只在保存后把草稿同步回已保存值，
- * 不会在切 tab 时清掉草稿。
+ * 设置页编辑状态。常规设置与提示词在停止输入后自动保存；
+ * 高级 JSON 保留显式校验/应用，切换页面时编辑内容不会丢失。
  */
 export interface SettingsEditor {
   draft: AIConfig;
@@ -96,6 +93,7 @@ export function useSettingsDraft(
     }
     onSave(res.config);
     setDraft(res.config);
+    message.success('配置已应用');
   };
 
   return {
