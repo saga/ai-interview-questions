@@ -339,7 +339,7 @@ export default function SettingsPanel({
               恢复默认文本
             </Button>
             <Button type="primary" icon={<SaveOutlined />} onClick={handleSave}>
-              保存 JSON 配置
+              应用 JSON 配置
             </Button>
           </Space>
         </Space>
@@ -440,7 +440,7 @@ export default function SettingsPanel({
           </Typography.Text>
         </Space>
         <Space align="center" wrap>
-          <Typography.Text>主题达标线</Typography.Text>
+          <Typography.Text>复习推荐分数线</Typography.Text>
           <InputNumber
             min={0}
             max={100}
@@ -449,7 +449,7 @@ export default function SettingsPanel({
             addonAfter="分"
             onChange={(value) => setDraft((current) => ({ ...current, masteryThreshold: value ?? 75 }))}
           />
-          <Typography.Text type="secondary">主题平均分达到此分数后不再推荐为薄弱项</Typography.Text>
+          <Typography.Text type="secondary">答题平均分低于此分数时，会优先出现在复习建议中</Typography.Text>
         </Space>
       </Space>
       <Typography.Title level={5}>AI 引擎</Typography.Title>
