@@ -41,13 +41,15 @@ Waterfall 常用于需要明确阶段门、正式签署和集中切换的工作�
 
 可信度来自持续交付可靠结果，而不是术语数量。任务开始前确认目标和权限；执行中保留证据并及时报告风险；交付时说明完成范围、已知限制和下一步。发现错误时尽早说明，避免为了维持表面进度而让问题扩大。
 
-## 自我检查
+## 自测
 
 - 是否知道当前问题的业务 Owner 和技术 Owner？
 - 是否区分事实、假设、建议和正式决定？
 - 是否在自己的授权范围内操作？
 - 交付是否有接收人、证据和后续责任？
 
+1. 客户要求技术顾问直接承诺生产变更日期，但依赖团队尚未确认，顾问应如何回应并推进？
+2. 当技术顾问发现客户数据可能被未经批准地用于演示时，应采取哪些步骤，如何保留决策责任？
 ## 参考资料
 
 - [Discovering SAP Activate: Implementation Tools and Methodology](https://learning.sap.com/courses/discovering-sap-activate-implementation-tools-and-methodology) — 了解 SAP 项目阶段、交付物和协作方式。

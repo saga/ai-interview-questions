@@ -35,4 +35,4 @@ Ho-Ren-So（报告、联络、商量）强调及时共享信息和寻求意见�
 ## 参考资料
 
 - [Discovering SAP Activate: Implementation Tools and Methodology](https://learning.sap.com/courses/discovering-sap-activate-implementation-tools-and-methodology) — 项目治理与沟通背景。
-- [SAP Technology Consultant Professional Certificate](https://www.coursera.org/professional-certificates/sap-technology-consultant) — 技术顾问沟通与风险协作。
+- [Implementation](https://help.sap.com/docs/cloud-alm/feature-scope-description/implementation) — SAP Cloud ALM 提供项目状态、任务、风险和团队责任管理能力，可作为项目汇报与升级机制的工具背景。

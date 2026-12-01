@@ -33,4 +33,4 @@ SAP 项目中的任务通常跨功能顾问、开发、Basis、集成、安全�
 ## 参考资料
 
 - [Discovering SAP Activate: Implementation Tools and Methodology](https://learning.sap.com/courses/discovering-sap-activate-implementation-tools-and-methodology) — 项目阶段、工作流和交付管理。
-- [SAP Technology Consultant Professional Certificate](https://www.coursera.org/professional-certificates/sap-technology-consultant) — 技术顾问协作与交付能力。
+- [Implementation](https://help.sap.com/docs/cloud-alm/feature-scope-description/implementation) — SAP Cloud ALM 支持项目任务、用户故事、负责人、状态和风险管理。
