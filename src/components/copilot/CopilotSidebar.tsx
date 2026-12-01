@@ -8,8 +8,10 @@ import {
   ReloadOutlined,
   ScheduleOutlined,
 } from '@ant-design/icons';
-import { Bubble, Prompts, Sender } from '@ant-design/x';
+import { Bubble, Prompts, Sender, Think, ThoughtChain, Welcome } from '@ant-design/x';
 import type { BubbleListProps } from '@ant-design/x';
+import { XMarkdown } from '@ant-design/x-markdown';
+import '@ant-design/x-markdown/themes/light.css';
 import { Button, Flex, Space, Typography, message as antMessage } from 'antd';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useIsMobile } from '../../hooks/useIsMobile';
@@ -66,9 +68,12 @@ async function chatCopilot(
   history: { role: 'user' | 'assistant'; content: string }[],
   newContent: string,
 ): Promise<string> {
-  const candidates = config.providers.filter((p) => p.enabled && isEntryValid(p));
+  const candidates = config.providers.filter((p) => p.enabled && isEntryValid(p) && (import.meta.env.DEV || (p.id !== 'copilot-sdk' && p.id !== 'codebuddy-sdk')));
   if (candidates.length === 0) {
-    fail('未配置可用的 AI 引擎，请先在设置中配置', { providers: config.providers.map((p) => ({ id: p.id, enabled: p.enabled, model: p.model })) });
+    const localSdkConfigured = config.providers.some((p) => p.enabled && isEntryValid(p) && (p.id === 'copilot-sdk' || p.id === 'codebuddy-sdk'));
+    fail(localSdkConfigured
+      ? '当前部署环境不提供本机 Copilot / CodeBuddy SDK 服务。请在安装了对应 SDK 的本机开发环境中启动应用。'
+      : '未配置可用的 AI 引擎，请先在设置中配置', { providers: config.providers.map((p) => ({ id: p.id, enabled: p.enabled, model: p.model })) });
   }
   let lastErr: unknown;
   for (const entry of candidates) {
@@ -141,7 +146,7 @@ function loadConversationContext(trackId: LearningTrackId): ConversationContext 
   return initialConversationContext();
 }
 const role: BubbleListProps['role'] = {
-  assistant: { placement: 'start', variant: 'borderless', style: { maxWidth: '94%', margin: '0 0 8px', boxShadow: 'none' }, classNames: { root: 'copilot-assistant-bubble', content: 'copilot-assistant-message' }, styles: { content: { boxShadow: 'none', padding: '10px 12px', maxWidth: '100%' } }, footer: (<Space size={0}><Button type="text" size="small" icon={<ReloadOutlined />} /><Button type="text" size="small" icon={<CopyOutlined />} /><Button type="text" size="small" icon={<LikeOutlined />} /><Button type="text" size="small" icon={<DislikeOutlined />} /></Space>) },
+  assistant: { placement: 'start', variant: 'borderless', style: { maxWidth: '100%', margin: '0 0 4px', boxShadow: 'none' }, classNames: { root: 'copilot-assistant-bubble', content: 'copilot-assistant-message' }, styles: { content: { boxShadow: 'none', padding: '6px 0', maxWidth: '100%' } }, footer: (<Space size={0}><Button type="text" size="small" icon={<ReloadOutlined />} /><Button type="text" size="small" icon={<CopyOutlined />} /><Button type="text" size="small" icon={<LikeOutlined />} /><Button type="text" size="small" icon={<DislikeOutlined />} /></Space>) },
   user: { placement: 'end', style: { margin: '0 0 8px' }, styles: { content: { boxShadow: '0 1px 4px rgba(0,0,0,0.12)', borderRadius: 12 } } },
 };
 export default function CopilotSidebar({ open, onClose, config, profile, session, currentQuestion, onSessionComplete, agentInterview, interviewContext, onInterviewContextConsumed, initialLearningPrompt, onLearningPromptConsumed, trackId, bank, courseLabel }: CopilotSidebarProps) {
@@ -661,14 +666,16 @@ export default function CopilotSidebar({ open, onClose, config, profile, session
         top: 0,
         right: 0,
         bottom: 0,
-        width: 'min(92vw, 420px)',
+        width: '100vw',
+        maxWidth: '100vw',
+        left: 0,
         minWidth: 0,
         zIndex: 1000,
         background: '#fff',
         display: 'flex',
         flexDirection: 'column',
-        borderLeft: '1px solid #dce4ef',
-        boxShadow: '-12px 0 36px rgba(24,39,75,0.16)',
+        borderLeft: 0,
+        boxShadow: 'none',
       }
     : {
         width: open ? width : 0,
@@ -704,9 +711,16 @@ export default function CopilotSidebar({ open, onClose, config, profile, session
         {currentQuestion && !chatQuestion && (<div className="copilot-context"><div className="copilot-context-label">正在辅导</div><div className="copilot-context-value">{currentQuestion.topic} · {currentQuestion.difficulty}</div></div>)}
         {conversationContext.endedAt && (<div className="copilot-context" style={{ background: '#fffbe6', borderColor: '#ffe58f' }}><div className="copilot-context-label">上一场训练已结束</div><div className="copilot-context-value">回复「下一题」开始新一轮{isAiTrack ? '，或「开始模拟面试」' : ''}。</div></div>)}
         {chatQuestion && (<div className="copilot-context" style={{ maxHeight: 220, overflowY: 'auto' }}><div className="copilot-context-label">题目模式 · {conversationContext.mode} · 已练 {convSession?.questions.length ?? 0} 题</div><Typography.Text strong>{chatQuestion.question}</Typography.Text>{chatQuestion.formats.choice && (<div style={{ marginTop: 8 }}>{chatQuestion.formats.choice.options.map((option, i) => (<div key={`${chatQuestion.id}-${i}`} style={{ fontSize: 12, marginTop: 4 }}>{String.fromCharCode(65 + i)}. {option}</div>))}</div>)}</div>)}
-        <div ref={listRef} style={{ flex: 1, overflowY: 'auto', padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
-          {messages.length === 0 ? (<><div className="copilot-welcome"><div className="copilot-welcome-title">你好，我来陪你练</div><div className="copilot-welcome-copy">解释考点、拆解思路、给出提示，也可以根据你的薄弱项安排下一步。</div></div><Prompts className="copilot-prompts" vertical title={<div className="copilot-prompts-title">从这里开始</div>} items={quickPrompts.map((p) => ({ key: p.key, description: p.label }))} onItemClick={(info) => handleSend(info?.data?.description as string)} />{!configReady && (<Typography.Text type="warning" style={{ fontSize: 12 }}>尚未配置 AI 引擎，Copilot 将无法联网作答。请先在“设置”中配置 DeepSeek / OpenRouter / Gemini / 本地模型等。</Typography.Text>)}</>) : (<Bubble.List items={messages.map((m) => ({ key: m.key, role: m.role, content: m.content, loading: false }))} role={role} autoScroll />)}
-          {loading && (<Bubble placement="start" content="思考中…" loading />)}
+        <div ref={listRef} className="copilot-message-list" style={{ flex: 1, overflowY: 'auto', padding: 12, display: 'flex', flexDirection: 'column', gap: 8 }}>
+          {messages.length === 0 ? (<><Welcome className="copilot-welcome" variant="borderless" title="你好，我来陪你练" description="解释考点、拆解思路、给出提示，也可以根据你的薄弱项安排下一步。" /><Prompts className="copilot-prompts" vertical title={<div className="copilot-prompts-title">从这里开始</div>} items={quickPrompts.map((p) => ({ key: p.key, description: p.label }))} onItemClick={(info) => handleSend(info?.data?.description as string)} />{!configReady && (<Typography.Text type="warning" style={{ fontSize: 12 }}>尚未配置 AI 引擎，Copilot 将无法联网作答。请先在“设置”中配置 DeepSeek / OpenRouter / Gemini / 本地模型等。</Typography.Text>)}</>) : (<Bubble.List items={messages.map((m) => ({ key: m.key, role: m.role, content: m.role === 'assistant' ? <XMarkdown className="x-markdown-light">{m.content}</XMarkdown> : m.content, loading: false }))} role={role} autoScroll />)}
+          {loading && (
+            <Bubble placement="start" variant="borderless" content={(
+              <Space direction="vertical" size={6} style={{ width: '100%' }}>
+                <Think title="正在思考" loading defaultExpanded={false}>正在处理问题并组织回答。</Think>
+                <ThoughtChain items={[{ key: 'request', title: '调用 AI 引擎', status: 'loading', description: '等待模型响应' }]} />
+              </Space>
+            )} />
+          )}
           {/* ── 面试面板（与「Agent 面试」页共用同一份会话状态，故直接由状态渲染）──
               刻意不把题目塞进 messages：messages 是纯字符串、会被持久化，而题目/反馈是
               运行时的派生视图。用 effect 把状态同步成消息，既会重复追加（StrictMode 双调用），
@@ -766,8 +780,10 @@ export default function CopilotSidebar({ open, onClose, config, profile, session
           <Button size="small" icon={<ProductOutlined />} onClick={() => handleSend('请给我一点解题提示，不要直接给答案')}>给提示</Button>
           {convSession && convSession.questions.length>0 && (<Button size="small" onClick={() => handleSend('结束')}>结束训练</Button>)}
         </Flex>
-        <div style={{ padding: 12, borderTop: '1px solid #f0f0f0' }}>
-          <Sender value={input} onChange={setInput} onSubmit={() => handleSend(input)} loading={loading} placeholder={configReady ? '输入问题，Shift+Enter 换行…' : '可先说“给我出一道题”；普通问答需配置 AI…'} disabled={loading || (isAiTrack && (agentInterview.submitting || agentInterview.continuing)) || interviewBusy} />
+        <div className="copilot-composer">
+          <Sender className="copilot-sender" value={input} onChange={setInput} onSubmit={(value) => handleSend(value)} loading={loading}
+            placeholder={configReady ? '输入问题，Shift+Enter 换行…' : '可先说“给我出一道题”；普通问答需配置 AI…'}
+            disabled={loading || (isAiTrack && (agentInterview.submitting || agentInterview.continuing)) || interviewBusy} />
         </div>
       </>)}
       </div>
