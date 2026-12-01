@@ -145,7 +145,6 @@ export function useTrainingSession(message: MessageApi, onRestart: () => void, t
   const handleSaveConfig = (c: AIConfig) => {
     setConfig(c);
     saveConfig(c);
-    message.success('设置已保存');
   };
 
   const handleToggleCategory = (category: string) => {
