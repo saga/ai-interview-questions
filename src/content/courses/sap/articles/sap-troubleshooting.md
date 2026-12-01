@@ -53,8 +53,7 @@
 2. CPU 高、接口成功和重启恢复分别能证明什么，不能证明什么？
 3. 哪些生产操作必须先确认授权、影响范围和回退方法？
 
-## 延伸学习
-
+## 参考资料
 - [SAP HANA Monitoring and Performance Tuning](https://learning.sap.com/courses/sap-hana-monitoring-and-performance-tuning)：学习紧急分析、根因分析和主动监控。
 - [SAP Cloud ALM Operations](https://support.sap.com/en/alm/sap-cloud-alm/operations.html)：了解 SAP 运行监控能力。
 

@@ -26,14 +26,19 @@ Region 是云服务所在的地理区域；Availability Zone（AZ）通常是区
 
 云平台显示虚拟机 CPU 和内存正常，但 SAP 事务响应时间增加。进一步检查发现数据库存储卷的延迟显著升高。此时应把云存储指标与 HANA 持久化和查询时间关联，确认是否由存储层、备份活动或资源争用导致。只检查主机 CPU 会错过真正的瓶颈。
 
+## 云虚拟机、负载均衡与可用区设计
+
+云端 SAP 景观可能由虚拟机、托管数据库、网络网关、负载均衡器、块存储和备份服务组成。TSM 应理解资源规格、可用区、网络子网、路由、安全组、存储性能等级和维护事件如何影响 SAP 应用。虚拟机在线不等于 SAP 实例健康；负载均衡器后端健康也不等于业务事务成功。
+
+评审高可用时，应确认关键组件是否跨故障域部署、负载均衡健康检查是否能反映应用状态、共享存储是否存在单点、故障切换是否会影响会话和接口，以及恢复后如何验证业务。云服务商与 SAP 的责任边界应按合同和具体服务模式确认。
+
 ## 自测
 
 1. 多个 AZ 部署为什么仍可能存在共享故障点？
 2. 为什么存储延迟可能比容量使用率更能解释数据库性能问题？
 3. 云资源变更前应核对哪些 SAP 支持和业务影响？
 
-## 延伸学习
-
+## 参考资料
 - [Technical Implementation and Operation I](https://learning.sap.com/courses/technical-implementation-and-operation-i-of-sap-s-4hana-and-sap-business-suite)：学习 SAP 技术系统和运行基础。
 - [SAP HANA Administration](https://learning.sap.com/courses/installing-and-administering-sap-hana)：了解数据库监控和运行管理。
 

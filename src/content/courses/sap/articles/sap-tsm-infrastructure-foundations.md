@@ -34,14 +34,19 @@ TSM 应维护责任矩阵，明确谁监控主机、谁管理操作系统、谁�
 
 主机 CPU、内存均正常，用户仍无法完成采购订单。检查发现浏览器到负载均衡正常，应用请求也到达 SAP，但后端调用一个外部供应商验证服务时持续超时。此时继续扩容 SAP 主机没有依据。应追踪外部依赖、网络连接、调用超时和失败处理，并明确外部服务不可用时的业务策略。
 
+## 虚拟机与云基础设施的运行视角
+
+SAP 工作负载可能运行在物理服务器、虚拟机或云实例上。TSM 应关注实例规格、CPU 与内存预留、存储类型和延迟、网络带宽、可用区放置、快照策略及宿主机维护事件。虚拟机“处于运行状态”并不代表 SAP 应用获得了足够的计算资源；资源争用、存储抖动和网络丢包都可能表现为应用响应变慢。
+
+容量或配置优化应基于业务负载和测量证据：先建立正常时段与峰值时段基线，再比较 CPU ready/steal、内存压力、磁盘延迟、网络丢包、SAP 工作进程和数据库等待等信号。变更实例规格、存储等级或网络配置前，需确认云服务责任边界、维护窗口、成本影响、回退方案和业务验证人。
+
 ## 自测
 
 1. DNS、TCP、TLS 和应用服务分别可能产生什么故障表现？
 2. 为什么 CPU 和内存正常不能证明业务服务健康？
 3. 云托管场景下，为什么必须先确认合同和共享责任边界？
 
-## 延伸学习
-
+## 参考资料
 - [Technical Implementation and Operation I](https://learning.sap.com/courses/technical-implementation-and-operation-i-of-sap-s-4hana-and-sap-business-suite)：学习 SAP 技术实施和运行基础。
 - [Installing and Administering SAP HANA](https://learning.sap.com/courses/installing-and-administering-sap-hana)：学习 HANA 安装、管理、监控、备份恢复和安全。
 

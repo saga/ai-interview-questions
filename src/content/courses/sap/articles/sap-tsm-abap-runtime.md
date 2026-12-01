@@ -28,14 +28,19 @@ TSM 通常负责确认业务影响、收集事务和时间信息、协调 Basis/
 
 用户反映月末报表长时间无响应。检查发现 Dialog 工作进程大量处于等待状态，且同一时间有多个大型后台作业运行。团队需要进一步分析等待类型、数据库调用、作业窗口和业务优先级，判断是否存在资源竞争或作业排程问题。简单增加 Dialog 进程可能只是转移瓶颈，也可能增加数据库压力。
 
+## ABAP 与 NetWeaver 运行时定位
+
+ABAP 应用运行时问题可能来自工作进程耗尽、短转储、锁等待、更新失败、后台作业、RFC 或 ICM 通信，也可能由数据库性能和外部接口引起。TSM 应先收集事务或业务对象、发生时间、用户、应用服务器实例、作业名称、错误文本和最近变更，再交给 Basis/ABAP 专家判断。
+
+NetWeaver 的版本、Kernel、Support Package、ABAP 或 Java 技术栈会影响可用工具和排查路径。TSM 不应把某个版本的事务码或参数当作所有客户系统的统一标准。升级或迁移前需核对目标版本支持矩阵、附加组件、定制代码和接口兼容性。
+
 ## 自测
 
 1. Dispatcher 和 Work Process 分别承担什么职责？
 2. 为什么工作进程忙不能单独证明应用服务器资源不足？
 3. 重试更新失败的业务操作前，为什么必须确认业务对象状态？
 
-## 延伸学习
-
+## 参考资料
 - [Technical Implementation and Operation I](https://learning.sap.com/courses/technical-implementation-and-operation-i-of-sap-s-4hana-and-sap-business-suite)：学习 SAP 系统运行、监控和故障排查。
 - [Using Local Monitoring Tools](https://learning.sap.com/courses/technical-implementation-and-operation-i-of-sap-s-4hana-and-sap-business-suite/using-local-monitoring-tools)：了解本地监控、日志和跟踪工具。
 

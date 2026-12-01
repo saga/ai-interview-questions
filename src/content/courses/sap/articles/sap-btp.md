@@ -38,7 +38,7 @@ BTP 账号、目录、子账号、环境和服务实例的治理方式需要与�
 2. 为什么 BTP 服务选型必须核对区域、许可和生命周期？
 3. 外部供应商门户如何保证跨租户或跨供应商的数据隔离？
 
-## 延伸学习
+## 参考资料
 
 - [SAP BTP 文档](https://help.sap.com/docs/btp)：查阅平台服务、架构和使用指南。
 - [SAP BTP 产品页面](https://www.sap.com/products/technology-platform.html)：了解平台能力范围；实施时以具体服务文档和合同为准。

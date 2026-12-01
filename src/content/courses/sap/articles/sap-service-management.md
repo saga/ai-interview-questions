@@ -48,8 +48,7 @@ SAP Service Management 关注企业如何销售、交付和结算面向客户的
 2. 为什么 SLA 必须定义计时规则和暂停条件？
 3. 服务任务完成后，为什么仍需客户确认、工时/物料核对和结算？
 
-## 延伸学习
-
+## 参考资料
 - [SAP Help Portal](https://help.sap.com/)：根据企业采用的 SAP Service 产品和版本，查阅对应服务合同、服务订单和现场服务文档。
 - [SAP Customer Experience](https://www.sap.com/products/crm.html)：了解 SAP 客户体验产品组合；具体功能以目标产品文档为准。
 

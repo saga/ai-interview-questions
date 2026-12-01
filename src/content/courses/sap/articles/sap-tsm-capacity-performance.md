@@ -34,14 +34,19 @@
 
 改进项应包含业务问题、基线、目标、根因证据、方案、风险、变更、测试结果和上线后测量。改进完成后要验证指标是否真正改善，并检查是否把瓶颈转移到其他组件。
 
+## 面向业务结果的配置优化
+
+容量管理不是单纯增加 CPU 或内存。TSM 应把业务增长预测、交易量峰值、月末批处理、用户并发、接口吞吐和数据增长与基础设施及 SAP 工作负载基线关联。分析时区分资源饱和、配置不当、应用逻辑低效、数据库等待和网络瓶颈，再由对应专家提出优化方案。
+
+配置变更要明确性能目标、业务窗口、测试环境、监控指标、成本影响、审批、回退条件和变更后观察期。优化结果应以相同负载或可比时间窗口验证，例如关键事务响应时间、批处理完成时间、错误率和业务积压，而不是只比较某一时刻的 CPU 百分比。
+
 ## 自测
 
 1. 为什么性能基线必须覆盖月末和批处理窗口？
 2. CPU 高、内存压力和磁盘延迟分别可能指向哪些问题？
 3. 如何证明一次性能优化改善了业务结果，而不是只改变了一个技术指标？
 
-## 延伸学习
-
+## 参考资料
 - [SAP HANA - Monitoring and Performance Tuning](https://learning.sap.com/courses/sap-hana-monitoring-and-performance-tuning)：官方课程涵盖紧急分析、根因分析和主动监控。
 - [Locating Databases in SAP HANA Cockpit](https://learning.sap.com/courses/installing-and-administering-sap-hana/locating-databases-in-sap-hana-cockpit_cd7acbcf-49b7-45e3-a020-0134cb33535e)：了解数据库状态、告警和资源观察。
 

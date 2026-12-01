@@ -54,8 +54,7 @@ SAP Cloud Identity Services 等服务可参与身份认证、身份目录和身�
 2. 最小权限和职责分离解决的风险有何不同？
 3. 为什么授权测试必须包含负向测试和组织范围测试？
 
-## 延伸学习
-
+## 参考资料
 - [SAP Cloud Identity Services 文档](https://help.sap.com/docs/cloud-identity-services)：了解身份认证和身份生命周期能力。
 - [SAP S/4HANA Cloud 文档](https://help.sap.com/docs/SAP_S4HANA_CLOUD)：按目标 Edition 查阅应用授权与角色配置。
 

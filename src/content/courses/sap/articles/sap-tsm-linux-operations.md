@@ -32,14 +32,19 @@ Linux 内存需要区分已使用、缓存、可回收内存和真正的内存�
 
 监控发现数据库主机某挂载点使用率持续增长。不能立即删除最旧文件。先确认挂载点用途、增长来源、是否为数据库日志或备份目录，再查看保留策略和备份状态。若是日志目录，需由数据库团队判断日志备份和清理机制；若是应用日志，应检查异常日志增长并按保留规则处理。完成后验证空间趋势和业务服务。
 
+## Linux 与 SAP 运行环境的联合排查
+
+SAP 系统的 Linux 主机检查应围绕业务现象收集证据，而不是只看 CPU 使用率。常见检查包括进程与服务状态、CPU load、内存和 swap、文件系统空间与 inode、磁盘延迟、网络连接、DNS、时间同步、系统日志以及 SAP 实例相关进程。需要把操作系统时间与 SAP 应用、HANA 和监控平台时间对齐。
+
+TSM 可以要求 Linux 团队提供命令输出、日志时间范围和主机标识，并把它们关联到 SAP SID、实例和受影响事务。生产主机上的重启、进程终止、文件删除和内核参数调整都属于高风险操作，应由获授权团队按变更流程执行。
+
 ## 自测
 
 1. 为什么 Linux 内存 used 值不能单独证明内存不足？
 2. 文件系统使用率高时，为什么不应直接删除大文件？
 3. 进程存在或服务 active 为什么不等于业务健康？
 
-## 延伸学习
-
+## 参考资料
 - [Technical Implementation and Operation I](https://learning.sap.com/courses/technical-implementation-and-operation-i-of-sap-s-4hana-and-sap-business-suite)：了解 SAP 技术系统运行和监控背景。
 - [Using Local Monitoring Tools](https://learning.sap.com/courses/technical-implementation-and-operation-i-of-sap-s-4hana-and-sap-business-suite/using-local-monitoring-tools)：学习本地监控工具、日志和跟踪的用途。
 

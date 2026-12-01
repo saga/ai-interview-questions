@@ -49,8 +49,7 @@ SAP Activate 课程将方法与实施工具、SAP Cloud ALM、Clean Core 和工�
 2. 为什么 Realize 阶段不能只验证单个配置项？
 3. 上线决策需要哪些测试、数据、运维和风险证据？
 
-## 延伸学习
-
+## 参考资料
 - [Discovering SAP Activate - Implementation Tools and Methodology](https://learning.sap.com/courses/discovering-sap-activate-implementation-tools-and-methodology)：课程涵盖方法基础、Cloud ALM、Clean Core、工具链、工作流和转型路径。
 - [SAP Activate Roadmap Viewer](https://go.support.sap.com/roadmapviewer/)：结合具体产品和项目类型查看实施路线与活动。
 

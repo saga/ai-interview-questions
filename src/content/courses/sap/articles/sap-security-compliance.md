@@ -37,8 +37,7 @@ SAP 安全不是单独的授权配置工作。企业需要保护身份、业务�
 3. 日志为什么不一定自动构成充分的审计证据？
 4. 紧急访问结束后还需要哪些复核和撤权动作？
 
-## 延伸学习
-
+## 参考资料
 - [SAP Cloud Identity Services 文档](https://help.sap.com/docs/cloud-identity-services)：了解身份管理相关能力。
 - [SAP Trust Center](https://www.sap.com/about/trust-center.html)：查阅 SAP 安全、合规和信任相关资料。
 - [SAP S/4HANA Cloud 文档](https://help.sap.com/docs/SAP_S4HANA_CLOUD)：按目标产品确认具体安全配置和责任范围。

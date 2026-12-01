@@ -56,8 +56,7 @@ Fit-to-Standard workshop 应围绕一个具体业务场景开展：明确触发�
 2. 为什么流程调整应先于定制开发评估？
 3. Fit-to-Standard workshop 结束后，哪些产物需要进入设计和测试追溯链？
 
-## 延伸学习
-
+## 参考资料
 - [Discovering SAP Activate：Implementation Tools and Methodology](https://learning.sap.com/courses/discovering-sap-activate-implementation-tools-and-methodology)：学习 SAP Activate、Fit-to-Standard、Clean Core 和项目工具链。
 - [SAP Best Practices](https://rapid.sap.com/bp/)：查看适用产品和范围的标准业务流程内容。
 

@@ -39,8 +39,7 @@ SAP S/4HANA 提供与业务对象和分析场景相关的模型；CDS Views 可�
 2. 如何判断报表延迟来自数据刷新还是源系统交易处理？
 3. 为什么语义层需要业务所有者参与定义？
 
-## 延伸学习
-
+## 参考资料
 - [SAP Analytics Cloud 文档](https://help.sap.com/docs/SAP_ANALYTICS_CLOUD)：了解分析和报表能力。
 - [SAP S/4HANA Cloud 文档](https://help.sap.com/docs/SAP_S4HANA_CLOUD)：查阅业务数据模型和分析相关内容。
 

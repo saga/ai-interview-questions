@@ -59,8 +59,7 @@ IT Service Consultant 通常负责业务上下文、需求澄清、影响分析�
 2. “希望增加一个审批字段”属于完整需求吗？还需要了解哪些业务规则？
 3. 工单已分派给 Basis，但财务积压仍未处理。顾问还需要跟进哪些事项？
 
-## 延伸学习
-
+## 参考资料
 - [SAP Activate：实施工具与方法](https://learning.sap.com/courses/discovering-sap-activate-implementation-tools-and-methodology)：了解项目阶段、工作流、交付和协作方式。
 - [SAP Cloud ALM 文档](https://help.sap.com/docs/cloud-alm)：了解实施与运行场景中的任务、监控和协作能力。
 

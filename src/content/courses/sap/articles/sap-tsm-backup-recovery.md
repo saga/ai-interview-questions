@@ -33,6 +33,12 @@ SAP 系统可能使用不同数据库平台，备份命令、日志机制、工�
 
 主机存储故障导致 HANA 无法启动。恢复团队确认最近一次数据备份、日志备份链、备份介质和加密密钥均可访问，随后在恢复环境执行恢复。数据库启动后，财务团队核对关键过账和未结业务，接口团队确认是否存在待重放消息。恢复服务还要验证用户登录、关键事务和批处理。最终记录实际 RPO/RTO 与目标差距。
 
+## 恢复方案与业务验收
+
+备份恢复设计必须覆盖数据库、应用配置、文件系统、接口配置、证书和必要的基础设施依赖。发生故障时，恢复顺序要考虑身份、网络、数据库、应用实例、消息队列和外围系统之间的依赖关系。数据库恢复成功并不代表整个 SAP 业务服务已经恢复。
+
+TSM 应确认恢复目标由业务定义，收集实际恢复时间和可恢复点证据，并协调业务负责人执行关键事务验证、接口补偿和数据对账。恢复演练要记录未覆盖的组件、人工步骤、供应商依赖和实际 RTO/RPO，不应只以备份作业成功率作为结论。
+
 ## 自测
 
 1. 数据备份和日志备份分别解决什么问题？
@@ -40,8 +46,7 @@ SAP 系统可能使用不同数据库平台，备份命令、日志机制、工�
 3. 数据库恢复后还需要哪些业务验证？
 4. HANA 与 ASE 的备份恢复操作为什么不能混用？
 
-## 延伸学习
-
+## 参考资料
 - [Installing and Administering SAP HANA](https://learning.sap.com/courses/installing-and-administering-sap-hana)：SAP Learning 官方课程，包含备份、恢复、监控和安全。
 - [Describing Backup and Recovery](https://learning.sap.com/courses/installing-and-administering-sap-hana/describing-backup-and-recovery_dec3af1b-a4bb-4b44-a183-64b7e6e3a10b)：学习数据备份、日志备份和恢复概念。
 

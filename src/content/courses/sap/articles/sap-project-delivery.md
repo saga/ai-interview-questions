@@ -36,8 +36,7 @@ SAP 项目由多个工作流共同推进：业务流程、应用配置、开发�
 2. 风险、问题、假设和依赖应如何区分？
 3. 哪些信息必须在上线前移交给运行团队？
 
-## 延伸学习
-
+## 参考资料
 - [Discovering SAP Activate - Implementation Tools and Methodology](https://learning.sap.com/courses/discovering-sap-activate-implementation-tools-and-methodology)：了解实施方法、工作流和项目工具链。
 - [SAP Cloud ALM Implementation](https://support.sap.com/en/alm/sap-cloud-alm/implementation.html)：了解实施项目管理相关能力。
 

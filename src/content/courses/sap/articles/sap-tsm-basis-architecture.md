@@ -38,14 +38,19 @@ TSM 应理解工作边界：可以协助确认业务影响、收集时间戳和�
 
 一组用户通过特定入口访问时出现超时，其他用户正常。调查应先比较入口、负载均衡路由、应用实例和用户群体，而不是直接重启整个 SAP 系统。若问题集中在某实例，Basis 团队进一步检查实例资源和工作进程；若集中在某网络路径，则转交网络团队。恢复后验证登录、关键业务事务和后台作业。
 
+## NetWeaver、ABAP 平台与数据库管理边界
+
+SAP NetWeaver 是许多传统 SAP 环境的技术基础，承担 ABAP 或 Java 应用运行、通信和集成等平台能力。TSM 需要能够读懂客户系统使用的 NetWeaver 版本、Support Package、Kernel、实例拓扑和维护状态，并识别升级或迁移时的兼容性依赖。具体管理界面和操作步骤会随 NetWeaver 版本及 ABAP/Java 技术栈不同而变化，不能把某一版本的事务码或工具路径当成通用操作。
+
+数据库也不应被简化为“HANA”。部分现存或特定 SAP 产品景观仍可能使用 SAP ASE（Sybase）等数据库。排查时应先确认数据库产品、版本、实例、备份方式、支持状态和应用连接，再选择对应的诊断工具。HANA 的监控视图和备份恢复方法不能直接套用到 Sybase；TSM 负责识别技术边界、收集业务影响和协调数据库专家，不代替 DBA 执行高风险操作。
+
 ## 自测
 
 1. 为什么数据库可用不等于 SAP 业务可用？
 2. 一个系统由多个应用实例组成时，部分实例异常可能产生什么现象？
 3. TSM 在生产系统重启或参数修改前应确认哪些事项？
 
-## 延伸学习
-
+## 参考资料
 - [Technical Implementation and Operation I of SAP S/4HANA and SAP Business Suite](https://learning.sap.com/courses/technical-implementation-and-operation-i-of-sap-s-4hana-and-sap-business-suite)：SAP Learning 官方课程，涵盖系统技术基础、授权、通信、Fiori、监控、故障排查和系统操作。
 
 ## 从系统组件到服务依赖

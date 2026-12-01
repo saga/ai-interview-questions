@@ -41,8 +41,7 @@ SAP 系统进入生产后，工作的重点会从“功能是否实现”转向�
 2. 为什么事件恢复后仍可能需要 Problem 和 Change？
 3. 紧急变更为何不能完全取消审计和事后复核？
 
-## 延伸学习
-
+## 参考资料
 - [SAP Cloud ALM Operations](https://support.sap.com/en/alm/sap-cloud-alm/operations.html)：了解 SAP 运行监控和服务运营能力。
 - [SAP Cloud ALM 文档](https://help.sap.com/docs/cloud-alm)：核对当前产品支持的运行功能。
 

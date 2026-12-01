@@ -30,14 +30,19 @@ DR 关注区域级故障、重大数据损坏或关键依赖不可用等场景�
 
 主要云区域发生重大故障。团队启动 DR 计划，在备用环境恢复数据库和应用，切换入口和接口端点。数据库恢复后，业务团队核对关键交易，集成团队确认待处理消息，安全团队验证证书和身份配置。业务部门按照优先级逐步恢复交易，而不是在所有组件刚启动时就宣布全面恢复。
 
+## 高可用与灾难恢复架构评审
+
+高可用（HA）解决单点组件或局部故障时如何维持服务；灾难恢复（DR）处理站点、区域或重大基础设施故障后的恢复。评审时要识别应用层、数据库层、共享存储、网络入口、身份服务和外围接口各自的冗余设计，不能只确认“有第二台服务器”。
+
+TSM 应与客户确认业务定义的 RTO、RPO、故障场景、切换触发人、数据复制模式、DNS 或负载均衡切换、依赖系统顺序和恢复验证步骤。定期演练要记录实际切换耗时、数据损失、未恢复依赖和业务验收结果。架构图上的冗余只有经过演练，才能证明满足业务连续性目标。
+
 ## 自测
 
 1. HA 与 DR 的故障范围有什么不同？
 2. 为什么数据库复制不能代替独立备份？
 3. DR 演练为什么必须包含业务部门和外围系统？
 
-## 延伸学习
-
+## 参考资料
 - [Installing and Administering SAP HANA](https://learning.sap.com/courses/installing-and-administering-sap-hana)：学习 HANA 管理、备份恢复和安全。
 - [SAP HANA Backup and Recovery lesson](https://learning.sap.com/courses/installing-and-administering-sap-hana/describing-backup-and-recovery_dec3af1b-a4bb-4b44-a183-64b7e6e3a10b)：理解恢复点和恢复依赖。
 
