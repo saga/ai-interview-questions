@@ -3,6 +3,8 @@ import type { TableColumnsType } from 'antd';
 import { UndoOutlined, SaveOutlined, DeleteOutlined, ClearOutlined, ArrowUpOutlined, ArrowDownOutlined } from '@ant-design/icons';
 import { Suspense, lazy, useEffect, useState, type Dispatch, type SetStateAction } from 'react';
 import type { AIConfig } from '../../schemas/ai-config';
+import type { ProviderId } from '../../schemas/common';
+import { isProviderSupported } from '../../ai/providerAvailability';
 import { chromeAvailability, type ChromeAvailability } from '../../ai/chrome';
 import { DEFAULT_LOCAL_BASE_URL } from '../../ai/local';
 import { DEFAULT_CONFIG, stringifyConfig } from '../../storage/settings';
@@ -123,9 +125,6 @@ interface Props {
   setActiveTab: Dispatch<SetStateAction<string>>;
   updateProvider: (index: number, patch: Partial<AIConfig['providers'][number]>) => void;
   moveProvider: (index: number, direction: -1 | 1) => void;
-  updateProficiency: (key: keyof AIConfig['proficiency'], value: number | null) => void;
-  handleFormSave: () => void;
-  handlePromptSave: () => void;
   handleSave: () => void;
 }
 
@@ -141,13 +140,12 @@ export default function SettingsPanel({
   setActiveTab,
   updateProvider,
   moveProvider,
-  updateProficiency,
-  handleFormSave,
-  handlePromptSave,
   handleSave,
 }: Props) {
   const { message } = AntdApp.useApp();
   const [availability, setAvailability] = useState<ChromeAvailability | null>(null);
+  const [supportedProviderIds, setSupportedProviderIds] = useState<Set<ProviderId>>(new Set(['deepseek', 'google']));
+  const providerDetectionKey = JSON.stringify(draft.providers.map((provider) => [provider.id, provider.baseUrl ?? '', provider.apiKey]));
   const [logs, setLogs] = useState<ErrorLogEntry[]>([]);
   const [logsLoading, setLogsLoading] = useState(false);
   const [logKind, setLogKind] = useState<'all' | 'error' | 'audit' | 'runtime'>('all');
@@ -185,6 +183,21 @@ export default function SettingsPanel({
       if (timer) clearInterval(timer);
     };
   }, []);
+
+  // 只展示当前运行环境真正具备的引擎。本地服务与本机 SDK 接口每 15 秒复查一次。
+  useEffect(() => {
+    let alive = true;
+    const check = async () => {
+      const results = await Promise.all(draft.providers.map(async (provider) => ({
+        id: provider.id,
+        supported: await isProviderSupported(provider),
+      })));
+      if (alive) setSupportedProviderIds(new Set(results.filter((item) => item.supported).map((item) => item.id)));
+    };
+    void check();
+    const timer = setInterval(() => { void check(); }, 15000);
+    return () => { alive = false; clearInterval(timer); };
+  }, [providerDetectionKey]);
 
   // Monaco JSON Schema：由 Zod 单一来源派生，提供校验/补全/悬停（z.toJSONSchema）
   useEffect(() => {
@@ -227,35 +240,18 @@ export default function SettingsPanel({
         showIcon
         closable
         style={{ marginBottom: 16 }}
-        message="配置分为四部分"
+        message="设置说明"
         description={
           <>
-            基础配置管理出题开关和 AI 引擎，熟练度管理学习算法，提示词管理 AI 指令；
-            需要批量修改或导入导出完整配置时，再使用“高级 JSON”。所有配置仅保存在本机浏览器。
+            基础设置管理出题选项和 AI 引擎；提示词与常规设置修改后自动保存。只有批量修改或导入导出完整配置时，才需要使用“高级 JSON”。配置保存在本机浏览器。
             <br />
-            AI 引擎按列表顺序组成降级链，失败时自动尝试下一个。可用引擎：
-            <ul style={{ margin: '8px 0 0', paddingLeft: 20 }}>
-              <li>
-                <code>chrome</code> —— 浏览器内置 AI，无需密钥；
-              </li>
-              <li>
-                <code>local</code> —— 本机 OpenAI 兼容服务（默认 {DEFAULT_LOCAL_BASE_URL}），无需密钥；
-              </li>
-              <li>
-                <code>deepseek</code> / <code>google</code>（Gemini）—— 云端直连，需 API Key；
-              </li>
-              <li>
-                <code>copilot-sdk</code> —— 使用本机 Copilot CLI 登录态，无需 API Key；模型可填 <code>auto</code>。仅 Vite 开发模式提供此运行时。
-              </li>
-              <li>
-                <code>codebuddy-sdk</code> —— 使用本机 CodeBuddy CLI 登录态，无需 API Key；模型留空时使用 CLI 默认模型。仅 Vite 开发模式提供此运行时。
-              </li>
-            </ul>
+            AI 引擎会检查当前环境是否支持：本地服务未启动、浏览器不支持内置 AI，或本机 SDK 接口不存在时，相应选项不会显示。引擎按列表顺序尝试，失败后自动切换到下一个。
+            <br />
             浏览器侧密钥并非安全机密，请勿使用高权限生产密钥。
           </>
         }
       />
-      {availability && (
+      {availability && availability !== 'unavailable' && (
         <Alert
           type={AVAILABILITY_TEXT[availability].type}
           showIcon
@@ -267,7 +263,7 @@ export default function SettingsPanel({
         activeKey={activeTab}
         items={[
           { key: 'settings', label: '基础配置' },
-          { key: 'proficiency', label: '熟练度' },
+          { key: 'proficiency', label: '学习情况' },
           { key: 'prompts', label: '提示词' },
           { key: 'json', label: '高级 JSON' },
           { key: 'logs', label: '日志' },
@@ -311,48 +307,20 @@ export default function SettingsPanel({
             </div>
             <Input.TextArea autoSize={{ minRows: 5, maxRows: 16 }} value={promptDraft.agentOpening} onChange={(event) => setPromptDraft((current) => ({ ...current, agentOpening: event.target.value }))} />
           </div>
-          {/* wrap：窄屏下两个按钮并排会顶出容器（375px 下可用宽度仅约 351px）。 */}
-          <Space style={{ width: '100%', justifyContent: 'flex-end' }} wrap>
-            <Button onClick={() => setPromptDraft({ agentInstructions: '', agentOpening: INTERVIEW_AGENT_OPENING_INSTRUCTION })}>恢复提示词默认值</Button>
-            <Button type="primary" icon={<SaveOutlined />} onClick={handlePromptSave}>保存提示词</Button>
+          <Space style={{ width: '100%' }} wrap>
+            <Button onClick={() => setPromptDraft({ agentInstructions: '', agentOpening: INTERVIEW_AGENT_OPENING_INSTRUCTION })}>恢复默认提示词</Button>
+            <Typography.Text type="secondary">修改后自动保存</Typography.Text>
           </Space>
         </Space>
       ) : activeTab === 'proficiency' ? (
-        <Space direction="vertical" style={{ width: '100%' }} size={16}>
-          <Alert
-            type="info"
-            showIcon
-            message="熟练度算法"
-            description="熟练度由得分、题目数量和跨训练会话的练习次数共同决定。开放题和选择题使用各自的评分权重；调整后会影响后续训练以及重新加载时的历史画像计算。"
-          />
-          <Typography.Title level={5} style={{ margin: 0 }}>题型权重</Typography.Title>
-          <Space wrap>
-            <Typography.Text>选择题权重</Typography.Text>
-            <InputNumber min={0.1} step={0.5} value={draft.proficiency.choiceWeight} onChange={(value) => updateProficiency('choiceWeight', value)} />
-            <Typography.Text>开放题权重</Typography.Text>
-            <InputNumber min={0.1} step={0.5} value={draft.proficiency.openWeight} onChange={(value) => updateProficiency('openWeight', value)} />
-          </Space>
-          <Typography.Title level={5} style={{ margin: 0 }}>熟练度构成</Typography.Title>
-          <Space wrap>
-            <Typography.Text>基础系数</Typography.Text>
-            <InputNumber min={0} max={1} step={0.05} value={draft.proficiency.baseCoefficient} onChange={(value) => updateProficiency('baseCoefficient', value)} />
-            <Typography.Text>题量系数</Typography.Text>
-            <InputNumber min={0} max={1} step={0.05} value={draft.proficiency.questionCoefficient} onChange={(value) => updateProficiency('questionCoefficient', value)} />
-            <Typography.Text>训练次数系数</Typography.Text>
-            <InputNumber min={0} max={1} step={0.05} value={draft.proficiency.practiceCoefficient} onChange={(value) => updateProficiency('practiceCoefficient', value)} />
-          </Space>
-          <Typography.Text type="secondary">三个构成系数建议总和为 1，实际结果会限制在 0-100%。</Typography.Text>
-          <Typography.Title level={5} style={{ margin: 0 }}>证据置信度</Typography.Title>
-          <Space wrap>
-            <Typography.Text>题量平滑值</Typography.Text>
-            <InputNumber min={0.1} step={1} value={draft.proficiency.questionConfidenceSmoothing} onChange={(value) => updateProficiency('questionConfidenceSmoothing', value)} />
-            <Typography.Text>训练次数平滑值</Typography.Text>
-            <InputNumber min={0.1} step={1} value={draft.proficiency.practiceConfidenceSmoothing} onChange={(value) => updateProficiency('practiceConfidenceSmoothing', value)} />
-          </Space>
-          {/* wrap：窄屏下两个按钮并排会顶出容器（375px 下可用宽度仅约 351px）。 */}
-          <Space style={{ width: '100%', justifyContent: 'flex-end' }} wrap>
-            <Button type="primary" icon={<SaveOutlined />} onClick={handleFormSave}>保存熟练度设置</Button>
-          </Space>
+        <Space direction="vertical" style={{ width: '100%' }} size={12}>
+          <Typography.Title level={5} style={{ margin: 0 }}>学习情况如何计算</Typography.Title>
+          <Typography.Paragraph style={{ marginBottom: 0 }}>
+            系统会综合答题得分、练习题量和不同训练场次的表现，自动判断每个主题的学习情况。多做几次、稳定答对，比单次答得好更能说明已经掌握。
+          </Typography.Paragraph>
+          <Typography.Paragraph type="secondary" style={{ marginBottom: 0 }}>
+            不需要手动调整计算参数。学习记录增加后，进度和复习建议会自动更新。
+          </Typography.Paragraph>
         </Space>
       ) : activeTab === 'json' ? (
         <Space direction="vertical" style={{ width: '100%' }} size={16}>
@@ -371,7 +339,7 @@ export default function SettingsPanel({
               恢复默认文本
             </Button>
             <Button type="primary" icon={<SaveOutlined />} onClick={handleSave}>
-              保存 JSON 配置
+              应用 JSON 配置
             </Button>
           </Space>
         </Space>
@@ -472,7 +440,7 @@ export default function SettingsPanel({
           </Typography.Text>
         </Space>
         <Space align="center" wrap>
-          <Typography.Text>主题达标线</Typography.Text>
+          <Typography.Text>复习推荐分数线</Typography.Text>
           <InputNumber
             min={0}
             max={100}
@@ -481,7 +449,7 @@ export default function SettingsPanel({
             addonAfter="分"
             onChange={(value) => setDraft((current) => ({ ...current, masteryThreshold: value ?? 75 }))}
           />
-          <Typography.Text type="secondary">主题平均分达到此分数后不再推荐为薄弱项</Typography.Text>
+          <Typography.Text type="secondary">答题平均分低于此分数时，会优先出现在复习建议中</Typography.Text>
         </Space>
       </Space>
       <Typography.Title level={5}>AI 引擎</Typography.Title>
@@ -540,11 +508,9 @@ export default function SettingsPanel({
               )}
             </Space>
           ),
-        }))}
+        })).filter((item) => supportedProviderIds.has(item.key as ProviderId))}
       />
-      <Space style={{ marginBottom: 16, width: '100%', justifyContent: 'flex-end' }} wrap>
-        <Button type="primary" icon={<SaveOutlined />} onClick={handleFormSave}>保存可视化设置</Button>
-      </Space>
+      <Typography.Text type="secondary">设置修改后自动保存。未检测到的本地引擎会自动隐藏。</Typography.Text>
         </>
       )}
       <Divider />
