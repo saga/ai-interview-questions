@@ -246,7 +246,7 @@ export default function ProgressPage({ profile, nodes, courseId, onGoTrain, cove
                     </Typography.Text>
                   </Space>
                   <Typography.Text type="secondary" style={{ fontSize: 12 }}>
-                    熟练度 {c.proficiency}% · 已练 {c.attempted}/{c.totalTopics} 题 · 达标 {c.mastered}
+                    {masteryLabel(c.proficiency / 100)} · 已练 {c.attempted}/{c.totalTopics} 个主题 · 达到目标 {c.mastered}
                   </Typography.Text>
                 </Space>
                 <Progress
