@@ -422,7 +422,7 @@ export default function App() {
                 剩余 {fmt(remaining)}
               </Tag>
             )}
-            {phase === 'home' && selectedTrackId && runtimeTrackId === 'ai' && (
+            {phase === 'home' && selectedTrackId && (
               <Button
                 type={configReady ? 'text' : 'primary'}
                 size="small"
@@ -430,7 +430,7 @@ export default function App() {
                 onClick={() => goPage('settings')}
                 title={configReady ? 'AI 已配置' : 'AI 未配置'}
               >
-                {isMobile ? undefined : configReady ? 'AI ✓' : 'AI 未配置'}
+                {isMobile ? undefined : configReady ? 'AI 设置' : '配置 AI'}
               </Button>
             )}
             {showCopilot && (
