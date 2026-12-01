@@ -69,8 +69,7 @@ SAP 系统按业务对象和业务流程组织能力，但企业的真实工作�
 2. 为什么修复单笔发票不能证明采购流程问题已经解决？
 3. 发票处理失败时，哪些主数据、交易状态和控制点值得检查？
 
-## 延伸学习
-
+## 参考资料
 - [SAP S/4HANA Cloud 官方文档](https://help.sap.com/docs/SAP_S4HANA_CLOUD)：按目标业务范围查阅采购、销售、财务等流程的具体产品行为。
 - [SAP Activate：实施工具与方法](https://learning.sap.com/courses/discovering-sap-activate-implementation-tools-and-methodology)：了解如何在实施项目中通过标准流程和 Fit-to-Standard 识别流程差异。
 

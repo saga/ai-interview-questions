@@ -56,8 +56,7 @@ S/4HANA 可运行在本地环境，也可使用不同云产品形态。常见区
 2. Public Edition、Private Edition 和本地部署为何不能套用同一套运维责任假设？
 3. 为什么传输到生产环境前仍需验证接口凭证和目标环境差异？
 
-## 延伸学习
-
+## 参考资料
 - [SAP S/4HANA Cloud 官方文档](https://help.sap.com/docs/SAP_S4HANA_CLOUD)：按目标 Edition 和业务范围查阅产品行为。
 - [SAP Fiori Overview](https://help.sap.com/docs/SAP_FIORI_OVERVIEW)：了解 Fiori 应用体验和技术组成。
 - [SAP BTP 文档](https://help.sap.com/docs/btp)：了解扩展和集成平台能力。

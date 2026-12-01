@@ -72,8 +72,7 @@
 2. 如何证明自动审批没有绕过职责分离控制？
 3. 业务规则变化后，需求追溯链上哪些内容可能需要重新验证？
 
-## 延伸学习
-
+## 参考资料
 - [Discovering SAP Activate：实施工具与方法](https://learning.sap.com/courses/discovering-sap-activate-implementation-tools-and-methodology)：关注 Explore 阶段、Fit-to-Standard、工作流和交付物。
 - [SAP Activate 文档入口](https://www.sap.com/products/erp/activate-methodology.html)：了解 SAP Activate 的方法定位；具体项目活动应以目标产品和项目方法版本为准。
 

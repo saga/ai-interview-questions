@@ -47,8 +47,7 @@ Fiori Launchpad 为用户提供应用入口。用户看到的内容通常与业�
 2. 为什么隐藏按钮不能代替后端授权？
 3. 如何用真实岗位账号验证用户体验，而不是只检查页面外观？
 
-## 延伸学习
-
+## 参考资料
 - [SAP Fiori Overview](https://help.sap.com/docs/SAP_FIORI_OVERVIEW)：查阅 Fiori 架构和应用入口相关内容。
 - [SAP Fiori Design Guidelines](https://experience.sap.com/fiori-design/)：了解交互、布局和设计原则。
 

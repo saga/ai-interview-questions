@@ -36,14 +36,19 @@ SAP 环境可能使用本地监控工具、SAP HANA Cockpit、SAP Cloud ALM 和�
 
 监控平台提示接口失败率升高，但事件队列没有积压，业务团队也没有收到通知。调查发现告警只发送给平台管理员，没有映射到负责该业务接口的服务团队。修复不仅是改收件人，还要补充业务影响说明、升级条件、工单关联和恢复验证责任。
 
+## 通过运行证据优化性能与可用性
+
+“优化配置”不能从盲目调大参数或扩容开始。TSM 应先建立服务级基线，至少关联关键业务事务成功率、响应时间分位数、批处理完成时间、接口积压、应用实例状态、数据库等待、CPU、内存、存储延迟和网络质量。对照业务峰值和月末等特殊窗口，识别瓶颈发生在哪一层。
+
+每个优化建议应包含观察到的证据、影响范围、预期收益、风险、成本、变更责任团队、测试方式和回退条件。涉及 SAP 参数、数据库配置、虚拟机规格或负载均衡策略时，由对应的 Basis、DBA 或云基础设施团队评估和实施。变更后要用同一组指标验证性能和可用性是否改善，避免只以告警消失作为成功标准。
+
 ## 自测
 
 1. Metrics、Logs 和 Traces 分别适合回答什么问题？
 2. 为什么系统在线不能证明关键业务流程健康？
 3. 告警如何关联到事件、责任团队和业务恢复？
 
-## 延伸学习
-
+## 参考资料
 - [Using Local Monitoring Tools](https://learning.sap.com/courses/technical-implementation-and-operation-i-of-sap-s-4hana-and-sap-business-suite/using-local-monitoring-tools)：SAP Learning 关于本地监控工具的课程单元。
 - [SAP HANA - Monitoring and Performance Tuning](https://learning.sap.com/courses/sap-hana-monitoring-and-performance-tuning)：学习 HANA 监控和性能分析。
 - [SAP Cloud ALM Operations](https://support.sap.com/en/alm/sap-cloud-alm/operations.html)：了解 SAP 运行监控能力。

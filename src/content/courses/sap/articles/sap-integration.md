@@ -50,8 +50,7 @@ SAP Integration Suite 等平台可用于设计、连接和监控集成流程；�
 3. 为什么需要同时检查消息状态和 SAP 业务对象状态？
 4. 接口故障恢复前，如何避免重复创建订单或重复付款？
 
-## 延伸学习
-
+## 参考资料
 - [SAP Integration Suite 文档](https://help.sap.com/docs/integration-suite)：查阅集成能力和运行监控。
 - [SAP API Business Hub](https://api.sap.com/)：查看 SAP API、事件和集成内容；使用前需确认目标产品版本和 API 状态。
 

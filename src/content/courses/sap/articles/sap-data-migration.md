@@ -58,8 +58,7 @@ SAP S/4HANA Migration Cockpit 等工具可支持特定迁移对象和场景，�
 2. 主数据、交易数据和历史数据的迁移策略有什么不同？
 3. 为什么上线后的回退比恢复一份数据库备份复杂？
 
-## 延伸学习
-
+## 参考资料
 - [SAP S/4HANA Cloud 文档](https://help.sap.com/docs/SAP_S4HANA_CLOUD)：按目标 Edition 查阅 Migration Cockpit 和迁移对象限制。
 - [Discovering SAP Activate](https://learning.sap.com/courses/discovering-sap-activate-implementation-tools-and-methodology)：理解迁移活动如何纳入实施阶段和项目工作流。
 

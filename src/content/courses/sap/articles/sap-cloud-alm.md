@@ -43,8 +43,7 @@ Cloud ALM 显示某接口反复失败。调查发现失败消息主要是同一�
 2. Cloud ALM 与 ITSM 各自应承担哪些职责？
 3. 如何把接口失败告警关联到业务对象和业务影响？
 
-## 延伸学习
-
+## 参考资料
 - [SAP Cloud ALM Operations](https://support.sap.com/en/alm/sap-cloud-alm/operations.html)：了解运行管理能力。
 - [SAP Cloud ALM Implementation](https://support.sap.com/en/alm/sap-cloud-alm/implementation.html)：了解实施管理能力。
 - [SAP Cloud ALM Help Portal](https://help.sap.com/docs/cloud-alm)：查阅当前产品文档和支持范围。

@@ -46,8 +46,7 @@ Side-by-side 扩展通常把新增能力放在 SAP BTP 等独立平台，通过 
 2. 为什么 Side-by-side 扩展并不自动意味着更简单或更安全？
 3. 如何判断一个扩展是否符合目标产品的 Clean Core 和支持要求？
 
-## 延伸学习
-
+## 参考资料
 - [Discovering SAP Activate - Implementation Tools and Methodology](https://learning.sap.com/courses/discovering-sap-activate-implementation-tools-and-methodology)：课程涵盖 Clean Core 和工具链。
 - [SAP BTP 文档](https://help.sap.com/docs/btp)：了解平台服务和扩展能力。
 - [ABAP Cloud 文档](https://help.sap.com/docs/abap-cloud)：了解 ABAP Cloud 开发模型及相关约束。

@@ -47,8 +47,7 @@ SAP 测试的目标不是证明页面能够打开，而是证明业务流程在�
 3. 如何设计测试，证明某个用户既能完成岗位任务，又不能执行越权操作？
 4. 环境配置差异如何进入上线检查？
 
-## 延伸学习
-
+## 参考资料
 - [SAP Cloud ALM 文档](https://help.sap.com/docs/cloud-alm)：查阅实施项目中的测试管理和缺陷协作能力。
 - [Discovering SAP Activate](https://learning.sap.com/courses/discovering-sap-activate-implementation-tools-and-methodology)：了解测试与实施工作流的关系。
 
