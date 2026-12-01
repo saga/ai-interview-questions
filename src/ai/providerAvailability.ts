@@ -7,7 +7,7 @@ const PROBE_TIMEOUT_MS = 1800;
 async function probe(
   url: string,
   init: RequestInit,
-  accept: (response: Response) => boolean,
+  accept: (response: Response) => boolean | Promise<boolean>,
 ): Promise<boolean> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), PROBE_TIMEOUT_MS);
