@@ -181,7 +181,7 @@ export default function copilotSdkPlugin(): Plugin {
   const clientLifecycle = new CopilotSdkClientLifecycle<CopilotClient>(async () => {
     // Keep the locally authenticated identity in Node and expose no ambient tools to this one-shot provider.
     const { CopilotClient } = await import('@microsoft/copilot-sdk');
-    return new CopilotClient({ mode: 'empty', useLoggedInUser: true });
+    return new CopilotClient({ mode: 'empty', github: { useLoggedInUser: true } });
   });
 
   async function getClient(): Promise<CopilotClient> {
@@ -275,7 +275,7 @@ export default function copilotSdkPlugin(): Plugin {
 
             const candidate = await copilot.createSession({
               model,
-              streaming: false,
+              events: { streaming: false },
               systemMessage: { content: system },
             });
             session = candidate;
