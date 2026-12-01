@@ -6,6 +6,7 @@ import type { Plugin } from 'vite';
 const BODY_LIMIT = 180 * 1024;
 const REQUEST_TIMEOUT_MS = 120_000;
 const COMPLETE_PATH = '/api/copilot-sdk/complete';
+const STATUS_PATH = '/api/copilot-sdk/status';
 
 type ChatMessage = { role: 'user' | 'assistant'; content: string };
 
@@ -206,6 +207,25 @@ export default function copilotSdkPlugin(): Plugin {
           pathname = new URL(req.url || '/', 'http://vite.local').pathname;
         } catch {
           next();
+          return;
+        }
+        if (pathname === STATUS_PATH) {
+          try {
+            assertSameOrigin(req);
+            if (req.method !== 'GET') throw new HttpError(405, '该接口只允许 GET。');
+            const client = await getClient();
+            const auth = await client.getAuthStatus();
+            respond(res, 200, {
+              available: true,
+              authenticated: auth.isAuthenticated === true,
+              authType: auth.authType ?? null,
+              login: auth.login ?? null,
+            });
+          } catch (error) {
+            if (res.destroyed || res.writableEnded) return;
+            const message = error instanceof Error ? error.message : String(error);
+            respond(res, 503, { available: false, authenticated: false, error: message });
+          }
           return;
         }
         if (pathname !== COMPLETE_PATH) {
