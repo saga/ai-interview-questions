@@ -145,7 +145,7 @@ export default function SettingsPanel({
   const { message } = AntdApp.useApp();
   const [availability, setAvailability] = useState<ChromeAvailability | null>(null);
   const [providerDetection, setProviderDetection] = useState<Partial<Record<ProviderId, ProviderDetection>>>({});
-  const providerDetectionKey = JSON.stringify(draft.providers.map((provider) => [provider.id, provider.baseUrl ?? '', provider.apiKey]));
+  const providerDetectionKey = JSON.stringify(draft.providers.map((provider) => [provider.id, provider.model, provider.baseUrl ?? '', provider.apiKey]));
   const [logs, setLogs] = useState<ErrorLogEntry[]>([]);
   const [logsLoading, setLogsLoading] = useState(false);
   const [logKind, setLogKind] = useState<'all' | 'error' | 'audit' | 'runtime'>('all');
@@ -474,7 +474,7 @@ export default function SettingsPanel({
                     unavailable: '环境不可用',
                   }[providerDetection[provider.id]!.state]}
                 </Tag>
-              ) : <Tag>检测中</Tag>
+              ) : <Tag>检测中</Tag>}
               <Button
                 size="small"
                 type="text"
@@ -495,6 +495,9 @@ export default function SettingsPanel({
           ),
           children: (
             <Space direction="vertical" style={{ width: '100%' }}>
+              {providerDetection[provider.id] && (
+                <Typography.Text type="secondary">{providerDetection[provider.id]!.detail}</Typography.Text>
+              )}
               <Input
                 addonBefore="模型"
                 value={provider.model}
