@@ -30,8 +30,6 @@ export interface SettingsEditor {
   updateProvider: (index: number, patch: Partial<AIConfig['providers'][number]>) => void;
   moveProvider: (index: number, direction: -1 | 1) => void;
   updateProficiency: (key: keyof AIConfig['proficiency'], value: number | null) => void;
-  handleFormSave: () => void;
-  handlePromptSave: () => void;
   handleSave: () => void;
 }
 
@@ -48,7 +46,7 @@ export function useSettingsDraft(
   }));
   const [activeTab, setActiveTab] = useState('settings');
 
-  // 仅在主动保存（config 变化）后把草稿同步回已保存值；切 tab 不触发，草稿得以保留。
+  // 已保存配置变化时同步编辑态；切换页面不会丢失草稿。
   useEffect(() => {
     setDraft(config);
     setText(stringifyConfig(config));
@@ -57,6 +55,19 @@ export function useSettingsDraft(
       agentOpening: config.prompts?.agentOpening ?? INTERVIEW_AGENT_OPENING_INSTRUCTION,
     });
   }, [config]);
+
+  // 常规表单和提示词自动保存；JSON 编辑器仍保留显式校验/应用，
+  // 避免半截 JSON 在输入过程中被写入。
+  useEffect(() => {
+    const prompts = {
+      agentInstructions: promptDraft.agentInstructions.trim() || undefined,
+      agentOpening: promptDraft.agentOpening.trim() || undefined,
+    };
+    const next: AIConfig = { ...draft, prompts };
+    if (stringifyConfig(next) === stringifyConfig(config)) return;
+    const timer = setTimeout(() => onSave(next), 600);
+    return () => clearTimeout(timer);
+  }, [draft, promptDraft, config, onSave]);
 
   const updateProvider = (index: number, patch: Partial<AIConfig['providers'][number]>) => {
     setDraft((current) => ({
@@ -92,26 +103,6 @@ export function useSettingsDraft(
     setDraft(res.config);
   };
 
-  const handleFormSave = () => {
-    const next = { ...draft, masteryThreshold: draft.masteryThreshold ?? 75, proficiency: draft.proficiency };
-    setDraft(next);
-    setText(stringifyConfig(next));
-    onSave(next);
-    message.success('设置已保存');
-  };
-
-  const handlePromptSave = () => {
-    const prompts = {
-      agentInstructions: promptDraft.agentInstructions.trim() || undefined,
-      agentOpening: promptDraft.agentOpening.trim() || undefined,
-    };
-    const next = { ...draft, prompts };
-    setDraft(next);
-    setText(stringifyConfig(next));
-    onSave(next);
-    message.success('提示词已保存');
-  };
-
   return {
     draft,
     setDraft,
@@ -124,8 +115,6 @@ export function useSettingsDraft(
     updateProvider,
     moveProvider,
     updateProficiency,
-    handleFormSave,
-    handlePromptSave,
     handleSave,
   };
 }
