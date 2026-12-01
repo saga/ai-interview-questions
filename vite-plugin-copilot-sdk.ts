@@ -1,4 +1,4 @@
-import type { CopilotClient, CopilotSession } from '@github/copilot-sdk';
+import type { CopilotClient, CopilotSession } from '@microsoft/copilot-sdk';
 import { CopilotSdkClientLifecycle } from './src/ai/copilotSdkLifecycle';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { Plugin } from 'vite';
@@ -180,7 +180,7 @@ async function disconnectSession(session: CopilotSession, abortTurn: boolean): P
 export default function copilotSdkPlugin(): Plugin {
   const clientLifecycle = new CopilotSdkClientLifecycle<CopilotClient>(async () => {
     // Keep the locally authenticated identity in Node and expose no ambient tools to this one-shot provider.
-    const { CopilotClient } = await import('@github/copilot-sdk');
+    const { CopilotClient } = await import('@microsoft/copilot-sdk');
     return new CopilotClient({ mode: 'empty', useLoggedInUser: true });
   });
 
