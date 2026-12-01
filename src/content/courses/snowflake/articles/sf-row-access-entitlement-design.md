@@ -1,52 +1,47 @@
 # Row Access Policy 与金融数据授权模型
 
+跨区域金融机构把客户账户放入统一数据集。东京团队只能查看日本客户，纽约团队只能查看美国客户；财富管理业务还要求客户经理只能查看自己负责的账户。为每个地区或客户经理复制一张表，会迅速增加维护和对账成本。Row Access Policy 可以在查询时根据授权上下文过滤行，但策略必须与真实业务 Entitlement 对齐。
 
-![Row Access Policy 查询授权路径](/diagrams/snowflake-row-access-policy.svg)
+## 对象授权与行级授权是两层控制
 
+Role 决定用户是否能访问数据库、Schema、表或视图；Row Access Policy 决定用户在获得对象访问后能看到哪些记录；Masking Policy 则控制敏感列如何呈现。
 
-## 表级 SELECT 授权后，如何限制用户可见的客户记录？
+因此，授予表级 SELECT 并不意味着用户可以看到全部客户行。反过来，Row Access Policy 也不能替代基础对象授权。
 
-为什么给分析师表级 SELECT 权限后，还需要限制他能看到哪些客户行？
+## 将业务 Entitlement 转成可执行规则
 
-## 学习目标
-理解对象授权与行级授权的区别，并将业务 Entitlement 转换为可验证策略。
+授权关系通常来自权威业务系统，例如用户与地区、客户经理与客户账户、法人实体与组织范围。策略应使用可信身份上下文匹配这些关系，而不是相信应用传入的 CUSTOMER_ID 或 REGION_CODE。
 
-## 业务场景
-跨区域金融机构把客户账户放入统一数据集。东京团队只能查看日本客户，纽约团队只能查看美国客户；财富管理业务还要求客户经理只能查看自己负责的账户。为每个地区或客户经理复制一张表会迅速增加维护和对账成本。
+授权映射表本身也需要保护。普通分析用户不应能够查看或修改所有人的授权关系；更新权限应由受控身份管理流程负责，并保留有效期、审批人和变更原因。
 
-## Row Access Policy 的作用
-Row Access Policy 在查询时按策略过滤行。它补充对象级授权，不取代 Role 对数据库、Schema、表和视图的基本权限。Role 决定是否能访问数据产品，行策略决定能看到哪些记录，Masking Policy 决定列值如何呈现。
+## 处理授权生命周期
 
-## 把业务 Entitlement 映射为行级规则
-授权关系表可以记录用户与地区：
+客户经理调岗、客户转移、团队重组和临时代理都会改变可见范围。授权模型应支持生效时间、失效时间和撤销机制。若只保留当前映射，历史查询可能无法解释当时用户为何可以看到某条记录。
 
-~~~sql
-CREATE TABLE GOVERNANCE.USER_REGION_ACCESS (
-  LOGIN_NAME STRING,
-  REGION_CODE STRING
-);
-CREATE OR REPLACE ROW ACCESS POLICY GOVERNANCE.REGION_POLICY
-AS (ROW_REGION STRING) RETURNS BOOLEAN ->
-  EXISTS (
-    SELECT 1 FROM GOVERNANCE.USER_REGION_ACCESS A
-    WHERE UPPER(A.LOGIN_NAME) = UPPER(CURRENT_USER())
-      AND A.REGION_CODE = ROW_REGION
-  );
-~~~
-
-策略还需附加到目标表。生产实现还要保护授权表自身，处理服务账号、过期授权、空值和角色上下文。授权表不能被普通用户直接读取，否则用户可能看到所有人的权限映射。
-
-## 有效期与角色上下文
-客户经理调岗或账户转移时，授权应按业务生效时间变化，而不是靠修改 SQL 中的角色名称。对临时授权还要定义自动到期和撤销机制。复杂策略可能增加查询成本，应结合 Query Profile 观察。
+对临时授权，应设置到期时间并定期清理。服务账号和批处理身份也应有明确的数据范围，不能因为它们不是人类用户就获得全量访问。
 
 ## 验证没有越权
-使用 POLICY_CONTEXT 可模拟策略上下文，但仍应在真实角色和会话中做集成测试。测试允许地区、禁止地区、无授权、过期授权、空地区、服务账号和角色继承。把返回行与独立授权清单对账；零行可能表示策略正确，也可能是授权映射缺失。
+
+用不同地区、客户经理和受限 Role 测试正向与负向场景；验证无授权、过期授权、空值、服务账号和角色继承。把查询返回行与独立授权清单对账。零行可能表示策略正确，也可能表示授权映射缺失，因此还要检查策略命中和数据质量。
+
+POLICY_CONTEXT 等能力可以帮助模拟策略上下文，但仍应在真实角色和会话中做集成测试。策略变更后，还要检查 View、CTAS、Unload、共享和自定义工具等访问路径是否保持一致。
+
+## 案例：客户经理调岗后仍能访问旧客户
+
+客户经理从日本团队调往美国团队，身份系统已经更新岗位，但客户账户映射仍保留旧地区授权。用户可以继续查看原客户数据。应同步更新权威 Entitlement，按业务生效日期撤销旧范围，再授予新范围，并通过负向测试确认旧账户不可见。
+
+## 场景分析
+
+客户经理调岗后，HR 系统已更新岗位，但客户账户 Entitlement 映射仍保留旧地区范围。Row Access Policy 继续返回旧客户记录。修复时应以权威身份和客户分配系统为准，更新有生效时间的授权映射，再分别验证当前和历史会话。不要让应用通过传入 CUSTOMER_ID 或 REGION_CODE 决定自己能看到哪些数据。
 
 ## 自测
-1. Role 的对象权限与 Row Access Policy 分别解决什么问题？
-2. 客户经理转岗后，如何让账户授权按业务生效时间变化？
-3. 为什么查询返回 0 行不能单独证明策略正确？
+
+1. Role、Row Access Policy 和 Masking Policy 是否分工清楚？
+2. 授权依据是否来自可信业务系统？
+3. 是否有有效期、撤销和临时授权机制？
+4. 是否测试真实会话、负向场景和数据导出路径？
 
 ## 参考资料
+
 - [Understanding Row Access Policies](https://docs.snowflake.com/en/user-guide/security-row-intro)
 - [Policy Context Function](https://docs.snowflake.com/en/sql-reference/functions/policy_context)

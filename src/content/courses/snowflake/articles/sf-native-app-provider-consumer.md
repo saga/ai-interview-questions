@@ -1,37 +1,37 @@
 # Native App Provider 与 Consumer 安全责任
 
-## 应用安装成功，为什么仍需要消费者授权
+Provider 发布 Native App，Consumer 安装后发现应用无法访问自己的数据。Native App 的安装、Application Role、Reference 和消费者授权共同决定应用能做什么。安装成功不是无限授权，应用发布者也不能假设自己可以读取消费者账户中的任意对象。
 
-Provider 发布 Native App，Consumer 安装后发现应用无法访问自己的数据。Native App 的安装、Application Role、Reference 和消费者授权共同决定应用能做什么。安装成功不是无限授权。
+## Provider 的责任
 
-## Provider 责任
+Provider 负责包内容、Setup Script、版本、Patch、Release Channel、应用权限请求和升级兼容。应用应只请求必要权限，清楚说明数据访问和外部连接用途。新增权限、Reference 或外部访问能力时，应解释业务目的和影响。
 
-Provider 负责包内容、Setup Script、版本、Patch、Release Channel、应用权限请求和升级兼容。应用应只请求必要权限，清楚说明数据访问和外部连接用途。
+发布前要测试安装、升级、失败恢复和卸载，确保 Setup Script 可重复执行，并避免隐式授予过宽权限。
 
-## Consumer 责任
+## Consumer 的责任
 
-Consumer 审查应用请求的权限，授予 Application Role，并决定是否允许应用引用本账户对象。消费者还要评估应用升级对数据访问和运行行为的影响。
+Consumer 审查应用请求的权限，授予 Application Role，并决定是否允许应用引用本账户对象。消费者还要评估应用升级对数据访问和运行行为的影响。安装后应确认哪些对象由 Provider 创建，哪些对象由 Consumer 提供，以及应用实际能够访问哪些数据。
 
-## 发布和升级
+## Reference 与数据访问
 
-测试安装、升级、回滚和权限变化；明确哪些对象由 Provider 创建，哪些由 Consumer 提供；避免 Setup Script 隐式授予过宽权限。应用升级后要重新验证关键业务路径。
+应用若需要读取消费者账户中的数据库、Schema 或其他对象，应通过受支持的 Reference 机制建立明确引用和授权。不能把应用安装成功当作对整个消费者账户的授权。消费者也应定期复核不再使用的应用和权限。
+
+## 发布和升级测试
+
+测试安装、升级、回滚和权限变化；明确 Provider 与 Consumer 各自创建和管理的对象；验证升级后原有数据和应用行为仍符合预期。应用升级如果新增权限请求，应由 Consumer 明确审查，而不是因为之前安装过应用就自动开放。
+
+## 案例：升级后应用要求新的数据访问权限
+
+Provider 为应用增加客户分层功能，需要访问 Consumer 的新 Schema。Consumer 应先核对新权限是否与应用用途一致，再在测试环境授权并验证结果。若该权限超出业务目的，应拒绝或要求 Provider 提供更窄的访问方式。
 
 ## 自测
 
-1. Native App 安装成功为什么不意味着可以访问消费者的所有表？
-2. Provider 和 Consumer 分别负责哪些安全决策？
-3. 升级 Native App 时为什么需要检查权限请求变化？
+1. Provider 是否清楚说明权限请求和外部访问用途？
+2. Consumer 是否审查 Application Role 和 Reference？
+3. 升级是否重新检查权限变化？
+4. 卸载和权限撤销是否有清理与验证流程？
 
 ## 参考资料
 
 - [Snowflake Native Apps Overview](https://docs.snowflake.com/en/developer-guide/native-apps/introduction)
 - [Native App Security](https://docs.snowflake.com/en/developer-guide/native-apps/security)
-
-## 权限请求与升级回归
-
-Provider 每次增加 Application Role 或 Reference Usage 时，都应解释新增权限的业务目的；Consumer 在升级前检查权限差异，并在测试环境验证应用行为。若升级需要访问新的消费者对象，应由消费者明确批准，而不是因为之前安装过应用就自动开放。升级测试还要覆盖降级、撤销权限和应用卸载后的残留对象。
-
-
-## 权限请求的适用边界与风险
-
-Native App 的安装权限、Application Role 和对消费者对象的引用授权是不同控制。Provider 不能仅凭应用安装就假设可以读取消费者所有数据；Consumer 也不能把应用升级视为无风险的软件更新。每次新增权限、对象引用或外部访问都应重新审查。
