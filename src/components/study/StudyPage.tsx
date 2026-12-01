@@ -35,6 +35,7 @@ import {
 import { XMarkdown } from '@ant-design/x-markdown';
 import '@ant-design/x-markdown/themes/light.css';
 import type { KnowledgeNode } from '../../schemas/knowledge';
+import { knowledgePriorityLabel } from '../../domain/knowledge/priorityLabel';
 import type { Question } from '../../schemas/question';
 import {
   CAMPUS_EMPLOYMENT_COURSE_TOPICS,
@@ -270,6 +271,7 @@ export default function StudyPage({ trackId, nodes, questions, onGoTrain, onAskT
               title: (
                 <Space size={6} wrap>
                   <Typography.Text>{node.name}</Typography.Text>
+                  <Tag color={node.priority === 'P0' ? 'red' : node.priority === 'P1' ? 'blue' : 'default'}>{knowledgePriorityLabel(node.priority, trackId)}</Tag>
                   {done && (
                     <CheckCircleFilled
                       style={{ color: '#389e0d' }}
@@ -468,6 +470,7 @@ export default function StudyPage({ trackId, nodes, questions, onGoTrain, onAskT
                   </Typography.Title>
                   <Space wrap size={6} style={{ marginTop: 6 }}>
                     <Tag>{labelForTopic(selectedNode.topic)}</Tag>
+                    <Tag color={selectedNode.priority === 'P0' ? 'red' : selectedNode.priority === 'P1' ? 'blue' : 'default'}>{knowledgePriorityLabel(selectedNode.priority, trackId)}</Tag>
                     {selectedArticle && (
                       <>
                         <Tag color="success">完整教程</Tag>

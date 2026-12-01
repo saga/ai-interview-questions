@@ -21,6 +21,7 @@ import {
   PlayCircleOutlined,
 } from '@ant-design/icons';
 import type { KnowledgeNode } from '../../schemas/knowledge';
+import { knowledgePriorityLabel } from '../../domain/knowledge/priorityLabel';
 import type { LearnerProfile } from '../../schemas/learner';
 import { LEARNING_TRACKS, type LearningTrackId } from '../../data/learningTracks';
 import {
@@ -43,15 +44,15 @@ function statusTag(status: LearningMapStatus) {
   return <Tag>未开始</Tag>;
 }
 
-function priorityTag(priority: KnowledgeNode['priority']) {
-  return <Tag color={priority === 'P0' ? 'red' : priority === 'P1' ? 'blue' : 'default'}>{priority}</Tag>;
+function priorityTag(priority: KnowledgeNode['priority'], trackId: LearningTrackId) {
+  return <Tag color={priority === 'P0' ? 'red' : priority === 'P1' ? 'blue' : 'default'}>{knowledgePriorityLabel(priority, trackId)}</Tag>;
 }
 
-function TopicDetail({ topic, onGoTrain }: { topic: LearningMapTopic; onGoTrain: () => void }) {
+function TopicDetail({ topic, trackId, onGoTrain }: { topic: LearningMapTopic; trackId: LearningTrackId; onGoTrain: () => void }) {
   return (
     <Card
       size="small"
-      title={<Space wrap>{topic.label}{statusTag(topic.status)}{priorityTag(topic.priority)}</Space>}
+      title={<Space wrap>{topic.label}{statusTag(topic.status)}{priorityTag(topic.priority, trackId)}</Space>}
       extra={<Button size="small" type="primary" icon={<PlayCircleOutlined />} onClick={onGoTrain}>进入训练</Button>}
     >
       <Row gutter={[12, 12]}>
@@ -178,7 +179,7 @@ export default function LearningMapPage({ profile, nodes, defaultTrackId, onGoTr
       </Row>
 
       {selectedTopic ? (
-        <TopicDetail topic={selectedTopic} onGoTrain={() => onGoTrain(trackId)} />
+        <TopicDetail topic={selectedTopic} trackId={trackId} onGoTrain={() => onGoTrain(trackId)} />
       ) : selectedBranch ? (
         <Card size="small" title={selectedBranch.label}>
           <Typography.Text type="secondary">这个分支包含 {selectedBranch.totalTopics} 个主题。</Typography.Text>
@@ -209,7 +210,7 @@ export default function LearningMapPage({ profile, nodes, defaultTrackId, onGoTr
                     <Typography.Text strong style={{ color: 'inherit' }}>{topic.label}</Typography.Text>
                     <Space size={4} wrap>
                       {statusTag(topic.status)}
-                      {priorityTag(topic.priority)}
+                      {priorityTag(topic.priority, trackId)}
                       {topic.attempts > 0 && <Typography.Text style={{ color: 'inherit', fontSize: 12 }}>{Math.round(topic.mastery * 100)}%</Typography.Text>}
                     </Space>
                     <Typography.Text style={{ color: 'inherit', fontSize: 11 }}>
@@ -246,7 +247,7 @@ export default function LearningMapPage({ profile, nodes, defaultTrackId, onGoTr
               >
                 <List.Item.Meta
                   avatar={topic.status === 'weak' ? <ExclamationCircleOutlined style={{ color: '#d48806' }} /> : <BookOutlined />}
-                  title={<Space wrap>{topic.label}{statusTag(topic.status)}{priorityTag(topic.priority)}</Space>}
+                  title={<Space wrap>{topic.label}{statusTag(topic.status)}{priorityTag(topic.priority, trackId)}</Space>}
                   description={topic.status === 'weak' ? `已作答 ${topic.attempts} 次 · 平均 ${topic.avgScore} 分` : '尚未开始 · 建议安排首次学习和训练'}
                 />
               </List.Item>
