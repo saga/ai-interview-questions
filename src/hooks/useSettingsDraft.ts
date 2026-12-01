@@ -29,7 +29,6 @@ export interface SettingsEditor {
   setActiveTab: Dispatch<SetStateAction<string>>;
   updateProvider: (index: number, patch: Partial<AIConfig['providers'][number]>) => void;
   moveProvider: (index: number, direction: -1 | 1) => void;
-  updateProficiency: (key: keyof AIConfig['proficiency'], value: number | null) => void;
   handleSave: () => void;
 }
 
@@ -59,10 +58,11 @@ export function useSettingsDraft(
   // 常规表单和提示词自动保存；JSON 编辑器仍保留显式校验/应用，
   // 避免半截 JSON 在输入过程中被写入。
   useEffect(() => {
-    const prompts = {
-      agentInstructions: promptDraft.agentInstructions.trim() || undefined,
-      agentOpening: promptDraft.agentOpening.trim() || undefined,
-    };
+    const agentInstructions = promptDraft.agentInstructions.trim();
+    const agentOpening = promptDraft.agentOpening.trim();
+    const prompts = agentInstructions || agentOpening !== INTERVIEW_AGENT_OPENING_INSTRUCTION
+      ? { agentInstructions: agentInstructions || undefined, agentOpening: agentOpening || undefined }
+      : undefined;
     const next: AIConfig = { ...draft, prompts };
     if (stringifyConfig(next) === stringifyConfig(config)) return;
     const timer = setTimeout(() => onSave(next), 600);
@@ -86,13 +86,6 @@ export function useSettingsDraft(
     });
   };
 
-  const updateProficiency = (key: keyof AIConfig['proficiency'], value: number | null) => {
-    setDraft((current) => ({
-      ...current,
-      proficiency: { ...current.proficiency, [key]: value ?? current.proficiency[key] },
-    }));
-  };
-
   const handleSave = () => {
     const res = parseConfigJSON(text);
     if (!res.ok) {
@@ -114,7 +107,6 @@ export function useSettingsDraft(
     setActiveTab,
     updateProvider,
     moveProvider,
-    updateProficiency,
     handleSave,
   };
 }
