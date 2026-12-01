@@ -37,13 +37,15 @@ SAP Best Practices 可以作为标准流程和配置的起点，但不能替代�
 
 Go-live checklist 应覆盖数据对账、未决缺陷、性能容量、监控告警、备份恢复、支持值班、用户培训、业务验收和回退演练。上线签署由客户授权角色作出。技术团队提供证据和风险说明，不替客户接受风险。
 
-## 自我检查
+## 自测
 
 - 环境差异是否可见并经过验证？
 - 配置和制品是否有版本记录？
 - 测试数据是否经过授权、脱敏和生命周期管理？
 - 发布步骤、回退条件和业务验证是否明确？
 
+1. 测试环境接口正常而生产环境返回 401 时，应按什么顺序比较环境差异，为什么不能直接扩大权限？
+2. 上线前发现测试数据包含未经批准的真实客户信息，实施团队应如何处置并确认上线条件？
 ## 参考资料
 
 - [SAP Technology Consultant Professional Certificate](https://www.coursera.org/professional-certificates/sap-technology-consultant) — 技术实施基础。

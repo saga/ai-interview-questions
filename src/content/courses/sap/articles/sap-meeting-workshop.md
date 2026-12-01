@@ -1,4 +1,4 @@
-# 客户会议与需求工作坊
+# 会议、Workshop 与会议纪要
 
 一次需求工作坊有十几名客户代表，大家不断提出“希望流程更灵活”“系统应该自动处理”等意见。会议结束后，团队却无法判断哪些是业务目标、哪些是具体需求、哪些只是解决方案建议。工作坊的价值不在于收集最多意见，而在于让参与者对问题、规则、范围和待决策事项形成可追踪的理解。
 
@@ -37,4 +37,4 @@ RACI 可以帮助识别执行和问责关系，但不能代替正式审批授权
 ## 参考资料
 
 - [Discovering SAP Activate: Implementation Tools and Methodology](https://learning.sap.com/courses/discovering-sap-activate-implementation-tools-and-methodology) — 项目阶段和协作方法。
-- [SAP Technology Consultant Professional Certificate](https://www.coursera.org/professional-certificates/sap-technology-consultant) — 技术顾问的客户沟通与交付背景。
+- [End-to-End Implementation Process](https://help.sap.com/docs/CloudALM/877c96cf971648b09ee0d0a64f7f4fef/8075da7928e64d96bd043b8e5f268adf.html) — SAP Cloud ALM 将 Fit-to-Standard Workshop、项目任务和测试用例关联到实施流程。
