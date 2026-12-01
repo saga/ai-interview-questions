@@ -7,6 +7,7 @@ import type { KnowledgeNode } from '../../schemas/knowledge';
 import type { CoverageReport, TopicSuggestion } from '../../domain/learner';
 import { WEAK_MASTERY } from '../../domain/learner';
 import { KNOWLEDGE_AREA_LABELS } from '../../domain/knowledge/nodes';
+import { knowledgePriorityLabel } from '../../domain/knowledge/priorityLabel';
 import { domainLabel, topicLabel } from '../../data/taxonomy';
 import { SNOWFLAKE_TOPIC_LABELS, type LearningTrackId } from '../../data/learningTracks';
 import SessionReplayDrawer from './SessionReplayDrawer';
@@ -140,12 +141,12 @@ export default function ProgressPage({ profile, nodes, courseId, onGoTrain, cove
       render: (_v, r) => topicLabel(r.node.topic),
     },
     {
-      title: '优先级',
+      title: '学习重点',
       key: 'priority',
-      width: 90,
+      width: 110,
       render: (_v, r) => (
         <Tag color={r.node.priority === 'P0' ? 'red' : r.node.priority === 'P1' ? 'blue' : 'default'}>
-          {r.node.priority}
+          {knowledgePriorityLabel(r.node.priority, courseId)}
         </Tag>
       ),
     },

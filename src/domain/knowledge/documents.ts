@@ -9,6 +9,7 @@
 // 纯函数，不依赖 React / LLM。
 
 import type { KnowledgeNode } from '../../schemas/knowledge';
+import { knowledgePriorityLabel } from './priorityLabel';
 import type { Question } from '../../schemas/question';
 import type { KnowledgeDocument, KnowledgeDocumentMetadata, RetrievalMode } from './types';
 
@@ -36,7 +37,7 @@ function choiceTypeLabel(type: 'single' | 'multiple'): string {
 export function knowledgeDocument(node: KnowledgeNode): KnowledgeDocument {
   const lines = [
     `知识点：${node.name}（${node.id}）`,
-    `领域：${node.area}｜主题：${node.topic}｜优先级：${node.priority}`,
+    `领域：${node.area}｜主题：${node.topic}｜学习重点：${knowledgePriorityLabel(node.priority)}`,
     `摘要：${node.summary}`,
   ];
   if (node.required.length > 0) {
