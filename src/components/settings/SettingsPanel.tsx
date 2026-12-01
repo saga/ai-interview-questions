@@ -4,7 +4,7 @@ import { UndoOutlined, SaveOutlined, DeleteOutlined, ClearOutlined, ArrowUpOutli
 import { Suspense, lazy, useEffect, useState, type Dispatch, type SetStateAction } from 'react';
 import type { AIConfig } from '../../schemas/ai-config';
 import type { ProviderId } from '../../schemas/common';
-import { isProviderSupported } from '../../ai/providerAvailability';
+import { detectProvider, type ProviderDetection } from '../../ai/providerAvailability';
 import { chromeAvailability, type ChromeAvailability } from '../../ai/chrome';
 import { DEFAULT_LOCAL_BASE_URL } from '../../ai/local';
 import { DEFAULT_CONFIG, stringifyConfig } from '../../storage/settings';
@@ -144,7 +144,7 @@ export default function SettingsPanel({
 }: Props) {
   const { message } = AntdApp.useApp();
   const [availability, setAvailability] = useState<ChromeAvailability | null>(null);
-  const [supportedProviderIds, setSupportedProviderIds] = useState<Set<ProviderId>>(new Set(['deepseek', 'google']));
+  const [providerDetection, setProviderDetection] = useState<Partial<Record<ProviderId, ProviderDetection>>>({});
   const providerDetectionKey = JSON.stringify(draft.providers.map((provider) => [provider.id, provider.baseUrl ?? '', provider.apiKey]));
   const [logs, setLogs] = useState<ErrorLogEntry[]>([]);
   const [logsLoading, setLogsLoading] = useState(false);
@@ -184,15 +184,14 @@ export default function SettingsPanel({
     };
   }, []);
 
-  // 只展示当前运行环境真正具备的引擎。本地服务与本机 SDK 接口每 15 秒复查一次。
+  // 环境状态与用户启用开关分开显示；本地服务和 SDK 状态每 15 秒复查。
   useEffect(() => {
     let alive = true;
     const check = async () => {
       const results = await Promise.all(draft.providers.map(async (provider) => ({
-        id: provider.id,
-        supported: await isProviderSupported(provider),
+        id: provider.id, detection: await detectProvider(provider),
       })));
-      if (alive) setSupportedProviderIds(new Set(results.filter((item) => item.supported).map((item) => item.id)));
+      if (alive) setProviderDetection(Object.fromEntries(results.map((item) => [item.id, item.detection])));
     };
     void check();
     const timer = setInterval(() => { void check(); }, 15000);
@@ -245,7 +244,7 @@ export default function SettingsPanel({
           <>
             基础设置管理出题选项和 AI 引擎；提示词与常规设置修改后自动保存。只有批量修改或导入导出完整配置时，才需要使用“高级 JSON”。配置保存在本机浏览器。
             <br />
-            AI 引擎会检查当前环境是否支持：本地服务未启动、浏览器不支持内置 AI，或本机 SDK 接口不存在时，相应选项不会显示。引擎按列表顺序尝试，失败后自动切换到下一个。
+            引擎列表是可配置项，不代表当前可调用。每项分别显示配置开关和环境检测结果：云端检查模型与密钥是否填写；Copilot 检查 SDK 运行状态及 GitHub 登录；CodeBuddy 检查 CLI / SDK 环境，CLI 登录态由首次调用验证；本地服务检查模型列表；Chrome 检查模型是否已就绪。
             <br />
             浏览器侧密钥并非安全机密，请勿使用高权限生产密钥。
           </>
@@ -463,7 +462,19 @@ export default function SettingsPanel({
             <Space wrap>
               <Switch checked={provider.enabled} onChange={(checked) => updateProvider(index, { enabled: checked })} />
               <span>{PROVIDER_LABELS[provider.id] ?? provider.id}</span>
-              <Tag color={provider.enabled ? 'green' : 'default'}>{provider.enabled ? '启用' : '停用'}</Tag>
+              <Tag color={provider.enabled ? 'green' : 'default'}>{provider.enabled ? '配置启用' : '配置停用'}</Tag>
+              {providerDetection[provider.id] ? (
+                <Tag color={{
+                  ready: 'success', 'needs-configuration': 'warning', 'needs-login': 'warning',
+                  'checking-login': 'processing', unavailable: 'error',
+                }[providerDetection[provider.id]!.state]}>
+                  {{
+                    ready: '环境就绪', 'needs-configuration': '待配置 / 未就绪',
+                    'needs-login': '需要登录', 'checking-login': '待首次调用验证',
+                    unavailable: '环境不可用',
+                  }[providerDetection[provider.id]!.state]}
+                </Tag>
+              ) : <Tag>检测中</Tag>
               <Button
                 size="small"
                 type="text"
@@ -508,9 +519,9 @@ export default function SettingsPanel({
               )}
             </Space>
           ),
-        })).filter((item) => supportedProviderIds.has(item.key as ProviderId))}
+        })).filter((item) => item.key !== 'local' || providerDetection.local?.state === 'ready')}
       />
-      <Typography.Text type="secondary">设置修改后自动保存。未检测到的本地引擎会自动隐藏。</Typography.Text>
+      <Typography.Text type="secondary">状态每 15 秒刷新。云端只检查配置完整性，不发送测试请求；Copilot 检查实际登录状态；CodeBuddy 不为检测而发起模型调用，CLI 登录态在首次调用时验证。不可用的本地服务会自动隐藏。</Typography.Text>
         </>
       )}
       <Divider />

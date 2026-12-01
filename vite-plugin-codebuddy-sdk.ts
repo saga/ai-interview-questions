@@ -1,10 +1,14 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
 import type { Plugin } from 'vite';
 import { CodeBuddySdkRuntime, CodeBuddySdkTaskError } from './src/ai/codebuddySdkRuntime';
 
 const BODY_LIMIT = 180 * 1024;
 const REQUEST_TIMEOUT_MS = 120_000;
 const COMPLETE_PATH = '/api/codebuddy-sdk/complete';
+const STATUS_PATH = '/api/codebuddy-sdk/status';
+const execFileAsync = promisify(execFile);
 
 type ChatMessage = { role: 'user' | 'assistant'; content: string };
 
@@ -104,6 +108,31 @@ export default function codebuddySdkPlugin(): Plugin {
         let pathname: string;
         try { pathname = new URL(req.url || '/', 'http://vite.local').pathname; } catch {
           next();
+          return;
+        }
+        if (pathname === STATUS_PATH) {
+          try {
+            assertLocalRequest(req);
+            if (req.method !== 'GET') throw new HttpError(405, '该接口只允许 GET。');
+            const executable = process.env.CODEBUDDY_CODE_PATH?.trim() || 'codebuddy';
+            try {
+              await execFileAsync(executable, ['--version'], { timeout: 2500, windowsHide: true });
+            } catch {
+              respond(res, 200, { available: false, authenticated: false, error: '未检测到可执行的 CodeBuddy CLI。' });
+              return;
+            }
+            respond(res, 200, {
+              available: true,
+              // CodeBuddy Agent SDK reuses persisted CLI login, but exposes no documented
+              // non-interactive auth-status API. Never claim that CLI login is verified here.
+              authenticated: process.env.CODEBUDDY_API_KEY?.trim() ? true : null,
+              authSource: process.env.CODEBUDDY_API_KEY?.trim() ? 'api-key' : 'cli-login-unverified',
+            });
+          } catch (error) {
+            const statusCode = error instanceof HttpError ? error.statusCode : 503;
+            const message = error instanceof Error ? error.message : String(error);
+            if (!res.destroyed && !res.writableEnded) respond(res, statusCode, { available: false, authenticated: false, error: message });
+          }
           return;
         }
         if (pathname !== COMPLETE_PATH) {
