@@ -35,7 +35,7 @@ npm run dev      # Vite(5173) + 可选 Node 服务(3000)
 - 两个 SDK 接口只允许 localhost / 127.0.0.1 / ::1 访问，CLI 凭据始终留在 Node 进程，不进入浏览器配置。
 - Node server(:3000) 是可选的；不运行时应用照常工作。
 
-### GitHub Copilot SDK
+### Microsoft Copilot SDK
 启用 `copilot-sdk` 需要本机安装并登录 GitHub Copilot CLI。模型字段可填 `auto` 或账户支持的模型 ID，不需要 API Key。
 
 ### Tencent CodeBuddy Agent SDK
