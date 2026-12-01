@@ -13,7 +13,7 @@ async function probe(
   const timer = setTimeout(() => controller.abort(), PROBE_TIMEOUT_MS);
   try {
     const response = await fetch(url, { ...init, signal: controller.signal, cache: 'no-store' });
-    return accept(response);
+    return await accept(response);
   } catch {
     return false;
   } finally {
