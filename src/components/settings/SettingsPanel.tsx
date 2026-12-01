@@ -240,7 +240,7 @@ export default function SettingsPanel({
         showIcon
         closable
         style={{ marginBottom: 16 }}
-        message="配置分为四部分"
+        message="设置说明"
         description={
           <>
             基础设置管理出题选项和 AI 引擎；提示词与常规设置修改后自动保存。只有批量修改或导入导出完整配置时，才需要使用“高级 JSON”。配置保存在本机浏览器。
