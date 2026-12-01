@@ -125,7 +125,6 @@ interface Props {
   setActiveTab: Dispatch<SetStateAction<string>>;
   updateProvider: (index: number, patch: Partial<AIConfig['providers'][number]>) => void;
   moveProvider: (index: number, direction: -1 | 1) => void;
-  updateProficiency: (key: keyof AIConfig['proficiency'], value: number | null) => void;
   handleSave: () => void;
 }
 
@@ -141,7 +140,6 @@ export default function SettingsPanel({
   setActiveTab,
   updateProvider,
   moveProvider,
-  updateProficiency,
   handleSave,
 }: Props) {
   const { message } = AntdApp.useApp();
