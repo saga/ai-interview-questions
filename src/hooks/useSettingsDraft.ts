@@ -1,4 +1,4 @@
-import { useEffect, useState, type Dispatch, type SetStateAction } from 'react';
+import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from 'react';
 import { App as AntdApp } from 'antd';
 import type { AIConfig } from '../schemas/ai-config';
 import { parseConfigJSON, stringifyConfig } from '../storage/settings';
@@ -44,6 +44,8 @@ export function useSettingsDraft(
     agentOpening: config.prompts?.agentOpening ?? INTERVIEW_AGENT_OPENING_INSTRUCTION,
   }));
   const [activeTab, setActiveTab] = useState('settings');
+  const onSaveRef = useRef(onSave);
+  onSaveRef.current = onSave;
 
   // 已保存配置变化时同步编辑态；切换页面不会丢失草稿。
   useEffect(() => {
@@ -65,9 +67,9 @@ export function useSettingsDraft(
       : undefined;
     const next: AIConfig = { ...draft, prompts };
     if (stringifyConfig(next) === stringifyConfig(config)) return;
-    const timer = setTimeout(() => onSave(next), 600);
+    const timer = setTimeout(() => onSaveRef.current(next), 600);
     return () => clearTimeout(timer);
-  }, [draft, promptDraft, config, onSave]);
+  }, [draft, promptDraft, config]);
 
   const updateProvider = (index: number, patch: Partial<AIConfig['providers'][number]>) => {
     setDraft((current) => ({
