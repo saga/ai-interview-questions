@@ -53,6 +53,13 @@ function masteryColor(m: number): string {
   return '#ff4d4f';
 }
 
+function masteryLabel(m: number): string {
+  if (m >= 0.85) return '掌握较好';
+  if (m >= 0.7) return '基本掌握';
+  if (m >= 0.5) return '还需巩固';
+  return '需要加强';
+}
+
 const PRIORITY_RANK: Record<string, number> = { P0: 0, P1: 1, P2: 2 };
 
 interface ChecklistRow {
@@ -150,19 +157,14 @@ export default function ProgressPage({ profile, nodes, courseId, onGoTrain, cove
         r.learned ? <Tag color="green">已评估</Tag> : r.topicAttempted ? <Tag color="processing">未评估</Tag> : <Tag color="default">未学</Tag>,
     },
     {
-      title: '掌握度',
+      title: '学习情况',
       key: 'mastery',
       width: 140,
       render: (_v, r) =>
         r.learned ? (
-          <Progress
-            percent={Math.round(r.mastery * 100)}
-            strokeColor={masteryColor(r.mastery)}
-            size="small"
-            format={(p) => `${p}%`}
-          />
+          <Tag color={masteryColor(r.mastery)}>{masteryLabel(r.mastery)}</Tag>
         ) : (
-          <Typography.Text type="secondary">—</Typography.Text>
+          <Typography.Text type="secondary">未练习</Typography.Text>
         ),
     },
     {
@@ -192,13 +194,14 @@ export default function ProgressPage({ profile, nodes, courseId, onGoTrain, cove
       ) : (
         <>
           <Card style={{ marginBottom: 16, textAlign: 'center' }}>
+            <Typography.Text strong>最近训练平均得分</Typography.Text>
             <Progress type="dashboard" percent={overallScore} />
             <Typography.Paragraph type="secondary" style={{ marginBottom: 0 }}>
               共 {profile.totalSessions} 次训练 · {profile.totalQuestions} 题
             </Typography.Paragraph>
           </Card>
 
-          <Card size="small" style={{ marginBottom: 16 }} title="主题掌握度（按 6 域）">
+          <Card size="small" style={{ marginBottom: 16 }} title="各主题练习情况">
             {Object.entries(topicStats)
               .filter(([, s]) => s.attempts > 0)
               .sort((a, b) => b[1].mastery - a[1].mastery)
@@ -220,7 +223,7 @@ export default function ProgressPage({ profile, nodes, courseId, onGoTrain, cove
                     percent={Math.round(s.mastery * 100)}
                     strokeColor={masteryColor(s.mastery)}
                     size="small"
-                    format={(p) => `${p}%`}
+                    format={() => masteryLabel(s.mastery)}
                   />
                 </div>
               ))}
@@ -243,14 +246,14 @@ export default function ProgressPage({ profile, nodes, courseId, onGoTrain, cove
                     </Typography.Text>
                   </Space>
                   <Typography.Text type="secondary" style={{ fontSize: 12 }}>
-                    熟练度 {c.proficiency}% · 已练 {c.attempted}/{c.totalTopics} 题 · 达标 {c.mastered}
+                    {masteryLabel(c.proficiency / 100)} · 已练 {c.attempted}/{c.totalTopics} 个主题 · 达到目标 {c.mastered}
                   </Typography.Text>
                 </Space>
                 <Progress
                   percent={c.proficiency}
                   strokeColor={disabledCategories.includes(c.category) ? '#bfbfbf' : c.mastered >= c.totalTopics ? '#52c41a' : undefined}
                   size="small"
-                  format={(p) => `${p}%`}
+                  format={() => masteryLabel(c.proficiency / 100)}
                 />
               </div>
             ))}
@@ -320,7 +323,7 @@ export default function ProgressPage({ profile, nodes, courseId, onGoTrain, cove
                 <Space wrap>
                   {needsAttention.map(([topic, s]) => (
                     <Tag key={topic} color={masteryColor(s.mastery)}>
-                      {topicLabel(topic)} · 掌握 {Math.round(s.mastery * 100)}%
+                      {topicLabel(topic)} · {masteryLabel(s.mastery)}
                     </Tag>
                   ))}
                 </Space>

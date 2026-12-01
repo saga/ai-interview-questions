@@ -728,3 +728,251 @@ body,
     flex-direction: column;
   }
 }
+
+
+/* ── Mobile-first interaction refinements ────────────────────────────
+   Keep the desktop layout unchanged. On phones the primary navigation
+   becomes a safe-area-aware bottom bar; content owns the remaining viewport.
+*/
+@media (max-width: 768px) {
+  html,
+  body,
+  #root {
+    width: 100%;
+    min-width: 320px;
+    overflow: hidden;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .app-layout {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .app-header {
+    z-index: 5;
+    min-height: 52px;
+    padding-top: env(safe-area-inset-top);
+    background: #fff;
+    box-shadow: 0 1px 5px rgba(15, 23, 42, 0.05);
+  }
+
+  .app-header-inner {
+    flex-wrap: nowrap;
+    gap: 6px;
+    padding-inline: 12px;
+  }
+
+  .app-header-inner > .ant-typography {
+    min-width: 0;
+    overflow: hidden;
+    font-size: 16px;
+    text-overflow: ellipsis;
+  }
+
+  .app-header-inner > .ant-space {
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+  }
+
+  /* Bottom navigation gives the main learning actions a predictable,
+     thumb-reachable position instead of an eight-item horizontal strip
+     above the page. It remains horizontally scrollable on narrow phones. */
+  .app-nav-scroll {
+    position: fixed;
+    z-index: 900;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding-bottom: env(safe-area-inset-bottom);
+    overflow-x: auto;
+    overflow-y: hidden;
+    border-top: 1px solid #e8edf3;
+    border-bottom: 0;
+    background: rgba(255, 255, 255, 0.97);
+    box-shadow: 0 -3px 14px rgba(15, 23, 42, 0.06);
+    -webkit-overflow-scrolling: touch;
+    backdrop-filter: blur(12px);
+  }
+
+  .app-nav-inner {
+    width: max-content;
+    min-width: 100%;
+    justify-content: flex-start;
+    margin: 0;
+    padding: 0 4px;
+  }
+
+  .app-nav.ant-menu-horizontal {
+    width: max-content;
+    min-width: 100%;
+    height: 58px;
+    justify-content: flex-start;
+    border: 0;
+  }
+
+  .app-nav.ant-menu-horizontal > .ant-menu-item {
+    display: inline-flex;
+    flex: 1 0 72px;
+    flex-direction: column;
+    gap: 2px;
+    width: 72px;
+    min-width: 72px;
+    height: 58px;
+    margin: 0;
+    padding: 5px 4px 3px;
+    line-height: 1.2;
+    border-radius: 8px 8px 0 0;
+  }
+
+  .app-nav.ant-menu-horizontal > .ant-menu-item .anticon {
+    margin: 0;
+    font-size: 18px;
+    line-height: 22px;
+  }
+
+  .app-nav .ant-menu-title-content {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    font-size: 10px;
+    line-height: 14px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .app-main-row {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .app-content {
+    padding: 10px 0 calc(76px + env(safe-area-inset-bottom));
+    scroll-padding-bottom: calc(84px + env(safe-area-inset-bottom));
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .app-shell-width,
+  .app-page-container {
+    padding-inline: 12px;
+  }
+
+  .app-page-container {
+    padding-bottom: 8px;
+  }
+
+  .training-quiz-content > .ant-card {
+    margin-bottom: 12px;
+    border-radius: 10px;
+  }
+
+  .training-quiz-content .ant-card-body {
+    padding: 14px 12px;
+  }
+
+  .training-quiz-content .ant-space {
+    max-width: 100%;
+  }
+
+  /* Comfortable touch targets and prevent iOS from zooming focused fields. */
+  .ant-btn,
+  .ant-select-selector,
+  .ant-segmented-item,
+  .ant-radio-wrapper,
+  .ant-checkbox-wrapper,
+  .ant-tree .ant-tree-node-content-wrapper {
+    min-height: 40px;
+  }
+
+  .ant-radio-wrapper,
+  .ant-checkbox-wrapper {
+    display: inline-flex;
+    align-items: flex-start;
+    padding: 8px 4px;
+    line-height: 1.65;
+  }
+
+  .ant-input,
+  .ant-input-affix-wrapper,
+  .ant-select-selection-search-input,
+  .ant-input-textarea textarea {
+    font-size: 16px;
+  }
+
+  .ant-modal {
+    max-width: calc(100vw - 24px);
+    margin: 12px auto;
+  }
+
+  .ant-modal .ant-modal-content {
+    padding: 18px 14px;
+  }
+
+  .ant-modal .ant-modal-body {
+    max-height: min(65dvh, 560px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .ant-drawer-content-wrapper {
+    max-width: 100vw;
+  }
+
+  .ant-table-wrapper {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .ant-table {
+    min-width: 560px;
+  }
+
+  .study-directory-card .ant-card-body {
+    max-height: min(38dvh, 300px) !important;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .code-block pre,
+  .study-article pre {
+    max-width: 100%;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Charts and graph canvases should stay inside their card rather than
+     expanding the document's horizontal scroll width. */
+  .app-content .ant-card,
+  .app-content .ant-row,
+  .app-content .ant-col {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .app-content svg,
+  .app-content canvas {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .app-header-inner {
+    padding-inline: 9px;
+  }
+
+  .app-header-inner > .ant-typography {
+    font-size: 15px;
+  }
+
+  .app-page-container,
+  .app-shell-width {
+    padding-inline: 9px;
+  }
+
+  .app-nav.ant-menu-horizontal > .ant-menu-item {
+    flex-basis: 68px;
+    width: 68px;
+    min-width: 68px;
+  }
+}
