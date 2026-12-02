@@ -29,3 +29,11 @@ Boosting 则按顺序训练模型，后一个模型更关注前面模型尚未�
 - [A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting](https://www.sciencedirect.com/science/article/pii/S002200009791504X)
 - [Random Forests](https://www.stat.berkeley.edu/~breiman/randomforest2001.pdf)
 - [Scikit-learn：Ensemble Methods](https://scikit-learn.org/stable/modules/ensemble.html)
+
+## Bagging 和 Boosting 在同一数据上的差别
+
+假设用决策树预测客户是否流失。随机森林训练多棵树，每棵树看到不同样本和特征子集，再对结果投票；它主要降低单棵树对训练数据扰动的敏感性。Gradient Boosting 则按顺序训练树，后一棵树重点拟合当前模型尚未解释好的残差或损失梯度。
+
+如果数据中有错误标签，Boosting 可能不断强调这些难以拟合的样本，使模型花费更多容量追逐噪声。Bagging 对异常样本通常没那么敏感，但若所有树都使用相同泄漏特征，集成也无法解决数据泄漏。
+
+实际选型要比较独立验证集质量、训练耗时、推理延迟和解释成本，不能只按模型数量判断强弱。

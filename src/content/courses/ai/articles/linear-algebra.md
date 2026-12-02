@@ -37,3 +37,11 @@ SVD 对一般矩阵都适用；特征分解要求方阵，并且常见的正交�
 - [Matrix Computations](https://www.press.jhu.edu/books/title/10678/matrix-computations)
 - [The Elements of Statistical Learning](https://hastie.su.domains/ElemStatLearn/)
 - [Scikit-learn：PCA](https://scikit-learn.org/stable/modules/decomposition.html#pca)
+
+## 用奇异值谱估算压缩损失
+
+假设一个 Embedding 矩阵的前 64 个奇异值很大，之后迅速衰减。保留 rank=64 的近似可能仍保留大部分 Frobenius 能量；若奇异值下降很慢，截断到 64 维就会丢掉更多信息。
+
+Eckart–Young 定理说明，在 Frobenius 范数和谱范数下，截断 SVD 是最佳 rank-k 近似。但“最佳矩阵重构”不等于“最佳业务效果”：向量检索可能更依赖少数低方差方向，分类任务也可能需要保留某些细微特征。
+
+压缩后要回到下游任务验证 Recall@k、准确率或排序质量，不能只以矩阵重构误差决定最终维度。

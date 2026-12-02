@@ -29,3 +29,11 @@ PCA 适合发现主要线性结构和压缩相关特征；随机投影适合快�
 - [The Elements of Statistical Learning](https://hastie.su.domains/ElemStatLearn/)
 - [An Elementary Proof of the Johnson-Lindenstrauss Lemma](https://arxiv.org/abs/0809.1344)
 - [Scikit-learn：Decomposing signals](https://scikit-learn.org/stable/modules/decomposition.html)
+
+## 降维后，最近邻排序可能怎样变化
+
+假设检索系统中有 10 万条 1024 维商品向量。PCA 压缩到 128 维后，存储和距离计算会下降，但原来区分两款外观相似商品的细微方向，可能被低方差截断。结果是索引更小，Recall@10 却下降。
+
+PCA 最大化保留的总体方差，不保证保留对某个下游标签最有用的方向。随机投影可近似保持有限样本间距离，但需要根据维度与允许失真选择投影大小；自编码器可以学习非线性压缩，但增加训练与维护成本。
+
+评估降维时，应在真实查询集上测量 Recall@k、延迟和内存，而不仅仅报告解释方差比例。

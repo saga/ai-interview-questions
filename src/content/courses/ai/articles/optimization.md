@@ -37,3 +37,11 @@ Mini-batch SGD 把多条样本并行计算，通常更适合 GPU。学习率衰�
 - [Convex Optimization](https://web.stanford.edu/~boyd/cvxbook/)
 - [Deep Learning：Numerical Optimization](https://www.deeplearningbook.org/contents/optimization.html)
 - [PyTorch Optimizers](https://pytorch.org/docs/stable/optim.html)
+
+## 学习率太大和太小，训练曲线会怎样
+
+假设在线性回归上使用梯度下降，初始学习率过大时，参数可能在最优点两侧反复跨越，损失曲线呈振荡甚至发散；学习率太小时，损失虽然缓慢下降，但需要大量迭代才能接近较好解。Momentum 可以平滑方向变化，但不能弥补所有不合理的步长设置。
+
+凸优化理论能给出特定条件下的收敛界，例如目标函数梯度 Lipschitz 连续时，学习率需要与平滑常数匹配。深度网络通常非凸，不能把这些理论保证直接照搬，但步长、梯度范数和损失曲线仍是实用诊断工具。
+
+调参时应一次改变少数变量，并记录训练与验证曲线。若同时改学习率、批次大小、模型结构和优化器，就很难知道性能变化来自哪里。

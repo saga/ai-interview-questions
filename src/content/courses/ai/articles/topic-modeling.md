@@ -35,3 +35,11 @@ A\approx WH,\qquad W\ge 0,\;H\ge 0
 - [Learning the Parts of Objects by Non-negative Matrix Factorization](https://www.nature.com/articles/44565)
 - [Latent Semantic Analysis](https://www.cs.bham.ac.uk/~pxt/IDA/lsa_ind.pdf)
 - [Scikit-learn：NMF and Matrix Factorization](https://scikit-learn.org/stable/modules/decomposition.html#nmf)
+
+## 如何判断一个主题是否真的可解释
+
+假设 NMF 找到一个主题，权重最高的词是“数据、系统、平台、管理”。这些词可能在大量文档中同时出现，却无法让读者判断主题究竟是什么。再看代表文档，可能发现它们分别讨论数据治理、服务器运维和项目管理，说明该主题过于宽泛。
+
+可以检查每个主题的高权重词、代表文档和主题间重叠；再由领域人员抽样判断主题标签是否能概括内容。若多个主题共享相同的通用词，可改进停用词、TF-IDF 权重或主题数。
+
+主题模型的重构误差下降，不代表主题更有意义。最终用途若是文档导航或检索，还应测量用户能否凭主题标签找到正确内容。
