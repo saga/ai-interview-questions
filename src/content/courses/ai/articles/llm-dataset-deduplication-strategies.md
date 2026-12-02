@@ -29,3 +29,11 @@ MinHash、SimHash 或 n-gram 集合相似度可以估计文档是否近似重复
 - [Deduplicating Training Data Makes Language Models Better](https://arxiv.org/abs/2107.06499)
 - [Scaling Data-Constrained Language Models](https://arxiv.org/abs/2305.16264)
 - [FineWeb](https://arxiv.org/abs/2406.17557)
+
+## 去重粒度会改变训练分布
+
+两个站点转载同一篇文章，可能整篇文本只差页眉和日期，适合文档级近重复检测；同一本技术手册的不同章节可能反复出现同一段安装说明，整篇去重却发现不了重复片段。反过来，按很短的 n-gram 去重又可能把合法的 API 示例、法规条款和常见代码误判为重复。
+
+可以先对规范化文档计算精确 Hash，再用 MinHash/SimHash 产生近重复候选，最后对候选做更精细的相似度判断。保留代表样本时，应考虑来源可靠性、内容完整度和许可信息，而不是简单保留最先抓到的版本。
+
+去重报告要记录被合并文档的来源和簇 ID。这样既能审查算法是否误删，也能在来源撤回或版权请求发生时定位同簇内容。

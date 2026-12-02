@@ -27,3 +27,11 @@ Sliding Window Attention 把范围限制在附近位置，成本更接近 O(NW)�
 - [Attention Is All You Need](https://arxiv.org/abs/1706.03762)
 - [FlashAttention](https://arxiv.org/abs/2205.14135)
 - [Longformer](https://arxiv.org/abs/2004.05150)
+
+## 一个长度变化的成本算例
+
+设隐藏维度和头数不变，序列长度从 4,096 增加到 16,384，也就是 4 倍。全局注意力中的 Query-Key 位置对从约 1,678 万增加到约 2.68 亿，增长 16 倍。FlashAttention 能减少中间矩阵写入显存的成本，但仍然要处理这些位置关系；若要把计算量降下来，就必须改变访问范围或注意力结构。
+
+这也是为什么长上下文服务不能只看模型能否接收 128K Token。Prefill 的算力、KV Cache 容量、批次并发和尾延迟都需要单独测量。一个模型能在单请求上跑通，不代表它能以目标并发稳定服务。
+
+实际评估要固定模型、GPU、数据类型和请求长度分布，比较全局、滑动窗口和稀疏方案的质量、延迟与显存。
