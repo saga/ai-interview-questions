@@ -27,3 +27,11 @@ NVIDIA SHARP 等技术可以在支持的 InfiniBand 网络设备上执行集合�
 - [NVIDIA SHARP](https://docs.nvidia.com/networking/display/sharpv300)
 - [MPI Allreduce](https://www.mpi-forum.org/docs/)
 - [NVIDIA Collective Communication Library (NCCL)](https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/)
+
+## 为什么网络内规约对小消息未必有优势
+
+假设模型在很多层中执行小规模 All-Reduce，每次消息只有几 KB。即使交换机能够卸载规约操作，协议启动和协调延迟仍可能占主要部分，卸载节省的 GPU 计算几乎看不出来。
+
+若是多个 GPU 同步较大的梯度张量，软件 Ring 实现需要让 GPU 反复读取、累加并传输分片；支持 SHARP 的网络可以在交换机侧聚合部分数据，减少 GPU 端的规约和中间内存访问。但它仍受支持的数据类型、集体操作和网络拓扑约束。
+
+因此应按消息大小分桶比较传统 NCCL 与网络内规约的端到端时间，同时观察 GPU 利用率和链路带宽。

@@ -30,3 +30,11 @@ All-Gather 是把分片拼成完整张量；Reduce-Scatter 是先规约再分片
 - [PyTorch Distributed Collective Functions](https://pytorch.org/docs/stable/distributed.html#collective-functions)
 - [ZeRO: Memory Optimizations Toward Training Trillion Parameter Models](https://arxiv.org/abs/1910.02054)
 - [Megatron-LM](https://arxiv.org/abs/1909.08053)
+
+## 用四张 GPU 做一次梯度同步
+
+假设四张 GPU 各自计算出一份梯度分片，训练框架需要让它们得到一致的全局梯度。All-Reduce 会先对相同位置的梯度求和或平均，再把结果交给所有设备。若使用 Ring 算法，可分成 Reduce-Scatter 和 All-Gather：第一阶段每台设备留下部分规约结果，第二阶段再收集完整向量。
+
+这与 All-Gather 不同：All-Gather 只拼接分片，不做求和；Reduce-Scatter 则先规约，再让每台设备只保留结果的一部分。MoE 的 Token 路由又需要 All-to-All，因为每台 GPU 要把不同 Token 发送给不同专家。
+
+调试通信性能时，要结合张量大小、设备数和拓扑查看原语耗时。不能只看 NCCL 是否成功初始化，就认为通信已经达到预期带宽。

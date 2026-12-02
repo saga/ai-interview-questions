@@ -39,3 +39,11 @@ BatchNorm 的优势依赖批次统计可靠；LayerNorm 更适合样本内归一
 - [Batch Normalization: Accelerating Deep Network Training](https://arxiv.org/abs/1502.03167)
 - [Layer Normalization](https://arxiv.org/abs/1607.06450)
 - [Root Mean Square Layer Normalization](https://arxiv.org/abs/1910.07467)
+
+## batch 很小时会发生什么
+
+假设图像分类训练每张 GPU 只能放 2 张图片。BatchNorm 需要从当前 batch 的样本和空间位置估计均值、方差；当样本数很少且图片差异很大时，统计量波动可能明显。训练期使用的批次统计与推理期的运行统计不一致，也会影响输出。
+
+这也是多 GPU 训练会讨论 SyncBatchNorm 的原因：它让多个设备共同计算统计量，但代价是跨卡通信。Transformer 通常更常用 LayerNorm，因为它在每个样本的特征维度上计算，不依赖同批其他样本。
+
+如果把模型从大 batch 训练迁移到小 batch 推理，应检查 running mean/variance 是否正确更新，并用真实部署 batch 验证。

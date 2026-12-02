@@ -29,3 +29,11 @@ GELU 使用输入值本身的概率权重对其进行平滑门控，常见近似
 - [Deep Learning：Deep Feedforward Networks](https://www.deeplearningbook.org/contents/mlp.html)
 - [Gaussian Error Linear Units (GELUs)](https://arxiv.org/abs/1606.08415)
 - [GLU Variants Improve Transformer](https://arxiv.org/abs/2002.05202)
+
+## 用 ReLU 看梯度路径
+
+假设某个神经元输入长期为负数，ReLU 输出始终为 0，其局部梯度也为 0。若它一直落在负区间，就可能不再通过反向传播更新，这就是“死亡 ReLU”的直观来源。较大学习率、初始化或数据分布都可能增加这种情况。
+
+GELU 和 SiLU 使用更平滑的非线性，不会像 ReLU 那样在整个负半轴都给出严格零梯度。但它们计算更复杂，也不保证对每种模型和硬件都更快。
+
+选择激活函数时，除了训练损失，还应测量梯度分布、低精度稳定性和推理 Kernel 性能。对大模型而言，一项逐元素计算即使看起来简单，也可能因大量调用而变成显著成本。

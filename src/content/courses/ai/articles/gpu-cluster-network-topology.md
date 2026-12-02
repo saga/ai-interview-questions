@@ -33,3 +33,11 @@ B_{cut}\le \min(N_A,N_B)\times B_{node}
 - [Jellyfish: Networking Data Centers Randomly](https://research.google/pubs/jellyfish-networking-data-centers-randomly/)
 - [Fat-Tree Data Center Network](https://doi.org/10.1145/1282380.1282386)
 - [NVIDIA Networking Documentation](https://docs.nvidia.com/networking/)
+
+## 不对称切分为什么受小侧限制
+
+假设网络被切成两部分：A 侧有 16 台 GPU 节点，B 侧只有 4 台，每台节点可持续注入 100 Gbit/s。若所有数据都从 A 发往 B，B 侧最多只能接收约 4×100=400 Gbit/s；A 侧有 16 台节点并不能把接收端能力提高到 1600 Gbit/s。
+
+因此单向 Cut 带宽要受两侧较小一侧的注入能力约束。这个估算还没有考虑协议开销、链路争用和交换机过订阅，真实值通常更低。
+
+集群训练若频繁跨这条 Cut 做 All-Reduce 或 All-to-All，GPU 可能等待网络数据而不是执行矩阵计算。拓扑设计应和并行切分一起考虑，而不是只按 GPU 数量估算扩展能力。

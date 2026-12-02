@@ -39,3 +39,11 @@ p_i=\frac{e^{z_i-m}}{\sum_j e^{z_j-m}}
 - [PyTorch Softmax](https://pytorch.org/docs/stable/generated/torch.nn.Softmax.html)
 - [PyTorch CrossEntropyLoss](https://pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html)
 - [Deep Learning：数值计算](https://www.deeplearningbook.org/)
+
+## 一个数值稳定的计算例子
+
+假设分类模型输出 logits 为 [1000, 1001, 999]。直接计算指数会遇到非常大的数，某些浮点类型下可能溢出。先减去最大值 1001，得到 [-1, 0, -2]，再计算指数并归一化，概率就能稳定得到。
+
+减去最大值不会改变概率，因为 Softmax 对所有 logits 同时加上或减去一个常数保持不变。实际训练时，通常把原始 logits 直接传给 CrossEntropyLoss，让框架使用稳定的 LogSoftmax 和 NLL 组合，而不是手工 Softmax 后再取 log。
+
+还要注意温度参数：温度提高会让分布变平，降低会让分布更尖锐。这个参数改变的是概率分配，不会让模型突然获得更多知识。
