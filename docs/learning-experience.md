@@ -4,7 +4,8 @@
 
 每个 LearningTrack 统一从 `/study?track=<id>` 进入知识学习页面。页面以 KnowledgeNode 为基本单元：
 
-- Snowflake / PostgreSQL 使用 194 篇一对一节点教程，另有 8 篇综合工程教程串联相关知识。
+- Snowflake / PostgreSQL 使用独立节点教程，另有综合工程教程串联相关知识。
+- AI 推理专题为 10 个 KnowledgeNode 配置 10 篇独立教程，覆盖 vLLM、SGLang 与推理引擎选型；AI 体系其他知识点仍按现有结构提供摘要。
 - 其他课程当前使用 KnowledgeNode 的 summary、required 和 misconceptions 作为结构化学习摘要；页面明确标记为摘要，不伪装成完整教程。
 - 当前节点可以交给 Copilot 讲解。请求包含课程、节点 ID、摘要、必掌握内容、常见误区，以及已有教程正文（若存在）。
 - 标记阅读完成或摘要已复习只更新 studyProgress，不更新 LearnerProfile 的考试掌握度。
