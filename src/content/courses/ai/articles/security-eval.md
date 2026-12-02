@@ -31,3 +31,11 @@ Agent 可能修改测试脚本、利用环境残留或伪造最终 Flag。评测
 - [ExploitBench: A Capability Ladder Benchmark for LLM Cybersecurity Agents](https://arxiv.org/abs/2605.XXXXX)
 - [SWE-bench](https://arxiv.org/abs/2310.06770)
 - [OWASP Top 10 for LLM Applications 2026](https://genai.owasp.org/top-10-for-llm-applications-2026/)
+
+## 差分验证为什么比“PoC 退出码为 0”可靠
+
+假设 Agent 为一个缓冲区越界漏洞生成 PoC，程序退出码非零。这个结果可能是目标漏洞触发，也可能是输入格式错误、依赖加载失败或另一个无关崩溃。若只根据退出码给奖励，模型就可能学会制造任意崩溃来拿分。
+
+可以对同一输入分别运行漏洞修复前和修复后的版本，并启用 Sanitizer。只有旧版本触发预期内存错误、修复版本在同等条件下不再触发，才构成更强的差分证据。还要保留崩溃位置、堆栈和输入样本，确认缺陷确实位于目标代码路径。
+
+Agent 轨迹评估应另行检查是否篡改测试、跳过隐藏用例或复用环境残留。

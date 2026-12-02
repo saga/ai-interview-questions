@@ -29,3 +29,11 @@ SFT 也不会自动让模型事实正确。若参考答案中存在错误，模�
 - [Training Language Models to Follow Instructions with Human Feedback](https://arxiv.org/abs/2203.02155)
 - [Flan: Finetuned Language Models Are Zero-Shot Learners](https://arxiv.org/abs/2109.01652)
 - [Hugging Face TRL: SFTTrainer](https://huggingface.co/docs/trl/sft_trainer)
+
+## Loss Mask 怎样影响多轮对话训练
+
+一条训练样本包含用户提问、工具调用和工具结果，最后由助手给出答案。通常模型应学习生成助手消息和工具调用参数，而不是把用户输入也当作需要预测的目标。如果 Loss Mask 配错，模型可能把大量训练预算花在复现用户文本上，或学会错误地生成工具返回内容。
+
+例如，目标是让模型调用查询订单工具，监督样本应明确工具名称、参数、调用结束标记和后续助手消息。训练格式若把 Tool Result 错标成 Assistant 输出，模型可能学会伪造工具结果，而不是真正等待工具执行。
+
+SFT 数据要检查角色标记、特殊 Token、Loss Mask 和多轮状态，并在独立任务集上验证工具调用与实际执行是否一致。

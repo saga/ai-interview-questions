@@ -31,3 +31,11 @@ Semantic Endpoint Detection 不只看静音，还会判断用户是否真的说�
 - [DuplexCascade: Full-Duplex Speech-to-Speech Dialogue with Micro-Turn Optimization](https://arxiv.org/abs/2603.09180)
 - [FireRedChat: A Full-Duplex Voice Interaction System](https://arxiv.org/abs/2509.06502)
 - [FD-VAD: Semantic Endpoint Detection for Streaming Full-Duplex Speech](https://arxiv.org/abs/2609.35791)
+
+## 用户打断时，前后台状态怎么处理
+
+假设 Agent 正在朗读“你的订单预计明天送达”，用户插话说“不是这笔，是另一笔订单”。前台音频输出需要尽快停止，当前轮次标记为 interrupted；新的识别结果形成下一轮输入。后台查询若仍在运行，应检查其结果是否属于旧订单，不能直接覆盖新会话状态。
+
+每个微轮次应有递增的 turn ID 或状态版本。后台工具结果返回时，只有当它仍对应当前有效任务，才可以更新前台上下文。音频缓冲区也要清理旧输出，避免停止信号到达后仍播放已排队的片段。
+
+评估应覆盖插话位置、静音长度、ASR 延迟、TTS 取消延迟和过期工具结果处理，而不只是测一条完整语音的识别准确率。
