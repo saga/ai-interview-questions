@@ -87,10 +87,14 @@ SGLang 的代表性设计包括 RadixAttention / Radix Cache、面向结构化�
 3. 某引擎吞吐更高但 TPOT P95 更差，如何根据业务类型判断是否适合？
 4. 如果两个引擎的 TTFT 差异很大，应该进一步拆分哪些阶段和指标？
 
+
 ## 参考资料
 
 - [vLLM Documentation](https://docs.vllm.ai/en/stable/)
-- [vLLM Production Metrics](https://docs.vllm.ai/en/stable/usage/metrics/)
+- [vLLM Architecture Overview](https://docs.vllm.ai/en/stable/design/arch_overview/)
+- [Efficient Memory Management for Large Language Model Serving with PagedAttention](https://arxiv.org/abs/2309.06180)
 - [SGLang Documentation](https://docs.sglang.ai/)
+- [SGLang: Efficient Execution of Structured Language Model Programs](https://arxiv.org/abs/2312.07104)
+- [PD Disaggregation](https://github.com/sgl-project/sglang/blob/main/docs/docs/advanced_features/pd_disaggregation.mdx)
+- [vLLM Production Metrics](https://docs.vllm.ai/en/stable/usage/metrics/)
 - [SGLang Production Metrics](https://github.com/sgl-project/sglang/blob/main/docs/docs/references/production_metrics.mdx)
-- [SGLang 论文](https://arxiv.org/abs/2312.07104)
