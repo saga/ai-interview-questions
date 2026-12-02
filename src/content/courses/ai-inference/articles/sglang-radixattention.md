@@ -32,9 +32,10 @@ Radix Cache 不会判断“这两句话意思差不多”。它匹配的是实�
 2. 为什么 Radix Cache 命中不是语义相似度检索？
 3. Session-Aware 缓存为什么不等于服务端自动保存聊天历史？
 
+
 ## 参考资料
 
-- [SGLang 官方文档](https://docs.sglang.ai/)
-- [SGLang Radix Cache 实现](https://github.com/sgl-project/sglang/tree/main/python/sglang/srt/mem_cache)
-- [Session-Aware Radix Cache](https://github.com/sgl-project/sglang/blob/main/docs/docs/advanced_features/session_radix_cache.mdx)
-- [SGLang 论文](https://arxiv.org/abs/2312.07104)
+- [SGLang Documentation](https://docs.sglang.ai/)
+- [SGLang: Efficient Execution of Structured Language Model Programs](https://arxiv.org/abs/2312.07104)
+- [PD Disaggregation](https://github.com/sgl-project/sglang/blob/main/docs/docs/advanced_features/pd_disaggregation.mdx)
+- [SGLang Session-Aware Radix Cache](https://github.com/sgl-project/sglang/blob/main/docs/docs/advanced_features/session_radix_cache.mdx)
