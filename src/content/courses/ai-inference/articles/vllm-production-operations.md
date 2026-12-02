@@ -40,7 +40,10 @@ vLLM 暴露 Prometheus 指标，包括运行/等待请求、KV 使用率、前�
 2. TTFT 上升但 TPOT 稳定，排查顺序应如何安排？
 3. KV Cache 抢占为什么可能造成延迟恶化的连锁反应？
 
+
 ## 参考资料
 
+- [vLLM Documentation](https://docs.vllm.ai/en/stable/)
+- [vLLM Architecture Overview](https://docs.vllm.ai/en/stable/design/arch_overview/)
+- [Efficient Memory Management for Large Language Model Serving with PagedAttention](https://arxiv.org/abs/2309.06180)
 - [vLLM Production Metrics](https://docs.vllm.ai/en/stable/usage/metrics/)
-- [vLLM Optimization and Tuning](https://docs.vllm.ai/en/stable/configuration/optimization/)
