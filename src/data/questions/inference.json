@@ -2945,7 +2945,7 @@
     "difficulty": "medium",
     "angle": "mechanism",
     "question": "PagedAttention 如何缓解高并发下 KV Cache 的显存分配问题？",
-    "explanation": "分页改变 KV Cache 的内存组织方式，减少连续分配浪费；KV 仍占显存，Attention 公式并未因此改变。",
+    "explanation": "PagedAttention 把请求的逻辑 token 序列切成固定大小的 KV block，再通过 block table 映射到非连续物理 block。请求增长时按需申请 block，避免为每条请求预留大段连续显存。它减少分配碎片和预留浪费，但不会减少每个 token 的 KV 数量，也不会改变 Attention 数学计算。",
     "formats": {
       "choice": {
         "type": "multiple",
@@ -2967,7 +2967,7 @@
         ]
       },
       "open": {
-        "referenceAnswer": "分页改变 KV Cache 的内存组织方式，减少连续分配浪费；KV 仍占显存，Attention 公式并未因此改变。"
+        "referenceAnswer": "关键是区分内存组织和模型计算：分页解决动态分配问题，不是 KV 压缩算法。"
       }
     },
     "assessment": {
@@ -3000,7 +3000,7 @@
     "difficulty": "medium",
     "angle": "tradeoff",
     "question": "长输入 Prefill 经常让短请求首 token 等待时间升高。关于 Continuous Batching 与 Chunked Prefill，哪些判断正确？",
-    "explanation": "连续批处理让请求生命周期动态变化；分块 Prefill 控制单次占用时间，但不会减少总计算量。",
+    "explanation": "Continuous Batching 允许请求在生成过程中动态加入和退出；Chunked Prefill 把长输入拆成多个执行片段，让调度器在片段间安排 Decode。它改变的是执行调度粒度，不会减少 prompt token 总量。扩大 batch 可能提高吞吐，也可能增加排队和 KV 压力，因此不能保证 TTFT、TPOT 同时下降。",
     "formats": {
       "choice": {
         "type": "multiple",
@@ -3022,7 +3022,7 @@
         ]
       },
       "open": {
-        "referenceAnswer": "连续批处理让请求生命周期动态变化；分块 Prefill 控制单次占用时间，但不会减少总计算量。"
+        "referenceAnswer": "看调度效果时要同时比较 TTFT、TPOT、吞吐、排队和 KV 使用率，不能只看 GPU 利用率。"
       }
     },
     "assessment": {
@@ -3055,7 +3055,7 @@
     "difficulty": "medium",
     "angle": "scenario",
     "question": "Agent 每轮携带固定 system prompt 和工具定义，但时间戳放在 prompt 最前面，导致 Prefix Cache 命中率低。哪些调整合理？",
-    "explanation": "前缀缓存依赖 token 前缀匹配；动态内容前置会破坏复用，缓存还会挤压活动请求显存。",
+    "explanation": "Automatic Prefix Caching 复用的是相同 token 前缀已经计算出的 KV 状态。动态时间戳放在 prompt 开头，会让公共前缀很早就发生变化；把稳定指令和工具定义放前面、动态内容放后面通常更利于命中。语义相似不等于 token 相同，延长缓存时间也不能修复前缀不一致。",
     "formats": {
       "choice": {
         "type": "multiple",
@@ -3077,7 +3077,7 @@
         ]
       },
       "open": {
-        "referenceAnswer": "前缀缓存依赖 token 前缀匹配；动态内容前置会破坏复用，缓存还会挤压活动请求显存。"
+        "referenceAnswer": "应记录命中 token 数而不只是命中次数，并确认缓存占用不会挤压活动请求的 KV 空间。"
       }
     },
     "assessment": {
@@ -3110,7 +3110,7 @@
     "difficulty": "medium",
     "angle": "comparison",
     "question": "关于 Tensor、Pipeline 和 Data Parallel，哪些描述正确？",
-    "explanation": "TP 切分层内计算，PP 切分模型层级；DP 通常运行多个模型副本分担请求。",
+    "explanation": "Tensor Parallel 切分层内张量计算，通常需要跨卡同步；Pipeline Parallel 把不同模型层放在不同设备或设备组；Data Parallel 通常运行多个完整模型副本，把不同请求分流到不同副本。",
     "formats": {
       "choice": {
         "type": "multiple",
@@ -3132,7 +3132,7 @@
         ]
       },
       "open": {
-        "referenceAnswer": "TP 切分层内计算，PP 切分模型层级；DP 通常运行多个模型副本分担请求。"
+        "referenceAnswer": "并行策略由模型容量、吞吐目标和互联拓扑决定。DP 提升副本总容量，但不能把一个单卡放不下的模型自动切小。"
       }
     },
     "assessment": {
@@ -3165,7 +3165,7 @@
     "difficulty": "hard",
     "angle": "debugging",
     "question": "vLLM 并发升高时排队、TTFT P95 上升，长上下文请求失败。哪些检查有助于定位容量问题？",
-    "explanation": "长上下文扩大 KV Cache，队列和抢占反映到 TTFT。GPU 利用率和单请求速度不能独立推算容量。",
+    "explanation": "容量规划需要把权重、KV Cache、运行时临时开销和安全余量一起计算。长上下文会增加每个请求的 KV 占用；并发升高后队列、KV 使用率和抢占情况能帮助判断是否接近容量边界。GPU 利用率高低本身不能说明 KV 是否不足，也不能独立推算可承载并发。",
     "formats": {
       "choice": {
         "type": "multiple",
@@ -3187,7 +3187,7 @@
         ]
       },
       "open": {
-        "referenceAnswer": "长上下文扩大 KV Cache，队列和抢占反映到 TTFT。GPU 利用率和单请求速度不能独立推算容量。"
+        "referenceAnswer": "把请求长度分布、队列、KV 使用率、抢占、TTFT/TPOT 和错误率放在同一时间轴，才能判断瓶颈。"
       }
     },
     "assessment": {
@@ -3220,7 +3220,7 @@
     "difficulty": "medium",
     "angle": "mechanism",
     "question": "多个 Agent 请求共享 system prompt 和工具定义，只在后续工具调用上分叉。Radix Cache 如何利用这种结构？",
-    "explanation": "Radix Tree 表达 token 前缀共享关系；共享节点仍可能被其他请求引用，需管理生命周期。",
+    "explanation": "Radix Cache 用树路径表示多个请求共享的 token 前缀。新请求到来时匹配最长公共前缀，命中部分可以复用 KV，后缀不同的部分分别计算和保存。它不是语义检索；共享节点还要维护引用和驱逐状态，不能因单个请求结束就直接释放。",
     "formats": {
       "choice": {
         "type": "multiple",
@@ -3242,7 +3242,7 @@
         ]
       },
       "open": {
-        "referenceAnswer": "Radix Tree 表达 token 前缀共享关系；共享节点仍可能被其他请求引用，需管理生命周期。"
+        "referenceAnswer": "关注命中 token 数、KV 占用、淘汰和排队，命中率不是唯一目标。"
       }
     },
     "assessment": {
@@ -3275,7 +3275,7 @@
     "difficulty": "medium",
     "angle": "diagnosis",
     "question": "SGLang 的 HTTP 请求已接收，但 TTFT P95 升高而 TPOT 稳定。应优先观察哪些信息？",
-    "explanation": "TTFT 包含排队、输入处理和 Prefill；TPOT 稳定说明 Decode 未必是主要问题。",
+    "explanation": "TTFT 包含请求进入服务后的排队、输入处理、Prefill 和首 token 返回；TPOT 更关注首 token 之后的生成速度。TTFT P95 上升而 TPOT 稳定时，应先检查等待队列、输入长度、Prefill 时间和前缀缓存命中，而不是直接认定 Decode 变慢。",
     "formats": {
       "choice": {
         "type": "multiple",
@@ -3297,7 +3297,7 @@
         ]
       },
       "open": {
-        "referenceAnswer": "TTFT 包含排队、输入处理和 Prefill；TPOT 稳定说明 Decode 未必是主要问题。"
+        "referenceAnswer": "HTTP 接收成功不代表 GPU 已经开始计算。需要关联 API、Tokenizer、Scheduler 和 Worker 的阶段时间。"
       }
     },
     "assessment": {
@@ -3330,7 +3330,7 @@
     "difficulty": "medium",
     "angle": "boundary",
     "question": "API 要求模型返回符合 JSON Schema 的退款申请对象。关于受约束解码，哪些说法正确？",
-    "explanation": "受约束解码保证语法层面的合法性；业务权限和数据真实性仍由应用层检查。",
+    "explanation": "受约束解码会根据 JSON Schema、正则或 grammar 的当前状态限制下一步可生成的 token，从生成过程中减少格式错误。但 Schema 只描述输出结构和部分字段约束，无法证明订单真实存在、属于当前用户或允许退款。",
     "formats": {
       "choice": {
         "type": "multiple",
@@ -3352,7 +3352,7 @@
         ]
       },
       "open": {
-        "referenceAnswer": "受约束解码保证语法层面的合法性；业务权限和数据真实性仍由应用层检查。"
+        "referenceAnswer": "语法正确、业务语义正确和操作获得授权是三个不同层次。模型输出仍须由服务端校验。"
       }
     },
     "assessment": {
@@ -3385,7 +3385,7 @@
     "difficulty": "hard",
     "angle": "tradeoff",
     "question": "Prefill 负载突发增长而 Decode 稳定，考虑 PD 分离部署。哪些条件需要先验证？",
-    "explanation": "PD 分离匹配不同资源画像，但引入 KV 传输和跨实例协调；不同机器显存不是共享内存。",
+    "explanation": "PD 分离让 Prefill 和 Decode 分别使用适合自身负载的资源，但两侧不是共享显存。Prefill 产生的 KV 必须通过传输后端交给 Decode，因此要验证网络带宽、数据布局、传输延迟、路由、目的端容量和失败恢复。",
     "formats": {
       "choice": {
         "type": "multiple",
@@ -3408,7 +3408,7 @@
         ]
       },
       "open": {
-        "referenceAnswer": "PD 分离匹配不同资源画像，但引入 KV 传输和跨实例协调；不同机器显存不是共享内存。"
+        "referenceAnswer": "只有阶段负载差异足够明显、传输成本可控时，独立扩缩容的收益才可能超过额外复杂度。"
       }
     },
     "assessment": {
@@ -3441,7 +3441,7 @@
     "difficulty": "hard",
     "angle": "system-design",
     "question": "为有大量重复前缀、Agent 工具调用和 JSON 输出的服务选择 vLLM 或 SGLang，哪些做法合理？",
-    "explanation": "选型围绕真实 workload 和 SLO，并固定对比条件；协议兼容不代表运行语义完全一致。",
+    "explanation": "选型要先固定模型、Tokenizer、Chat Template、硬件、量化、采样参数和请求分布，再比较冷/热缓存、短/长上下文、TTFT、TPOT、吞吐、显存和稳定性。OpenAI 兼容接口只说明一部分 API 形状相似，不保证工具调用、结构化输出、流式行为和取消语义一致。",
     "formats": {
       "choice": {
         "type": "multiple",
@@ -3464,7 +3464,7 @@
         ]
       },
       "open": {
-        "referenceAnswer": "选型围绕真实 workload 和 SLO，并固定对比条件；协议兼容不代表运行语义完全一致。"
+        "referenceAnswer": "选型结论必须绑定具体版本、模型、硬件和 SLO，不能给出脱离 workload 的永久排名。"
       }
     },
     "assessment": {
