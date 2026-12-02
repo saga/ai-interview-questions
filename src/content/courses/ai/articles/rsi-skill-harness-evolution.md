@@ -27,3 +27,11 @@ Skill 改变模型可用的过程性知识和执行路径；LoRA 或全量微调
 - [Voyager](https://arxiv.org/abs/2305.16291)
 - [Anthropic: Building Effective Agents](https://www.anthropic.com/research/building-effective-agents)
 - [Model Context Protocol](https://modelcontextprotocol.io/specification)
+
+## 一次 Skill 更新需要经过什么检查
+
+假设某个 Git 发布 Skill 原本只创建分支和提交 PR，现在准备增加自动合并步骤。它看似只是多了一步，但实际上改变了副作用边界：以前只修改代码草稿，现在可能把代码发布到主分支。
+
+更新时要重新定义允许触发的条件、所需权限、失败回滚和审批状态，并使用没有写权限的测试账户验证拒绝路径。不能只运行一个成功用例就发布。
+
+Skill 的版本还应绑定依赖工具版本、输入输出 Schema 和回归集。模型升级后，即使 Skill 文件没变，工具选择和参数生成也可能变化，所以仍需做兼容测试。
