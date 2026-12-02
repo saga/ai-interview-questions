@@ -45,7 +45,10 @@ vLLM 的缓存 block 标识不仅考虑当前 block 的 token，还考虑它之�
 2. 动态时间戳放在 prompt 开头，会怎样影响后续工具定义的复用？
 3. 命中率提高但排队时间变长，可能说明了什么资源冲突？
 
+
 ## 参考资料
 
+- [vLLM Documentation](https://docs.vllm.ai/en/stable/)
+- [vLLM Architecture Overview](https://docs.vllm.ai/en/stable/design/arch_overview/)
+- [Efficient Memory Management for Large Language Model Serving with PagedAttention](https://arxiv.org/abs/2309.06180)
 - [vLLM Automatic Prefix Caching](https://docs.vllm.ai/en/v0.7.0/design/automatic_prefix_caching.html)
-- [vLLM Cache Configuration](https://docs.vllm.ai/en/latest/api/vllm/config/)
