@@ -36,7 +36,9 @@ Prefill GPU 太少，会导致输入排队；Decode GPU 太少，已经算好的
 2. 为什么 KV 传输时间必须计入 TTFT？
 3. Prefill 端资源充足而 Decode 端容量不足，会出现什么现象？
 
+
 ## 参考资料
 
-- [SGLang PD Disaggregation](https://github.com/sgl-project/sglang/blob/main/docs/docs/advanced_features/pd_disaggregation.mdx)
-- [SGLang 官方文档](https://docs.sglang.ai/)
+- [SGLang Documentation](https://docs.sglang.ai/)
+- [SGLang: Efficient Execution of Structured Language Model Programs](https://arxiv.org/abs/2312.07104)
+- [PD Disaggregation](https://github.com/sgl-project/sglang/blob/main/docs/docs/advanced_features/pd_disaggregation.mdx)
