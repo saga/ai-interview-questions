@@ -25,3 +25,11 @@ RAG 的效果很大程度上取决于进入模型上下文的证据是否合适�
 - [Retrieval-Augmented Generation](https://arxiv.org/abs/2005.11401)
 - [LlamaIndex: Node Parser and Chunking](https://docs.llamaindex.ai/en/stable/module_guides/loading/node_parsers/)
 - [LangChain Text Splitters](https://python.langchain.com/docs/concepts/text_splitters/)
+
+## 用一份操作手册比较两种切分方式
+
+假设手册中有一条规则：“生产数据库变更需在维护窗口执行，紧急修复除外；紧急修复必须在 24 小时内补齐审批。”若按固定 300 Token 切分，可能把“紧急修复除外”与后面的审批要求拆到不同片段。检索只命中其中一段时，模型就可能遗漏重要条件。
+
+结构切分可以按章节和条款保留父子关系：检索时用较小的条款片段提高精度，返回时同时附上父章节，供模型读取完整上下文。对于表格，应把列名、行内容和页码一起保存，不能把每个单元格独立拆成没有含义的字符串。
+
+切分评估要使用真实查询集，比较 Recall@k、片段重复率、上下文 Token 数和最终答案正确率。Chunk 越小并不总越好，Chunk 越大也不总能增加上下文质量。

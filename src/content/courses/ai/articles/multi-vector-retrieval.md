@@ -27,3 +27,11 @@ ColBERT 为查询和文档分别生成 Token 级向量。每个查询 Token 找�
 - [ColBERT: Efficient and Effective Passage Search](https://arxiv.org/abs/2004.12832)
 - [ColBERTv2](https://arxiv.org/abs/2112.01488)
 - [PLAID: An Efficient Engine for Late Interaction Retrieval](https://arxiv.org/abs/2205.09707)
+
+## 一个查询如何匹配文档中的不同词
+
+查询“账号冻结后怎样恢复登录”包含“账号”“冻结”“恢复”“登录”等不同信息。单向量模型把整段查询压成一个向量；ColBERT 一类 Late Interaction 模型会保留 Token 级向量，让查询中每个 Token 分别寻找文档中最相似的 Token，再聚合这些局部匹配分数。
+
+这种方式可以更好地处理一段文档里多个局部术语，但索引中要保存大量 Token 向量，存储成本明显高于每篇文档一个向量。查询也需要更多相似度计算，常要先通过轻量召回缩小候选范围，再执行 Late Interaction 精排。
+
+评估时要比较相同候选集上的排序质量、索引体积、更新成本和 P95 延迟。若查询都很短、术语不复杂，单向量检索可能已经足够。

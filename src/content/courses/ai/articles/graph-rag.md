@@ -29,3 +29,11 @@
 - [From Local to Global: A Graph RAG Approach to Query-Focused Summarization](https://arxiv.org/abs/2404.16130)
 - [Microsoft GraphRAG](https://github.com/microsoft/graphrag)
 - [Retrieval-Augmented Generation](https://arxiv.org/abs/2005.11401)
+
+## 一个跨文档问题为什么需要图
+
+假设用户问“供应商甲的上游母公司最近被制裁，会影响哪些合同”。一份文档说明供应商甲属于集团乙，另一份合同列出供应商甲参与的项目，第三份公告描述集团乙的制裁事件。单独按问题相似度检索，可能只命中制裁公告或合同片段，无法连接三者关系。
+
+图结构可以保存“甲是乙的子公司”“甲签订合同丙”“乙受到某项制裁”等候选关系，再沿关系寻找相关合同。每条边都应保留原始文档、时间和抽取证据；如果实体消歧错了，错误关系会把无关合同也带进来。
+
+图检索适合跨实体、多跳和全局主题问题；具体条款、日期或数值问题仍应回到原文。最终答案要同时给出图关系路径和支持每一步关系的源文档。
