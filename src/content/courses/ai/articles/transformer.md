@@ -1,0 +1,31 @@
+# Transformer 总体架构
+
+Transformer 改变了序列建模的方式：它不再必须像 RNN 一样按时间步逐个传递隐藏状态，而是通过自注意力让序列中的位置直接交换信息。训练时可以并行处理整段输入，这也是它成为大语言模型主流架构的重要原因。
+
+## 一个 Decoder Block 做什么
+
+典型 Transformer Block 包含注意力、前馈网络、残差连接和归一化。注意力层让每个位置从其他位置读取相关信息；MLP 对每个位置的表示做非线性变换；残差通路保留已有表示，帮助深层网络训练。
+
+Decoder-only 模型使用因果注意力掩码，保证位置 t 只能看到自己和过去，不能在训练时偷看未来 Token。训练时整段序列可并行计算，但生成时仍需要自回归地逐 Token 输出。
+
+## 为什么 LLM 常用 Decoder-only
+
+语言建模通常使用 next-token prediction。给定前面 Token，模型预测下一个 Token。Decoder-only 架构可以直接以这一目标训练，并在推理时使用 KV Cache 复用历史注意力状态。
+
+Encoder-Decoder 结构在翻译、摘要等任务中也很有价值：Encoder 负责理解输入，Decoder 负责生成输出，并通过交叉注意力读取 Encoder 表示。不存在一个对所有任务都最优的架构。
+
+## 规模扩大后，问题也变了
+
+层数、隐藏维度、注意力头数和上下文长度决定参数量、激活内存和计算成本。部署还要考虑权重量化、KV Cache、并行策略和批调度。理解 Transformer 不应停留在模块图，还要理解训练和推理的资源差异。
+
+## 自测
+
+1. 自注意力和 MLP 在 Transformer Block 中分别负责什么？
+2. 因果掩码为什么是 Decoder-only 语言模型的必要组件？
+3. Decoder-only 与 Encoder-Decoder 在结构和常见任务上有什么区别？
+
+## 参考资料
+
+- [Attention Is All You Need](https://arxiv.org/abs/1706.03762)
+- [The Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/)
+- [The Annotated Transformer](https://nlp.seas.harvard.edu/annotated-transformer/)
