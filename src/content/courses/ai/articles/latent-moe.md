@@ -27,3 +27,11 @@ latent 维度越小，参数和 FLOPs 可能越低，但压缩表示的带宽也
 - [DeepSeek-V2](https://arxiv.org/abs/2405.04434)
 - [LoRA: Low-Rank Adaptation of Large Language Models](https://arxiv.org/abs/2106.09685)
 - [Outrageously Large Neural Networks](https://arxiv.org/abs/1701.06538)
+
+## 用一个规模估算理解低维专家路径
+
+假设隐藏维度 d 为 4096，latent 维度 r 为 512。若某个专家原本需要两组 4096×4096 的大型投影，改成 4096×512 与 512×4096 的瓶颈变换，可以显著减少部分矩阵规模。但如果每个 Token 仍要经过共享下投影和上投影，实际成本还要把这些变换计入，不能只统计专家内部矩阵。
+
+这类设计的收益也取决于路由：若 Token 分布过于稀疏，专家计算可能变小，但跨设备通信和小批量 Kernel 效率会变差。压缩后的表示如果丢掉了某类专家需要的细节，模型质量也可能下降。
+
+因此应同时比较参数量、激活 FLOPs、实际 GPU 时间、All-to-All 通信量和下游任务质量。

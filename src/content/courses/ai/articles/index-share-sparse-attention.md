@@ -25,3 +25,11 @@ IndexShare 只减少索引器计算，不会自动减少 KV Cache 的物理容�
 - [DeepSeek Sparse Attention](https://arxiv.org/abs/2503.14887)
 - [DeepSeek-V3 Technical Report](https://arxiv.org/abs/2412.19437)
 - [FlashAttention](https://arxiv.org/abs/2205.14135)
+
+## 层间索引相似度应怎样测
+
+假设第 8 层对某个 Query 选择了前 128 个 Key，第 9 层如果关注区域发生变化，复用原索引可能漏掉关键上下文。可以统计相邻层 Top-K 集合的 Jaccard 相似度，观察复用索引后主注意力分数是否仍集中在候选范围内，再比较任务质量和实际 Kernel 时间。
+
+当模型处理代码、长文档和结构化数据时，不同层可能关注不同位置；只在通用语言任务上测得较高相似度，不足以证明跨层复用在所有任务都安全。
+
+IndexShare 的收益取决于索引器本身是否昂贵，以及复用是否会引入漏召回。若索引计算不是主要瓶颈，增加跨层同步和索引管理反而可能拖慢请求。

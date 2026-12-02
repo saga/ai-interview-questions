@@ -32,3 +32,11 @@ softmax\left(\frac{QK^T}{\sqrt{d_k}}\right)V
 
 - [Attention Is All You Need](https://arxiv.org/abs/1706.03762)
 - [The Annotated Transformer](https://nlp.seas.harvard.edu/annotated-transformer/)
+
+## 计算一个数值例子
+
+假设头维度 d_k=64，Q 和 K 的每个分量方差约为 1，则未缩放点积的标准差约为 √64=8。若某些 Query-Key 的内积落在 20 左右，Softmax 中指数项会迅速拉开差距，概率可能集中到少数位置。
+
+除以 8 后，同一个分数变为 2.5，分布通常更容易保留可训练的梯度。缩放并不是把注意力变得均匀，而是避免分数尺度随着维度增长而失控。
+
+这个推导是初始化时的近似分析。训练后的 Q/K 分布可能受 LayerNorm、权重和数据影响，所以调试时仍要观察注意力 logits 的分布、梯度范数和训练稳定性。
