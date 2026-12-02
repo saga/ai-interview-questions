@@ -138,5 +138,225 @@
     "angles": [
       "mechanism"
     ]
+  },
+  {
+    "id": "vllm-pagedattention",
+    "name": "vLLM：PagedAttention 与 KV Cache 管理",
+    "area": "llm",
+    "topic": "inference",
+    "priority": "P0",
+    "summary": "KV Cache 随上下文和并发增长；PagedAttention 用固定大小物理块管理逻辑序列，减少碎片并支持共享。",
+    "required": [
+      "KV Cache 显存增长原因",
+      "逻辑 block 到物理 block 的映射",
+      "分页管理与 Attention 公式的区别"
+    ],
+    "misconceptions": [
+      "把推理引擎的局部优化理解成没有代价的通用加速手段",
+      "忽略请求分布、资源约束或运行时生命周期对实际效果的影响"
+    ],
+    "angles": [
+      "mechanism",
+      "scenario",
+      "tradeoff"
+    ]
+  },
+  {
+    "id": "vllm-scheduler-batching",
+    "name": "vLLM：请求调度与 Continuous Batching",
+    "area": "llm",
+    "topic": "inference",
+    "priority": "P0",
+    "summary": "理解请求如何动态加入和退出 batch，以及调度如何平衡吞吐、TTFT、TPOT 和显存压力。",
+    "required": [
+      "静态 batch 与 continuous batching",
+      "Prefill、Decode 混合调度和 chunked prefill",
+      "排队与长短请求对延迟的影响"
+    ],
+    "misconceptions": [
+      "把推理引擎的局部优化理解成没有代价的通用加速手段",
+      "忽略请求分布、资源约束或运行时生命周期对实际效果的影响"
+    ],
+    "angles": [
+      "mechanism",
+      "scenario",
+      "tradeoff"
+    ]
+  },
+  {
+    "id": "vllm-prefix-caching",
+    "name": "vLLM：Prefix Caching 与重复上下文",
+    "area": "llm",
+    "topic": "inference",
+    "priority": "P0",
+    "summary": "理解前缀缓存复用 KV 状态的条件、失效边界，以及命中率与 TTFT 收益的关系。",
+    "required": [
+      "缓存的是 KV 状态而非答案文本",
+      "token 前缀匹配与失效条件",
+      "稳定前缀前置、动态内容后置"
+    ],
+    "misconceptions": [
+      "把推理引擎的局部优化理解成没有代价的通用加速手段",
+      "忽略请求分布、资源约束或运行时生命周期对实际效果的影响"
+    ],
+    "angles": [
+      "mechanism",
+      "scenario",
+      "tradeoff"
+    ]
+  },
+  {
+    "id": "vllm-distributed-serving",
+    "name": "vLLM：多 GPU 与分布式推理",
+    "area": "llm",
+    "topic": "inference",
+    "priority": "P1",
+    "summary": "区分 Tensor、Pipeline、Data、Expert Parallelism 的切分对象，理解 GPU 通信和部署取舍。",
+    "required": [
+      "Tensor Parallel 与 Pipeline Parallel",
+      "Data Parallel 对模型副本和请求分流的影响",
+      "显存、互联带宽与 workload 对并行策略的影响"
+    ],
+    "misconceptions": [
+      "把推理引擎的局部优化理解成没有代价的通用加速手段",
+      "忽略请求分布、资源约束或运行时生命周期对实际效果的影响"
+    ],
+    "angles": [
+      "mechanism",
+      "scenario",
+      "tradeoff"
+    ]
+  },
+  {
+    "id": "vllm-production-operations",
+    "name": "vLLM：生产部署、监控与容量规划",
+    "area": "llm",
+    "topic": "inference",
+    "priority": "P1",
+    "summary": "从资源预算、压测到线上监控建立推理服务运行方法。",
+    "required": [
+      "权重、KV Cache、运行时开销和显存余量",
+      "TTFT、TPOT、吞吐、队列和 KV 使用率",
+      "模型版本和参数组合的回归验证"
+    ],
+    "misconceptions": [
+      "把推理引擎的局部优化理解成没有代价的通用加速手段",
+      "忽略请求分布、资源约束或运行时生命周期对实际效果的影响"
+    ],
+    "angles": [
+      "mechanism",
+      "scenario",
+      "tradeoff"
+    ]
+  },
+  {
+    "id": "sglang-radixattention",
+    "name": "SGLang：RadixAttention 与 Radix Cache",
+    "area": "llm",
+    "topic": "inference",
+    "priority": "P0",
+    "summary": "理解 Radix Tree 如何组织 token 前缀和 KV Cache，让多轮对话与 Agent 请求复用公共计算。",
+    "required": [
+      "Radix Tree 与最长前缀匹配",
+      "前缀 KV 状态的共享、引用和释放",
+      "缓存命中与显存占用的关系"
+    ],
+    "misconceptions": [
+      "把推理引擎的局部优化理解成没有代价的通用加速手段",
+      "忽略请求分布、资源约束或运行时生命周期对实际效果的影响"
+    ],
+    "angles": [
+      "mechanism",
+      "scenario",
+      "tradeoff"
+    ]
+  },
+  {
+    "id": "sglang-runtime-scheduling",
+    "name": "SGLang：Runtime、调度与请求执行",
+    "area": "llm",
+    "topic": "inference",
+    "priority": "P1",
+    "summary": "跟踪请求从 HTTP、Tokenize、排队、批处理、模型执行到流式返回的路径。",
+    "required": [
+      "Tokenizer、Scheduler、Worker 和 Detokenizer 职责",
+      "Continuous Batching 与 Chunked Prefill",
+      "调度公平性、缓存命中和长短请求的取舍"
+    ],
+    "misconceptions": [
+      "把推理引擎的局部优化理解成没有代价的通用加速手段",
+      "忽略请求分布、资源约束或运行时生命周期对实际效果的影响"
+    ],
+    "angles": [
+      "mechanism",
+      "scenario",
+      "tradeoff"
+    ]
+  },
+  {
+    "id": "sglang-structured-generation",
+    "name": "SGLang：结构化生成与受约束解码",
+    "area": "llm",
+    "topic": "inference",
+    "priority": "P1",
+    "summary": "理解 JSON Schema、正则和语法约束如何转成合法 token 集合，以及业务校验边界。",
+    "required": [
+      "约束解码与生成后 JSON 修复",
+      "Grammar/FSM 如何限制合法 token",
+      "Schema 约束不等于业务语义正确"
+    ],
+    "misconceptions": [
+      "把推理引擎的局部优化理解成没有代价的通用加速手段",
+      "忽略请求分布、资源约束或运行时生命周期对实际效果的影响"
+    ],
+    "angles": [
+      "mechanism",
+      "scenario",
+      "tradeoff"
+    ]
+  },
+  {
+    "id": "sglang-pd-disaggregation",
+    "name": "SGLang：Prefill / Decode 分离部署",
+    "area": "llm",
+    "topic": "inference",
+    "priority": "P1",
+    "summary": "理解 Prefill 与 Decode 的资源差异、拆分部署方式，以及 KV Cache 传输带来的成本。",
+    "required": [
+      "Prefill 与 Decode 的资源特征",
+      "拆分后的路由、KV 传输和故障恢复",
+      "按 workload 判断是否值得分离"
+    ],
+    "misconceptions": [
+      "把推理引擎的局部优化理解成没有代价的通用加速手段",
+      "忽略请求分布、资源约束或运行时生命周期对实际效果的影响"
+    ],
+    "angles": [
+      "mechanism",
+      "scenario",
+      "tradeoff"
+    ]
+  },
+  {
+    "id": "inference-serving-engine-selection",
+    "name": "vLLM 与 SGLang：推理引擎选型与压测",
+    "area": "llm",
+    "topic": "inference",
+    "priority": "P0",
+    "summary": "从模型支持、请求模式、缓存、结构化输出、硬件适配和运维成本比较推理引擎。",
+    "required": [
+      "API 兼容、模型支持和运行行为兼容",
+      "按并发、上下文和输出长度设计压测",
+      "用 TTFT、TPOT、吞吐、显存和稳定性综合判断"
+    ],
+    "misconceptions": [
+      "把推理引擎的局部优化理解成没有代价的通用加速手段",
+      "忽略请求分布、资源约束或运行时生命周期对实际效果的影响"
+    ],
+    "angles": [
+      "mechanism",
+      "scenario",
+      "tradeoff"
+    ]
   }
 ]
