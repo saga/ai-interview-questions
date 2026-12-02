@@ -29,3 +29,11 @@
 - [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
 - [Federal Reserve SR 11-7: Model Risk Management](https://www.federalreserve.gov/supervisionreg/srletters/sr1107.htm)
 - [FSB: Financial Stability Implications of AI](https://www.fsb.org/2024/11/the-financial-stability-implications-of-artificial-intelligence/)
+
+## 用授信辅助场景划分责任
+
+假设模型根据客户资料生成授信风险摘要。它可以整理现金流变化、列出缺失文件并解释风险因素；但最终额度和批准结果应依据经过验证的评分规则、监管要求和授权审批流程。模型提供的摘要不能直接替代决策记录。
+
+系统需要保留输入数据版本、模型版本、特征口径、引用证据、人工调整和审批人。客户提出异议时，团队应能够重建当时模型看到了什么数据、哪些规则生效、谁作出了最终决定。
+
+同时要保护审计记录中的个人信息：保存可追溯证据不等于把所有原始客户数据无限期复制到日志。访问、脱敏和保留期限需要按数据分类管理。

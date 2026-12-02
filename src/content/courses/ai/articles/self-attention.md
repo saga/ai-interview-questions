@@ -31,3 +31,11 @@ Q 与 K 的点积形成相关性分数，除以 √d_k 后做 Softmax，再用�
 - [Attention Is All You Need](https://arxiv.org/abs/1706.03762)
 - [The Annotated Transformer](https://nlp.seas.harvard.edu/annotated-transformer/)
 - [PyTorch Scaled Dot Product Attention](https://pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention.html)
+
+## 用一个歧义句理解 Q、K、V
+
+句子“王经理告诉李经理他会负责上线”里，“他”可能指王经理，也可能指李经理。Query 表示当前 Token 需要寻找怎样的上下文，Key 提供匹配线索，Value 提供被聚合的信息。模型通过训练学习怎样为不同上下文分配注意力权重。
+
+注意力分数高只表示当前计算中某个位置对输出贡献较大，不能直接解释为模型“认为这个词最重要”。若要验证某个 Token 是否因果影响结果，需要做遮蔽或激活干预，再比较输出变化。
+
+在代码和长文本任务中，因果掩码、Padding Mask 和位置编码也会共同影响可见上下文。调试时要区分模型没有注意到证据，还是证据根本没有进入可见范围。

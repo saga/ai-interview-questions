@@ -29,3 +29,11 @@ Encoder-Decoder 结构在翻译、摘要等任务中也很有价值：Encoder �
 - [Attention Is All You Need](https://arxiv.org/abs/1706.03762)
 - [The Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/)
 - [The Annotated Transformer](https://nlp.seas.harvard.edu/annotated-transformer/)
+
+## 一轮文本如何经过 Decoder Block
+
+输入 Token 先变成向量并加入位置信息，进入因果自注意力层。位置 t 可以读取自己和之前的 Token，却不能读取未来位置；Attention 输出通过残差路径与原表示合并，再经过归一化和 MLP，形成下一层的输入。
+
+训练时整段文本的各个位置可以并行计算，因为因果掩码保证每个位置只看到合法前缀。生成时未来 Token 尚不存在，因此模型仍然要一个一个预测。KV Cache 保存过去位置的 Key/Value，避免每一步重算整个历史。
+
+这也解释了训练和推理的资源差别：训练需要保存反向传播状态，推理则更关注权重读取、KV Cache 和活动请求调度。
