@@ -66,7 +66,7 @@ export const TAXONOMY: TaxonomyDomain[] = [
       {
         id: 'generative-models',
         label: '生成模型',
-        description: '自回归/VAE/GAN/扩散模型/采样/生成过程',
+        description: '自回归/VAE/GAN/扩散模型/前向加噪/反向去噪/采样器/条件引导/生成质量与速度',
       },
       {
         id: 'gan',
@@ -88,12 +88,12 @@ export const TAXONOMY: TaxonomyDomain[] = [
       {
         id: 'llm-fundamentals',
         label: 'LLM 基础',
-        description: 'Tokenization/Embedding/logits/采样/上下文窗口/预训练/SFT/RLHF/推理/幻觉',
+        description: 'Tokenization/Embedding/logits/采样/上下文窗口/预训练/SFT/RLHF/推理模型/Test-Time Compute/小语言模型/幻觉',
       },
       {
         id: 'training',
         label: '训练与后训练',
-        description: '预训练/SFT/LoRA/QLoRA/PEFT/梯度累积/混合精度/分布式训练/检查点',
+        description: '预训练/SFT/LoRA/QLoRA/PEFT/梯度累积/混合精度/分布式训练/检查点/RLVR/可验证奖励/奖励黑客',
       },
       {
         id: 'inference',
@@ -108,7 +108,7 @@ export const TAXONOMY: TaxonomyDomain[] = [
       {
         id: 'multimodal',
         label: '多模态',
-        description: '视觉语言模型/图像嵌入/OCR/文档理解/多模态RAG/音频/视频',
+        description: '视觉语言模型/图像嵌入/OCR/文档理解/多模态RAG/ASR/TTS/实时语音/视频',
       },
     ],
   },
@@ -182,7 +182,12 @@ export const TAXONOMY: TaxonomyDomain[] = [
       {
         id: 'agent-runtime',
         label: 'Agent 运行时',
-        description: '运行时/进程模型/会话与状态持久化/并发与隔离/生命周期与热更新/故障重启',
+        description: '进程模型/会话状态/持久化检查点/Lease与恢复/并发隔离/沙箱/生命周期/故障重启',
+      },
+      {
+        id: 'computer-use',
+        label: 'Computer Use 与浏览器 Agent',
+        description: '截图观察/鼠标键盘/DOM与可访问性树/页面状态/动作验证/隔离会话/高风险操作确认',
       },
       {
         id: 'agent-skills',
@@ -224,17 +229,17 @@ export const TAXONOMY: TaxonomyDomain[] = [
       {
         id: 'evaluation',
         label: 'AI 评估',
-        description: '离线/在线/黄金集/LLM-as-Judge/Rubric/成对比较/RAG评估/Agent评估/回归测试',
+        description: '评估集设计/数据隔离/离线与在线实验/黄金集/LLM-as-Judge校准/Rubric/成对比较/评测流水线/回归测试/RAG与Agent评估',
       },
       {
         id: 'observability',
         label: '可观测性',
-        description: 'Trace/日志/指标/Agent轨迹/质量抽检/Token统计/成本监控',
+        description: 'Trace/日志/指标/Agent轨迹/模型质量监控/数据与行为漂移/质量抽检/Token统计/成本监控',
       },
       {
         id: 'cost-performance',
         label: '成本与性能',
-        description: 'Token经济/模型路由/缓存命中/批调度/延迟/吞吐/SLO/成本优化',
+        description: '模型路由/级联调用/Token经济/每成功任务成本/缓存命中/批调度/延迟/吞吐/SLO/成本优化',
       },
       {
         id: 'model-performance',
@@ -244,7 +249,7 @@ export const TAXONOMY: TaxonomyDomain[] = [
       {
         id: 'reliability',
         label: '可靠性',
-        description: '超时/限流/重试/幂等/熔断/降级/故障恢复/一致性',
+        description: '端到端超时预算/限流/有界重试/幂等/熔断/隔离舱/降级/故障恢复/一致性',
       },
       {
         id: 'prompt-optimization-debugging',
@@ -281,7 +286,7 @@ export const TAXONOMY: TaxonomyDomain[] = [
       {
         id: 'tool-security',
         label: '工具与执行安全',
-        description: '工具滥用/权限边界/Sandbox/代码执行/资源隔离/批准机制',
+        description: '工具滥用/主体与资源授权/最小权限/短期凭据/Sandbox/代码执行/资源隔离/批准机制',
       },
       {
         id: 'agent-security',
@@ -291,7 +296,7 @@ export const TAXONOMY: TaxonomyDomain[] = [
       {
         id: 'model-data-security',
         label: '模型与数据供应链',
-        description: '模型来源/依赖/第三方模型/训练数据/模型投毒/后门/模型篡改',
+        description: '模型与数据来源/许可证/制品摘要/Tokenizer与配置/依赖清单/模型投毒/后门/模型篡改',
       },
       {
         id: 'ai-security-operations',
@@ -406,6 +411,7 @@ export const ANGLE_WHITELIST: Record<string, QuestionAngle[]> = {
   'multi-agent': ['definition', 'mechanism', 'comparison', 'tradeoff', 'scenario', 'design'],
   'human-in-the-loop': ['definition', 'mechanism', 'comparison', 'tradeoff', 'scenario', 'design'],
   'agent-runtime': ['definition', 'mechanism', 'comparison', 'tradeoff', 'scenario', 'design', 'debugging'],
+  'computer-use': ['definition', 'mechanism', 'comparison', 'tradeoff', 'scenario', 'debugging', 'design'],
   'agent-skills': ['fundamental', 'mechanism', 'comparison', 'tradeoff', 'scenario', 'system-design', 'design', 'debugging'],
   'recursive-self-improvement': ['fundamental', 'mechanism', 'comparison', 'tradeoff', 'scenario', 'system-design', 'design', 'debugging'],
 

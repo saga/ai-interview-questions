@@ -1,0 +1,509 @@
+[
+  {
+    "id": "eval-dataset-design",
+    "name": "AI 评估数据集设计",
+    "area": "ai-systems",
+    "topic": "evaluation",
+    "priority": "P0",
+    "summary": "评估集决定模型分数能否代表真实使用情况。需要定义任务边界、样本分层、数据隔离、难例和版本，再用独立留出集检查过拟合。",
+    "required": [
+      "任务定义、样本来源、输入上下文与期望结果必须能追溯",
+      "按用户、实体、时间或文档来源切分，避免近重复样本跨越训练与测试",
+      "覆盖正常、边界、对抗和低频样本，并记录评估集版本"
+    ],
+    "misconceptions": [
+      "随机抽几百条样本就能代表生产流量",
+      "公开 Benchmark 得分可以直接代表自有业务质量"
+    ],
+    "angles": [
+      "mechanism",
+      "tradeoff",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "llm-judge-calibration",
+    "name": "LLM-as-a-Judge 评审校准",
+    "area": "ai-systems",
+    "topic": "evaluation",
+    "priority": "P1",
+    "summary": "模型评审可以扩展开放式答案的评分，但评审模型也会偏好冗长、熟悉的表达或固定位置。必须用人工标注样本校准 Rubric、位置偏差和评审一致性。",
+    "required": [
+      "评分标准要拆成可观察的维度和等级，而不是只问整体好不好",
+      "用人工金标集检查评审模型的准确性、偏差与一致性",
+      "成对比较要随机交换答案顺序，并保留无法判断的结果"
+    ],
+    "misconceptions": [
+      "评审模型更大就一定更公正",
+      "Judge 给出 0.87 这样的分数就代表客观概率"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "tradeoff",
+      "scenario"
+    ]
+  },
+  {
+    "id": "eval-harness-regression",
+    "name": "LLM 评测流水线与回归测试",
+    "area": "ai-systems",
+    "topic": "evaluation",
+    "priority": "P0",
+    "summary": "评测流水线把数据集、模型配置、执行器、评分器和报告固定下来。它的价值不是跑出一个分数，而是让每次 Prompt、模型、工具或代码变更都能被公平比较。",
+    "required": [
+      "固定模型版本、采样参数、提示模板、工具 Schema 和数据集版本",
+      "分别记录功能正确性、任务成功率、延迟、成本和失败类型",
+      "对随机输出采用重复运行、置信区间和分层回归，而非单次阈值"
+    ],
+    "misconceptions": [
+      "评测脚本能运行就代表结果可复现",
+      "只比较总分即可定位回归原因"
+    ],
+    "angles": [
+      "mechanism",
+      "scenario",
+      "debugging",
+      "system-design"
+    ]
+  },
+  {
+    "id": "online-ai-experimentation",
+    "name": "AI 应用在线实验与 A/B 测试",
+    "area": "ai-systems",
+    "topic": "evaluation",
+    "priority": "P1",
+    "summary": "离线评测只能估计效果，在线实验检验真实用户行为。AI 实验还要处理模型输出随机性、用户间干扰、延迟反馈和安全护栏，不能只看点击率。",
+    "required": [
+      "随机化单位要与产品交互方式一致，避免同一用户跨组污染",
+      "同时观察主指标和护栏指标，如任务完成率、投诉、延迟和成本",
+      "实验前定义样本量、停止规则、版本标识和回滚条件"
+    ],
+    "misconceptions": [
+      "上线后指标上涨就能证明模型更好",
+      "只要请求级随机分流，就不会产生用户体验污染"
+    ],
+    "angles": [
+      "mechanism",
+      "tradeoff",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "agent-trace-observability",
+    "name": "Agent Trace 与可观测性",
+    "area": "ai-systems",
+    "topic": "observability",
+    "priority": "P0",
+    "summary": "Agent 的一次任务可能包含多轮模型调用、工具执行、检索和重试。只有把它们放进同一条 Trace，才看得出延迟、费用和错误究竟发生在哪一环。",
+    "required": [
+      "以任务为根 Span，模型调用、工具调用和状态转换作为子 Span",
+      "统一记录模型、Token、耗时、重试、工具结果状态和版本信息",
+      "日志脱敏，按需采样，不把完整私有上下文无期限写入遥测系统"
+    ],
+    "misconceptions": [
+      "只记录最终答案和 HTTP 状态码就足够排障",
+      "把所有 Prompt 原文写进 Trace 才算可观测"
+    ],
+    "angles": [
+      "mechanism",
+      "scenario",
+      "debugging",
+      "system-design"
+    ]
+  },
+  {
+    "id": "production-model-monitoring",
+    "name": "生产模型质量监控与漂移",
+    "area": "ai-systems",
+    "topic": "observability",
+    "priority": "P1",
+    "summary": "模型服务正常返回 200，不代表业务质量正常。生产监控需要同时关注输入分布、输出质量、用户反馈、模型版本和系统性能，并区分数据漂移与行为退化。",
+    "required": [
+      "输入分布变化、标签变化和模型行为变化是不同的监控信号",
+      "质量指标要按业务类别、语言、租户和模型版本切片",
+      "延迟标签要结合人工抽检、用户反馈和定期回放补足"
+    ],
+    "misconceptions": [
+      "模型监控等于 GPU 利用率和错误率监控",
+      "数据分布变化必然意味着模型需要重新训练"
+    ],
+    "angles": [
+      "mechanism",
+      "scenario",
+      "debugging",
+      "design"
+    ]
+  },
+  {
+    "id": "ai-model-routing",
+    "name": "多模型路由与级联调用",
+    "area": "ai-systems",
+    "topic": "cost-performance",
+    "priority": "P1",
+    "summary": "模型路由是在任务质量、延迟、费用和可用性之间分配请求。可靠的路由从任务能力要求和实测数据出发，而不是把模型按参数规模排成一个固定排行榜。",
+    "required": [
+      "路由策略要区分能力匹配、负载均衡、会话粘性和故障转移",
+      "级联模型先尝试低成本路径，只有在可检测的失败条件下升级",
+      "按真实任务分层测量质量、成本、延迟和回退成功率"
+    ],
+    "misconceptions": [
+      "最便宜的模型适合处理所有请求",
+      "模型返回非空文本就说明可以安全降级到它"
+    ],
+    "angles": [
+      "comparison",
+      "tradeoff",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "inference-cost-accounting",
+    "name": "AI 推理成本核算",
+    "area": "ai-systems",
+    "topic": "cost-performance",
+    "priority": "P1",
+    "summary": "单次 API 的 Token 价格不是完整成本。实际成本还包括重试、缓存、工具、GPU 空转、排队和失败后重新执行。应按成功完成的业务任务核算，而不是只看每千 Token。",
+    "required": [
+      "区分输入、输出、缓存 Token、工具和基础设施成本",
+      "用每次成功任务成本衡量无效重试与低质量回答造成的浪费",
+      "将成本按模型、租户、任务类型和版本拆分"
+    ],
+    "misconceptions": [
+      "Token 价格最低就代表总成本最低",
+      "降低每次请求费用一定能降低每个成功任务的成本"
+    ],
+    "angles": [
+      "calculation",
+      "tradeoff",
+      "scenario",
+      "system-design"
+    ]
+  },
+  {
+    "id": "model-gateway-patterns",
+    "name": "模型网关与 Provider 集成",
+    "area": "ai-systems",
+    "topic": "ai-integration",
+    "priority": "P1",
+    "summary": "模型网关把多个 Provider 的认证、限流、流式响应和故障处理集中起来。它应消除重复基础设施代码，但不能把不同模型的能力和语义差异全部抹平。",
+    "required": [
+      "统一身份、配额、追踪和错误模型，同时保留 Provider 特有参数",
+      "流式响应需要处理断连、取消、部分输出和工具调用事件",
+      "模型别名、部署版本、能力和路由策略都应可审计"
+    ],
+    "misconceptions": [
+      "统一成一个 Chat API 就能保证各家模型完全兼容",
+      "网关重试可以无条件重新提交任意生成请求"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "tradeoff",
+      "system-design"
+    ]
+  },
+  {
+    "id": "ai-reliability-engineering",
+    "name": "AI 服务可靠性设计",
+    "area": "ai-systems",
+    "topic": "reliability",
+    "priority": "P0",
+    "summary": "AI 服务的依赖链比普通 CRUD 更长：模型供应商、检索、工具和状态库都可能出问题。可靠性设计要控制故障传播，给请求设预算，并明确降级后还能保证什么。",
+    "required": [
+      "超时、重试、熔断、限流和隔离舱各自处理不同故障",
+      "重试必须受预算约束，并结合幂等键避免重复副作用",
+      "降级路径应定义质量边界、用户提示和恢复条件"
+    ],
+    "misconceptions": [
+      "所有 5xx 都适合立即重试",
+      "多加几个 Provider 就自然获得高可用"
+    ],
+    "angles": [
+      "mechanism",
+      "tradeoff",
+      "scenario",
+      "debugging",
+      "system-design"
+    ]
+  },
+  {
+    "id": "agent-runtime-sandboxing",
+    "name": "Agent 执行环境隔离与沙箱",
+    "area": "agent-engineering",
+    "topic": "agent-runtime",
+    "priority": "P0",
+    "summary": "Agent 一旦能运行 Shell、浏览器或脚本，模型输出就变成了真实的系统操作。沙箱不是给模型看的提示词，而是由操作系统、容器或虚拟机强制执行的资源和权限边界。",
+    "required": [
+      "隔离文件系统、网络出口、进程、凭据、CPU、内存和执行时间",
+      "默认使用临时工作区和最小挂载，任务结束后清理",
+      "把沙箱与宿主权限、远程工具授权和人工确认分层设计"
+    ],
+    "misconceptions": [
+      "在 System Prompt 里写不要访问敏感目录就等于沙箱",
+      "容器本身自动解决所有内核、网络和凭据风险"
+    ],
+    "angles": [
+      "mechanism",
+      "tradeoff",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "agent-durable-execution",
+    "name": "Agent 长任务持久化与恢复",
+    "area": "agent-engineering",
+    "topic": "agent-runtime",
+    "priority": "P0",
+    "summary": "长任务可能跨越进程重启、人工审批和数小时等待。持久化执行必须把任务状态、检查点和外部副作用分开管理；聊天记录本身不是可靠的工作流状态。",
+    "required": [
+      "检查点记录可恢复的业务状态，而不只是消息历史",
+      "外部副作用前后要设计幂等键、操作记录和恢复判定",
+      "Lease、超时与接管机制要避免两个 Worker 同时推进同一任务"
+    ],
+    "misconceptions": [
+      "把对话写入数据库就实现了 durable execution",
+      "网络超时后重试一次就能保证外部操作只发生一次"
+    ],
+    "angles": [
+      "mechanism",
+      "scenario",
+      "debugging",
+      "system-design"
+    ]
+  },
+  {
+    "id": "agent-permission-boundaries",
+    "name": "Agent 工具授权与最小权限",
+    "area": "ai-security",
+    "topic": "tool-security",
+    "priority": "P0",
+    "summary": "模型可以提出动作，但授权必须由工具执行端决定。每次调用都要判断是谁、对什么资源、执行哪种动作，以及当前任务是否具备授权，不能把 Prompt 当访问控制系统。",
+    "required": [
+      "身份、资源范围、动作类型、环境和有效期组成授权上下文",
+      "高风险动作使用短期凭据、细粒度权限和独立审批",
+      "工具服务端必须重新校验权限，并支持撤销与审计"
+    ],
+    "misconceptions": [
+      "模型在推理中说自己有权限就可以执行",
+      "只在 Agent 启动时校验一次权限就足够"
+    ],
+    "angles": [
+      "mechanism",
+      "scenario",
+      "tradeoff",
+      "system-design"
+    ]
+  },
+  {
+    "id": "computer-use-agents",
+    "name": "Computer Use 与桌面 Agent",
+    "area": "agent-engineering",
+    "topic": "computer-use",
+    "priority": "P1",
+    "summary": "Computer Use 让模型通过截图、鼠标和键盘操作界面。它解决的是没有稳定 API 时的交互问题，但图像识别、坐标定位和界面变化都会带来不确定性，动作完成后必须检查真实状态。",
+    "required": [
+      "把观察、动作、等待和结果验证组成闭环",
+      "坐标操作要结合截图尺寸、缩放比例、窗口状态和焦点",
+      "购买、发送、删除等后果明显的操作必须有用户确认"
+    ],
+    "misconceptions": [
+      "模型返回动作完成就代表界面操作成功",
+      "截图驱动可以像 DOM 或 API 一样稳定定位元素"
+    ],
+    "angles": [
+      "mechanism",
+      "tradeoff",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "browser-agent-engineering",
+    "name": "Browser Agent 页面理解与操作",
+    "area": "agent-engineering",
+    "topic": "computer-use",
+    "priority": "P1",
+    "summary": "浏览器 Agent 需要理解页面结构、找到目标控件、执行操作并确认结果。能读取 DOM、可访问性树和页面状态时，通常比只看截图更可靠；但页面内容仍是不可信输入。",
+    "required": [
+      "优先使用稳定的语义定位和可访问性信息，视觉定位作为补充",
+      "操作前确认页面状态，操作后等待可观测的状态变化",
+      "网站内容不能改变 Agent 的授权边界或覆盖用户指令"
+    ],
+    "misconceptions": [
+      "浏览器 Agent 等于把网页截图交给模型点击",
+      "定位器成功匹配就能证明业务动作已经完成"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "debugging"
+    ]
+  },
+  {
+    "id": "reasoning-test-time-compute",
+    "name": "推理模型与 Test-Time Compute",
+    "area": "llm",
+    "topic": "llm-fundamentals",
+    "priority": "P1",
+    "summary": "推理模型可以在回答前投入更多计算，例如延长单条推理轨迹、生成多个候选、搜索中间状态或调用验证器。增加计算有机会解决难题，但收益取决于题目难度、验证质量和预算分配。",
+    "required": [
+      "区分单轨迹延长、Best-of-N、搜索和过程验证等不同策略",
+      "按题目难度动态分配计算预算，而不是所有请求都使用最大预算",
+      "质量比较必须同时报告计算量、延迟和成功率"
+    ],
+    "misconceptions": [
+      "推理 Token 越多答案一定越正确",
+      "不同 Test-Time Scaling 方法只是在同一算法上增加采样次数"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "tradeoff",
+      "scenario"
+    ]
+  },
+  {
+    "id": "rlvr-verifiable-rewards",
+    "name": "RLVR：可验证奖励强化学习",
+    "area": "llm",
+    "topic": "training",
+    "priority": "P1",
+    "summary": "RLVR 用程序或规则验证器给模型行为提供奖励，适合答案能被可靠检查的任务。它降低了人工偏好标注成本，但验证器覆盖不全时，模型可能学会通过测试而不是完成真正目标。",
+    "required": [
+      "奖励信号来自明确的可执行验证，而不是仅由模型自评",
+      "验证器必须覆盖边界条件，并把测试缺口视为奖励设计风险",
+      "GRPO 等算法改变采样组内的优势估计，不会自动修复错误奖励"
+    ],
+    "misconceptions": [
+      "有单元测试就能完全代表真实软件质量",
+      "奖励可计算意味着奖励一定与业务目标一致"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "debugging"
+    ]
+  },
+  {
+    "id": "speech-audio-models",
+    "name": "语音与音频语言模型",
+    "area": "llm",
+    "topic": "multimodal",
+    "priority": "P1",
+    "summary": "语音系统不只是把声音转成文字。ASR、TTS、语音到语音和实时语音 Agent 的输入表示、延迟目标和交互状态都不同。架构选择应由是否需要对话、字幕、翻译或语音生成决定。",
+    "required": [
+      "区分 ASR、TTS、语音到语音和实时双向会话",
+      "流式处理要管理分块、时间戳、打断、端点检测和会话状态",
+      "噪声、口音、说话人分离和多语言切换都要进入评测集"
+    ],
+    "misconceptions": [
+      "所有语音应用都应该先完整转写再交给文本模型",
+      "语音延迟只由模型生成速度决定"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "diffusion-models",
+    "name": "扩散模型与去噪生成",
+    "area": "ai-engineering",
+    "topic": "generative-models",
+    "priority": "P1",
+    "summary": "扩散模型先逐步给训练样本加噪，再学习从带噪状态恢复数据。生成时从噪声开始反向去噪。它与自回归模型逐 Token 生成的过程不同，采样步数和条件引导会影响质量、速度与多样性。",
+    "required": [
+      "前向过程定义噪声分布，反向网络估计去噪方向或噪声残差",
+      "采样器和步数决定生成成本，不能只比较最终图像观感",
+      "Classifier-Free Guidance 用条件与无条件预测的组合控制条件强度"
+    ],
+    "misconceptions": [
+      "扩散模型只是把图片压缩后再解压",
+      "增加 Guidance Scale 总能提高生成质量"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "tradeoff",
+      "scenario"
+    ]
+  },
+  {
+    "id": "multimodal-rag",
+    "name": "多模态 RAG 与文档证据检索",
+    "area": "llm-applications",
+    "topic": "rag",
+    "priority": "P1",
+    "summary": "企业知识通常不只是纯文本：PDF 里有表格、架构图、扫描页和截图。多模态 RAG 要保留页面结构和证据位置，让模型能从图文组合中找到依据，而不是把所有内容压成一段 OCR 文本。",
+    "required": [
+      "摄取阶段同时保留文本、表格、图片、页面编号和空间位置",
+      "检索粒度要兼顾页面上下文与图表局部证据",
+      "答案引用应能回到原始页面或图表区域，便于人工核对"
+    ],
+    "misconceptions": [
+      "OCR 文本全部拼接起来就等于多模态检索",
+      "图片向量命中后无需验证它和问题的关系"
+    ],
+    "angles": [
+      "mechanism",
+      "tradeoff",
+      "scenario",
+      "system-design"
+    ]
+  },
+  {
+    "id": "small-language-models",
+    "name": "小语言模型与端侧部署",
+    "area": "llm",
+    "topic": "llm-fundamentals",
+    "priority": "P1",
+    "summary": "小模型并不是大模型的廉价缩小版。它们适合范围明确、数据敏感或需要离线响应的任务，但在复杂推理、长上下文和工具泛化上可能受限。端侧选型必须测量真实设备上的质量与资源。",
+    "required": [
+      "量化、蒸馏和领域微调解决不同的模型缩小问题",
+      "评估设备内存、带宽、功耗、启动时间和并发，而不只看参数量",
+      "复杂请求可路由到云端，简单请求保留在本地"
+    ],
+    "misconceptions": [
+      "参数量更小就必然更快、更省电",
+      "蒸馏模型在所有任务上都能达到教师模型能力"
+    ],
+    "angles": [
+      "comparison",
+      "tradeoff",
+      "scenario",
+      "design"
+    ]
+  },
+  {
+    "id": "model-data-provenance",
+    "name": "模型与训练数据来源追踪",
+    "area": "ai-security",
+    "topic": "model-data-security",
+    "priority": "P1",
+    "summary": "模型上线后，需要回答它来自哪里、用什么数据训练、经过哪些转换以及部署的到底是哪一份权重。来源追踪把数据集版本、许可证、模型文件、Tokenizer、配置和代码提交连成可核验的链条。",
+    "required": [
+      "数据集记录来源、许可、采集时间、过滤与去重过程",
+      "模型制品应绑定权重摘要、Tokenizer、配置、代码版本和评估报告",
+      "来源信息用于审计、复现和风险分析，不能单靠一个 Model Card 证明安全"
+    ],
+    "misconceptions": [
+      "模型名称和下载地址足以确定模型身份",
+      "有 Model Card 就代表训练数据和许可证完全透明"
+    ],
+    "angles": [
+      "mechanism",
+      "scenario",
+      "tradeoff",
+      "system-design"
+    ]
+  }
+]
