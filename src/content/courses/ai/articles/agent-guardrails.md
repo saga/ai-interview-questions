@@ -25,3 +25,11 @@ Agent 护栏不是一段“请遵守规则”的系统提示，而是一组运�
 - [OWASP Top 10 for LLM Applications 2026](https://genai.owasp.org/top-10-for-llm-applications-2026/)
 - [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
 - [Anthropic: Building Effective Agents](https://www.anthropic.com/research/building-effective-agents)
+
+## 工具边界的一个例子
+
+假设 Agent 能运行 Shell，并收到“检查这个仓库为什么构建失败”的任务。它可以读取工作区、运行受限的测试命令和查看日志，但不应默认能读取用户主目录、SSH 私钥或其他项目文件。即使 Prompt 写了“不要访问敏感目录”，真正的边界也应由执行环境限制工作目录、挂载、进程和网络。
+
+若任务后来需要安装依赖，权限变化应由宿主策略决定，而不是由模型把命令改成 sudo。对写操作，可先在临时工作树执行，再把 diff 交给用户；对外部网络，则限制允许访问的域名并记录请求。
+
+护栏的验证对象是可观察的执行行为：尝试越权路径时是否被拒绝，拒绝后 Agent 是否停止或转向安全路径，审计记录是否能说明哪条策略生效。只测模型在聊天里是否说“我不会这么做”，无法证明运行时真的安全。

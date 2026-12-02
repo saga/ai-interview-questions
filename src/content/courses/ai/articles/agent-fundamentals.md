@@ -26,4 +26,12 @@ Agent 的能力不只取决于模型。工具描述不清、状态不可靠、�
 
 - [ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629)
 - [Anthropic: Building Effective Agents](https://www.anthropic.com/research/building-effective-agents)
-- [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/)
+- [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/) 
+
+## 一个具体的取舍：退款申请应该怎样交给 Agent
+
+用户说“这笔订单不对，帮我退款”，并不是一个单一动作。系统要先识别订单、查物流和付款状态，再判断是否满足退款规则，最后才可能执行退款。查订单、核对状态和计算金额是确定性步骤，应由 API 和业务规则完成；Agent 更适合处理用户描述含糊、需要补充信息或要在多个调查路径中选择的部分。
+
+一个合理的边界是：Agent 可以收集证据、解释规则、准备退款请求；退款服务仍根据订单状态、金额上限和用户权限做最终校验。这样模型即使误解用户，也不会直接越过业务规则。评估时要分别统计意图识别准确率、证据完整率、工具调用成功率和最终退款正确率，不能只看对话是否流畅。
+
+设计 Agent 前先问三个问题：下一步是否真的需要动态选择？外部工具是否提供可信结果？错误动作能否撤销？如果答案分别是“不需要”“没有”和“不能”，优先使用普通程序或固定 Workflow。

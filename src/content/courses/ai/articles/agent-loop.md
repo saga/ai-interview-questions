@@ -27,3 +27,11 @@ Agent 的执行循环是一个持续推进状态的过程。模型接收当前�
 - [ReAct](https://arxiv.org/abs/2210.03629)
 - [Anthropic: Building Effective Agents](https://www.anthropic.com/research/building-effective-agents)
 - [LangGraph: Persistence](https://docs.langchain.com/oss/javascript/langgraph/persistence)
+
+## 工具超时后的恢复
+
+假设 Agent 调用“创建工单”接口，服务端已经创建成功，但响应在网络中丢失。模型看到的是 Timeout，可能会再次调用。如果工具没有幂等键，第二次调用就会创建重复工单。正确做法不是让模型“再想一想”，而是让运行时记录操作 ID、请求哈希和调用状态；重试前先查询原操作是否已经完成。
+
+状态至少要区分准备执行、执行中、成功、失败和结果未知。最后一种尤其重要：超时不代表外部操作失败。运行时需要通过幂等键或状态查询消除不确定性，再把可验证结果交回模型。只有工具结果持久化后，Agent 才能将步骤标记为完成。
+
+如果进程在两轮之间崩溃，恢复逻辑应读取已提交的任务状态，而不是让模型根据聊天记录猜测。这样 Agent Loop 才是可恢复的执行系统，而不是一段不断追加文字的对话。

@@ -25,3 +25,11 @@ Prompt Engineering 常关注怎样写一段有效指令；Context Engineering �
 - [Anthropic: Effective Context Engineering for AI Agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)
 - [Lost in the Middle](https://arxiv.org/abs/2307.03172)
 - [MemGPT](https://arxiv.org/abs/2310.08560)
+
+## 一轮上下文应该怎样取舍
+
+例如，Agent 要调查一个生产故障。上下文中可能同时存在系统规则、用户目标、过去十轮对话、几十条日志、检索到的运行手册和工具返回。把全部材料塞进去，不仅增加 Prefill 成本，还会让关键时间线和当前状态被噪声淹没。
+
+可以先保留四类信息：不可违反的系统约束、当前任务目标与完成标准、已经验证的关键事实、尚未解决的问题。原始日志和文档放在可检索存储中，只把与当前判断有关的片段及其来源带入上下文。工具结果应保留时间戳和结构化字段，避免摘要把“猜测”写成“已确认”。
+
+压缩后还要做一次完整性检查：目标有没有被改写？关键数字和否定条件是否保留？引用能否回到原文？未完成的动作是否还在？如果摘要无法回答这些问题，就不应把它作为后续执行的唯一依据。

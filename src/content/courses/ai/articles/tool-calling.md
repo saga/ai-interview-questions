@@ -27,3 +27,11 @@
 - [OpenAI: Function Calling](https://platform.openai.com/docs/guides/function-calling)
 - [Model Context Protocol Specification](https://modelcontextprotocol.io/specification)
 - [OWASP Top 10 for LLM Applications 2026](https://genai.owasp.org/top-10-for-llm-applications-2026/)
+
+## 参数合法，不代表动作正确
+
+假设模型调用查询订单工具，生成的 JSON 完全符合 Schema：有字符串类型的 orderId，也有合法的 limit。但 orderId 可能属于另一个租户，或者当前用户没有查看该订单的权限。Schema 解决的是参数形状，身份和资源授权必须由服务端根据认证上下文判定，不能信任模型放进参数里的用户 ID。
+
+工具设计还应区分查询与命令。查询可以允许有限重试；创建、删除、发送通知等命令需要幂等键、操作记录和明确的状态转换。调用结果应返回稳定的业务状态码和可追溯 ID，而不是只返回“成功”两个字。
+
+排查工具调用失败时，先区分模型选错工具、参数不完整、服务端拒绝授权、外部系统故障和副作用已发生但响应丢失。把这些错误合并成一个通用 Tool Error，会让模型反复重试，也让运维人员失去定位依据。
