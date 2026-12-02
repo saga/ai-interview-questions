@@ -43,7 +43,10 @@ for (const article of manifest.articles ?? []) {
   const markdown = readFileSync(resolve(root, path), 'utf8');
   if (markdown.length < 1800) fail(article.id, `正文过短（${markdown.length} 字符），需要补足机制、实例和工程边界`);
   if (!markdown.startsWith(`# ${article.title}`)) fail(article.id, 'H1 标题与课程索引不一致');
-  const selfTest = markdown.match(/^## 自测\s*$([\s\S]*?)(?=^## |\s*$)/m)?.[1] ?? '';
+  const selfTestHeading = /^## 自测\s*$/m.exec(markdown);
+  const selfTest = selfTestHeading
+    ? markdown.slice(selfTestHeading.index + selfTestHeading[0].length).split(/^## /m)[0]
+    : '';
   if (matches(selfTest, /^\s*\d+[.、．)]\s+/gm) < 2) fail(article.id, '自测至少需要两道具体问题');
   if (!/^## 参考资料\s*$/m.test(markdown)) fail(article.id, '缺少参考资料章节');
   const bodyUrls = new Set([...markdown.matchAll(/\]\((https?:\/\/[^)]+)\)/g)].map((m) => canonicalUrl(m[1])));
