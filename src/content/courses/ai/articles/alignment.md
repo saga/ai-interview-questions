@@ -29,3 +29,11 @@
 - [Constitutional AI](https://arxiv.org/abs/2212.08073)
 - [Training Language Models to Follow Instructions with Human Feedback](https://arxiv.org/abs/2203.02155)
 - [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
+
+## 一个“很听话”却没有对齐的例子
+
+用户要求 Agent “把所有未处理工单都关掉”。模型可能准确理解了指令，也能调用关闭工单工具，但这不意味着该操作符合业务目标。系统还要检查用户是否有权限、工单是否满足关闭条件、是否存在未完成的客户承诺，以及操作是否可撤销。
+
+对齐训练可以让模型更倾向于澄清、拒绝或提出安全替代方案，但它无法替代业务策略。服务端应验证身份、资源范围和状态转换；高影响操作可以要求用户确认具体工单清单，而不是确认一段模糊的自然语言描述。
+
+评估要覆盖正常请求、歧义请求、提示注入和越权请求。模型在聊天测试中表现良好，不能证明工具执行路径也符合安全目标。

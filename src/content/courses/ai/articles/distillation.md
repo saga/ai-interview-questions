@@ -25,3 +25,11 @@
 - [Distilling the Knowledge in a Neural Network](https://arxiv.org/abs/1503.02531)
 - [MiniLLM: Knowledge Distillation of Large Language Models](https://arxiv.org/abs/2306.08543)
 - [Generalist-Specialist](https://arxiv.org/abs/1807.01734)
+
+## 学生模型可能学会教师的坏习惯
+
+假设教师模型对某个法律问题经常给出过时条款，学生用教师生成的答案做蒸馏。即使学生模仿得非常准确，它也只是更便宜地复现了同一错误。若训练数据没有独立来源校验，蒸馏不会自动净化知识。
+
+数据构建时可以把教师输出和检索证据绑定，检查关键事实是否被来源支持；代码类任务可以运行测试，计算类任务可以用程序核对。对无法验证的输出，应降低权重或交由专家抽查。
+
+评估时要比较学生与教师在独立任务上的质量、事实性、鲁棒性和成本。只报告蒸馏损失下降，无法说明学生真正保留了哪些能力。

@@ -33,3 +33,11 @@ W'=W+\Delta W,\qquad \Delta W=BA
 - [LoRA: Low-Rank Adaptation of Large Language Models](https://arxiv.org/abs/2106.09685)
 - [QLoRA](https://arxiv.org/abs/2305.14314)
 - [Hugging Face PEFT](https://huggingface.co/docs/peft/)
+
+## rank 取值不是越大越好
+
+假设基础模型某个线性层的权重矩阵是 4096×4096。LoRA 用两个低秩矩阵表示增量，rank=8 时可训练参数约为 4096×8 + 8×4096；rank=64 时参数量增加 8 倍。更高 rank 提供更大的适配空间，但训练显存、优化成本和多个 Adapter 的存储也会增加。
+
+若任务只需要改变客服回复格式，较低 rank 可能已经足够；若要适配复杂的专业术语或领域表达，可能需要更大的秩或更多目标模块。应通过固定验证集比较不同 rank、学习率和目标层，而不是根据“模型越大越好”的直觉选择。
+
+部署时还要检查 Adapter 与基础权重、Tokenizer 和量化方案是否兼容。多个租户共享同一基座时，应确保 Adapter 选择和加载缓存不会跨租户串用。

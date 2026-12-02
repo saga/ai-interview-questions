@@ -27,3 +27,11 @@
 - [Scaling Laws for Neural Language Models](https://arxiv.org/abs/2001.08361)
 - [Training Compute-Optimal Large Language Models](https://arxiv.org/abs/2203.15556)
 - [Chinchilla's Lessons](https://arxiv.org/abs/2203.15556)
+
+## 同一算力预算下，模型与数据如何取舍
+
+假设团队有固定训练预算，方案 A 使用更大的模型但只训练较少 Token，方案 B 使用较小模型并增加训练数据。两者都可能消耗近似算力，但最终损失、知识覆盖和推理成本不同。Chinchilla 研究说明，过去不少模型在参数量增长的同时，训练 Token 数没有相应增加，导致算力利用不够均衡。
+
+实际项目还要看数据质量和推理生命周期。某模型在训练损失上更优，却因参数量过大而无法满足线上延迟和并发，未必是产品上的最佳选择。
+
+应以代表性验证任务比较模型规模、Token 数和计算预算组合，同时估算训练成本与推理成本。Scaling Law 用于规划和插值，不是对某个特定数据集或任务的精确保证。
