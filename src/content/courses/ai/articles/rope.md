@@ -37,3 +37,11 @@ RoPE 把隐藏维度分成多个二维分量组，不同组采用不同旋转频
 - [RoFormer: Enhanced Transformer with Rotary Position Embedding](https://arxiv.org/abs/2104.09864)
 - [Position Interpolation](https://arxiv.org/abs/2306.15595)
 - [YaRN: Efficient Context Window Extension](https://arxiv.org/abs/2309.00071)
+
+## 位置缩放为什么不能只看公式
+
+某模型训练时最长只有 8K Token，部署时希望输入 64K。RoPE 的旋转频率可以通过 scaling 调整，但模型是否能够理解远距离关系，还取决于训练数据和注意力行为。把频率缩放后能计算 64K 位置，不等于模型已经学会在 64K 文档中找到早期定义。
+
+可以把同一条证据分别放在第 1K、第 8K 和第 48K 位置，插入无关段落，再测量模型是否能正确引用。若只有短距离位置有效，应继续训练或调整上下文策略，而不是只增大服务端 max_model_len。
+
+位置扩展还会增加 Prefill 计算和 KV Cache 占用，必须同时评估质量、显存和并发容量。

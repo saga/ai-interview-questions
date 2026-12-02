@@ -30,3 +30,11 @@
 - [Speculative Decoding](https://arxiv.org/abs/2211.17192)
 - [Medusa: Simple LLM Inference Acceleration Framework](https://arxiv.org/abs/2401.10774)
 - [EAGLE](https://arxiv.org/abs/2401.15077)
+
+## 接受长度决定投机解码是否划算
+
+假设 Draft 一次提出 5 个 Token，目标模型验证后平均接受 4 个，那么一次目标前向就可能推进多个 Token，减少 Decode 串行轮次。若模型每次只接受 1 个甚至 0 个候选，Draft 计算、验证和状态管理的成本就可能超过节省的时间。
+
+因此要记录候选长度分布、平均接受长度、目标模型验证耗时和额外显存，而不只是看 MTP 头是否成功加载。任务类型也会影响接受率：代码补全、固定格式生成和自然语言聊天的预测稳定性可能不同。
+
+加速实现还要保证接受/拒绝机制与目标分布一致，并正确处理被拒绝 Token 后的 KV Cache 状态，避免后续步骤读取错误的缓存。

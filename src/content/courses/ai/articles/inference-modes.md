@@ -27,3 +27,11 @@ Prefill 可以把整个输入序列并行送入模型，矩阵运算规模较大
 - [vLLM Architecture Overview](https://docs.vllm.ai/en/stable/design/arch_overview/)
 - [DistServe: Disaggregating Prefill and Decoding](https://arxiv.org/abs/2401.09670)
 - [SGLang](https://arxiv.org/abs/2312.07104)
+
+## 两种请求的瓶颈不同
+
+请求 A 输入 24K Token，只输出 80 Token；请求 B 输入 300 Token，却生成 6K Token。A 的主要开销通常集中在 Prefill，B 则需要长时间逐 Token Decode。若服务只用平均输出速度评估，可能看不出 A 的首 Token 延迟很高，也看不出 B 长时间占用 KV Cache。
+
+调度器在长 Prefill 到来时还要考虑正在 Decode 的请求。把 Prefill 分块，能让调度器在处理长输入和推进现有输出之间交错安排工作，但可能增加调度开销。
+
+压测时应把输入长度和输出长度分桶，分别报告 TTFT、TPOT、ITL 和吞吐，不能用一个总平均值掩盖差异。

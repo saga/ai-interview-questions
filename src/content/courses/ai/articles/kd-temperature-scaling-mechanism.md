@@ -43,3 +43,11 @@ T 并不会改变网络层数、隐藏维度或参数量。它只改变软标签
 - [Distilling the Knowledge in a Neural Network](https://arxiv.org/abs/1503.02531)
 - [Dark Knowledge and Knowledge Distillation](https://arxiv.org/abs/1503.02531)
 - [PyTorch KLDivLoss](https://pytorch.org/docs/stable/generated/torch.nn.KLDivLoss.html)
+
+## 温度如何改变教师输出的信息
+
+假设教师对三类商品的 logits 是 [8, 2, 0]。温度为 1 时，概率主要集中在第一类；温度升高后，第二类和第三类也会得到更明显的概率质量，学生就能看到教师认为它们相对接近还是相差很远。
+
+若温度过高，分布会接近均匀，教师的区分信息被冲淡；温度过低，软标签又接近 one-hot，蒸馏退化成普通硬标签训练。实际训练应对不同温度和 KD loss 权重做消融，并保持相同学生模型与训练预算。
+
+高温时 softmax 梯度尺度变小，因此常见蒸馏损失会乘以 T 的平方。这个缩放是为了保持梯度量级可比，并不是给损失额外增加“温度权重”。

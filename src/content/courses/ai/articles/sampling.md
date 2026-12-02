@@ -27,3 +27,11 @@ Top-k 只保留概率最高的 k 个 Token，再在其中重新归一化。Top-p
 - [The Curious Case of Neural Text Degeneration](https://arxiv.org/abs/1904.09751)
 - [Hugging Face: Generation Strategies](https://huggingface.co/docs/transformers/generation_strategies)
 - [The Neuroscience of Language Models?](https://arxiv.org/abs/2309.06570)
+
+## 同一个模型，不同采样参数会产生什么结果
+
+假设模型对下一个 Token 的概率是 A=0.55、B=0.30、C=0.10、其他=0.05。temperature 降低会进一步拉大 A 与其他选项的差距；top-k=2 会只保留 A、B；top-p=0.8 则会保留累计概率达到阈值的最小候选集合。
+
+用于订单状态分类时，随机性通常不是目标，应该优先考虑稳定输出和明确的结构约束。用于故事创作时，多样性可能更有价值，可以提高温度，但仍要留意内容一致性。
+
+不能只把 temperature=0 当作绝对可复现保证。不同模型版本、Kernel、并行执行和浮点误差仍可能改变边界情况。
