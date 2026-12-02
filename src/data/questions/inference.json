@@ -2933,5 +2933,557 @@
       "以为未达门槛的请求会被路由到无缓存实例池导致延迟更高、因此应填充无意义 token 凑够门槛，填充无效 token 只会增加成本与噪声，换不来任何收益",
       "以为 Tool Definitions 是高频复用前缀、平台会为其预建常驻缓存因而不受门槛约束，工具定义同样计入前缀长度，也必须满足最小可缓存长度"
     ]
+  },
+  {
+    "id": "vllm-pagedattention-01",
+    "category": "inference",
+    "topic": "vllm-pagedattention",
+    "tags": [
+      "llm-inference",
+      "vllm"
+    ],
+    "difficulty": "medium",
+    "angle": "mechanism",
+    "question": "PagedAttention 如何缓解高并发下 KV Cache 的显存分配问题？",
+    "explanation": "分页改变 KV Cache 的内存组织方式，减少连续分配浪费；KV 仍占显存，Attention 公式并未因此改变。",
+    "formats": {
+      "choice": {
+        "type": "multiple",
+        "options": [
+          "将逻辑 token block 映射到不要求连续的物理显存块。",
+          "请求增长时按需分配 block，请求结束后释放资源。",
+          "分页会减少每个 token 必须保存的 KV 数量。",
+          "分页改变 Transformer 注意力数学公式。"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "misconceptionMap": [
+          null,
+          null,
+          0,
+          1
+        ]
+      },
+      "open": {
+        "referenceAnswer": "分页改变 KV Cache 的内存组织方式，减少连续分配浪费；KV 仍占显存，Attention 公式并未因此改变。"
+      }
+    },
+    "assessment": {
+      "target": "理解该知识点的核心机制、适用条件与工程边界",
+      "reasoningGoal": "识别场景中的主要资源或运行时问题，判断引擎机制如何作用，并排除把局部优化误当成无条件收益的说法。"
+    },
+    "cognitiveTask": "explain",
+    "knowledgeId": "vllm-pagedattention",
+    "misconceptions": [
+      "把推理引擎的局部优化理解成没有代价的通用加速手段",
+      "忽略请求分布、资源约束或运行时生命周期对实际效果的影响"
+    ],
+    "source": {
+      "materialId": "vllm-official-documentation",
+      "section": "vllm-pagedattention",
+      "relatedMaterials": [
+        "vllm-architecture-overview",
+        "pagedattention-paper"
+      ]
+    }
+  },
+  {
+    "id": "vllm-scheduler-01",
+    "category": "inference",
+    "topic": "vllm-scheduler-batching",
+    "tags": [
+      "llm-inference",
+      "vllm"
+    ],
+    "difficulty": "medium",
+    "angle": "tradeoff",
+    "question": "长输入 Prefill 经常让短请求首 token 等待时间升高。关于 Continuous Batching 与 Chunked Prefill，哪些判断正确？",
+    "explanation": "连续批处理让请求生命周期动态变化；分块 Prefill 控制单次占用时间，但不会减少总计算量。",
+    "formats": {
+      "choice": {
+        "type": "multiple",
+        "options": [
+          "请求可以在生成过程中动态加入和退出 batch。",
+          "长输入拆成较小片段，为 Decode 请求提供调度间隙。",
+          "Chunked Prefill 减少需要处理的 token 数。",
+          "增大 batch size 能同时降低 TTFT 和 TPOT。"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "misconceptionMap": [
+          null,
+          null,
+          0,
+          1
+        ]
+      },
+      "open": {
+        "referenceAnswer": "连续批处理让请求生命周期动态变化；分块 Prefill 控制单次占用时间，但不会减少总计算量。"
+      }
+    },
+    "assessment": {
+      "target": "理解该知识点的核心机制、适用条件与工程边界",
+      "reasoningGoal": "识别场景中的主要资源或运行时问题，判断引擎机制如何作用，并排除把局部优化误当成无条件收益的说法。"
+    },
+    "cognitiveTask": "compare",
+    "knowledgeId": "vllm-scheduler-batching",
+    "misconceptions": [
+      "把推理引擎的局部优化理解成没有代价的通用加速手段",
+      "忽略请求分布、资源约束或运行时生命周期对实际效果的影响"
+    ],
+    "source": {
+      "materialId": "vllm-official-documentation",
+      "section": "vllm-scheduler-batching",
+      "relatedMaterials": [
+        "vllm-architecture-overview",
+        "pagedattention-paper"
+      ]
+    }
+  },
+  {
+    "id": "vllm-prefix-cache-01",
+    "category": "inference",
+    "topic": "vllm-prefix-caching",
+    "tags": [
+      "llm-inference",
+      "vllm"
+    ],
+    "difficulty": "medium",
+    "angle": "scenario",
+    "question": "Agent 每轮携带固定 system prompt 和工具定义，但时间戳放在 prompt 最前面，导致 Prefix Cache 命中率低。哪些调整合理？",
+    "explanation": "前缀缓存依赖 token 前缀匹配；动态内容前置会破坏复用，缓存还会挤压活动请求显存。",
+    "formats": {
+      "choice": {
+        "type": "multiple",
+        "options": [
+          "把稳定 prompt 和工具定义放前面，把时间戳和本轮内容放后面。",
+          "确保公共前缀 token 序列一致，并监控命中 token 数。",
+          "语义相似但 token 不同的提示词也能命中。",
+          "无限延长缓存保留时间而不考虑显存。"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "misconceptionMap": [
+          null,
+          null,
+          0,
+          1
+        ]
+      },
+      "open": {
+        "referenceAnswer": "前缀缓存依赖 token 前缀匹配；动态内容前置会破坏复用，缓存还会挤压活动请求显存。"
+      }
+    },
+    "assessment": {
+      "target": "理解该知识点的核心机制、适用条件与工程边界",
+      "reasoningGoal": "识别场景中的主要资源或运行时问题，判断引擎机制如何作用，并排除把局部优化误当成无条件收益的说法。"
+    },
+    "cognitiveTask": "apply",
+    "knowledgeId": "vllm-prefix-caching",
+    "misconceptions": [
+      "把推理引擎的局部优化理解成没有代价的通用加速手段",
+      "忽略请求分布、资源约束或运行时生命周期对实际效果的影响"
+    ],
+    "source": {
+      "materialId": "vllm-official-documentation",
+      "section": "vllm-prefix-caching",
+      "relatedMaterials": [
+        "vllm-architecture-overview",
+        "pagedattention-paper"
+      ]
+    }
+  },
+  {
+    "id": "vllm-distributed-01",
+    "category": "inference",
+    "topic": "vllm-distributed-serving",
+    "tags": [
+      "llm-inference",
+      "vllm"
+    ],
+    "difficulty": "medium",
+    "angle": "comparison",
+    "question": "关于 Tensor、Pipeline 和 Data Parallel，哪些描述正确？",
+    "explanation": "TP 切分层内计算，PP 切分模型层级；DP 通常运行多个模型副本分担请求。",
+    "formats": {
+      "choice": {
+        "type": "multiple",
+        "options": [
+          "Tensor Parallel 切分层内张量运算，通常需要跨卡通信。",
+          "Pipeline Parallel 把不同模型层放在不同设备或设备组。",
+          "Data Parallel 把同一模型切成权重分片，解决单卡放不下模型。",
+          "GPU 数量增加后通信成本可以忽略。"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "misconceptionMap": [
+          null,
+          null,
+          0,
+          1
+        ]
+      },
+      "open": {
+        "referenceAnswer": "TP 切分层内计算，PP 切分模型层级；DP 通常运行多个模型副本分担请求。"
+      }
+    },
+    "assessment": {
+      "target": "理解该知识点的核心机制、适用条件与工程边界",
+      "reasoningGoal": "识别场景中的主要资源或运行时问题，判断引擎机制如何作用，并排除把局部优化误当成无条件收益的说法。"
+    },
+    "cognitiveTask": "identify",
+    "knowledgeId": "vllm-distributed-serving",
+    "misconceptions": [
+      "把推理引擎的局部优化理解成没有代价的通用加速手段",
+      "忽略请求分布、资源约束或运行时生命周期对实际效果的影响"
+    ],
+    "source": {
+      "materialId": "vllm-official-documentation",
+      "section": "vllm-distributed-serving",
+      "relatedMaterials": [
+        "vllm-architecture-overview",
+        "pagedattention-paper"
+      ]
+    }
+  },
+  {
+    "id": "vllm-production-01",
+    "category": "inference",
+    "topic": "vllm-production-operations",
+    "tags": [
+      "llm-inference",
+      "vllm"
+    ],
+    "difficulty": "hard",
+    "angle": "debugging",
+    "question": "vLLM 并发升高时排队、TTFT P95 上升，长上下文请求失败。哪些检查有助于定位容量问题？",
+    "explanation": "长上下文扩大 KV Cache，队列和抢占反映到 TTFT。GPU 利用率和单请求速度不能独立推算容量。",
+    "formats": {
+      "choice": {
+        "type": "multiple",
+        "options": [
+          "把权重、KV Cache、运行时开销和显存余量纳入预算。",
+          "关联队列、KV 使用率、抢占/失败、输入长度和 TTFT P95。",
+          "只看 GPU 利用率就能排除容量瓶颈。",
+          "用单请求 tokens/s 乘 GPU 数量推算并发。"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "misconceptionMap": [
+          null,
+          null,
+          0,
+          1
+        ]
+      },
+      "open": {
+        "referenceAnswer": "长上下文扩大 KV Cache，队列和抢占反映到 TTFT。GPU 利用率和单请求速度不能独立推算容量。"
+      }
+    },
+    "assessment": {
+      "target": "理解该知识点的核心机制、适用条件与工程边界",
+      "reasoningGoal": "识别场景中的主要资源或运行时问题，判断引擎机制如何作用，并排除把局部优化误当成无条件收益的说法。"
+    },
+    "cognitiveTask": "diagnose",
+    "knowledgeId": "vllm-production-operations",
+    "misconceptions": [
+      "把推理引擎的局部优化理解成没有代价的通用加速手段",
+      "忽略请求分布、资源约束或运行时生命周期对实际效果的影响"
+    ],
+    "source": {
+      "materialId": "vllm-official-documentation",
+      "section": "vllm-production-operations",
+      "relatedMaterials": [
+        "vllm-architecture-overview",
+        "pagedattention-paper"
+      ]
+    }
+  },
+  {
+    "id": "sglang-radix-01",
+    "category": "inference",
+    "topic": "sglang-radixattention",
+    "tags": [
+      "llm-inference",
+      "sglang"
+    ],
+    "difficulty": "medium",
+    "angle": "mechanism",
+    "question": "多个 Agent 请求共享 system prompt 和工具定义，只在后续工具调用上分叉。Radix Cache 如何利用这种结构？",
+    "explanation": "Radix Tree 表达 token 前缀共享关系；共享节点仍可能被其他请求引用，需管理生命周期。",
+    "formats": {
+      "choice": {
+        "type": "multiple",
+        "options": [
+          "把公共 token 前缀组织成 Radix Tree 路径并共享 KV。",
+          "最长前缀匹配后只对未命中后缀执行 Prefill。",
+          "语义相似但 token 不同的请求也能共享 KV。",
+          "请求结束就能无条件释放全部共享节点。"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "misconceptionMap": [
+          null,
+          null,
+          0,
+          1
+        ]
+      },
+      "open": {
+        "referenceAnswer": "Radix Tree 表达 token 前缀共享关系；共享节点仍可能被其他请求引用，需管理生命周期。"
+      }
+    },
+    "assessment": {
+      "target": "理解该知识点的核心机制、适用条件与工程边界",
+      "reasoningGoal": "识别场景中的主要资源或运行时问题，判断引擎机制如何作用，并排除把局部优化误当成无条件收益的说法。"
+    },
+    "cognitiveTask": "explain",
+    "knowledgeId": "sglang-radixattention",
+    "misconceptions": [
+      "把推理引擎的局部优化理解成没有代价的通用加速手段",
+      "忽略请求分布、资源约束或运行时生命周期对实际效果的影响"
+    ],
+    "source": {
+      "materialId": "sglang-official-documentation",
+      "section": "sglang-radixattention",
+      "relatedMaterials": [
+        "sglang-documentation",
+        "sglang-paper"
+      ]
+    }
+  },
+  {
+    "id": "sglang-runtime-01",
+    "category": "inference",
+    "topic": "sglang-runtime-scheduling",
+    "tags": [
+      "llm-inference",
+      "sglang"
+    ],
+    "difficulty": "medium",
+    "angle": "diagnosis",
+    "question": "SGLang 的 HTTP 请求已接收，但 TTFT P95 升高而 TPOT 稳定。应优先观察哪些信息？",
+    "explanation": "TTFT 包含排队、输入处理和 Prefill；TPOT 稳定说明 Decode 未必是主要问题。",
+    "formats": {
+      "choice": {
+        "type": "multiple",
+        "options": [
+          "请求等待队列的时间和进入运行 batch 的时机。",
+          "输入 token 长度、Prefill 时间和前缀缓存命中情况。",
+          "只观察 Decode，因为 TTFT 与 Decode 完全相同。",
+          "只看 HTTP 200 比例。"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "misconceptionMap": [
+          null,
+          null,
+          0,
+          1
+        ]
+      },
+      "open": {
+        "referenceAnswer": "TTFT 包含排队、输入处理和 Prefill；TPOT 稳定说明 Decode 未必是主要问题。"
+      }
+    },
+    "assessment": {
+      "target": "理解该知识点的核心机制、适用条件与工程边界",
+      "reasoningGoal": "识别场景中的主要资源或运行时问题，判断引擎机制如何作用，并排除把局部优化误当成无条件收益的说法。"
+    },
+    "cognitiveTask": "diagnose",
+    "knowledgeId": "sglang-runtime-scheduling",
+    "misconceptions": [
+      "把推理引擎的局部优化理解成没有代价的通用加速手段",
+      "忽略请求分布、资源约束或运行时生命周期对实际效果的影响"
+    ],
+    "source": {
+      "materialId": "sglang-official-documentation",
+      "section": "sglang-runtime-scheduling",
+      "relatedMaterials": [
+        "sglang-documentation",
+        "sglang-paper"
+      ]
+    }
+  },
+  {
+    "id": "sglang-structured-01",
+    "category": "inference",
+    "topic": "sglang-structured-generation",
+    "tags": [
+      "llm-inference",
+      "sglang"
+    ],
+    "difficulty": "medium",
+    "angle": "boundary",
+    "question": "API 要求模型返回符合 JSON Schema 的退款申请对象。关于受约束解码，哪些说法正确？",
+    "explanation": "受约束解码保证语法层面的合法性；业务权限和数据真实性仍由应用层检查。",
+    "formats": {
+      "choice": {
+        "type": "multiple",
+        "options": [
+          "运行时根据语法状态限制允许生成的 token。",
+          "Schema 通过后仍需检查权限、订单状态和业务规则。",
+          "prompt 要求 JSON 与受约束解码提供相同保证。",
+          "Schema 通过就证明订单真实存在。"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "misconceptionMap": [
+          null,
+          null,
+          0,
+          1
+        ]
+      },
+      "open": {
+        "referenceAnswer": "受约束解码保证语法层面的合法性；业务权限和数据真实性仍由应用层检查。"
+      }
+    },
+    "assessment": {
+      "target": "理解该知识点的核心机制、适用条件与工程边界",
+      "reasoningGoal": "识别场景中的主要资源或运行时问题，判断引擎机制如何作用，并排除把局部优化误当成无条件收益的说法。"
+    },
+    "cognitiveTask": "evaluate",
+    "knowledgeId": "sglang-structured-generation",
+    "misconceptions": [
+      "把推理引擎的局部优化理解成没有代价的通用加速手段",
+      "忽略请求分布、资源约束或运行时生命周期对实际效果的影响"
+    ],
+    "source": {
+      "materialId": "sglang-official-documentation",
+      "section": "sglang-structured-generation",
+      "relatedMaterials": [
+        "sglang-documentation",
+        "sglang-paper"
+      ]
+    }
+  },
+  {
+    "id": "sglang-pd-01",
+    "category": "inference",
+    "topic": "sglang-pd-disaggregation",
+    "tags": [
+      "llm-inference",
+      "sglang"
+    ],
+    "difficulty": "hard",
+    "angle": "tradeoff",
+    "question": "Prefill 负载突发增长而 Decode 稳定，考虑 PD 分离部署。哪些条件需要先验证？",
+    "explanation": "PD 分离匹配不同资源画像，但引入 KV 传输和跨实例协调；不同机器显存不是共享内存。",
+    "formats": {
+      "choice": {
+        "type": "multiple",
+        "options": [
+          "两阶段资源需求确实不同，分开扩缩容能改善 SLO。",
+          "KV 传输带宽、延迟、数据布局和路由满足要求。",
+          "不同机器上的 KV Cache 会自动共享，无需传输。",
+          "评估两侧容量、排队、超时、取消和故障恢复。"
+        ],
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "misconceptionMap": [
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      "open": {
+        "referenceAnswer": "PD 分离匹配不同资源画像，但引入 KV 传输和跨实例协调；不同机器显存不是共享内存。"
+      }
+    },
+    "assessment": {
+      "target": "理解该知识点的核心机制、适用条件与工程边界",
+      "reasoningGoal": "识别场景中的主要资源或运行时问题，判断引擎机制如何作用，并排除把局部优化误当成无条件收益的说法。"
+    },
+    "cognitiveTask": "evaluate",
+    "knowledgeId": "sglang-pd-disaggregation",
+    "misconceptions": [
+      "把推理引擎的局部优化理解成没有代价的通用加速手段",
+      "忽略请求分布、资源约束或运行时生命周期对实际效果的影响"
+    ],
+    "source": {
+      "materialId": "sglang-official-documentation",
+      "section": "sglang-pd-disaggregation",
+      "relatedMaterials": [
+        "sglang-documentation",
+        "sglang-paper"
+      ]
+    }
+  },
+  {
+    "id": "serving-selection-01",
+    "category": "inference",
+    "topic": "inference-serving-engine-selection",
+    "tags": [
+      "llm-inference",
+      "serving-engine"
+    ],
+    "difficulty": "hard",
+    "angle": "system-design",
+    "question": "为有大量重复前缀、Agent 工具调用和 JSON 输出的服务选择 vLLM 或 SGLang，哪些做法合理？",
+    "explanation": "选型围绕真实 workload 和 SLO，并固定对比条件；协议兼容不代表运行语义完全一致。",
+    "formats": {
+      "choice": {
+        "type": "multiple",
+        "options": [
+          "用真实请求分布压测冷/热缓存、长短上下文和混合并发。",
+          "比较缓存命中、TTFT/TPOT、结构化输出、显存和错误恢复。",
+          "OpenAI 兼容就无需验证工具调用和流式行为。",
+          "锁定模型、Tokenizer、模板、硬件和采样参数。"
+        ],
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "misconceptionMap": [
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      "open": {
+        "referenceAnswer": "选型围绕真实 workload 和 SLO，并固定对比条件；协议兼容不代表运行语义完全一致。"
+      }
+    },
+    "assessment": {
+      "target": "理解该知识点的核心机制、适用条件与工程边界",
+      "reasoningGoal": "识别场景中的主要资源或运行时问题，判断引擎机制如何作用，并排除把局部优化误当成无条件收益的说法。"
+    },
+    "cognitiveTask": "design",
+    "knowledgeId": "inference-serving-engine-selection",
+    "misconceptions": [
+      "把推理引擎的局部优化理解成没有代价的通用加速手段",
+      "忽略请求分布、资源约束或运行时生命周期对实际效果的影响"
+    ],
+    "source": {
+      "materialId": "sglang-official-documentation",
+      "section": "inference-serving-engine-selection",
+      "relatedMaterials": [
+        "sglang-documentation",
+        "sglang-paper"
+      ]
+    }
   }
 ]
