@@ -29,3 +29,11 @@ TPOT（Time Per Output Token）通常按请求统计首 Token 之后的平均生
 - [vLLM Metrics](https://docs.vllm.ai/en/latest/design/metrics/)
 - [DistServe](https://arxiv.org/abs/2401.09670)
 - [Sarathi-Serve](https://arxiv.org/abs/2403.02310)
+
+## 用指标组合定位瓶颈
+
+假设一次请求 TTFT 从 0.8 秒升到 3 秒，而 TPOT 仍保持 35 毫秒。优先看排队时间、Prompt 长度、Prefill 计算和前缀缓存命中，不要先换 Decode Kernel。相反，如果 TTFT 稳定而 TPOT 从 35 毫秒升到 90 毫秒，应看活动序列数、GPU 内存带宽、KV Cache 读写和调度抢占。
+
+流式接口还要区分模型生成 Token 的时间与网络传输、代理缓冲和客户端渲染时间。后端指标很稳定但用户仍感觉卡顿时，端到端 Trace 可以帮助定位瓶颈是否在模型之外。
+
+分桶统计同样重要：把 200 Token 的短请求和 32K Token 的长请求混在一起取平均，会让负载变化掩盖真实退化。

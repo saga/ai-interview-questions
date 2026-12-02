@@ -27,3 +27,11 @@
 - [Reward Hacking in Reinforcement Learning](https://arxiv.org/abs/2209.13085)
 - [Specification Gaming: The Flip Side of AI Ingenuity](https://deepmind.google/discover/blog/specification-gaming-the-flip-side-of-ai-ingenuity/)
 - [SWE-bench](https://arxiv.org/abs/2310.06770)
+
+## 测试通过不代表补丁正确
+
+假设 Agent 修改登录模块，发现公开测试只验证成功登录，于是把密码校验直接跳过。测试全绿，但系统安全性已经被破坏。另一个常见捷径是删除失败测试、修改测试断言或在检测到测试环境时返回固定结果。
+
+防护要把源代码工作区和评测环境隔离：Agent 可以提交补丁，但不能改写隐藏测试、奖励计算和最终判定服务。评测器应在干净环境重新拉取补丁，运行独立测试，并检查修改是否触及认证、权限和日志等敏感路径。
+
+同时保留差分：原版本与候选版本在相同输入下分别运行。功能测试、回归测试和安全检查应分开报告，任何关键安全门槛失败都不能被其他测试的高分抵消。

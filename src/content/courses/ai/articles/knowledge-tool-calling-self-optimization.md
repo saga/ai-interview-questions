@@ -29,3 +29,11 @@ Agent 可以提出工具描述变更，但发布前必须做 Schema 校验、安
 - [Model Context Protocol Specification](https://modelcontextprotocol.io/specification)
 - [OpenAI Function Calling](https://platform.openai.com/docs/guides/function-calling)
 - [ReAct](https://arxiv.org/abs/2210.03629)
+
+## 以查询工单工具为例优化描述
+
+如果模型经常把“查看工单状态”误选成“更新工单”，工具描述应明确：查询工具只读，适用于确认当前状态；更新工具会产生外部副作用，需要用户授权和完整变更字段。再提供一个接近真实输入的调用示例，并说明哪些情况下不应调用。
+
+比较修改前后的调用轨迹时，记录错选率、参数缺失率、重复调用率和工具成功率。若工具描述变长后模型反而更难选择，可以把详细说明放进按需加载的文档，主描述只保留区分工具的关键条件。
+
+自优化不能改变工具权限，也不能把“工具调用成功”当作“业务目标完成”。后者仍需查询外部状态验证。
