@@ -41,8 +41,10 @@ SGLang 的 Prometheus 指标包含 TTFT、TPOT、prompt/generation token、token
 2. TTFT 和 TPOT 分别更容易暴露哪一阶段的问题？
 3. 缓存感知调度为什么需要同时监控冷请求的等待时间？
 
+
 ## 参考资料
 
-- [SGLang 官方文档](https://docs.sglang.ai/)
+- [SGLang Documentation](https://docs.sglang.ai/)
+- [SGLang: Efficient Execution of Structured Language Model Programs](https://arxiv.org/abs/2312.07104)
+- [PD Disaggregation](https://github.com/sgl-project/sglang/blob/main/docs/docs/advanced_features/pd_disaggregation.mdx)
 - [SGLang Production Metrics](https://github.com/sgl-project/sglang/blob/main/docs/docs/references/production_metrics.mdx)
-- [SGLang Scheduler 与 Runtime 源码](https://github.com/sgl-project/sglang/tree/main/python/sglang/srt)
