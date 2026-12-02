@@ -3495,7 +3495,7 @@
       "vllm"
     ],
     "difficulty": "hard",
-    "angle": "capacity",
+    "angle": "calculation",
     "question": "某模型 32 层、8 个 KV heads、head dimension 128，BF16 KV。忽略并行切分和对齐时，单请求 8,192 token 的 KV Cache 约多大？哪些判断正确？",
     "explanation": "按 2 × layers × tokens × KV heads × head dimension × bytes 估算，结果约 1 GiB。上下文长度近似线性影响 KV；分页改善分配，不会自动压缩数据。",
     "formats": {
@@ -3661,7 +3661,7 @@
       "vllm"
     ],
     "difficulty": "hard",
-    "angle": "design",
+    "angle": "system-design",
     "question": "一个模型单卡可以放下，单副本吞吐不足；GPU 之间只有普通 PCIe 互联。优先评估哪种扩容方式？",
     "explanation": "模型单卡可放下而目标是提高整体请求吞吐时，DP 副本通常是直接候选。TP 引入层内通信，普通 PCIe 下未必划算；DP 也需要额外显存容纳副本。",
     "formats": {
@@ -3716,7 +3716,7 @@
       "vllm"
     ],
     "difficulty": "hard",
-    "angle": "incident",
+    "angle": "debugging",
     "question": "线上出现 TTFT P95 上升、KV 使用率 99%、抢占次数持续增加，GPU 利用率也很高。哪些动作值得优先验证？",
     "explanation": "KV 接近上限且抢占增加，说明活动请求的缓存空间紧张。提高批次预算可能进一步增加压力；应先用准入、上下文限制和容量配置做对照测试。",
     "formats": {
@@ -3940,7 +3940,7 @@
       "sglang"
     ],
     "difficulty": "hard",
-    "angle": "capacity",
+    "angle": "calculation",
     "question": "Prefill 平均耗时 300ms，生成 KV 数据约 20GB，传输链路有效带宽约 20GB/s。忽略协议开销时，单纯传输至少需要多久？",
     "explanation": "20GB ÷ 20GB/s 约为 1 秒，已高于 300ms Prefill。PD 分离并不会让两侧共享物理显存，KV 交接必须计入首 token 路径。",
     "formats": {
@@ -3996,7 +3996,7 @@
       "serving-engine"
     ],
     "difficulty": "hard",
-    "angle": "evaluation",
+    "angle": "synthesis",
     "question": "两套推理引擎的压测结果分别来自不同 GPU、不同 Chat Template 和不同并发模式。此时能否据此判定哪个引擎更快？",
     "explanation": "对比条件不一致会把硬件、模板和 workload 差异误算成引擎差异。吞吐也不能替代 P95 TTFT/TPOT 和功能正确性。",
     "formats": {
