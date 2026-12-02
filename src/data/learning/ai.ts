@@ -14,7 +14,7 @@ type AiLearningNode = {
   priority?: string;
 };
 
-const EXPECTED_AI_NODE_COUNT = 184;
+const EXPECTED_AI_NODE_COUNT = 197;
 
 const aiArticleModules = import.meta.glob('../../content/courses/ai/articles/*.md', {
   eager: true,
@@ -165,7 +165,7 @@ if (AI_LEARNING_ARTICLE_COUNT !== EXPECTED_AI_NODE_COUNT) {
 
 export const AI_LEARNING_OVERVIEW = {
   introduction:
-    'AI 学习体系按 184 个知识点组织。每个知识点都有独立文章，从基本原理讲到工程实现、适用边界和常见失败方式；题目用于检验理解，不代替教程。',
+    'AI 学习体系按 197 个知识点组织。每个知识点都有独立文章，从基本原理讲到工程实现、适用边界和常见失败方式；题目用于检验理解，不代替教程。',
   audience:
     '面向有编程和系统设计经验、希望系统掌握机器学习、LLM、Agent、检索、训练、推理部署与 AI 系统工程的工程师和架构师。',
   objectives: [
@@ -180,12 +180,12 @@ export const AI_LEARNING_OVERVIEW = {
     '从机器学习和深度学习基础开始，理解损失函数、梯度、优化器和模型结构。',
     '学习 Transformer、LLM 架构、位置编码、注意力、MoE 和多模态表示。',
     '学习训练数据、预训练、SFT、偏好优化、蒸馏和模型压缩。',
-    '学习信息检索、Embedding、向量数据库、RAG、重排和搜索评估。',
-    '学习 Agent 执行循环、工具调用、记忆、上下文工程、多 Agent 和 RSI。',
-    '最后学习推理服务、集群通信、系统设计、可观测性和安全评估。',
+    '学习信息检索、Embedding、向量数据库、混合检索、查询改写、RAG、重排和搜索评估。',
+    '学习 Agent 执行循环、Runtime、浏览器自动化、工具调用、沙箱、记忆、上下文工程、多 Agent 和 RSI。',
+    '最后学习 MLOps 交付、模型监控与发布、推理服务、集群通信、系统设计和安全评估。',
   ],
   notes:
-    '184 个 KnowledgeNode 对应 184 篇独立主教程。每篇文章有自己的 URL、阅读进度、自测和参考资料。vLLM/SGLang 的 10 篇引擎专题保留在独立推理课程目录中，但仍属于 AI 学习轨道。',
+    '197 个 KnowledgeNode 对应 197 篇独立主教程。每篇文章有自己的 URL、阅读进度、自测和参考资料。vLLM/SGLang 的 10 篇引擎专题保留在独立推理课程目录中，但仍属于 AI 学习轨道。',
 };
 
 export function getAiLearningContent(nodes: readonly AiLearningNode[]): KnowledgeLearningPack[] {
