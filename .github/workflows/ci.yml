@@ -50,7 +50,7 @@ jobs:
           else
             CHANGED_FILES="$(git diff --name-only HEAD~1...HEAD)"
           fi
-          if printf '%s\\n' "$CHANGED_FILES" | grep -Eq '^(docs/diagrams/|public/diagrams/|src/content/courses/(sap|snowflake)/)'; then
+          if printf '%s\n' "$CHANGED_FILES" | grep -Eq '^(docs/diagrams/|public/diagrams/|src/content/courses/(sap|snowflake)/)'; then
             npm run learning:diagram-check
           else
             echo "No diagram sources or diagram-bearing SAP/Snowflake lessons changed; skipping diagram audit."
