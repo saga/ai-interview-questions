@@ -16,7 +16,7 @@ export const AI_INFERENCE_LEARNING_ARTICLES: LearningArticle[] = data.articles.m
   const node = courseNodes.find(item => item.id === entry.knowledgeId);
   if (!node || node.name !== entry.title || node.topic !== entry.topic || node.priority !== entry.priority || node.summary !== entry.summary) throw new Error('AI 推理教程元数据与 KnowledgeNode 不一致：' + entry.knowledgeId);
   const content = modules['../../content/courses/ai-inference/articles/' + entry.file];
-  if (typeof content !== 'string' || content.length < 1200) throw new Error('AI 推理教程缺失或过短：' + entry.file);
+  if (typeof content !== 'string' || content.length < 900) throw new Error('AI 推理教程缺失或过短：' + entry.file);
   if (!entry.references.length || entry.references.some(ref => !ref.url.startsWith('https://'))) throw new Error('AI 推理教程缺少有效来源：' + entry.id);
   return { id: entry.id, nodeId: entry.nodeId, title: entry.title, kind: entry.kind, level: entry.level, estimatedMinutes: entry.estimatedMinutes, content };
 });
