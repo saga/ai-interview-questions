@@ -27,3 +27,11 @@ Router 为每个 Token 计算它与多个专家的匹配分数，选择 Top-K �
 - [Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer](https://arxiv.org/abs/1701.06538)
 - [Switch Transformers](https://arxiv.org/abs/2101.03961)
 - [DeepSeek-V2](https://arxiv.org/abs/2405.04434)
+
+## 专家负载不均会怎样影响服务
+
+假设 MoE 有 8 个专家，某类 Token 因路由偏好集中到专家 2。即使其他 7 个专家几乎空闲，负责专家 2 的 GPU 仍可能成为瓶颈，其他设备等待通信或计算结果。总参数很多、激活参数比例很低，并不意味着集群就会自动高效。
+
+训练时可以用负载均衡辅助损失，减少过度集中；推理时则要监控每个专家的 Token 数、跨设备 All-to-All 时间和专家计算时间。若某个专家持续过载，需要调整专家放置、路由策略或并行布局。
+
+稀疏激活减少每个 Token 的专家计算，但全部专家权重仍要存放在集群中。显存容量规划不能只按激活参数量估算。
