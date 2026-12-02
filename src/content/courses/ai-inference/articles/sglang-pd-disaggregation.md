@@ -1,22 +1,42 @@
 # SGLang：Prefill / Decode 分离部署
 
-Prefill 一次处理完整输入，通常有较高的计算密度；Decode 每生成一个 token，都要访问模型权重和已有 KV Cache，常常更受内存带宽限制。把两种工作放在同一组 GPU 上，调度器必须在长 Prefill 和持续 Decode 之间协调资源。长输入可能打断其他请求的 token 生成节奏。
+大模型推理包含两个工作阶段。Prefill 处理整段输入 prompt，通常计算密集；Decode 每轮生成一个或少量 token，需要持续读取模型权重和历史 KV Cache，通常更受内存带宽影响。把两种工作放在同一组 GPU 上，调度器必须在长 Prefill 和正在生成的请求之间分配资源。
 
-Prefill/Decode Disaggregation（PD 分离）把两阶段放到不同的推理实例。Prefill 实例负责读取 prompt、计算 KV Cache；随后把对应 KV 状态传到 Decode 实例，由后者继续生成。两侧可以分别配置 GPU 数量、并行策略和扩缩容方式。
+## 为什么考虑分离
 
-分离并不是把两个服务简单部署到不同机器。系统必须知道某个请求在哪个 Prefill 实例完成计算、应该交给哪个 Decode 实例，并把 KV 状态可靠地传过去。传输涉及网络带宽、数据布局、GPU 拓扑、缓冲区、请求取消和超时。KV 传输如果比本地重新计算还慢，分离就没有意义。
+假设一个用户提交 20K token 的长文档，同时有 30 个用户在进行短对话。长文档的 Prefill 可能占用较多计算资源，让短对话的 Decode 等待，用户看到的就是 token 间隔突然变长。
 
-容量也要成对规划。Prefill 过多而 Decode 不足，会让 KV 在交接处等待；Decode 资源过多而 Prefill 不足，则会出现生成资源空闲。路由策略需要考虑两侧队列、可用 KV 空间和传输链路状态。
+PD Disaggregation 把 Prefill 和 Decode 放到不同推理实例：Prefill 节点处理输入并生成 KV Cache，Decode 节点接收 KV 后继续生成。两侧可以分别扩缩容、选择并行策略和分配 GPU 资源。
 
-PD 分离更适合 Prefill 与 Decode 负载差异明显、请求规模足够大、网络和 GPU 互联能够支撑 KV 传输的场景。小规模部署、短 prompt 或低并发服务，额外的网络和运维复杂度可能超过收益。部署前必须核对当前版本支持的模型、并行布局、传输后端和功能限制。
+这不是简单地在两个端口部署同一个服务。系统还要完成请求配对、KV 传输、状态同步、失败恢复和资源回收。SGLang 当前文档列出 Mooncake 和 NIXL 等传输引擎；具体后端能力、模型支持和限制会随版本变化。
+
+## KV 传输可能吃掉收益
+
+假设 Prefill 在 300ms 内完成，但产生了 20GB 的 KV 数据。如果传输链路有效带宽只有 20GB/s，理论传输时间就接近 1 秒，还没算协议、同步和排队。把阶段拆开后，用户反而更晚拿到首 token。
+
+因此必须把一次请求的时间拆成 Prefill 计算、KV 布局转换、传输、Decode 等待和首 token 生成。只有当分离后的调度收益大于 KV 交接成本，PD 才值得采用。
+
+## 两侧容量要一起规划
+
+Prefill GPU 太少，会导致输入排队；Decode GPU 太少，已经算好的 KV 会在交接后等待。两侧扩容比例应来自真实 prompt 长度、输出长度和到达速率，而不是固定按 1:1 分配。
+
+还要考虑 KV 目的端的容量预留。若 Decode 端没有可用 KV 空间，Prefill 即使完成，也无法顺利交接。SGLang 的 PD 文档描述了不同 Decode allocation policy；例如延迟分配目的 KV 槽位可以缓解长 Prefill 提前占用 Decode 容量的问题，但它有版本和配置限制，不能直接视为普遍优化。
+
+## 故障路径比正常路径更重要
+
+至少演练以下情况：Prefill 节点完成计算后失联、Decode 节点在接收 KV 时退出、网络传输超时、客户端取消请求、请求重试以及两侧版本或布局不一致。系统必须知道哪些 KV 已经传输、哪些资源需要回收，以及重试是否会重复占用容量。
+
+## 什么时候不值得分离
+
+低并发、短 prompt、单机小模型通常没有足够的阶段争用，额外网络传输和运维复杂度可能超过收益。PD 更适合规模足够大、Prefill 与 Decode 负载明显不同、并且节点间有足够带宽的服务。
 
 ## 自测
-1. PD 分离为什么能让 Prefill 和 Decode 分别优化？
-2. KV Cache 传输会引入哪些新的瓶颈和故障点？
-3. 什么样的 workload 不适合引入 PD 分离？
 
-## 评估传输是否划算
+1. PD 分离为什么可能改善 Decode 的稳定性？
+2. 为什么 KV 传输时间必须计入 TTFT？
+3. Prefill 端资源充足而 Decode 端容量不足，会出现什么现象？
 
-PD 分离的收益来自两侧可以独立配置资源，但每个请求都多了一次 KV 交接。评估时需要把 Prefill 计算时间、KV 序列化或布局转换时间、网络传输时间、Decode 等待时间和生成时间放到同一条时间线上。若 KV 体积很大、网络拥塞或两侧 GPU 拓扑不匹配，交接成本可能吞掉 Prefill/Decode 分开调度的收益。
+## 参考资料
 
-容量规划要同时考虑 Prefill 和 Decode 的排队长度。Prefill 实例过少会延迟首 token，Decode 实例不足会让已经算好的 KV 等待；两侧扩容速度也可能不同。还要演练 Prefill 节点失败、Decode 节点不可用、请求取消和 KV 传输超时，确认路由能回收资源并避免请求永久挂起。
+- [SGLang PD Disaggregation](https://github.com/sgl-project/sglang/blob/main/docs/docs/advanced_features/pd_disaggregation.mdx)
+- [SGLang 官方文档](https://docs.sglang.ai/)
