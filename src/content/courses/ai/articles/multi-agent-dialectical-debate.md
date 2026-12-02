@@ -25,3 +25,9 @@
 - [Improving Factuality and Reasoning in Language Models through Multiagent Debate](https://arxiv.org/abs/2305.14325)
 - [Society of Mind](https://arxiv.org/abs/2305.19118)
 - [Self-Consistency Improves Chain of Thought Reasoning](https://arxiv.org/abs/2203.11171)
+
+## 用一个主张演示对抗流程
+
+假设正方提出“把所有用户请求都交给旗舰模型可以降低错误率”。反方不应只说成本高，而应要求对比同一任务集上的成功率、延迟、调用费用和错误分布，并指出简单抽取任务可能不需要旗舰模型。评审者要核对这些数据是否来自相同负载和相同评价标准。
+
+如果正方无法提供测量证据，正确结论是“当前证据不足”，而不是让反方凭语气赢得辩论。若双方提出不同数据，应保留分歧并追查来源。辩论的产物应是一组可核验的主张、证据和未解决问题，而不是一篇看起来有输赢的对话。

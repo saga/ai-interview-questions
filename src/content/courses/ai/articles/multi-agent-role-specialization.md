@@ -25,3 +25,11 @@
 - [AutoGen: Enabling Next-Gen LLM Applications](https://arxiv.org/abs/2308.08155)
 - [CAMEL: Communicative Agents for Mind Exploration](https://arxiv.org/abs/2303.17760)
 - [Anthropic: Building Effective Agents](https://www.anthropic.com/research/building-effective-agents)
+
+## 一个角色拆分的反例
+
+假设“研究员”“分析师”“审查员”三个 Agent 都拿到同一份网页搜索结果，并都用同一个模型生成摘要。三份结果可能措辞不同，但遗漏的数据、过时来源和错误前提很可能完全相同。这种角色划分没有形成独立证据。
+
+更有效的分工是让研究员负责找原始来源，分析师拿结构化事实做比较，审查员获得独立的评估规则和反例清单。审查员应能访问原始出处，而不是只审查分析师写好的摘要。这样才能检验结论是否由证据支持。
+
+角色是否专业，不看名称，而看输入、权限、工具和成功标准是否真正不同。

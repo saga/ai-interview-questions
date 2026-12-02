@@ -25,3 +25,11 @@ ReAct 把推理与行动交替起来：模型先提出下一步，再调用工�
 - [ReAct](https://arxiv.org/abs/2210.03629)
 - [OWASP Top 10 for LLM Applications 2026](https://genai.owasp.org/top-10-for-llm-applications-2026/)
 - [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
+
+## 工具权限不能跟着任务无限继承
+
+假设研究 Agent 需要读取公开网页，随后把资料交给执行 Agent 生成变更草稿。研究 Agent 的浏览权限不意味着执行 Agent 也可以访问所有网络资源；执行 Agent 获得写权限，也不意味着它可以修改研究 Agent 的证据库。
+
+Orchestrator 委派时应传递任务需要的最小权限和数据引用，而不是整个会话的所有凭据。工具服务端仍要依据发起操作的真实身份授权，并记录哪个 Agent、代表哪个用户、对哪个资源执行了什么操作。
+
+如果一个子 Agent 请求超出任务合同的权限，应拒绝该请求或交给有权审批的主体，不应让主 Agent 仅凭自然语言理由自动放权。

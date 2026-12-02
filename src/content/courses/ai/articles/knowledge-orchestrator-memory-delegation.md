@@ -25,3 +25,11 @@ Orchestrator 应维护全局目标、任务分解、依赖关系和最终完成�
 - [LangGraph: Persistence](https://docs.langchain.com/oss/javascript/langgraph/persistence)
 - [Temporal: Durable Execution](https://docs.temporal.io/)
 - [Anthropic: Building Effective Agents](https://www.anthropic.com/research/building-effective-agents)
+
+## 租约和幂等键解决的不是同一个问题
+
+假设 Worker 领取一个“生成部署变更”的任务后进程崩溃。租约让任务在一段时间没有心跳后可以被重新领取，避免任务永久卡在 running；但如果 Worker 已经把变更提交到远端仓库，只是提交结果没有写回状态库，单靠租约会导致第二个 Worker 再提交一次。
+
+因此，任务租约负责回收失联执行者，幂等键负责识别重复副作用，操作查询负责确认外部系统到底发生了什么。三者要组合使用。状态机还应保留 attempt 次数、最后心跳、输出产物引用和失败原因，才能判断是安全重试还是需要人工调查。
+
+Orchestrator 的状态是整个任务的事实来源；Worker 的本地记忆只能辅助执行，不能覆盖已提交的全局状态。

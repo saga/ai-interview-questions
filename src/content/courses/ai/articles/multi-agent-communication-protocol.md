@@ -29,3 +29,11 @@ MCP 主要解决应用如何连接工具和上下文资源；A2A 类协议关注
 - [A2A Protocol](https://a2a-protocol.org/latest/)
 - [Model Context Protocol](https://modelcontextprotocol.io/specification)
 - [Google: A2A Protocol Introduction](https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/)
+
+## 交接消息应该怎样表达
+
+例如，Research Worker 完成“检查最近一次产品发布”后，不应只返回一段摘要。它应交付任务 ID、搜索范围、命中的公告 URL、公告日期、关键变更、未核实事项和原始证据引用。Orchestrator 才能判断这份结果是否覆盖了子任务，是否还需要第二个来源核验。
+
+异步任务还要区分“消息已送达”和“任务已完成”。Worker 接受任务后可以返回 working 状态，后续再用同一任务 ID 返回结果。编排器收到重复回调时应识别幂等 ID，不能重复汇总或重复触发外部写操作。
+
+协议的价值在于让任务状态可交换、可恢复，不是让 Agent 之间多传几段聊天文本。

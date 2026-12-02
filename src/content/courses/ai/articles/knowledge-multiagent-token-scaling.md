@@ -27,3 +27,11 @@
 - [Multi-Agent Debate](https://arxiv.org/abs/2305.14325)
 - [Anthropic: Building Effective Agents](https://www.anthropic.com/research/building-effective-agents)
 - [Lost in the Middle](https://arxiv.org/abs/2307.03172)
+
+## 用同一组任务测量扩展收益
+
+可以准备一组需要跨来源核对的研究问题，分别运行静态 RAG、单 Agent 搜索和多 Agent 并行调查。固定底层模型和证据库，记录最终正确率、关键来源覆盖率、总输入/输出 Token、端到端 P95 和调用失败率。比较时不能让多 Agent 拥有更多搜索时间却把结果解释成纯架构收益。
+
+若多 Agent 只增加了重复引用，来源覆盖没有提升，通常说明任务分解缺乏互补性。若并行调查找到单 Agent 漏掉的独立来源，再由不同角色核验冲突，则额外成本可能值得。
+
+Token 预算应按任务分配，并限制子 Agent 递归委派；否则一个复杂问题可能演化成大量摘要再摘要，关键证据反而越来越远。
