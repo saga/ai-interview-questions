@@ -57,7 +57,7 @@ import {
   SAP_LEARNING_CONTENT,
   SAP_LEARNING_OVERVIEW,
 } from '../../data/learning/sap';
-import { AI_INFERENCE_LEARNING_CONTENT, AI_INFERENCE_LEARNING_OVERVIEW } from '../../data/learning/ai-inference';
+import { AI_INFERENCE_LEARNING_CONTENT } from '../../data/learning/ai-inference';
 import {
   getStudyProgress,
   markArticleCompleted,
@@ -135,7 +135,7 @@ export default function StudyPage({ trackId, nodes, questions, onGoTrain, onAskT
   const isAi = trackId === 'ai';
   const courseOverview = isSnowflake
     ? SNOWFLAKE_LEARNING_OVERVIEW
-    : isSap ? SAP_LEARNING_OVERVIEW : isAi ? AI_INFERENCE_LEARNING_OVERVIEW : undefined;
+    : isSap ? SAP_LEARNING_OVERVIEW : undefined;
   const courseContent = isSnowflake
     ? SNOWFLAKE_LEARNING_CONTENT
     : isSap ? SAP_LEARNING_CONTENT : isAi ? AI_INFERENCE_LEARNING_CONTENT : undefined;
