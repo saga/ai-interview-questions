@@ -10,7 +10,6 @@ const articleRoots = [
 ];
 const EXPECTED_AI_NODE_COUNT = 184;
 const errors = [];
-const notes = [];
 const nodes = [];
 const nodeIds = new Set();
 
@@ -58,7 +57,7 @@ for (const file of knowledgeFiles) {
 }
 
 const mappedFiles = new Set();
-const articleStats = { total: 0, references: 0, examples: 0, h1Mismatches: 0 };
+const articleStats = { total: 0, references: 0, examples: 0, editorialTitles: 0 };
 for (const node of nodes) {
   const candidates = articleRoots
     .map((directory) => directory + '/' + node.id + '.md')
@@ -87,8 +86,8 @@ for (const node of nodes) {
   if (!h1) {
     fail(node.id, path, '文章缺少一级标题');
   } else if (h1[1].trim() !== node.name.trim()) {
-    articleStats.h1Mismatches += 1;
-    notes.push(node.id + '：文章标题与 KnowledgeNode 名称略有差异（' + h1[1].trim() + '）');
+    // H1 can be an editorial title; the UI title remains the bound KnowledgeNode name.
+    articleStats.editorialTitles += 1;
   }
 
   const sections = readSections(markdown);
@@ -111,8 +110,8 @@ for (const node of nodes) {
     articleStats.references += references.length;
   }
 
-  if (!/(例如|比如|假设|举例|以.{1,16}为例|场景|实际.{0,8}中|工程上)/.test(markdown)) {
-    notes.push(node.id + '：未检测到明确例子或场景提示，建议人工复核是否足够具体');
+  if (!/(例如|比如|假设|举个例子|举例|以.{1,16}为例|场景|实际.{0,8}中|工程上)/.test(markdown)) {
+    fail(node.id, path, '文章缺少明确例子或工程场景');
   } else {
     articleStats.examples += 1;
   }
@@ -154,8 +153,8 @@ console.log(
   nodes.length + ' 个 KnowledgeNode，' +
   articleStats.total + ' 篇独立文章，' +
   articleStats.references + ' 条参考链接，' +
-  articleStats.examples + ' 篇检测到具体例子/场景，' +
-  articleStats.h1Mismatches + ' 个标题差异，' +
+  articleStats.examples + ' 篇包含明确例子/场景，' +
+  articleStats.editorialTitles + ' 篇使用编辑性 H1 标题，' +
   orphanedCount + ' 篇未绑定文章。',
 );
 
@@ -170,3 +169,4 @@ if (errors.length > 0) {
   }
   process.exit(1);
 }
+
