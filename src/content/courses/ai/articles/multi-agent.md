@@ -29,3 +29,11 @@
 - [Multi-Agent Debate](https://arxiv.org/abs/2305.14325)
 - [AutoGen](https://arxiv.org/abs/2308.08155)
 - [Anthropic: Building Effective Agents](https://www.anthropic.com/research/building-effective-agents)
+
+## 什么时候拆成多个 Agent
+
+假设要研究一家公司的技术风险。搜索公司和产品资料、阅读安全公告、核对财务披露可以并行；把证据合并成结论则需要统一定义、去重和冲突处理。可以让不同 Worker 各自负责一个独立证据域，再由 Orchestrator 做交叉核对。
+
+如果拆分后每个 Worker 都重新读取同一批资料、给出同样的总结，成本会上升，信息却没有增加。应给每个子任务独立输入范围和完成标准，并要求返回证据引用、未解决问题和执行状态。主 Agent 不能只接收“我认为没问题”这样的自由文本。
+
+衡量多 Agent 是否值得，至少比较相同任务集上的成功率、独立证据覆盖、Token 消耗、总延迟和失败恢复成本。只有新增信息或独立验证带来的收益，超过协调开销时，拆分才有意义。

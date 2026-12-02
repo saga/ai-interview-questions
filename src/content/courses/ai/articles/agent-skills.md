@@ -27,3 +27,11 @@ Skill 应尽量依赖稳定的输入输出约定，而不是某个模型的隐�
 - [Anthropic: Building Effective Agents](https://www.anthropic.com/research/building-effective-agents)
 - [Model Context Protocol](https://modelcontextprotocol.io/specification)
 - [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/)
+
+## Skill 的最小交付合同
+
+假设 Skill 用于生成数据库迁移计划。它应明确适用条件、输入 schema、需要读取的文件、禁止直接执行 DDL、输出格式、风险检查和完成标准。只写“你是数据库专家，请安全地生成迁移”不足以形成可复用能力。
+
+Skill 可以携带模板或脚本，但脚本执行权限由宿主授予，不能由 Skill 自行声明。升级 Skill 时，应检查输入字段、工具版本和副作用是否变化，并用不同数据库、不同规模和失败场景回归。
+
+Skill 被使用多次后，还要观察是否出现重复步骤、过时参数或只适用于单个项目的假设。若一条规则只在一个仓库成立，就应把适用范围写清楚，不要把局部经验推广成通用技能。

@@ -25,3 +25,11 @@ MCP Server 可以提供 Tools、Resources 和 Prompts。Tools 代表可执行动
 - [Model Context Protocol Specification](https://modelcontextprotocol.io/specification)
 - [MCP Architecture](https://modelcontextprotocol.io/docs/learn/architecture)
 - [MCP Security Best Practices](https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices)
+
+## 一个 MCP 工具接入过程
+
+假设桌面 Agent 要查询 Jira 工单。客户端先连接 MCP Server 并读取其能力声明，再发现查询工单的 Tool 及参数 Schema。模型选择工具并产生 issue key，客户端把调用交给 Server；Server 使用已配置的凭据访问 Jira，返回工单状态和字段。
+
+MCP 让工具发现和调用方式标准化，但 Jira 的项目权限仍由 Server 端身份决定。不能因为模型提供了某个项目 key，就默认当前用户有权访问。多租户部署还应明确凭据属于用户、服务账号还是组织，并把授权范围限制到必要项目。
+
+协议升级或 Tool Schema 变化时，客户端应重新发现能力并验证兼容性。缓存旧 Schema 可能让模型持续生成已经失效的参数；重连时也要处理超时、重复请求和 Server 不可用。

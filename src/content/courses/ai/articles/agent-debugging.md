@@ -29,3 +29,11 @@
 - [OpenTelemetry: GenAI Semantic Conventions](https://opentelemetry.io/docs/specs/semconv/gen-ai/)
 - [LangSmith: Observability](https://docs.smith.langchain.com/)
 - [Anthropic: Building Effective Agents](https://www.anthropic.com/research/building-effective-agents)
+
+## 从一条失败轨迹定位问题
+
+假设 Agent 多次调用搜索工具，却始终找不到某个 API 版本。查看 Trace 后发现，模型每轮都把用户问题里的版本号丢掉了，工具参数只有产品名。这属于查询构造问题，不是搜索服务故障；增加搜索副本或调整索引不会解决根因。
+
+另一类情况是工具已经返回成功，但状态存储未提交，进程重启后 Agent 又执行了一遍操作。这属于可靠性问题，应检查状态事务、幂等键和恢复流程，而不是只调整 Prompt。
+
+调试时把一次失败还原成最小轨迹：初始输入、模型选项、参数、工具返回、状态提交和最终判断。修复后将同样的轨迹加入回归集，再增加一个相似但不同的测试，确认修复不是只对原样本有效。
