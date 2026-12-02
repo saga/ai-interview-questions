@@ -33,3 +33,11 @@ DropEdge 在训练时随机删除部分边，减少信息反复混合；Jumping 
 - [Deep Graph Infomax](https://arxiv.org/abs/1809.10341)
 - [DropEdge: Towards Deep Graph Convolutional Networks](https://arxiv.org/abs/1907.10903)
 - [Representation Learning on Graphs with Jumping Knowledge Networks](https://arxiv.org/abs/1806.03536)
+
+## 过平滑和过挤压在同一任务中怎样区分
+
+假设一个社交图里两个不同社区之间只有一条桥接边。堆叠很多层 GCN 后，社区内节点表示可能逐渐变得相似，这是过平滑；而桥接边另一侧的大量信息要被压缩进固定维度的节点表示，重要信息可能在传播过程中丢失，这是过挤压。
+
+可以分别观察表示相似度和远距离信息任务。若不同类别节点的向量越来越相似，可能是过平滑；若远距离关系的预测效果明显下降，但节点表示仍有差异，则要检查过挤压和路径瓶颈。
+
+增加层数可能扩大理论感受野，却不保证远距离信息能够有效通过。应把层数、采样、残差结构和图拓扑一起测量。

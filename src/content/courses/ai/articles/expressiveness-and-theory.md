@@ -34,3 +34,11 @@ GIN 使用足够有区分能力的聚合形式，能达到 MPNN 在 1-WL 意义�
 - [How Powerful are Graph Neural Networks?](https://arxiv.org/abs/1810.00826)
 - [Weisfeiler and Leman Go Neural](https://arxiv.org/abs/1905.01291)
 - [A Gentle Introduction to Graph Neural Networks](https://distill.pub/2021/gnn-intro/)
+
+## 1-WL 无法区分的图是什么样
+
+考虑两张节点和边数量相同的图：一张是由若干互不相连的三角形组成，另一张是由若干互不相连的六边形组成。某些仅靠局部邻居颜色反复聚合的模型，在不同图结构上可能产生相同的节点颜色统计，无法据此区分整体结构。
+
+这说明 MPNN 的表达能力受消息聚合方式限制。若任务需要识别环、子图 motif 或高阶关系，应评估更强的子图表示或位置编码，而不是简单增加层数。
+
+在真实任务中还要看节点特征是否已经包含足够信息。1-WL 限制讨论的是结构区分能力上界，不能直接推导出某个 GNN 在所有节点分类或推荐任务上都不够用。

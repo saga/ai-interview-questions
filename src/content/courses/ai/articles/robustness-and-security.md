@@ -31,3 +31,11 @@
 - [Adversarial Attacks on Graph Neural Networks: A Survey](https://arxiv.org/abs/2003.00653)
 - [Graph Adversarial Learning: A Survey](https://arxiv.org/abs/1812.07697)
 - [Robustness of Graph Neural Networks at Scale](https://arxiv.org/abs/2105.14635)
+
+## 一条边如何改变风控预测
+
+假设图中一个商户节点与多个正常用户相连，模型据此认为它风险较低。攻击者若能添加一条指向高信誉商户的伪造边，消息传递可能把信誉特征传入可疑商户表示，导致风险评分下降。
+
+防御时要明确攻击者能控制什么：只能添加边，还是也能修改节点特征；攻击预算是一条边还是一定比例的关系。不同威胁模型会影响测试设计。随机删边测试不能替代有目标的结构攻击。
+
+上线系统还应记录关系来源、创建时间和可信等级。对异常新增边、短时间大量关系变化和高影响桥接节点进行检测，能在模型之外增加一层数据治理。

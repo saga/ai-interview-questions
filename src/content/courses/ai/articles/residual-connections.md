@@ -34,3 +34,11 @@ y=F(x)+x
 
 - [Deep Residual Learning for Image Recognition](https://arxiv.org/abs/1512.03385)
 - [On Layer Normalization in the Transformer Architecture](https://arxiv.org/abs/2002.04745)
+
+## 为什么恒等路径有用
+
+假设某一层理想情况下只需要保留输入表示。普通深层网络必须学习一个近似恒等映射；残差结构可以令 F(x) 接近 0，输出仍通过 shortcut 保留 x。反向传播时，梯度也有一条直接经过恒等路径，不必完全依赖每个复杂变换的导数。
+
+这不代表残差连接能解决所有梯度问题。若分支输出尺度过大、归一化位置不合理，训练仍可能不稳定。排查时可以分别观察残差分支和主分支的激活范数，确认某一支是否长期压过另一支。
+
+Transformer 的 residual stream 也不仅是“把输入加回来”：它贯穿多层，让 Attention 和 MLP 逐层写入信息。模型解释研究会分析这些增量，但某个激活方向是否对应稳定概念仍需要干预验证。

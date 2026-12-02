@@ -31,3 +31,11 @@ GCN 可以看作一类特定的一阶近似传播方法，而不是所有图卷�
 - [Semi-Supervised Classification with Graph Convolutional Networks](https://arxiv.org/abs/1609.02907)
 - [Convolutional Neural Networks on Graphs with Fast Localized Spectral Filtering](https://arxiv.org/abs/1606.09375)
 - [Inductive Representation Learning on Large Graphs](https://arxiv.org/abs/1706.02216)
+
+## 同一个图任务的两种实现视角
+
+假设要在社交网络中给用户做标签传播。谱域方法从图拉普拉斯的特征方向构造滤波器，强调图信号在不同频率上的变化；空域方法直接收集某个用户邻居的表示，再做求和、平均或注意力加权。
+
+小图上做完整特征分解可能可行，但大图的特征向量计算和存储成本很高。ChebNet 用多项式近似避免完整分解；GraphSAGE 和 GAT 则通过邻居采样与消息传递扩展到大图和新节点。
+
+选型要看是否需要转移到新节点、图是否频繁变化，以及邻居采样能否满足延迟要求。理论上表达能力更强的方法，不一定在实际数据规模上更适合。

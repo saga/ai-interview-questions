@@ -29,3 +29,11 @@ Human-in-the-Loop（HITL）不是让人逐步批准 Agent 的每一次点击。�
 - [Human-in-the-Loop Machine Learning](https://www.manning.com/books/human-in-the-loop-machine-learning)
 - [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
 - [OWASP Top 10 for LLM Applications 2026](https://genai.owasp.org/top-10-for-llm-applications-2026/)
+
+## 一个审批界面应该给人看什么
+
+假设 Agent 准备把一张客户工单标记为“无需处理”并关闭。审批人不应只看到“是否允许关闭？”还应看到工单 ID、客户影响、已经检查过的证据、关闭理由、相关 SLA 和操作后果。只有这些信息足够，确认才是有意义的决策，而不是盲目点击批准。
+
+审批必须绑定具体参数和版本。若 Agent 在审批后把目标工单或金额改了，旧确认应失效。执行结果也要单独记录：用户批准只是允许尝试，并不意味着外部系统一定操作成功。
+
+低风险且可逆的整理步骤可以自动完成；影响客户、资金或生产状态的操作则按影响和可逆性提高门槛。
