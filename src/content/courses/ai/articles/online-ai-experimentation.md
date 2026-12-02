@@ -30,4 +30,4 @@ AI 输出有随机性，实验前应固定模型配置和路由策略，避免�
 
 - [Google：Trustworthy online controlled experiments](https://research.google/pubs/trustworthy-online-controlled-experiments-a-practical-guide-to-a/b-testing/)
 - [LiteLLM：Traffic mirroring and routing](https://docs.litellm.ai/docs/routing)
-- [Microsoft ExP：Online controlled experiments](https://www.microsoft.com/en-us/research/group/experimentation-platform-exp/ )
+- [Microsoft ExP：Online controlled experiments](https://www.microsoft.com/en-us/research/group/experimentation-platform-exp/)
