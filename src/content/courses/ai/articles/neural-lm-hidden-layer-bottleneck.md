@@ -29,3 +29,11 @@ CBOW 和 Skip-gram 去掉了传统 NNLM 中昂贵的非线性隐藏层，变成�
 - [A Neural Probabilistic Language Model](https://www.jmlr.org/papers/v3/bengio03a.html)
 - [Efficient Estimation of Word Representations in Vector Space](https://arxiv.org/abs/1301.3781)
 - [Distributed Representations of Words and Phrases](https://arxiv.org/abs/1310.4546)
+
+## 输出层优化后，瓶颈怎样转移
+
+假设词表有 100 万个 Token，隐藏维度为 512。普通 Softmax 输出层需要计算约 5.12 亿个隐藏维度与词表类别之间的乘加量级。引入 Hierarchical Softmax 后，输出决策变成沿树路径进行，但上下文嵌入与隐藏层计算仍然存在。
+
+若后续改用 Word2Vec 的浅层结构，隐藏层成本可能降低，训练瓶颈又可能转移到 Embedding Lookup、负采样和数据读取。此时继续优化 Softmax 已经不是主要收益来源。
+
+性能工程应在每次优化后重新 profile：测量前向各阶段时间、内存读写、数据加载和 Kernel 利用率。不要把曾经的瓶颈当成永久瓶颈。

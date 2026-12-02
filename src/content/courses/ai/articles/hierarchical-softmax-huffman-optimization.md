@@ -29,3 +29,11 @@ Hierarchical Softmax 显式定义了一个归一化的词概率分布；Negative
 - [Efficient Estimation of Word Representations in Vector Space](https://arxiv.org/abs/1301.3781)
 - [Huffman Coding](https://en.wikipedia.org/wiki/Huffman_coding)
 - [Distributed Representations of Words and Phrases](https://arxiv.org/abs/1310.4546)
+
+## Huffman 树如何缩短常见词的预测路径
+
+假设词表只有四个词：A 出现 1000 次，B 出现 500 次，C 出现 20 次，D 出现 10 次。平衡二叉树让所有词都走相近路径；Huffman 树会把 A 和 B 放在较浅叶子，把 C 和 D 放得更深，从而缩短按真实词频加权后的平均路径。
+
+这并不代表每个样本都只需要两次运算。罕见词可能仍需要更长路径，平均收益取决于词频分布。若训练语料领域发生变化，原树的频率结构也可能不再匹配新语料。
+
+Hierarchical Softmax 仍定义归一化概率分布；Negative Sampling 则训练模型区分真实词对与噪声词对，二者不能因为计算都较快就视为相同目标。

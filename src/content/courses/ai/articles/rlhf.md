@@ -31,3 +31,11 @@ SFT 让模型模仿高质量示例，但很多开放式任务没有唯一标准�
 - [Training Language Models to Follow Instructions with Human Feedback](https://arxiv.org/abs/2203.02155)
 - [Proximal Policy Optimization Algorithms](https://arxiv.org/abs/1707.06347)
 - [Learning to Summarize from Human Feedback](https://arxiv.org/abs/2009.01325)
+
+## Reward Model 可能奖励到什么错误行为
+
+假设标注者更喜欢一段礼貌、结构完整的客服回答，而另一段虽然简短但给出了正确的退款政策。若标注指南没有强调事实正确性，Reward Model 可能学会偏好长而客气的回答。PPO 再优化该奖励后，模型会越来越擅长“显得有帮助”，却不一定真正解决用户问题。
+
+可以把人类偏好与可验证目标分开：事实核验、金额计算和工具执行结果由外部系统检查；人类偏好用于评价表达、解释和体验。训练后需要测量事实错误率、拒答行为和任务完成率，而不只是 Reward Model 分数。
+
+KL 约束能限制策略偏离参考模型的程度，但无法修复一个本身定义错误的奖励函数。

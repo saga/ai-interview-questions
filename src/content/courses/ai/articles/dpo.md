@@ -31,3 +31,11 @@ DPO 并不自动解决偏好数据偏差，也不保证事实性提升。要用�
 - [Direct Preference Optimization](https://arxiv.org/abs/2305.18290)
 - [Training Language Models to Follow Instructions with Human Feedback](https://arxiv.org/abs/2203.02155)
 - [Hugging Face TRL: DPO Trainer](https://huggingface.co/docs/trl/dpo_trainer)
+
+## 一个偏好对为什么比单条好答案更有信息
+
+给同一个 Prompt，回答 A 正确说明“先检查订单状态，再决定是否退款”；回答 B 直接承诺已退款，但没有调用任何工具。偏好数据应表达 A 优于 B，训练目标会同时提高 A 相对于 B 的概率，而不是只让模型模仿一条固定答案。
+
+若 chosen 与 rejected 的长度和风格差异太大，模型可能学到“选更长的答案”而不是学习真正偏好。数据构造应尽量让两条回答在任务信息量上可比较，并由标注指南说明具体优劣原因。
+
+DPO 省去了显式 Reward Model 和在线 PPO 流程，但偏好数据质量、参考策略和 beta 等超参数仍然重要。
