@@ -48,8 +48,10 @@ PagedAttention 把每条请求的逻辑 token 序列切成固定大小的 KV blo
 2. block table 解决了什么问题？它为什么不等于压缩 KV 数据？
 3. 两个请求共享前缀时，为什么一个请求结束不能直接释放所有共享 block？
 
+
 ## 参考资料
 
+- [vLLM Documentation](https://docs.vllm.ai/en/stable/)
 - [vLLM Architecture Overview](https://docs.vllm.ai/en/stable/design/arch_overview/)
+- [Efficient Memory Management for Large Language Model Serving with PagedAttention](https://arxiv.org/abs/2309.06180)
 - [vLLM Cache Configuration](https://docs.vllm.ai/en/latest/api/vllm/config/)
-- [PagedAttention 论文](https://arxiv.org/abs/2309.06180)
