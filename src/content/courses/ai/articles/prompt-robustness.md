@@ -27,3 +27,11 @@ Prompt 模板版本化、固定输入 schema 和明确输出约束能减少一�
 - [PromptBench](https://arxiv.org/abs/2306.04528)
 - [Large Language Models Are Not Robust Multiple Choice Selectors](https://arxiv.org/abs/2309.03882)
 - [Anthropic: Prompt Engineering](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview)
+
+## 用成对测试区分语义变化
+
+例如，提示 A 是“请列出导致任务失败的三个原因”，提示 B 是“分析任务为什么失败，给出三项原因”。两者语义相同，输出可以措辞不同，但关键原因应基本一致。若把“没有失败”改成“已经失败”，那就不是无关扰动，而是任务事实发生了变化。
+
+评测集可以为每条任务保存若干等价表达，并对结构化字段、核心事实和决策结果做一致性检查。对开放式回答，使用成对人工评审或原子事实比较，不要要求文本逐字相同。
+
+还应加入长上下文位置变化、错别字、无关背景和示例顺序变化。这样才能知道模型究竟对表达形式敏感，还是对真正的业务条件作出了合理响应。

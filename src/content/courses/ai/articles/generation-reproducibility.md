@@ -26,3 +26,11 @@
 
 - [PyTorch Reproducibility](https://pytorch.org/docs/stable/notes/randomness.html)
 - [Hugging Face Generation Configuration](https://huggingface.co/docs/transformers/main_classes/text_generation)
+
+## 一个回归实验应记录什么
+
+假设同一个模型在两台 GPU 服务器上输出不同的工具参数。仅保存模型名称和随机种子无法复现问题，因为两台机器可能使用不同的量化权重、Tokenizer、Chat Template、推理引擎版本和 CUDA Kernel。
+
+回归记录至少要包含完整请求模板、模型权重 revision、Tokenizer 与特殊 Token、解码参数、推理引擎和依赖版本、设备类型、工具 Schema，以及输入数据版本。遇到非确定性时，连续运行多次并报告成功率和输出差异，而不是挑一个符合预期的响应。
+
+生产系统还应对关键请求保留可脱敏的 Trace ID，使输出能关联到模型版本、工具调用和外部执行结果。这样模型升级后才能区分是文本生成变化，还是工具与服务环境变化。

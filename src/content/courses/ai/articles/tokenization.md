@@ -25,3 +25,11 @@ API 常按输入和输出 Token 计费；推理上下文窗口也以 Token 为�
 - [Neural Machine Translation of Rare Words with Subword Units](https://arxiv.org/abs/1508.07909)
 - [SentencePiece](https://arxiv.org/abs/1808.06226)
 - [Hugging Face Tokenizers](https://huggingface.co/docs/tokenizers/)
+
+## 同一段文本为何会产生不同成本
+
+例如，产品编号“AB-2026-X7”可能被一个 Tokenizer 切成多个子词，也可能因词表包含常见片段而只占少数 Token。中文技术文档中混有英文缩写、代码和数字时，不同词表的切分差异也会很明显。因此按字符数估算 Prompt 成本，只能得到很粗略的上界或下界。
+
+Tokenizer 不仅影响费用，还影响上下文容量和模型训练时看到的序列长度。模型 A 的 8K Token 不一定能容纳和模型 B 同样长度的日文文本。迁移模型时，应该用真实语料测量 Token 分布、长文档截断率和特殊符号处理。
+
+权重、Token ID、Tokenizer 文件和 Chat Template 必须作为同一模型版本发布。若只替换 Tokenizer，Embedding 行号就可能对应完全不同的词片段，模型不可能自动理解新的映射。
