@@ -1,0 +1,353 @@
+[
+  {
+    "id": "mlops-lifecycle",
+    "courseId": "ai",
+    "name": "MLOps：机器学习系统的交付与运行闭环",
+    "area": "ai-systems",
+    "topic": "deployment-platform",
+    "priority": "P1",
+    "summary": "MLOps 将数据准备、实验、训练、模型验证、发布、监控和再训练组织成可追溯的工程流程。它不是给普通 CI/CD 加一个训练命令，而是处理数据、模型评估和生产反馈共同变化的生命周期。",
+    "required": [
+      "区分 CI、模型交付 CD 与持续训练 CT 的触发条件和产物",
+      "明确数据、代码、配置、模型与评估结果的版本关联",
+      "模型晋级由质量门槛、部署健康和业务指标共同决定",
+      "生产反馈可触发调查或再训练，但漂移信号不能直接等同于训练触发命令"
+    ],
+    "misconceptions": [
+      "把 MLOps 等同于用 CI 脚本自动执行一次训练",
+      "认为模型文件有版本号就足以复现训练和发布",
+      "把数据变化、模型指标变化和业务效果变化混成一个监控指标"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "system-design",
+      "debugging"
+    ]
+  },
+  {
+    "id": "experiment-tracking",
+    "courseId": "ai",
+    "name": "机器学习实验跟踪与可复现比较",
+    "area": "ai-systems",
+    "topic": "deployment-platform",
+    "priority": "P1",
+    "summary": "实验跟踪把一次训练或评估的参数、代码版本、数据引用、指标和产物绑定为一个可比较的 Run。它解决的是实验结论能否复核与重现，而不只是保存训练日志。",
+    "required": [
+      "Run 应记录参数、指标、代码版本、数据集引用、环境和产物",
+      "区分参数、指标、模型文件与数据集快照等不同类型的记录",
+      "比较实验时固定数据划分、评估脚本和关键环境条件",
+      "避免只记录最终分数而无法解释分数变化来自哪里"
+    ],
+    "misconceptions": [
+      "认为 TensorBoard 曲线截图就是完整实验记录",
+      "只保存超参数而不保存代码与数据版本",
+      "把不同数据划分或评估脚本产生的分数直接横向比较"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "debugging",
+      "system-design"
+    ]
+  },
+  {
+    "id": "dataset-versioning-lineage",
+    "courseId": "ai",
+    "name": "训练数据版本、血缘与可复现性",
+    "area": "ai-systems",
+    "topic": "deployment-platform",
+    "priority": "P1",
+    "summary": "模型训练使用的数据必须可定位到具体快照、筛选规则、预处理代码和划分方式。数据版本管理的目标不是复制多份大文件，而是让模型结果能追溯到实际输入，并能识别泄漏和数据变化。",
+    "required": [
+      "区分数据文件路径、内容版本、数据快照和数据处理流水线版本",
+      "记录来源、时间范围、过滤规则、转换代码、标签版本和数据划分",
+      "训练集与验证集划分要可复现，防止同一实体跨集合泄漏",
+      "理解内容寻址、Git 元数据指针和对象存储在大文件版本管理中的分工"
+    ],
+    "misconceptions": [
+      "认为同一个 S3 路径就代表同一份数据",
+      "只记录原始数据版本而忽略清洗、采样和切分代码变化",
+      "随机划分一次后保存随机种子，就能排除所有数据泄漏"
+    ],
+    "angles": [
+      "mechanism",
+      "scenario",
+      "debugging",
+      "system-design",
+      "tradeoff"
+    ]
+  },
+  {
+    "id": "model-registry",
+    "courseId": "ai",
+    "name": "模型注册中心与版本晋级",
+    "area": "ai-systems",
+    "topic": "deployment-platform",
+    "priority": "P1",
+    "summary": "Model Registry 为模型制品提供版本、来源、评估记录、签核状态和环境别名，使训练产物能够从实验进入测试、预发布和生产。注册中心管理的是可追溯的发布对象，不自动证明模型质量或安全。",
+    "required": [
+      "模型版本应关联训练 Run、数据、代码、环境和评估产物",
+      "区分不可变版本号与可移动别名或环境指针",
+      "模型晋级需要质量门槛、审批记录和可回滚的发布引用",
+      "模型文件仓库、实验跟踪系统和模型注册中心职责不同"
+    ],
+    "misconceptions": [
+      "认为注册模型就代表模型已经通过生产验收",
+      "用 production 这样的可变别名代替不可变版本号做审计",
+      "更新模型别名后假设所有正在运行的实例会立即切换"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "system-design",
+      "debugging"
+    ]
+  },
+  {
+    "id": "model-release-strategies",
+    "courseId": "ai",
+    "name": "模型发布：Shadow、Canary 与 Blue-Green",
+    "area": "ai-systems",
+    "topic": "deployment-platform",
+    "priority": "P1",
+    "summary": "模型发布策略决定新模型如何接触真实流量、如何比较新旧版本，以及出现质量或服务退化时怎样停止和回滚。Shadow、Canary 和 Blue-Green 解决的问题相近，但流量、副作用和资源成本不同。",
+    "required": [
+      "Shadow 复制请求但不让候选模型结果影响用户或产生真实副作用",
+      "Canary 只向一小部分真实流量开放，并按预设指标逐步扩大",
+      "Blue-Green 维护两套可切换环境，切换与回滚依赖流量路由和状态兼容",
+      "发布门槛同时考虑模型质量、业务结果、延迟、错误率和成本"
+    ],
+    "misconceptions": [
+      "认为 Shadow 结果可以直接替代真实用户反馈",
+      "只看 API 成功率就扩大 Canary 流量",
+      "以为模型权重回滚可以自动撤销模型已经执行的外部副作用"
+    ],
+    "angles": [
+      "comparison",
+      "tradeoff",
+      "scenario",
+      "system-design",
+      "debugging"
+    ]
+  },
+  {
+    "id": "model-drift-monitoring",
+    "courseId": "ai",
+    "name": "模型漂移监控与再训练判断",
+    "area": "ai-systems",
+    "topic": "observability",
+    "priority": "P1",
+    "summary": "生产数据和目标关系会随时间变化。数据漂移、预测漂移和概念漂移描述不同现象；它们可以提示风险，却不能在缺少标签或业务验证时直接证明模型准确率下降。",
+    "required": [
+      "区分输入分布变化、预测分布变化和输入到目标关系变化",
+      "识别标签延迟、数据质量异常、季节性和流量组成变化对监控的影响",
+      "将漂移信号与延迟标签、抽样人工标注和业务结果结合判断",
+      "再训练需要数据质量、离线评估、回归和发布门槛，而不是检测到漂移自动执行"
+    ],
+    "misconceptions": [
+      "把输入分布变化直接解释为模型性能下降",
+      "认为预测分布稳定就能排除概念漂移",
+      "漂移告警一触发便自动用最新数据训练并覆盖生产模型"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "debugging",
+      "system-design"
+    ]
+  },
+  {
+    "id": "feature-store-consistency",
+    "courseId": "ai",
+    "name": "Feature Store 与训练、推理特征一致性",
+    "area": "ai-systems",
+    "topic": "deployment-platform",
+    "priority": "P1",
+    "summary": "Feature Store 管理模型使用的特征定义与取值，使训练阶段能读取历史特征、在线推理能低延迟获取最新特征。难点在于保证两条路径使用相同定义，并按预测发生时刻读取当时可见的数据。",
+    "required": [
+      "区分 Offline Store 的历史分析读取与 Online Store 的低延迟读取",
+      "Point-in-time join 应按预测时刻还原当时可用的特征值",
+      "训练与服务使用同一特征定义，控制训练服务偏斜和新鲜度问题",
+      "特征物化延迟、回填和迟到事件会影响线上线下结果一致性"
+    ],
+    "misconceptions": [
+      "把离线特征表中当前最新值直接用于历史训练样本",
+      "认为同一列名就代表训练和推理计算逻辑一致",
+      "把 Feature Store 当成自动解决标签泄漏和数据划分问题的完整平台"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "debugging",
+      "system-design"
+    ]
+  },
+  {
+    "id": "rag-hybrid-retrieval",
+    "courseId": "ai",
+    "name": "RAG 混合检索：关键词与向量如何协作",
+    "area": "llm-applications",
+    "topic": "rag",
+    "priority": "P1",
+    "summary": "混合检索同时利用关键词匹配和语义向量召回。关键词适合错误码、型号和专有名称等精确约束，向量召回擅长表达不同但意思相近的查询；两路结果需要有明确的融合和评估策略。",
+    "required": [
+      "解释词项检索与稠密向量检索的互补性及各自失败模式",
+      "区分 Reciprocal Rank Fusion 等排名融合与归一化分数加权",
+      "理解不同检索通道的分数尺度不能未经校准直接相加",
+      "通过分通道召回与最终排序指标判断混合检索是否真实改善"
+    ],
+    "misconceptions": [
+      "认为向量检索总能理解精确编号、版本号和罕见专有名词",
+      "把 BM25 分数与余弦相似度直接相加作为通用融合方式",
+      "混合检索候选数量增加就必然提高最终答案质量"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "tradeoff",
+      "scenario",
+      "debugging"
+    ]
+  },
+  {
+    "id": "rag-query-transformation",
+    "courseId": "ai",
+    "name": "RAG 查询改写、扩展与问题分解",
+    "area": "llm-applications",
+    "topic": "rag",
+    "priority": "P1",
+    "summary": "查询改写把用户的自然表达转换成更适合检索的查询，扩展和分解则用多个检索视角覆盖隐含条件或多跳问题。它们能弥补表达与索引内容之间的差距，也可能改变原问题含义并引入噪声。",
+    "required": [
+      "区分查询改写、同义扩展、多查询检索、问题分解和路由",
+      "保留原始问题及改写结果，避免模型悄悄丢掉时间、实体或否定条件",
+      "多查询结果需要去重、合并和证据级排序",
+      "评估改写收益时同时观察召回提升、噪声、延迟和答案忠实度"
+    ],
+    "misconceptions": [
+      "把改写后的查询当成比用户原话更权威的事实",
+      "认为生成更多检索查询总能提高 Recall 且没有代价",
+      "把多跳问题拆成多个子问题后忽略子答案之间的约束关系"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "tradeoff",
+      "debugging"
+    ]
+  },
+  {
+    "id": "llm-evaluation-dataset-design",
+    "courseId": "ai",
+    "name": "LLM 评测集设计：覆盖、留出与污染控制",
+    "area": "ai-systems",
+    "topic": "evaluation",
+    "priority": "P1",
+    "summary": "评测结果是否可信，首先取决于样本是否代表真实任务、答案和评分依据是否可靠，以及开发过程是否反复使用了最终测试集。评测集设计需要处理覆盖、分层、留出、污染、标注一致性和持续更新。",
+    "required": [
+      "按任务类型、用户群、风险等级、输入长度和失败模式分层抽样",
+      "区分开发集、验证集、最终留出集与线上回归样本",
+      "为可回答、证据不足、权限不可见和对抗输入设计样本",
+      "记录样本来源、标注依据、版本、争议处理和污染风险"
+    ],
+    "misconceptions": [
+      "用一组热门问题或单一 benchmark 代表整个产品质量",
+      "每次调 Prompt 都查看最终测试集分数而不考虑过拟合",
+      "让同一个模型生成题目并给出标准答案后直接作为黄金集"
+    ],
+    "angles": [
+      "mechanism",
+      "scenario",
+      "tradeoff",
+      "design",
+      "debugging"
+    ]
+  },
+  {
+    "id": "agent-runtime",
+    "courseId": "ai",
+    "name": "Agent Runtime：会话、执行器与生命周期管理",
+    "area": "agent-engineering",
+    "topic": "agent-runtime",
+    "priority": "P1",
+    "summary": "Agent Runtime 为模型循环提供真实的执行环境，管理会话、任务、工具、取消、并发、资源预算和状态边界。它与 Agent 的规划策略不同，重点是让执行过程可隔离、可观察、可停止并能在故障后按已提交状态恢复。",
+    "required": [
+      "区分用户会话、Agent 运行、单次模型调用和工具执行的生命周期",
+      "明确运行时拥有的任务状态与模型上下文、长期记忆之间的边界",
+      "处理取消、超时、并发限制、心跳、租约和进程退出",
+      "对外部副作用使用幂等键、操作查询和持久化结果确认"
+    ],
+    "misconceptions": [
+      "把聊天消息历史当作完整的运行状态机",
+      "模型返回最终文本就视为 Runtime 已经成功提交任务",
+      "运行时重启后仅恢复 Prompt 就能安全续跑所有工具操作"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "system-design",
+      "debugging"
+    ]
+  },
+  {
+    "id": "agent-sandboxing",
+    "courseId": "ai",
+    "name": "Agent 沙箱：文件、进程与网络隔离",
+    "area": "ai-security",
+    "topic": "tool-security",
+    "priority": "P1",
+    "summary": "当 Agent 能运行 Shell、写文件、安装依赖或访问网络时，Prompt 和工具参数校验不足以限制真实影响范围。沙箱通过操作系统、容器或虚拟机边界限制文件、进程、网络、凭证和资源，降低一次错误决策造成的损害。",
+    "required": [
+      "区分工具层授权、进程隔离、文件系统隔离和网络出站控制",
+      "将工作区、凭证、宿主目录和其他租户资源分层隔离",
+      "限制 CPU、内存、运行时间、进程数、磁盘和网络目标",
+      "使用短生命周期执行环境、审计记录和销毁/回收机制"
+    ],
+    "misconceptions": [
+      "认为容器默认等同于虚拟机或强安全边界",
+      "仅把 Prompt 中的工作目录约束当作文件系统隔离",
+      "允许任意出站网络后再依赖模型不泄露凭证"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "system-design",
+      "debugging"
+    ]
+  },
+  {
+    "id": "browser-agent-grounding",
+    "courseId": "ai",
+    "name": "Browser Agent：页面定位与操作结果确认",
+    "area": "agent-engineering",
+    "topic": "agent-runtime",
+    "priority": "P1",
+    "summary": "Browser Agent 需要把视觉观察转换成可定位的页面元素，再执行点击、输入和导航，并确认页面状态确实发生预期变化。DOM 与可访问性语义通常比固定坐标稳定，但动态页面、画布、跨域内容和视觉布局仍需要不同的观察手段。",
+    "required": [
+      "比较 DOM、Accessibility Tree、语义 Locator 与截图坐标的适用条件",
+      "优先使用角色、可访问名称、标签和稳定测试标识定位元素",
+      "操作后等待并验证页面或业务状态变化，而不是只记录点击成功",
+      "处理动态加载、遮挡、元素重排、重复控件和破坏性操作确认"
+    ],
+    "misconceptions": [
+      "认为一次截图中的坐标在页面变化后仍然有效",
+      "把 click API 没有报错当作用户目标已经完成",
+      "对动态页面使用脆弱的长 CSS/XPath 选择器而不验证元素语义"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "scenario",
+      "debugging",
+      "system-design"
+    ]
+  }
+]
