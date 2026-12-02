@@ -10,9 +10,9 @@ FlashAttention 把 Q、K、V 切成块，在片上完成局部矩阵乘法和 on
 
 ## 它是否改变注意力数学结果
 
-FlashAttention 属于精确注意力算法，而不是通过稀疏化或低秩近似改变注意力定义。由于浮点运算顺序变化，数值结果可能存在微小差异，但算法目标仍是计算标准 softmax attention。
+FlashAttention 属于精确注意力算法，而不是通过稀疏化或低秩近似改变注意力定义。由于浮点运算顺序变化，数值结果可能有微小差异，但目标仍是计算标准 softmax attention。
 
-FlashAttention-2 进一步优化线程块工作分配和 GPU 并行效率。实际是否加速取决于 GPU 架构、头维度、序列长度、数据类型和 kernel 支持。
+实际是否加速取决于 GPU 架构、头维度、序列长度、数据类型和 kernel 支持。
 
 ## 自测
 
@@ -22,6 +22,6 @@ FlashAttention-2 进一步优化线程块工作分配和 GPU 并行效率。实�
 
 ## 参考资料
 
-- [FlashAttention: Fast and Memory-Efficient Exact Attention](https://arxiv.org/abs/2205.14135)
+- [FlashAttention](https://arxiv.org/abs/2205.14135)
 - [FlashAttention-2](https://arxiv.org/abs/2307.08691)
 - [FlashAttention GitHub](https://github.com/Dao-AILab/flash-attention)
