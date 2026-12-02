@@ -1,0 +1,570 @@
+{
+  "schemaVersion": 3,
+  "binding": "one-or-more-articles-per-knowledge-node",
+  "overview": {
+    "introduction": "本专题把模型推理引擎作为工程课来学：从 GPU 显存和 KV Cache 开始，逐步理解调度、缓存、分布式执行、结构化生成和线上容量。",
+    "audience": "面向会编程、了解 Transformer 基本概念，但尚未系统部署过高并发 LLM 服务的工程师、AI Engineer 和 Solution Architect。",
+    "objectives": [
+      "解释 KV Cache 如何影响显存与并发容量，以及 PagedAttention 和 Radix Cache 各自解决什么问题。",
+      "读懂 Prefill、Decode、Continuous Batching、TTFT 和 TPOT，并能分析常见延迟现象。",
+      "理解多 GPU、Prefix Cache、结构化生成和 Prefill/Decode 分离的工作方式与代价。",
+      "建立可复现的推理引擎压测、容量规划和生产监控方法。",
+      "依据目标模型和真实 workload 比较 vLLM 与 SGLang，而不是只看宣传 benchmark。"
+    ],
+    "roadmap": [
+      "先学习 KV Cache、PagedAttention 和 Radix Cache。",
+      "再学习 Continuous Batching、Prefill/Decode 调度和运行时请求路径。",
+      "随后学习多 GPU、结构化生成和 Prefill/Decode 分离。",
+      "最后完成容量规划与引擎选型压测。"
+    ],
+    "notes": "10 个 KnowledgeNode 对应 10 篇独立主教程，文章 ID 与节点 ID 一致。具体参数与功能支持以对应版本的官方文档为准。"
+  },
+  "articles": [
+    {
+      "id": "vllm-pagedattention",
+      "nodeId": "vllm-pagedattention",
+      "knowledgeId": "vllm-pagedattention",
+      "title": "vLLM：PagedAttention 与 KV Cache 管理",
+      "kind": "core",
+      "level": "foundation",
+      "estimatedMinutes": 16,
+      "file": "vllm-pagedattention.md",
+      "topic": "inference",
+      "priority": "P0",
+      "summary": "KV Cache 随上下文和并发增长；PagedAttention 用固定大小物理块管理逻辑序列，减少碎片并支持共享。",
+      "references": [
+        {
+          "id": "vllm-docs",
+          "type": "official",
+          "title": "vLLM Documentation",
+          "url": "https://docs.vllm.ai/en/stable/",
+          "publisher": "vLLM Project",
+          "relevance": "模型支持、服务接口、部署和运行参数。",
+          "verifiedAt": "2026-12-02"
+        },
+        {
+          "id": "vllm-arch",
+          "type": "official",
+          "title": "vLLM Architecture Overview",
+          "url": "https://docs.vllm.ai/en/stable/design/arch_overview/",
+          "publisher": "vLLM Project",
+          "relevance": "V1 进程架构、调度器、Engine Core 和 Worker。",
+          "verifiedAt": "2026-12-02"
+        },
+        {
+          "id": "pagedattention-paper",
+          "type": "paper",
+          "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+          "url": "https://arxiv.org/abs/2309.06180",
+          "publisher": "SOSP 2023",
+          "relevance": "PagedAttention 与 KV Cache 分页管理。",
+          "verifiedAt": "2026-12-02"
+        },
+        {
+          "id": "vllm-cache-config",
+          "type": "official",
+          "title": "vLLM Cache Configuration",
+          "url": "https://docs.vllm.ai/en/latest/api/vllm/config/",
+          "publisher": "vLLM Project",
+          "relevance": "KV Cache block size、cache dtype 与 prefix caching 配置。",
+          "verifiedAt": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "vllm-scheduler-batching",
+      "nodeId": "vllm-scheduler-batching",
+      "knowledgeId": "vllm-scheduler-batching",
+      "title": "vLLM：请求调度、Continuous Batching 与 Chunked Prefill",
+      "kind": "core",
+      "level": "foundation",
+      "estimatedMinutes": 16,
+      "file": "vllm-scheduler-batching.md",
+      "topic": "inference",
+      "priority": "P0",
+      "summary": "理解请求如何动态加入和退出 batch，以及调度如何平衡吞吐、TTFT、TPOT 和显存压力。",
+      "references": [
+        {
+          "id": "vllm-docs",
+          "type": "official",
+          "title": "vLLM Documentation",
+          "url": "https://docs.vllm.ai/en/stable/",
+          "publisher": "vLLM Project",
+          "relevance": "模型支持、服务接口、部署和运行参数。",
+          "verifiedAt": "2026-12-02"
+        },
+        {
+          "id": "vllm-arch",
+          "type": "official",
+          "title": "vLLM Architecture Overview",
+          "url": "https://docs.vllm.ai/en/stable/design/arch_overview/",
+          "publisher": "vLLM Project",
+          "relevance": "V1 进程架构、调度器、Engine Core 和 Worker。",
+          "verifiedAt": "2026-12-02"
+        },
+        {
+          "id": "pagedattention-paper",
+          "type": "paper",
+          "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+          "url": "https://arxiv.org/abs/2309.06180",
+          "publisher": "SOSP 2023",
+          "relevance": "PagedAttention 与 KV Cache 分页管理。",
+          "verifiedAt": "2026-12-02"
+        },
+        {
+          "id": "vllm-optimization",
+          "type": "official",
+          "title": "vLLM Optimization and Tuning",
+          "url": "https://docs.vllm.ai/en/stable/configuration/optimization/",
+          "publisher": "vLLM Project",
+          "relevance": "Chunked Prefill、Decode 优先调度与抢占行为。",
+          "verifiedAt": "2026-12-02"
+        },
+        {
+          "id": "vllm-scheduler-config",
+          "type": "official",
+          "title": "vLLM Scheduler Configuration",
+          "url": "https://docs.vllm.ai/en/latest/api/vllm/config/scheduler/",
+          "publisher": "vLLM Project",
+          "relevance": "Token budget 与 scheduler 参数。",
+          "verifiedAt": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "vllm-prefix-caching",
+      "nodeId": "vllm-prefix-caching",
+      "knowledgeId": "vllm-prefix-caching",
+      "title": "vLLM：Automatic Prefix Caching 与重复上下文",
+      "kind": "core",
+      "level": "foundation",
+      "estimatedMinutes": 16,
+      "file": "vllm-prefix-caching.md",
+      "topic": "inference",
+      "priority": "P0",
+      "summary": "理解前缀缓存复用 KV 状态的条件、失效边界，以及命中率与 TTFT 收益的关系。",
+      "references": [
+        {
+          "id": "vllm-docs",
+          "type": "official",
+          "title": "vLLM Documentation",
+          "url": "https://docs.vllm.ai/en/stable/",
+          "publisher": "vLLM Project",
+          "relevance": "模型支持、服务接口、部署和运行参数。",
+          "verifiedAt": "2026-12-02"
+        },
+        {
+          "id": "vllm-arch",
+          "type": "official",
+          "title": "vLLM Architecture Overview",
+          "url": "https://docs.vllm.ai/en/stable/design/arch_overview/",
+          "publisher": "vLLM Project",
+          "relevance": "V1 进程架构、调度器、Engine Core 和 Worker。",
+          "verifiedAt": "2026-12-02"
+        },
+        {
+          "id": "pagedattention-paper",
+          "type": "paper",
+          "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+          "url": "https://arxiv.org/abs/2309.06180",
+          "publisher": "SOSP 2023",
+          "relevance": "PagedAttention 与 KV Cache 分页管理。",
+          "verifiedAt": "2026-12-02"
+        },
+        {
+          "id": "vllm-apc",
+          "type": "official",
+          "title": "vLLM Automatic Prefix Caching",
+          "url": "https://docs.vllm.ai/en/v0.7.0/design/automatic_prefix_caching.html",
+          "publisher": "vLLM Project",
+          "relevance": "KV block 哈希与前缀复用机制。",
+          "verifiedAt": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "vllm-distributed-serving",
+      "nodeId": "vllm-distributed-serving",
+      "knowledgeId": "vllm-distributed-serving",
+      "title": "vLLM：多 GPU 推理与并行策略",
+      "kind": "core",
+      "level": "intermediate",
+      "estimatedMinutes": 16,
+      "file": "vllm-distributed-serving.md",
+      "topic": "inference",
+      "priority": "P1",
+      "summary": "区分 Tensor、Pipeline、Data、Expert Parallelism 的切分对象，理解 GPU 通信和部署取舍。",
+      "references": [
+        {
+          "id": "vllm-docs",
+          "type": "official",
+          "title": "vLLM Documentation",
+          "url": "https://docs.vllm.ai/en/stable/",
+          "publisher": "vLLM Project",
+          "relevance": "模型支持、服务接口、部署和运行参数。",
+          "verifiedAt": "2026-12-02"
+        },
+        {
+          "id": "vllm-arch",
+          "type": "official",
+          "title": "vLLM Architecture Overview",
+          "url": "https://docs.vllm.ai/en/stable/design/arch_overview/",
+          "publisher": "vLLM Project",
+          "relevance": "V1 进程架构、调度器、Engine Core 和 Worker。",
+          "verifiedAt": "2026-12-02"
+        },
+        {
+          "id": "pagedattention-paper",
+          "type": "paper",
+          "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+          "url": "https://arxiv.org/abs/2309.06180",
+          "publisher": "SOSP 2023",
+          "relevance": "PagedAttention 与 KV Cache 分页管理。",
+          "verifiedAt": "2026-12-02"
+        },
+        {
+          "id": "vllm-parallelism",
+          "type": "official",
+          "title": "vLLM Parallelism and Scaling",
+          "url": "https://docs.vllm.ai/en/latest/serving/parallelism_scaling/",
+          "publisher": "vLLM Project",
+          "relevance": "Tensor、Pipeline、Data Parallel 等并行部署方式。",
+          "verifiedAt": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "vllm-production-operations",
+      "nodeId": "vllm-production-operations",
+      "knowledgeId": "vllm-production-operations",
+      "title": "vLLM：生产部署、监控与容量规划",
+      "kind": "core",
+      "level": "intermediate",
+      "estimatedMinutes": 16,
+      "file": "vllm-production-operations.md",
+      "topic": "inference",
+      "priority": "P1",
+      "summary": "从资源预算、压测到线上监控建立推理服务运行方法。",
+      "references": [
+        {
+          "id": "vllm-docs",
+          "type": "official",
+          "title": "vLLM Documentation",
+          "url": "https://docs.vllm.ai/en/stable/",
+          "publisher": "vLLM Project",
+          "relevance": "模型支持、服务接口、部署和运行参数。",
+          "verifiedAt": "2026-12-02"
+        },
+        {
+          "id": "vllm-arch",
+          "type": "official",
+          "title": "vLLM Architecture Overview",
+          "url": "https://docs.vllm.ai/en/stable/design/arch_overview/",
+          "publisher": "vLLM Project",
+          "relevance": "V1 进程架构、调度器、Engine Core 和 Worker。",
+          "verifiedAt": "2026-12-02"
+        },
+        {
+          "id": "pagedattention-paper",
+          "type": "paper",
+          "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+          "url": "https://arxiv.org/abs/2309.06180",
+          "publisher": "SOSP 2023",
+          "relevance": "PagedAttention 与 KV Cache 分页管理。",
+          "verifiedAt": "2026-12-02"
+        },
+        {
+          "id": "vllm-metrics",
+          "type": "official",
+          "title": "vLLM Production Metrics",
+          "url": "https://docs.vllm.ai/en/stable/usage/metrics/",
+          "publisher": "vLLM Project",
+          "relevance": "TTFT、TPOT、队列、KV 和抢占等 Prometheus 指标。",
+          "verifiedAt": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "sglang-radixattention",
+      "nodeId": "sglang-radixattention",
+      "knowledgeId": "sglang-radixattention",
+      "title": "SGLang：RadixAttention 与 Radix Cache",
+      "kind": "core",
+      "level": "foundation",
+      "estimatedMinutes": 16,
+      "file": "sglang-radixattention.md",
+      "topic": "inference",
+      "priority": "P0",
+      "summary": "理解 Radix Tree 如何组织 token 前缀和 KV Cache，让多轮对话与 Agent 请求复用公共计算。",
+      "references": [
+        {
+          "id": "sglang-docs",
+          "type": "official",
+          "title": "SGLang Documentation",
+          "url": "https://docs.sglang.ai/",
+          "publisher": "SGLang Project",
+          "relevance": "运行时、缓存、结构化生成和分布式部署。",
+          "verifiedAt": "2026-12-02"
+        },
+        {
+          "id": "sglang-paper",
+          "type": "paper",
+          "title": "SGLang: Efficient Execution of Structured Language Model Programs",
+          "url": "https://arxiv.org/abs/2312.07104",
+          "publisher": "arXiv",
+          "relevance": "前端与运行时协同、RadixAttention 和结构化生成。",
+          "verifiedAt": "2026-12-02"
+        },
+        {
+          "id": "sglang-pd",
+          "type": "official",
+          "title": "PD Disaggregation",
+          "url": "https://github.com/sgl-project/sglang/blob/main/docs/docs/advanced_features/pd_disaggregation.mdx",
+          "publisher": "SGLang Project",
+          "relevance": "Prefill/Decode 分离、KV 传输和部署约束。",
+          "verifiedAt": "2026-12-02"
+        },
+        {
+          "id": "sglang-radix-cache",
+          "type": "official",
+          "title": "SGLang Session-Aware Radix Cache",
+          "url": "https://github.com/sgl-project/sglang/blob/main/docs/docs/advanced_features/session_radix_cache.mdx",
+          "publisher": "SGLang Project",
+          "relevance": "会话引用、缓存保留与驱逐行为。",
+          "verifiedAt": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "sglang-runtime-scheduling",
+      "nodeId": "sglang-runtime-scheduling",
+      "knowledgeId": "sglang-runtime-scheduling",
+      "title": "SGLang：Runtime、调度与请求执行",
+      "kind": "core",
+      "level": "intermediate",
+      "estimatedMinutes": 16,
+      "file": "sglang-runtime-scheduling.md",
+      "topic": "inference",
+      "priority": "P1",
+      "summary": "跟踪请求从 HTTP、Tokenize、排队、批处理、模型执行到流式返回的路径。",
+      "references": [
+        {
+          "id": "sglang-docs",
+          "type": "official",
+          "title": "SGLang Documentation",
+          "url": "https://docs.sglang.ai/",
+          "publisher": "SGLang Project",
+          "relevance": "运行时、缓存、结构化生成和分布式部署。",
+          "verifiedAt": "2026-12-02"
+        },
+        {
+          "id": "sglang-paper",
+          "type": "paper",
+          "title": "SGLang: Efficient Execution of Structured Language Model Programs",
+          "url": "https://arxiv.org/abs/2312.07104",
+          "publisher": "arXiv",
+          "relevance": "前端与运行时协同、RadixAttention 和结构化生成。",
+          "verifiedAt": "2026-12-02"
+        },
+        {
+          "id": "sglang-pd",
+          "type": "official",
+          "title": "PD Disaggregation",
+          "url": "https://github.com/sgl-project/sglang/blob/main/docs/docs/advanced_features/pd_disaggregation.mdx",
+          "publisher": "SGLang Project",
+          "relevance": "Prefill/Decode 分离、KV 传输和部署约束。",
+          "verifiedAt": "2026-12-02"
+        },
+        {
+          "id": "sglang-metrics",
+          "type": "official",
+          "title": "SGLang Production Metrics",
+          "url": "https://github.com/sgl-project/sglang/blob/main/docs/docs/references/production_metrics.mdx",
+          "publisher": "SGLang Project",
+          "relevance": "TTFT、TPOT、吞吐和缓存命中指标。",
+          "verifiedAt": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "sglang-structured-generation",
+      "nodeId": "sglang-structured-generation",
+      "knowledgeId": "sglang-structured-generation",
+      "title": "SGLang：结构化生成与受约束解码",
+      "kind": "core",
+      "level": "intermediate",
+      "estimatedMinutes": 16,
+      "file": "sglang-structured-generation.md",
+      "topic": "inference",
+      "priority": "P1",
+      "summary": "理解 JSON Schema、正则和语法约束如何转成合法 token 集合，以及业务校验边界。",
+      "references": [
+        {
+          "id": "sglang-docs",
+          "type": "official",
+          "title": "SGLang Documentation",
+          "url": "https://docs.sglang.ai/",
+          "publisher": "SGLang Project",
+          "relevance": "运行时、缓存、结构化生成和分布式部署。",
+          "verifiedAt": "2026-12-02"
+        },
+        {
+          "id": "sglang-paper",
+          "type": "paper",
+          "title": "SGLang: Efficient Execution of Structured Language Model Programs",
+          "url": "https://arxiv.org/abs/2312.07104",
+          "publisher": "arXiv",
+          "relevance": "前端与运行时协同、RadixAttention 和结构化生成。",
+          "verifiedAt": "2026-12-02"
+        },
+        {
+          "id": "sglang-pd",
+          "type": "official",
+          "title": "PD Disaggregation",
+          "url": "https://github.com/sgl-project/sglang/blob/main/docs/docs/advanced_features/pd_disaggregation.mdx",
+          "publisher": "SGLang Project",
+          "relevance": "Prefill/Decode 分离、KV 传输和部署约束。",
+          "verifiedAt": "2026-12-02"
+        },
+        {
+          "id": "sglang-structured",
+          "type": "official",
+          "title": "SGLang Structured Outputs",
+          "url": "https://github.com/sgl-project/sglang/blob/main/docs/docs/advanced_features/structured_outputs.mdx",
+          "publisher": "SGLang Project",
+          "relevance": "JSON Schema、正则、EBNF 与 grammar backend。",
+          "verifiedAt": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "sglang-pd-disaggregation",
+      "nodeId": "sglang-pd-disaggregation",
+      "knowledgeId": "sglang-pd-disaggregation",
+      "title": "SGLang：Prefill / Decode 分离部署",
+      "kind": "core",
+      "level": "intermediate",
+      "estimatedMinutes": 16,
+      "file": "sglang-pd-disaggregation.md",
+      "topic": "inference",
+      "priority": "P1",
+      "summary": "理解 Prefill 与 Decode 的资源差异、拆分部署方式，以及 KV Cache 传输带来的成本。",
+      "references": [
+        {
+          "id": "sglang-docs",
+          "type": "official",
+          "title": "SGLang Documentation",
+          "url": "https://docs.sglang.ai/",
+          "publisher": "SGLang Project",
+          "relevance": "运行时、缓存、结构化生成和分布式部署。",
+          "verifiedAt": "2026-12-02"
+        },
+        {
+          "id": "sglang-paper",
+          "type": "paper",
+          "title": "SGLang: Efficient Execution of Structured Language Model Programs",
+          "url": "https://arxiv.org/abs/2312.07104",
+          "publisher": "arXiv",
+          "relevance": "前端与运行时协同、RadixAttention 和结构化生成。",
+          "verifiedAt": "2026-12-02"
+        },
+        {
+          "id": "sglang-pd",
+          "type": "official",
+          "title": "PD Disaggregation",
+          "url": "https://github.com/sgl-project/sglang/blob/main/docs/docs/advanced_features/pd_disaggregation.mdx",
+          "publisher": "SGLang Project",
+          "relevance": "Prefill/Decode 分离、KV 传输和部署约束。",
+          "verifiedAt": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "inference-serving-engine-selection",
+      "nodeId": "inference-serving-engine-selection",
+      "knowledgeId": "inference-serving-engine-selection",
+      "title": "vLLM 与 SGLang：推理引擎选型与压测",
+      "kind": "core",
+      "level": "intermediate",
+      "estimatedMinutes": 16,
+      "file": "inference-serving-engine-selection.md",
+      "topic": "inference",
+      "priority": "P0",
+      "summary": "从模型支持、请求模式、缓存、结构化输出、硬件适配和运维成本比较推理引擎。",
+      "references": [
+        {
+          "id": "vllm-docs",
+          "type": "official",
+          "title": "vLLM Documentation",
+          "url": "https://docs.vllm.ai/en/stable/",
+          "publisher": "vLLM Project",
+          "relevance": "模型支持、服务接口、部署和运行参数。",
+          "verifiedAt": "2026-12-02"
+        },
+        {
+          "id": "vllm-arch",
+          "type": "official",
+          "title": "vLLM Architecture Overview",
+          "url": "https://docs.vllm.ai/en/stable/design/arch_overview/",
+          "publisher": "vLLM Project",
+          "relevance": "V1 进程架构、调度器、Engine Core 和 Worker。",
+          "verifiedAt": "2026-12-02"
+        },
+        {
+          "id": "pagedattention-paper",
+          "type": "paper",
+          "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+          "url": "https://arxiv.org/abs/2309.06180",
+          "publisher": "SOSP 2023",
+          "relevance": "PagedAttention 与 KV Cache 分页管理。",
+          "verifiedAt": "2026-12-02"
+        },
+        {
+          "id": "sglang-docs",
+          "type": "official",
+          "title": "SGLang Documentation",
+          "url": "https://docs.sglang.ai/",
+          "publisher": "SGLang Project",
+          "relevance": "运行时、缓存、结构化生成和分布式部署。",
+          "verifiedAt": "2026-12-02"
+        },
+        {
+          "id": "sglang-paper",
+          "type": "paper",
+          "title": "SGLang: Efficient Execution of Structured Language Model Programs",
+          "url": "https://arxiv.org/abs/2312.07104",
+          "publisher": "arXiv",
+          "relevance": "前端与运行时协同、RadixAttention 和结构化生成。",
+          "verifiedAt": "2026-12-02"
+        },
+        {
+          "id": "sglang-pd",
+          "type": "official",
+          "title": "PD Disaggregation",
+          "url": "https://github.com/sgl-project/sglang/blob/main/docs/docs/advanced_features/pd_disaggregation.mdx",
+          "publisher": "SGLang Project",
+          "relevance": "Prefill/Decode 分离、KV 传输和部署约束。",
+          "verifiedAt": "2026-12-02"
+        },
+        {
+          "id": "vllm-metrics",
+          "type": "official",
+          "title": "vLLM Production Metrics",
+          "url": "https://docs.vllm.ai/en/stable/usage/metrics/",
+          "publisher": "vLLM Project",
+          "relevance": "统一比较 TTFT、TPOT、队列与 KV 指标。",
+          "verifiedAt": "2026-12-02"
+        },
+        {
+          "id": "sglang-metrics",
+          "type": "official",
+          "title": "SGLang Production Metrics",
+          "url": "https://github.com/sgl-project/sglang/blob/main/docs/docs/references/production_metrics.mdx",
+          "publisher": "SGLang Project",
+          "relevance": "统一比较 SGLang 运行指标。",
+          "verifiedAt": "2026-12-02"
+        }
+      ]
+    }
+  ]
+}

@@ -40,7 +40,21 @@ jobs:
             node scripts/audit-learning-content.mjs --strict --base HEAD~1
           fi
       - name: Learning content full curriculum quality gate
-        run: npm run learning:content-check
+        run: npm run learning:content-audit
+      - name: Diagram source quality gate
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            CHANGED_FILES="$(git diff --name-only ${{ github.event.pull_request.base.sha }}...HEAD)"
+          elif [ "${{ github.event.before }}" != "0000000000000000000000000000000000000000" ]; then
+            CHANGED_FILES="$(git diff --name-only ${{ github.event.before }}...HEAD)"
+          else
+            CHANGED_FILES="$(git diff --name-only HEAD~1...HEAD)"
+          fi
+          if printf '%s\n' "$CHANGED_FILES" | grep -Eq '^(docs/diagrams/|public/diagrams/|src/content/courses/(sap|snowflake)/)'; then
+            npm run learning:diagram-check
+          else
+            echo "No diagram sources or diagram-bearing SAP/Snowflake lessons changed; skipping diagram audit."
+          fi
       - name: Validate evidence metadata on changed questions
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then
