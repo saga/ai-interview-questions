@@ -14,3 +14,9 @@ TTFT 包含排队、输入处理和首 token 生成时间；TPOT 描述后续 to
 1. Continuous Batching 与静态 batch 的调度时机有什么不同？
 2. Chunked Prefill 为什么可能改善短请求的 TPOT，却不一定降低总计算量？
 3. 为什么生产压测必须同时观察 TTFT、TPOT 和吞吐？
+
+## 从延迟曲线看调度问题
+
+把请求按输入长度分桶，分别比较 TTFT 和 TPOT。如果长输入请求的 TTFT 明显变高，可能是 Prefill 计算或排队；如果短请求的 TPOT 在长 Prefill 到来时同步变差，说明两阶段在争用执行资源。开启 chunked prefill 后，应比较相同负载下短请求 TPOT P95、长请求 TTFT P95 和总吞吐，而不是只看其中一项。
+
+调度参数也不是越激进越好。提高 token budget 或并发上限可能让 GPU 更忙，却可能让每个请求持有更多 KV block，降低新请求的接纳能力。线上应结合 SLO 设置准入和排队策略，并为超长输入设置合理限制，避免少数请求拖垮整个队列。
