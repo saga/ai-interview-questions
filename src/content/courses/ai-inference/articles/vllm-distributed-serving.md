@@ -50,7 +50,10 @@ MoE 模型还涉及 Expert Parallel（EP）：不同专家被放到不同设备�
 2. TP 和 PP 的主要通信时机有什么不同？
 3. 跨节点网络带宽不足时，为什么提高 TP 度数可能更慢？
 
+
 ## 参考资料
 
-- [vLLM Distributed Inference and Serving](https://docs.vllm.ai/en/latest/serving/parallelism_scaling/)
-- [vLLM Optimization and Tuning](https://docs.vllm.ai/en/stable/configuration/optimization/)
+- [vLLM Documentation](https://docs.vllm.ai/en/stable/)
+- [vLLM Architecture Overview](https://docs.vllm.ai/en/stable/design/arch_overview/)
+- [Efficient Memory Management for Large Language Model Serving with PagedAttention](https://arxiv.org/abs/2309.06180)
+- [vLLM Parallelism and Scaling](https://docs.vllm.ai/en/latest/serving/parallelism_scaling/)
