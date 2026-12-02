@@ -43,7 +43,10 @@ Schema 能保证 amount 是数字，却不能证明金额来自订单系统；�
 2. 为什么 Schema 校验通过仍不能证明订单属于当前用户？
 3. 为什么一个 token 可能跨越多个 JSON 字符，增加约束解码实现难度？
 
+
 ## 参考资料
 
+- [SGLang Documentation](https://docs.sglang.ai/)
+- [SGLang: Efficient Execution of Structured Language Model Programs](https://arxiv.org/abs/2312.07104)
+- [PD Disaggregation](https://github.com/sgl-project/sglang/blob/main/docs/docs/advanced_features/pd_disaggregation.mdx)
 - [SGLang Structured Outputs](https://github.com/sgl-project/sglang/blob/main/docs/docs/advanced_features/structured_outputs.mdx)
-- [XGrammar](https://xgrammar.mlc.ai/)
