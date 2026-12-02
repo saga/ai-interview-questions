@@ -31,3 +31,11 @@
 - [Darwin Gödel Machine](https://arxiv.org/abs/2505.22954)
 - [OpenAI: Evaluating Model Behavior](https://platform.openai.com/docs/guides/evals)
 - [Anthropic: Building Effective Agents](https://www.anthropic.com/research/building-effective-agents)
+
+## 从一次失败到可发布的改进
+
+假设 Agent 在多次任务中把“查找最新 API 文档”误做成“搜索旧博客”。改进闭环不能仅让模型反思“下次要注意官方来源”，而应先从 Trace 确认失败发生在哪：查询策略、来源排序、工具说明还是结果验证。随后生成一个候选修改，例如在搜索步骤中增加官方域名优先规则，并用不同产品、不同版本的固定任务集验证。
+
+只有当候选在留出任务中提高来源准确率、没有明显增加搜索成本，也没有误伤需要社区经验的场景时，才考虑发布。失败的候选也要保存原因，避免下一轮优化器重复尝试相同变更。
+
+发布后还要监控真实请求中的官方来源覆盖、用户纠错率和检索延迟。如果新规则只对历史样本有效，生产分布变化时就应回滚。

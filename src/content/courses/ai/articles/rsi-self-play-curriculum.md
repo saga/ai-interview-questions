@@ -27,3 +27,11 @@ Challenger 需要提出有挑战但可验证的任务；Solver 负责解决并�
 - [Self-Play Fine-Tuning Converts Weak Language Models to Strong Language Models](https://arxiv.org/abs/2401.01335)
 - [Constitutional AI](https://arxiv.org/abs/2212.08073)
 - [AlphaZero](https://arxiv.org/abs/1712.01815)
+
+## 如何让挑战任务保持在能力边界附近
+
+假设 Solver 已经能轻松完成普通 SQL 查询，Challenger 可以生成涉及窗口函数、空值和多表重复行的任务。但若一下子生成需要跨十个系统的复杂数据血缘调查，Solver 可能完全失败，反馈也不足以说明下一步该改进什么。
+
+课程难度可以依据最近一批任务的成功率、错误类型和完成耗时调整。若成功率接近 100%，适度增加约束或边界情况；若连续失败，则先降低复杂度或拆分前置能力。任务还应保持内容多样，避免模型只记住一类题目模板。
+
+最重要的是验证题目本身可解。挑战者生成的 SQL 任务应带有数据集和参考结果，代码任务应有独立测试，研究任务应定义可核对的证据要求。否则 Solver 失败时无法判断是能力不足还是题目有缺陷。

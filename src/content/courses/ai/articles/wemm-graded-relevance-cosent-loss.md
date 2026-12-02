@@ -27,3 +27,11 @@ CoSENT 把句向量相似度之间的相对关系转成成对约束，使用指�
 - [CoSENT: Consistent Sentences are Similar](https://kexue.fm/archives/8847)
 - [Sentence-BERT](https://arxiv.org/abs/1908.10084)
 - [Learning to Rank for Information Retrieval](https://www.nowpublishers.com/article/Details/INR-016)
+
+## 分级标注如何影响排序目标
+
+假设同一个查询有三份候选：A 是准确回答，相关性标注为 3；B 只提供背景，标为 2；C 只提到同一产品，标为 1。若训练时只把 A 设为正例、B 和 C 都设为负例，模型会把背景材料与完全无关内容放在同一类，无法学习分级差异。
+
+成对约束可以要求分数满足 A 高于 B、B 高于 C。若标注等级差距越大，训练权重可以相应提高，但必须防止少量错误标签主导梯度。比较时还要确保候选来自同一查询，不能直接把不同查询的分数混在一起。
+
+验证应按查询分组报告 NDCG、MRR 和人工排序一致率，并抽查标注等级边界。若两个标注者对“背景信息”是否足够相关经常意见不同，问题可能出在标注指南，而不是损失函数。
