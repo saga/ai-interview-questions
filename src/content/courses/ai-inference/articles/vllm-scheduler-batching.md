@@ -47,8 +47,11 @@ chunk 太大，长 Prefill 仍可能挤压 Decode；chunk 太小，调度轮次�
 2. Chunked Prefill 为什么可能改善 Decode 的 token 间隔，却不减少 prompt 的总计算量？
 3. 当 TTFT 上升、TPOT 稳定时，为什么不应该先调整 Decode 参数？
 
+
 ## 参考资料
 
+- [vLLM Documentation](https://docs.vllm.ai/en/stable/)
+- [vLLM Architecture Overview](https://docs.vllm.ai/en/stable/design/arch_overview/)
+- [Efficient Memory Management for Large Language Model Serving with PagedAttention](https://arxiv.org/abs/2309.06180)
 - [vLLM Optimization and Tuning](https://docs.vllm.ai/en/stable/configuration/optimization/)
 - [vLLM Scheduler Configuration](https://docs.vllm.ai/en/latest/api/vllm/config/scheduler/)
-- [vLLM Production Metrics](https://docs.vllm.ai/en/stable/usage/metrics/)
