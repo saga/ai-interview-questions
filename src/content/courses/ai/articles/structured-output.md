@@ -25,3 +25,11 @@ Schema 越复杂，模型要满足的约束越多，可能增加生成成本或�
 - [OpenAI Structured Outputs](https://platform.openai.com/docs/guides/structured-outputs)
 - [Guidance](https://github.com/guidance-ai/guidance)
 - [Outlines](https://github.com/dottxt-ai/outlines)
+
+## JSON 合法但业务无效的例子
+
+模型按 Schema 返回 amount=100、currency=JPY，语法和字段类型都合法。但用户订单金额可能是 80 JPY，或者当前用户没有退款权限。JSON Schema 无法判断这些业务条件，必须由服务端查询订单和权限系统。
+
+对严格格式输出，还要处理截断、枚举范围、空值和字段之间的依赖。例如开始日期晚于结束日期，即使两个字段都是有效日期，整体请求仍然无效。服务端应做跨字段校验和业务规则检查。
+
+受约束解码能减少语法错误，却不保证模型填入真实值。评估应分别统计 JSON parse 成功率、Schema 通过率、业务规则通过率和最终任务正确率。

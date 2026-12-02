@@ -25,3 +25,11 @@ Quality、Latency、Memory、Concurrency 和 Cost 缺一不可。大模型可能
 - [HELM: Holistic Evaluation of Language Models](https://arxiv.org/abs/2211.09110)
 - [LMSYS Chatbot Arena](https://arxiv.org/abs/2403.04132)
 - [vLLM Benchmarking](https://docs.vllm.ai/en/latest/benchmarking/)
+
+## 用一个模型路由例子看选型
+
+某系统每天有 10 万次请求，其中多数是分类、格式转换和简单 FAQ，少数需要复杂多步推理。若所有请求都用旗舰模型，简单请求也承担高成本和较长延迟；若所有请求都用小模型，复杂请求的失败率可能上升。
+
+可以先用固定评测集测量不同模型在各任务类型上的成功率、拒答率、工具参数正确率和延迟，再设计路由规则。对低风险、结构明确的任务，选择小模型；对复杂任务或小模型低置信结果，升级到更强模型。路由器本身也要评估误分成本，不能只看分类准确率。
+
+部署前还要在目标硬件、真实 Prompt 长度和目标并发下测量，而不是将不同供应商的公开 benchmark 直接横向比较。

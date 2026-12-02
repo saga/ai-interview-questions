@@ -29,3 +29,11 @@
 - [OpenTelemetry GenAI Semantic Conventions](https://opentelemetry.io/docs/specs/semconv/gen-ai/)
 - [LangSmith Observability](https://docs.smith.langchain.com/)
 - [vLLM Metrics](https://docs.vllm.ai/en/latest/design/metrics/)
+
+## 一个可诊断的 Agent Trace 应该长什么样
+
+用户要求“汇总本周生产故障”。Trace 应能关联请求 ID、模型版本、Prompt 版本、检索查询、命中文档、重排结果、工具参数、外部响应、每一步耗时和最终摘要。若只保存最后一段回答，无法判断问题来自资料过时、检索漏召回还是模型总结错误。
+
+对每个工具步骤记录输入和结果引用，而不是无限复制敏感原文。日志应脱敏并设置保留期限；需要复现时，通过受控权限访问原始证据。Trace ID 应能在模型服务、检索服务和业务 API 之间传递。
+
+监控还要区分服务健康和任务质量。请求成功率 99.9% 不能说明 Agent 是否真的完成任务，需结合人工推翻率、任务终态成功率和关键输出校验。

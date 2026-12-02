@@ -29,3 +29,11 @@ LLM 输出具有非确定性，外部模型 API 也可能超时、限流或返�
 - [Google SRE: Handling Overload](https://sre.google/sre-book/handling-overload/)
 - [AWS Builders' Library: Timeouts, retries, and backoff](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
 - [vLLM Production Metrics](https://docs.vllm.ai/en/latest/design/metrics/)
+
+## 超时之后，系统要知道结果是否已经发生
+
+假设 Agent 调用支付服务创建退款，支付服务处理成功，但响应在网络中丢失。若运行时把 Timeout 当作失败并立即重试，用户可能收到两次退款。写操作必须携带幂等键，并能查询原操作状态；只有确认没有发生副作用时，才可以安全重试。
+
+重试策略还需要指数退避、随机抖动和总预算。若模型层、工具层、HTTP 客户端都各自重试 3 次，一次用户操作可能扩展成数十次上游请求，进一步放大故障。
+
+生产监控除了 API 错误率，还要看重复副作用、工具失败分类、任务恢复率和降级后的质量。可靠性是任务最终状态正确，不是接口返回了 200 就算成功。

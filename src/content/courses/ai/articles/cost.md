@@ -25,3 +25,11 @@
 - [vLLM Metrics](https://docs.vllm.ai/en/latest/design/metrics/)
 - [Anthropic: Context Engineering](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)
 - [Training Compute-Optimal Large Language Models](https://arxiv.org/abs/2203.15556)
+
+## 单次请求为什么会比账单估算贵
+
+假设一个 Agent 每轮输入 8K Token、输出 500 Token，平均调用 12 轮。仅按用户问题长度估算成本，会漏掉系统提示、工具 Schema、历史对话和每轮重新发送的上下文。实际输入 Token 可能远高于用户可见文本。
+
+可以在 Trace 中分别统计 system、user、retrieval、tool result 和 assistant output 的 Token 数，计算每个任务的输入输出成本、缓存命中和模型路由分布。对长任务，还要确认上下文摘要是否真正减少重复内容。
+
+自建推理也要核算闲置 GPU、冗余副本、运维和峰值容量。GPU 利用率低时，即使 Token/s 看起来不错，单位成功任务成本也可能比托管 API 更高。

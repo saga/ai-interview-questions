@@ -29,3 +29,11 @@
 - [HELM](https://arxiv.org/abs/2211.09110)
 - [RAGAS](https://arxiv.org/abs/2309.15217)
 - [OpenAI Evals](https://platform.openai.com/docs/guides/evals)
+
+## 一个 RAG 评估错误如何逐层定位
+
+假设系统回答错了某条合同条款。先检查正确段落是否进入 top-k：没有则是召回问题；进入了但排位很低，则检查排序；排位靠前却没有出现在最终上下文，可能是上下文预算或去重策略；证据已在上下文中而答案仍误读，才应该检查生成和引用约束。
+
+不同层应使用不同指标：Recall@k 衡量候选覆盖，NDCG 检查排序，Context Recall/Precision 看最终上下文是否包含所需证据，Faithfulness 和人工核验评估回答是否被证据支持。把它们合成一个 LLM Judge 分数，会失去故障定位能力。
+
+Agent 任务则应同时评估终态、工具副作用、权限边界和成本，不能要求所有任务走完全相同的工具轨迹。
