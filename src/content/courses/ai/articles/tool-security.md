@@ -25,3 +25,11 @@ Agent 工具把模型输出连接到真实系统。风险不只是模型说错�
 - [OWASP Top 10 for LLM Applications 2026](https://genai.owasp.org/top-10-for-llm-applications-2026/)
 - [OWASP LLM Application Security Verification Standard](https://owasp.org/www-project-llm-verification-standard/)
 - [NIST SP 800-190: Application Container Security](https://csrc.nist.gov/pubs/sp/800/190/final)
+
+## 让 Shell 工具只在工作区内执行
+
+假设 Coding Agent 只需要检查当前仓库。工具服务端应把工作目录固定到仓库根目录，并拒绝访问父目录、用户 SSH 配置和其他项目文件。仅在 Prompt 中告诉模型“不要访问工作区之外”没有任何强制力。
+
+执行环境还应限制出站网络、进程数量、CPU、内存和运行时间，并避免把宿主机凭证挂载进容器。工具返回的文件内容仍是不可信输入，可能包含间接提示注入，不能让它改变执行权限。
+
+对写入操作，优先使用临时工作树和 diff 交付；对删除、发布或修改外部系统的操作，要有幂等记录和适当审批。安全评估应尝试真实越权路径，而不只是检查配置文件中是否出现 sandbox 选项。

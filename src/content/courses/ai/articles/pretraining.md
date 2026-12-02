@@ -25,3 +25,11 @@
 - [Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165)
 - [Training Compute-Optimal Large Language Models](https://arxiv.org/abs/2203.15556)
 - [The Pile](https://arxiv.org/abs/2101.00027)
+
+## 训练 Token 数量不等于有效信息量
+
+假设同一份技术文档在几十个网站被转载，模型训练时可能反复看到同一段内容。原始 Token 计数很高，但新增的信息有限；重复还会让某些来源在训练分布中占比过大。相反，过滤规则若过于严格，又可能删除专业领域中罕见但重要的材料。
+
+预训练数据应同时看规模、来源质量、语言覆盖、近重复比例和主题分布。训练预算固定时，可以对数据来源和配比做消融实验，比较知识问答、代码、推理和长尾领域的表现。
+
+训练目标通常按每个有效 Token 计算 next-token loss，但 loss 下降并不自动代表模型学到更多可靠事实。还要使用独立评测和污染检查，确认改进不是因为测试数据被混入训练集。

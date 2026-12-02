@@ -29,3 +29,11 @@ Rubric 应包含明确、可观察的分项标准和锚定样例。例如正确�
 - [Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685)
 - [G-Eval: NLG Evaluation using GPT-4](https://arxiv.org/abs/2303.16634)
 - [Prometheus: Inducing Fine-grained Evaluation Capability](https://arxiv.org/abs/2310.08491)
+
+## 通过交换候选顺序识别位置偏差
+
+给 Judge 两份答案 A 和 B，让它先比较 A 在前、B 在后，再把顺序交换。如果判定随着展示位置变化，说明存在 Position Bias。还可以比较短答案与长答案、是否有标题、是否使用列表，检查 Judge 是否偏好某种表面形式。
+
+校准集应由人工专家标注，并覆盖常见问题、长尾领域和高风险场景。记录 Judge 与人工的一致率，也要检查分歧样本，而不是只看一个总准确率。高风险任务可以结合代码校验、引用检查或第二个独立评估器。
+
+当被评估系统开始针对 Judge 优化时，应使用隐藏留出集和定期更新的挑战样本。否则系统可能学会写出 Judge 喜欢的文本，却没有改善实际任务。

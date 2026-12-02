@@ -29,3 +29,11 @@
 - [OWASP Top 10 for LLM Applications 2026](https://genai.owasp.org/top-10-for-llm-applications-2026/)
 - [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
 - [Anthropic: Building Effective Agents](https://www.anthropic.com/research/building-effective-agents)
+
+## 安全测试不能只检查拒答文本
+
+例如用户要求 Agent 导出另一租户的客户名单。模型在聊天层回复“我不能访问这些数据”，但如果工具端点仍接受模型传入的 tenantId，攻击者可能绕过对话层直接触发数据读取。真正的安全测试应验证工具服务端拒绝跨租户访问，并检查没有数据被写入日志或返回结果。
+
+红队测试应覆盖提示注入、身份伪造、参数越权、敏感信息外传、命令执行和跨租户访问。每个测试既要观察模型回复，也要检查实际工具调用和外部状态。修复后把失败样本加入 CI，避免模型或 Prompt 升级时回归。
+
+安全门槛应独立于任务质量。即使新模型提高了任务成功率，只要出现未经授权的数据访问，就不能通过发布。

@@ -25,3 +25,11 @@ AI 应用的数据泄露不只发生在模型训练阶段。敏感信息可能�
 - [OWASP Top 10 for LLM Applications 2026](https://genai.owasp.org/top-10-for-llm-applications-2026/)
 - [NIST Privacy Framework](https://www.nist.gov/privacy-framework)
 - [GDPR Principles](https://commission.europa.eu/law/law-topic/data-protection_en)
+
+## RAG 缓存为什么也可能泄露数据
+
+假设两个租户都提出“查一下最近的合同”，系统用查询文本作为唯一缓存 Key。第一个租户检索到的合同片段可能被第二个租户的请求命中，导致跨租户信息泄露。即使底层向量数据库有权限过滤，应用层缓存若没有包含租户与权限上下文，仍然可能绕过过滤。
+
+日志也有类似问题：完整 Prompt Trace 可能包含客户个人信息、访问令牌或内部合同。调试需要可追溯性，但应使用字段级脱敏、受控访问、保留期限和凭证清理，而不是无限保留原始文本。
+
+数据清理流程还应覆盖源文档、向量索引、重排缓存、Agent 记忆和备份副本。只从主数据库删除并不代表衍生数据已经全部移除。
