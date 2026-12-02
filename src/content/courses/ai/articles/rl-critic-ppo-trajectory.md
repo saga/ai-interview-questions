@@ -29,3 +29,9 @@ Agent 的状态空间可能包含长上下文和工具状态；Critic 若只能�
 - [Proximal Policy Optimization Algorithms](https://arxiv.org/abs/1707.06347)
 - [DeepSeekMath: Group Relative Policy Optimization](https://arxiv.org/abs/2402.03300)
 - [WebArena: A Realistic Web Environment for Building Autonomous Agents](https://arxiv.org/abs/2307.13854)
+
+## 用代码修复任务理解 Critic
+
+Coding Agent 收到“修复 CSV 导入时空值被误判”的任务，可能先检查解析器，再增加测试，修改转换逻辑，最后运行回归。最终测试通过是结果奖励；而 Critic 可以估计当前状态下继续检查解析器、查看数据样本或直接修改代码，哪种动作更可能带来成功。
+
+如果 Critic 只看到最后一条工具输出，而没有看到先前失败测试和已修改文件，就可能把“再次运行测试”误判为有价值动作。状态表示需要保留关键轨迹摘要和当前工作区差异，才能正确估计后续回报。

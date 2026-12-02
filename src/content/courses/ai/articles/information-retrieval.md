@@ -29,3 +29,9 @@ BM25 会结合词频、逆文档频率和文档长度归一化，判断文档与
 - [The Probabilistic Relevance Framework: BM25 and Beyond](https://www.staff.city.ac.uk/~sbrp622/papers/foundations_bm25_review.pdf)
 - [Elasticsearch: Similarity and BM25](https://www.elastic.co/guide/en/elasticsearch/reference/current/index-modules-similarity.html)
 - [BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of IR Models](https://arxiv.org/abs/2104.08663)
+
+## 同一个问题，词项检索和语义检索会找到什么
+
+用户搜索“取消自动续费”，帮助文档标题却是“终止订阅服务”。BM25 可能因为“取消”和“终止”并非同一词项而漏掉目标文档；Embedding 检索可能识别两者意思接近，但也可能召回一篇讨论“订阅优惠结束”的文章。
+
+混合检索可先把两类候选合并，再用 RRF 或排序模型整合结果。若用户搜索的是精确错误码，例如 ORA-00060，关键词检索通常更可靠；若用户描述的是口语化现象，语义检索可能提供更好的召回。

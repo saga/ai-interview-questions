@@ -27,3 +27,9 @@ NDCG@k 适合处理分级相关性，MRR 关注第一个相关结果的位置，
 - [Learning to Rank for Information Retrieval](https://www.nowpublishers.com/article/Details/INR-016)
 - [RankNet](https://www.microsoft.com/en-us/research/publication/learning-to-rank-using-gradient-descent/)
 - [XGBoost Learning to Rank](https://xgboost.readthedocs.io/en/stable/tutorials/learning_to_rank.html)
+
+## 排序结果要结合用户真正要找的内容
+
+搜索“如何延长数据库备份保留期”，候选文档可能包括备份策略、恢复操作、存储成本和合规政策。它们都与备份有关，但只有其中一篇可能直接说明保留期配置。只根据关键词数量排序，容易把篇幅较长、重复术语较多的文档放在前面。
+
+相关性标注应区分“直接解决问题”“提供必要背景”和“主题相近但不能回答”。点击日志也不能直接当作正确性标签：排在第一位的结果更容易被点击，排序模型可能只是学会了位置偏差。
