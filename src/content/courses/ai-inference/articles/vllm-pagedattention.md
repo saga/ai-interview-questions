@@ -20,3 +20,9 @@ PagedAttention 借鉴操作系统分页的思路。它把请求的逻辑 token �
 ## 参考资料
 - [vLLM Architecture Overview](https://docs.vllm.ai/en/stable/design/arch_overview/)
 - [PagedAttention 论文](https://arxiv.org/abs/2309.06180)
+
+## 一个显存估算例子
+
+假设模型有 32 层，使用 GQA，每个 token 在每层需要保存的 K/V 元素数由 KV head 数、head dimension 和数据精度决定。单请求 KV 大小可以按“层数 × 2（K 和 V）× KV heads × head dimension × 每元素字节数 × token 数”估算。实际实现还会受到对齐、block 元数据和模型结构影响，但这个估算能先回答一个问题：并发翻倍时，KV 是否可能先于权重占满显存。
+
+排查分配失败时，不要只看 nvidia-smi 的总空闲显存。还要看引擎报告的 KV block 使用量、当前活动请求、最大上下文限制和是否发生抢占。若短请求正常、长上下文请求集中失败，优先检查每请求 KV 需求和可用 block 数，而不是马上换更大的模型实例。
