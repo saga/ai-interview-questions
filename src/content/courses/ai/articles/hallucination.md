@@ -27,3 +27,11 @@
 - [Survey of Hallucination in Natural Language Generation](https://arxiv.org/abs/2202.03629)
 - [SelfCheckGPT](https://arxiv.org/abs/2303.08896)
 - [RAG: Retrieval-Augmented Generation](https://arxiv.org/abs/2005.11401)
+
+## 同一个问题在不同知识条件下会怎样失败
+
+假设用户问“某 API 在 2026 年 11 月是否新增了参数”。若模型只依靠训练时记忆，它可能把旧版本文档中的参数当成当前事实；若 RAG 检索到的是另一产品线的页面，也可能把相似名称的接口混淆。两种错误都可能生成非常流畅的解释。
+
+可将答案拆成具体主张：参数名称、引入版本、生效日期和适用产品。每项主张都要有对应来源。没有检索到版本说明时，应明确说无法确认，而不是根据旧版本经验补齐。
+
+对可计算和实时数据，应调用可信 API 或执行代码；对权限、金额和业务裁决，则不能仅凭生成文本触发操作。

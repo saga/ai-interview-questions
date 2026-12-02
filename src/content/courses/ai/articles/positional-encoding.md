@@ -25,3 +25,11 @@
 - [Attention Is All You Need](https://arxiv.org/abs/1706.03762)
 - [RoFormer: Enhanced Transformer with Rotary Position Embedding](https://arxiv.org/abs/2104.09864)
 - [Train Short, Test Long: Attention with Linear Biases](https://arxiv.org/abs/2108.12409)
+
+## 长度外推要用任务验证
+
+假设模型在 4K Token 上训练，部署时把窗口放大到 32K。位置编码公式能在数学上计算更远位置，不等于模型已经学会利用这些位置。它可能记不住很早的定义，或者在大量相似段落中找错证据。
+
+测试时可以固定问题和证据内容，只改变证据所在位置，再加入相似干扰段落。若位置变化明显影响答案，就说明模型对长上下文的利用仍不稳定。应把这类失败与单纯的上下文长度限制分开记录。
+
+RoPE scaling、位置插值等方法是调整位置表示的技术手段，不是对有效上下文长度的保证。

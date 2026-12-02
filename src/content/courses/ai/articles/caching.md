@@ -29,3 +29,11 @@ KV Block 占用 GPU 显存。热门前缀如果长期驻留，能提升复用；
 - [vLLM Automatic Prefix Caching](https://docs.vllm.ai/en/stable/features/automatic_prefix_caching/)
 - [SGLang](https://arxiv.org/abs/2312.07104)
 - [PagedAttention](https://arxiv.org/abs/2309.06180)
+
+## 一个 Prompt 排序的缓存例子
+
+某 Agent 每轮请求都带有固定系统规则、几十个工具 Schema 和不断变化的用户对话。若把本轮时间戳、用户输入等动态字段放在固定规则之前，Token 前缀从开头就不同，后面的静态内容也无法复用。把稳定前缀放前面、动态内容放后面，才有机会复用前面的 KV Block。
+
+缓存命中也不是免费的：命中块仍占用 GPU 显存。若长时间保留大量冷门前缀，可能挤压正在生成的请求。应同时观察命中 Token 数、缓存占用、驱逐次数和 TTFT 节省，而不是只报告命中请求比例。
+
+若请求跨实例路由，还要确认目标实例是否拥有对应 KV，或是否有可用的共享缓存机制。

@@ -27,3 +27,11 @@ Prefill 需要处理输入序列，注意力计算和缓存占用随长度增长
 - [Lost in the Middle](https://arxiv.org/abs/2307.03172)
 - [LongBench](https://arxiv.org/abs/2308.14508)
 - [Anthropic: Effective Context Engineering for AI Agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)
+
+## 用“针在草堆里”测试有效上下文
+
+把一条唯一事实放在长文档开头、中间或末尾，再要求模型准确引用它。随后加入多个相似数字、不同版本和看似相关的干扰段落。若模型只在证据位于首尾时答对，说明名义窗口虽大，中间位置的信息仍容易被忽略。
+
+真实系统还要考虑输入结构。几十轮工具输出如果没有摘要和状态管理，会消耗大量窗口，却未必对当前步骤有帮助。可以把任务目标、已确认事实和待办状态放在短摘要中，把原始证据保存在可检索存储，并要求结论引用原文。
+
+上下文窗口扩大后，Prefill 延迟、KV Cache 和并发容量都会变化；不能只调整模型启动参数而不重新做容量测试。

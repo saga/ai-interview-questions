@@ -25,3 +25,11 @@ KV Cache 可以按模型层数、KV 头数、头维度、数据类型和序列�
 - [PagedAttention](https://arxiv.org/abs/2309.06180)
 - [vLLM Metrics](https://docs.vllm.ai/en/latest/design/metrics/)
 - [SGLang Production Metrics](https://github.com/sgl-project/sglang/blob/main/docs/docs/references/production_metrics.mdx)
+
+## 容量规划要看分位数，而不是只算平均值
+
+假设大多数请求只有 2K Token，但每 100 个请求中就有几个达到 32K。按平均长度规划会低估长请求对 KV Cache 的占用，也可能让少数长请求把显存挤满，触发抢占或让其他请求排队。
+
+可以按请求长度分桶，分别测量每个长度区间的 KV 用量、Prefill 时间和 Decode 吞吐，再结合目标并发和 P95/P99 负载估算容量。长请求可以采用单独队列、上下文上限或准入控制，避免它们无限消耗共享资源。
+
+容量模型还要加入模型权重、运行时工作区、Prefix Cache、KV Block 对齐和显存安全余量。理论值只是起点，最终应以目标引擎和 GPU 的压测结果校准。
