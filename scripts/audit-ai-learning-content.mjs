@@ -161,8 +161,7 @@ console.log(
 
 if (notes.length > 0) {
   console.warn('内容复核提示：');
-  for (const note of notes.slice(0, 30)) console.warn(' - ' + note);
-  if (notes.length > 30) console.warn(' - 还有 ' + (notes.length - 30) + ' 项提示未展开。');
+  for (const note of notes) console.warn(' - ' + note);
 }
 if (errors.length > 0) {
   console.error('AI 学习内容审计失败：');
