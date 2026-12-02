@@ -27,3 +27,11 @@ RAG 还需要文档摄入、切分、元数据、权限过滤、重排、上下�
 - [HNSW](https://arxiv.org/abs/1603.09320)
 - [FAISS](https://github.com/facebookresearch/faiss)
 - [Milvus Documentation](https://milvus.io/docs/overview.md)
+
+## HNSW 参数如何影响线上结果
+
+HNSW 查询时从高层稀疏图逐步向底层密集图导航。提高 efSearch 通常会检查更多候选，Recall@k 可能提高，但查询延迟和 CPU 访问也会上升。建索引时的 M 和 efConstruction 则影响图的连接度、构建成本和索引体积。
+
+例如，同一个 1000 万向量索引，在不带过滤条件的 benchmark 上表现很好，加入租户过滤后可能需要访问更多候选才能凑够 k 条合法结果。实际性能受过滤选择性、维度、并发和缓存命中影响，不能只看裸 ANN 测试。
+
+选择向量数据库时，还要检查增量更新、删除、备份恢复、元数据过滤和索引重建。RAG 的线上问题经常不是“相似度算错了”，而是旧向量没有删除、权限过滤漏掉或新文档尚未进入索引。

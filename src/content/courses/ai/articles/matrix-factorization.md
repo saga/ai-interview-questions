@@ -27,3 +27,11 @@
 - [On the Nonnegative Rank of a Matrix](https://arxiv.org/abs/1601.01229)
 - [Learning the Parts of Objects by Non-negative Matrix Factorization](https://www.nature.com/articles/44565)
 - [The Elements of Statistical Learning](https://hastie.su.domains/ElemStatLearn/)
+
+## 一个推荐数据的简单例子
+
+设用户对商品的评分矩阵有 10 万个用户和 2 万个商品，但绝大多数格子都没有评分。直接用完整矩阵存储既浪费空间，也难以泛化。矩阵分解把用户表示成低维向量 p，把商品表示成低维向量 q，用点积来估计偏好。
+
+若维度为 64，用户和商品只需存储两组低维向量，而不是为每个用户—商品组合保存一个独立参数。训练时只对已观察到的评分或交互计算损失，并加入正则化，避免少数用户或商品的稀疏数据让向量变得极端。
+
+非负分解额外要求因子非负，更容易把维度解释成主题强度或兴趣权重，但表达能力会受约束。选择普通低秩分解还是 NMF，要看是否需要可解释因子，以及下游预测质量是否因此下降。

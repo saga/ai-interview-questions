@@ -25,3 +25,11 @@ BERT 等上下文模型会根据句子环境生成 Token 表示。“银行”�
 - [Efficient Estimation of Word Representations in Vector Space](https://arxiv.org/abs/1301.3781)
 - [GloVe: Global Vectors for Word Representation](https://aclanthology.org/D14-1162/)
 - [Sentence-BERT](https://arxiv.org/abs/1908.10084)
+
+## “苹果”为什么需要上下文
+
+静态 Word2Vec 为“苹果”学习一个固定向量，无论它出现在“吃苹果”还是“苹果发布新芯片”里，向量都相同。这样的表示能捕捉词语总体共现关系，却不能把水果和公司两种含义分开。
+
+BERT 等上下文模型会根据周围词生成 Token 表示：前者更靠近食物、营养等上下文，后者更靠近手机、芯片和发布会。句向量模型则进一步把一段文本压缩成一个向量，用于检索和聚类。
+
+做语义搜索时，不要只看两个向量的余弦相似度是否高。还要检查模型是否区分领域术语、否定句和实体关系。比如“支持 TLS 1.2”与“不再支持 TLS 1.2”共享大量词项，语义检索若只看相似度可能把它们排得很近。
