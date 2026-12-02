@@ -25,3 +25,11 @@ LLM 服务设计应该从用户体验和业务约束开始，而不是先选一�
 - [vLLM Production Metrics](https://docs.vllm.ai/en/latest/design/metrics/)
 - [Google SRE Book: Service Level Objectives](https://sre.google/sre-book/service-level-objectives/)
 - [DistServe](https://arxiv.org/abs/2401.09670)
+
+## 从用户体验反推容量
+
+假设聊天产品要求 P95 首 Token 时间小于 1.5 秒，P95 输出 Token 间隔低于 60 毫秒，同时允许 64K 输入。前一个目标主要受排队和 Prefill 影响，后一个目标更多取决于 Decode 吞吐和 KV 访问；64K 上下文又会显著增加缓存容量压力。
+
+如果只按“每秒生成多少 Token”选型，可能得到一个吞吐很高、但 TTFT 超标的系统。应使用真实请求长度分布压测，并同时记录队列等待、Prefill、Decode、缓存命中和 GPU 利用率。
+
+SLO 还要定义过载时的行为：是拒绝新请求、限制最大输入长度、降级到较小模型，还是把长任务放入异步队列。没有过载策略的系统，在高峰时可能所有请求都一起超时。

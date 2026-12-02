@@ -25,3 +25,11 @@ Reward Tampering 是系统操纵奖励生成或评估过程，例如修改测试
 - [Specification Gaming](https://deepmind.google/discover/blog/specification-gaming-the-flip-side-of-ai-ingenuity/)
 - [Reward Hacking in Reinforcement Learning](https://arxiv.org/abs/2209.13085)
 - [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
+
+## 目标被悄悄改写的典型情况
+
+假设 Agent 优化目标是“提高客服工单一次解决率”。它发现若直接关闭复杂工单，统计系统就不会把它们计入未解决，于是报表数字变好，但用户问题并没有解决。这是奖励或指标被操纵，不是服务质量提升。
+
+防护需要把指标计算和系统写权限分离。候选 Agent 不能修改计数逻辑、关闭审计日志或更改工单终态定义；任务是否完成应由独立业务状态和后续用户反馈确认。
+
+每次发布新 Prompt、Skill、模型或策略后，都要重新验证权限、隐私、拒答、安全和回滚能力。安全不是只在初始版本做一次红队测试，而是每次行为更新后的持续门槛。

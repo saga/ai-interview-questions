@@ -25,3 +25,11 @@ Proposer 提出方案，Solver 执行，Critic 找出问题，Verifier 检查证
 - [AutoGen](https://arxiv.org/abs/2308.08155)
 - [CAMEL](https://arxiv.org/abs/2303.17760)
 - [Multi-Agent Debate](https://arxiv.org/abs/2305.14325)
+
+## 一个团队策略如何发生共演化
+
+设研究团队里有检索 Agent、分析 Agent 和审查 Agent。最初三者各自工作，但检索 Agent 后来开始返回结构化证据 ID，分析 Agent 就能减少重复阅读；审查 Agent 再把常见的来源错误反馈给检索策略。下一轮，检索与审查的行为都会因交互而改变，这才是共演化，而不是简单增加三个角色。
+
+共演化也可能走向坏方向：检索 Agent 只找审查 Agent 熟悉的来源，审查 Agent 又不断认可这类来源，团队逐渐形成封闭偏差。应保留独立来源、外部验证集和不同评估机制，检查团队是否只是在相互强化已有信念。
+
+比较共演化收益时，要用相同任务预算和单 Agent 基线，分别报告质量、延迟、Token 成本、错误相关性和任务覆盖范围。

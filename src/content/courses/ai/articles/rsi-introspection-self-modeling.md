@@ -29,3 +29,11 @@
 - [Language Models (Mostly) Know What They Know](https://arxiv.org/abs/2207.05221)
 - [Can Large Language Models Explain Their Internal Mechanisms?](https://arxiv.org/abs/2310.08040)
 - [Towards Monosemanticity](https://transformer-circuits.pub/2023/monosemantic-features/index.html)
+
+## 能力自评需要和实际结果对照
+
+让模型在执行 SQL 任务前预测“我有 90% 把握能成功”，随后运行真实数据库测试。如果所有预测为 90% 的任务中只有 60% 成功，说明模型严重过度自信；若低置信任务经常成功，它又可能过度保守。校准曲线可以帮助量化这种差异。
+
+自评还应按任务类别拆分。模型可能很擅长简单查询，却不擅长跨库迁移；一个全局置信分数会掩盖这种能力差异。可以结合历史成功率、输入特征和工具可用性，判断哪些任务需要额外验证或人工介入。
+
+模型解释“为什么自己有把握”不等于它真正知道内部计算过程。自我报告要作为一个可测试的预测信号，而不是事实。
