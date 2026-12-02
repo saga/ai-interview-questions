@@ -158,10 +158,6 @@ console.log(
   orphanedCount + ' 篇未绑定文章。',
 );
 
-if (notes.length > 0) {
-  console.warn('内容复核提示：');
-  for (const note of notes) console.warn(' - ' + note);
-}
 if (errors.length > 0) {
   console.error('AI 学习内容审计失败：');
   for (const error of errors) {
