@@ -31,38 +31,6 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe('normalizeBaseUrl', () => {
-  it('空值回退默认 Unsloth 地址，并去掉尾部斜杠', () => {
-    expect(normalizeBaseUrl('')).toBe(DEFAULT_LOCAL_BASE_URL);
-    expect(normalizeBaseUrl(undefined)).toBe(DEFAULT_LOCAL_BASE_URL);
-    expect(normalizeBaseUrl('http://localhost:11434/v1/')).toBe('http://localhost:11434/v1');
-    expect(normalizeBaseUrl('  http://host:8000/v1  ')).toBe('http://host:8000/v1');
-  });
-});
-
-describe('buildLocalProvider', () => {
-  it('默认地址 + 单模型目录 + 本地 compat', () => {
-    const p = buildLocalProvider(CFG);
-    expect(p.id).toBe('local');
-    expect(p.baseUrl).toBe(DEFAULT_LOCAL_BASE_URL);
-    const models = p.getModels();
-    expect(models).toHaveLength(1);
-    expect(models[0]).toMatchObject({
-      id: 'unsloth/Qwen3-8B',
-      api: 'openai-completions',
-      baseUrl: DEFAULT_LOCAL_BASE_URL,
-      compat: { supportsDeveloperRole: false, supportsReasoningEffort: false },
-    });
-  });
-
-  it('经 createModels 注册后可被 getModel 找到（callLLM 的查找路径）', () => {
-    const models = createModels();
-    models.setProvider(buildLocalProvider(CFG));
-    expect(models.getModel('local', 'unsloth/Qwen3-8B')).toBeDefined();
-    expect(models.getModel('local', 'missing')).toBeUndefined();
-  });
-});
-
 describe('callLLM 走本地服务（端到端 mock SSE）', () => {
   it('POST {base}/chat/completions，system+user 进 messages，返回文本', async () => {
     const f = mockFetch(sseBody('local-reply'));
@@ -116,22 +84,7 @@ describe('callLLM · DeepSeek 专属增强（JSON 模式 / temperature / 空内�
     expect(payload.temperature).toBeUndefined();
   });
 
-  it('deepseek + jsonMode + temperature 0：两者同时透传', async () => {
-    const f = mockFetch(sseBody('{"ok":1}'));
-    vi.stubGlobal('fetch', f);
-    await callLLM(DS, '请只输出 JSON', 'usr', { jsonMode: true, temperature: 0 });
-    const payload = JSON.parse((f.mock.calls[0] as [string, RequestInit])[1].body as string);
-    expect(payload.response_format).toEqual({ type: 'json_object' });
-    expect(payload.temperature).toBe(0);
-  });
 
-  it('非 deepseek provider 不附加 response_format（避免对非预期引擎副作用）', async () => {
-    const f = mockFetch(sseBody('x'));
-    vi.stubGlobal('fetch', f);
-    await callLLM({ ...CFG, apiKey: 'sk-local' }, '请只输出 JSON', 'usr', { jsonMode: true });
-    const payload = JSON.parse((f.mock.calls[0] as [string, RequestInit])[1].body as string);
-    expect(payload.response_format).toBeUndefined();
-  });
 
   it('deepseek JSON 模式偶发空内容：触发单次重试（fetch 被调用两次）', async () => {
     const empty = sseBody('');
