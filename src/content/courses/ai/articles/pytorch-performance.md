@@ -31,3 +31,11 @@ torch.compile 常通过图捕获和跨算子融合减少 Python/Kernel 开销。
 - [PyTorch Profiler](https://docs.pytorch.org/docs/stable/profiler.html)
 - [torch.compile Tutorial](https://docs.pytorch.org/tutorials/intermediate/torch_compile_tutorial.html)
 - [Triton Tutorials](https://triton-lang.org/main/getting-started/tutorials/)
+
+## Profiler 如何发现一次隐式拷贝
+
+假设代码先对张量做 transpose，再交给一个只支持连续内存的 Kernel。Transpose 本身可能只是改变 stride 元数据，并不搬运数据；但下游算子若调用 contiguous，就会额外分配内存并启动拷贝 Kernel。若只看 Python 代码，很容易误以为耗时来自 transpose。
+
+Profiler 中应同时查看 CPU 时间、Kernel Launch、CUDA Kernel、内存拷贝和同步事件。若 GPU 利用率低而 CPU 侧有大量小算子，可能是 Kernel Launch 或 Python 调度开销；若矩阵乘法持续占满设备，则可能已受计算吞吐限制。
+
+优化前后要固定输入形状和设备，预热编译，重复测量，并比较端到端时间。某个单独 Kernel 更快，不一定意味着整个训练步骤更快。

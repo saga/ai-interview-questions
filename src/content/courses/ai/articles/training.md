@@ -29,3 +29,9 @@ SFT 用指令—回答样本教会模型理解任务形式。偏好优化则利�
 - [Training Language Models to Follow Instructions with Human Feedback](https://arxiv.org/abs/2203.02155)
 - [Direct Preference Optimization](https://arxiv.org/abs/2305.18290)
 - [DeepSeekMath: GRPO](https://arxiv.org/abs/2402.03300)
+
+## 训练目标要与阶段相匹配
+
+假设基础模型能续写技术文档，但用户让它按固定 JSON 格式调用内部工具。预训练目标主要让模型预测下一个 Token，并不会自动保证它遵循工具 Schema。SFT 可以用正确的工具调用样本训练消息结构和参数格式；偏好优化则可让模型更倾向于选择有帮助、符合约束的响应。
+
+如果问题是私有知识更新，微调并不一定合适；如果问题是模型总把工具参数漏掉，单纯扩大预训练语料也不一定解决。先定位能力缺口，再选择对应训练阶段和数据类型，通常比把所有问题都归结为“需要更多训练”更有效。
