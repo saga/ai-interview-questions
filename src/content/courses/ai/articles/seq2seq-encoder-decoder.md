@@ -24,6 +24,12 @@ Teacher forcing 在训练时把上一个真实目标 token 作为下一步输入
 
 调试 Seq2Seq 时记录每步 decoder input、输出 token、mask 和实际终止原因。使用极短样本手工追踪 BOS、目标 token 和 EOS 的位置，再对齐 batch padding。若训练 loss 很好但生成提前结束或一直重复，检查 teacher forcing、EOS 训练样本和推理停止条件。
 
+## 一个具体场景：追踪一句短句的翻译过程
+
+例如，源序列是 `I am ready`，目标序列是 `我 已 准备 好`。训练时可以把目标序列右移一位作为 decoder 输入：输入以 BOS 开始，模型在第一个位置预测“我”，下一个位置输入真实的“我”并预测“已”，依此类推。这就是 teacher forcing。推理时没有真实目标序列可供右移，模型必须把自己刚生成的 token 接回 decoder；如果第一步把“我”错生成成“你”，后续预测就会沿着错误前缀继续。
+
+调试时可以把源 token、decoder input、目标 token 和 mask 逐列打印出来。确认预测“已”时，decoder 只能看到 BOS 和“我”，不能偷看未来的“准备”“好”。批量处理不同长度目标时，padding 位置不应参与 loss；EOS 则应是模型学习何时结束的监督信号。这个小例子通常足以发现目标右移一位、mask 方向写反或 EOS 被过滤掉的问题。
+
 ## 自测
 
 1. 训练时的 teacher forcing 与推理时的解码输入有什么不同？
