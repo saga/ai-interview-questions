@@ -1,13 +1,4 @@
-import {
-  CloseOutlined,
-  CommentOutlined,
-  CopyOutlined,
-  DislikeOutlined,
-  LikeOutlined,
-  ProductOutlined,
-  ReloadOutlined,
-  ScheduleOutlined,
-} from '@ant-design/icons';
+import { CloseOutlined, CommentOutlined, ProductOutlined, ScheduleOutlined } from '@ant-design/icons';
 import { Bubble, Prompts, Sender, Think, ThoughtChain, Welcome } from '@ant-design/x';
 import type { BubbleListProps } from '@ant-design/x';
 import { XMarkdown } from '@ant-design/x-markdown';
@@ -146,8 +137,8 @@ function loadConversationContext(trackId: LearningTrackId): ConversationContext 
   return initialConversationContext();
 }
 const role: BubbleListProps['role'] = {
-  assistant: { placement: 'start', variant: 'borderless', style: { maxWidth: '100%', margin: '0 0 4px', boxShadow: 'none' }, classNames: { root: 'copilot-assistant-bubble', content: 'copilot-assistant-message' }, styles: { content: { boxShadow: 'none', padding: '6px 0', maxWidth: '100%' } }, footer: (<Space size={0}><Button type="text" size="small" icon={<ReloadOutlined />} /><Button type="text" size="small" icon={<CopyOutlined />} /><Button type="text" size="small" icon={<LikeOutlined />} /><Button type="text" size="small" icon={<DislikeOutlined />} /></Space>) },
-  user: { placement: 'end', style: { margin: '0 0 8px' }, styles: { content: { boxShadow: '0 1px 4px rgba(0,0,0,0.12)', borderRadius: 12 } } },
+  assistant: { placement: 'start', variant: 'borderless', style: { maxWidth: '100%', margin: 0, boxShadow: 'none' }, classNames: { root: 'copilot-assistant-bubble', content: 'copilot-assistant-message' }, styles: { content: { boxShadow: 'none', padding: '2px 0', maxWidth: '100%' } } },
+  user: { placement: 'end', style: { margin: 0 }, styles: { content: { boxShadow: '0 1px 4px rgba(0,0,0,0.12)', borderRadius: 12 } } },
 };
 export default function CopilotSidebar({ open, onClose, config, profile, session, currentQuestion, onSessionComplete, agentInterview, interviewContext, onInterviewContextConsumed, initialLearningPrompt, onLearningPromptConsumed, trackId, bank, courseLabel }: CopilotSidebarProps) {
   const persisted = loadConversationSession(trackId);
@@ -711,7 +702,7 @@ export default function CopilotSidebar({ open, onClose, config, profile, session
         {currentQuestion && !chatQuestion && (<div className="copilot-context"><div className="copilot-context-label">正在辅导</div><div className="copilot-context-value">{currentQuestion.topic} · {currentQuestion.difficulty}</div></div>)}
         {conversationContext.endedAt && (<div className="copilot-context" style={{ background: '#fffbe6', borderColor: '#ffe58f' }}><div className="copilot-context-label">上一场训练已结束</div><div className="copilot-context-value">回复「下一题」开始新一轮{isAiTrack ? '，或「开始模拟面试」' : ''}。</div></div>)}
         {chatQuestion && (<div className="copilot-context" style={{ maxHeight: 220, overflowY: 'auto' }}><div className="copilot-context-label">题目模式 · {conversationContext.mode} · 已练 {convSession?.questions.length ?? 0} 题</div><Typography.Text strong>{chatQuestion.question}</Typography.Text>{chatQuestion.formats.choice && (<div style={{ marginTop: 8 }}>{chatQuestion.formats.choice.options.map((option, i) => (<div key={`${chatQuestion.id}-${i}`} style={{ fontSize: 12, marginTop: 4 }}>{String.fromCharCode(65 + i)}. {option}</div>))}</div>)}</div>)}
-        <div ref={listRef} className="copilot-message-list" style={{ flex: 1, overflowY: 'auto', padding: 12, display: 'flex', flexDirection: 'column', gap: 8 }}>
+        <div ref={listRef} className="copilot-message-list" style={{ flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column' }}>
           {messages.length === 0 ? (<><Welcome className="copilot-welcome" variant="borderless" title="你好，我来陪你练" description="解释考点、拆解思路、给出提示，也可以根据你的薄弱项安排下一步。" /><Prompts className="copilot-prompts" vertical title={<div className="copilot-prompts-title">从这里开始</div>} items={quickPrompts.map((p) => ({ key: p.key, description: p.label }))} onItemClick={(info) => handleSend(info?.data?.description as string)} />{!configReady && (<Typography.Text type="warning" style={{ fontSize: 12 }}>尚未配置 AI 引擎，Copilot 将无法联网作答。请先在“设置”中配置 DeepSeek / OpenRouter / Gemini / 本地模型等。</Typography.Text>)}</>) : (<Bubble.List items={messages.map((m) => ({ key: m.key, role: m.role, content: m.role === 'assistant' ? <XMarkdown className="x-markdown-light">{m.content}</XMarkdown> : m.content, loading: false }))} role={role} autoScroll />)}
           {loading && (
             <Bubble placement="start" variant="borderless" content={(

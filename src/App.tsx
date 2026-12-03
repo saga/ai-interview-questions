@@ -6,7 +6,6 @@ import {
   ThunderboltOutlined,
   BarChartOutlined,
   CommentOutlined,
-  RobotOutlined,
   CheckCircleFilled,
   BookOutlined,
   ApartmentOutlined,
@@ -57,7 +56,6 @@ const NAV_ITEMS = [
   { key: 'progress', icon: <BarChartOutlined />, label: '学习进度' },
   { key: 'map', icon: <ApartmentOutlined />, label: '知识地图' },
   { key: 'interview', icon: <CommentOutlined />, label: '面试' },
-  { key: 'agent', icon: <RobotOutlined />, label: 'Agent 面试' },
   { key: 'settings', icon: <SettingOutlined />, label: '设置' },
 ];
 
@@ -389,7 +387,7 @@ export default function App() {
 
   const visibleNavItems = NAV_ITEMS.filter((it) =>
     selectedTrackId
-      ? runtimeTrackId === 'ai' || (it.key !== 'interview' && it.key !== 'agent')
+      ? runtimeTrackId === 'ai' || it.key !== 'interview'
       : it.key === 'learn',
   );
   const sessionRunning = isTrainingSessionRunning(phase);

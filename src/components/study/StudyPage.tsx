@@ -325,6 +325,12 @@ export default function StudyPage({ trackId, nodes, questions, onGoTrain, onAskT
           },
         }}
       >
+        <div className="study-directory-progress">
+          <Typography.Text type="secondary" className="study-progress-label">
+            已读完成 {completedNodeCount}/{nodes.length}
+          </Typography.Text>
+          <Progress percent={completionPercent} size="small" showInfo={false} />
+        </div>
         <div style={{ marginBottom: 10 }}>
           <Input
             allowClear
@@ -418,30 +424,23 @@ export default function StudyPage({ trackId, nodes, questions, onGoTrain, onAskT
 
   return (
     <div className="study-page">
-      <div className="study-toolbar">
-        {isCompact && (
-          <Button
-            icon={<MenuOutlined />}
-            onClick={() => setDirectoryOpen(true)}
-          >
-            课程目录
-          </Button>
-        )}
-        <Space align="center" size={12} wrap className="study-toolbar-tools">
-          <Typography.Text type="secondary" className="study-progress-label">
-            已读完成 {completedNodeCount}/{nodes.length}
-          </Typography.Text>
-          <Progress
-            percent={completionPercent}
-            size="small"
-            showInfo={false}
-            style={{ width: 112, margin: 0 }}
-          />
-          {(isSnowflake || isSap) && (
-            <IntegratedTutorialsSection trackId={trackId} nodes={nodes} onSelectNode={selectNode} />
+      {(isCompact || isSnowflake || isSap) && (
+        <div className="study-toolbar">
+          {isCompact && (
+            <Button
+              icon={<MenuOutlined />}
+              onClick={() => setDirectoryOpen(true)}
+            >
+              课程目录
+            </Button>
           )}
-        </Space>
-      </div>
+          {(isSnowflake || isSap) && (
+            <Space align="center" size={12} wrap className="study-toolbar-tools">
+              <IntegratedTutorialsSection trackId={trackId} nodes={nodes} onSelectNode={selectNode} />
+            </Space>
+          )}
+        </div>
+      )}
 
       <Layout className="study-layout">
         {!isCompact && (
