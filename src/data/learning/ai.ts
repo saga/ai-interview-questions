@@ -14,7 +14,7 @@ type AiLearningNode = {
   priority?: string;
 };
 
-const EXPECTED_AI_NODE_COUNT = 197;
+const EXPECTED_AI_NODE_COUNT = 237;
 
 const aiArticleModules = import.meta.glob('../../content/courses/ai/articles/*.md', {
   eager: true,
@@ -165,7 +165,7 @@ if (AI_LEARNING_ARTICLE_COUNT !== EXPECTED_AI_NODE_COUNT) {
 
 export const AI_LEARNING_OVERVIEW = {
   introduction:
-    'AI 学习体系按 197 个知识点组织。每个知识点都有独立文章，从基本原理讲到工程实现、适用边界和常见失败方式；题目用于检验理解，不代替教程。',
+    'AI 学习体系按 237 个知识点组织。每个知识点都有独立文章，从基本原理讲到工程实现、适用边界和常见失败方式；题目用于检验理解，不代替教程。',
   audience:
     '面向有编程和系统设计经验、希望系统掌握机器学习、LLM、Agent、检索、训练、推理部署与 AI 系统工程的工程师和架构师。',
   objectives: [
@@ -185,7 +185,7 @@ export const AI_LEARNING_OVERVIEW = {
     '最后学习 MLOps 交付、模型监控与发布、推理服务、集群通信、系统设计和安全评估。',
   ],
   notes:
-    '197 个 KnowledgeNode 对应 197 篇独立主教程。每篇文章有自己的 URL、阅读进度、自测和参考资料。vLLM/SGLang 的 10 篇引擎专题保留在独立推理课程目录中，但仍属于 AI 学习轨道。',
+    '237 个 KnowledgeNode 对应 237 篇独立主教程。每篇文章有自己的 URL、阅读进度、自测和参考资料。vLLM/SGLang 的 10 篇引擎专题保留在独立推理课程目录中，但仍属于 AI 学习轨道。',
 };
 
 export function getAiLearningContent(nodes: readonly AiLearningNode[]): KnowledgeLearningPack[] {

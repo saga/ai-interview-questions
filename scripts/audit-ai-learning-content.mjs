@@ -8,7 +8,7 @@ const articleRoots = [
   'src/content/courses/ai/articles',
   'src/content/courses/ai-inference/articles',
 ];
-const EXPECTED_AI_NODE_COUNT = 197;
+const EXPECTED_AI_NODE_COUNT = 237;
 const errors = [];
 const nodes = [];
 const nodeIds = new Set();

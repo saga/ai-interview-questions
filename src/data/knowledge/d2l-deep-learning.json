@@ -1,0 +1,962 @@
+[
+  {
+    "id": "tensor-data-operations",
+    "name": "张量与数组的数据操作",
+    "area": "ai-engineering",
+    "topic": "deep-learning",
+    "priority": "P0",
+    "summary": "张量是神经网络中承载输入、参数和中间结果的多维数组。理解形状、索引、广播、数据类型和设备位置，才能读懂模型代码中的数据流。",
+    "required": [
+      "能根据批次、通道、时间和特征含义解释张量各维度",
+      "能判断广播、reshape、transpose 和设备迁移是否改变运算语义"
+    ],
+    "misconceptions": [
+      "认为元素总数相同的两个张量就能直接逐元素运算",
+      "把 reshape 与 transpose 当成同一种操作"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "calculation",
+      "scenario",
+      "debugging"
+    ],
+    "courseId": "ai"
+  },
+  {
+    "id": "linear-algebra-foundations",
+    "name": "深度学习中的线性代数",
+    "area": "ai-engineering",
+    "topic": "deep-learning",
+    "priority": "P0",
+    "summary": "神经网络的主体计算由向量、矩阵和张量运算构成。矩阵乘法的形状规则、转置、点积与范数，是读懂全连接层和优化公式的基础。",
+    "required": [
+      "能推导全连接层输入、权重和输出的矩阵形状",
+      "能区分点积、矩阵乘法、逐元素乘法和范数"
+    ],
+    "misconceptions": [
+      "把矩阵乘法当作逐元素乘法",
+      "认为矩阵乘法满足交换律"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "calculation",
+      "scenario",
+      "debugging"
+    ],
+    "courseId": "ai"
+  },
+  {
+    "id": "calculus-for-deep-learning",
+    "name": "微积分与梯度",
+    "area": "ai-engineering",
+    "topic": "deep-learning",
+    "priority": "P0",
+    "summary": "导数描述函数对变量的局部变化率，梯度汇总多变量函数的偏导数，链式法则把复合运算的影响传递到模型参数。",
+    "required": [
+      "区分导数、偏导数、梯度与损失值",
+      "能用链式法则解释梯度如何沿计算过程传递"
+    ],
+    "misconceptions": [
+      "把梯度当成预测误差本身",
+      "认为负梯度方向在任何步长下都能降低损失"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "calculation",
+      "scenario",
+      "debugging"
+    ],
+    "courseId": "ai"
+  },
+  {
+    "id": "probability-for-deep-learning",
+    "name": "概率与模型不确定性",
+    "area": "ai-engineering",
+    "topic": "deep-learning",
+    "priority": "P0",
+    "summary": "随机变量、条件概率、期望和方差构成概率建模的基础，也解释分类概率、采样、交叉熵与语言模型评价指标。",
+    "required": [
+      "区分联合概率、条件概率、期望和方差",
+      "理解归一化的分类概率不代表模型已经校准"
+    ],
+    "misconceptions": [
+      "把期望理解成每次抽样必然出现的结果",
+      "把 softmax 输出直接解释为真实正确率"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "calculation",
+      "scenario",
+      "debugging"
+    ],
+    "courseId": "ai"
+  },
+  {
+    "id": "automatic-differentiation",
+    "name": "自动微分与计算图",
+    "area": "ai-engineering",
+    "topic": "deep-learning",
+    "priority": "P0",
+    "summary": "自动微分记录程序实际执行的基本运算，并利用链式法则计算目标对输入和参数的导数；计算图、梯度累积与图截断决定训练行为。",
+    "required": [
+      "区分自动微分、符号求导和数值差分",
+      "理解反向传播中的梯度累积、detach 与 no_grad"
+    ],
+    "misconceptions": [
+      "把自动微分当成有限差分近似",
+      "忘记梯度默认累积，造成多个批次的梯度叠加"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "calculation",
+      "scenario",
+      "debugging"
+    ],
+    "courseId": "ai"
+  },
+  {
+    "id": "linear-regression-from-scratch",
+    "name": "从零实现线性回归",
+    "area": "ai-engineering",
+    "topic": "deep-learning",
+    "priority": "P0",
+    "summary": "线性回归把完整训练流程拆解为数据生成、模型计算、损失、梯度更新和独立评估，是理解深度学习训练循环的入门例子。",
+    "required": [
+      "能推导均方误差对权重与偏置的梯度",
+      "理解损失求和或求平均的约定会改变梯度尺度"
+    ],
+    "misconceptions": [
+      "把训练误差接近零当成模型具备泛化能力的证据",
+      "求偏置梯度时忘记沿样本维汇总"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "calculation",
+      "scenario",
+      "debugging"
+    ],
+    "courseId": "ai"
+  },
+  {
+    "id": "minibatch-data-loading",
+    "name": "数据集、批量读取与训练循环",
+    "area": "ai-engineering",
+    "topic": "deep-learning",
+    "priority": "P0",
+    "summary": "批量读取、样本打乱、数据切分和训练循环决定梯度估计方式、硬件利用率与评估是否可信。",
+    "required": [
+      "区分训练集、验证集和测试集的职责",
+      "能根据数据生成过程选择随机、分组或时间切分"
+    ],
+    "misconceptions": [
+      "在同一主体的记录间随机切分，造成主体信息泄漏",
+      "认为 batch size 越大模型效果就必然越好"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "calculation",
+      "scenario",
+      "debugging"
+    ],
+    "courseId": "ai"
+  },
+  {
+    "id": "softmax-regression-classification",
+    "name": "Softmax 回归与多分类",
+    "area": "ai-engineering",
+    "topic": "deep-learning",
+    "priority": "P1",
+    "summary": "Softmax 回归先计算每个类别的 logit，再归一化为概率分布，并用交叉熵训练互斥多分类模型。",
+    "required": [
+      "区分 logit、概率和交叉熵损失",
+      "能区分互斥多分类与多标签分类的输出形式"
+    ],
+    "misconceptions": [
+      "把每类独立 sigmoid 输出当作互斥多分类 softmax",
+      "把 logit 数值直接解释为概率"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "calculation",
+      "scenario",
+      "debugging"
+    ],
+    "courseId": "ai"
+  },
+  {
+    "id": "multilayer-perceptron",
+    "name": "多层感知机的结构与实现",
+    "area": "ai-engineering",
+    "topic": "deep-learning",
+    "priority": "P1",
+    "summary": "多层感知机通过多个仿射变换和非线性激活，将输入映射到更复杂的表示空间。它是理解隐藏层、网络容量和分类头的基础。",
+    "required": [
+      "理解线性层与非线性激活交替构成网络表达能力",
+      "能根据任务类型选择输出层和损失函数"
+    ],
+    "misconceptions": [
+      "认为堆叠更多线性层就能自动获得非线性表达能力",
+      "不检查输出层与标签、损失函数的形状是否匹配"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "calculation",
+      "scenario",
+      "debugging"
+    ],
+    "courseId": "ai"
+  },
+  {
+    "id": "parameter-initialization",
+    "name": "神经网络参数初始化",
+    "area": "ai-engineering",
+    "topic": "deep-learning",
+    "priority": "P1",
+    "summary": "参数初始化决定训练开始时各层激活和梯度的尺度。随机初始化用于打破神经元对称性，Xavier 与 He 方法控制信号方差。",
+    "required": [
+      "理解相同初始权重会导致同层神经元无法分化",
+      "解释 Xavier 与 He 初始化考虑的输入输出规模"
+    ],
+    "misconceptions": [
+      "把所有权重设为零以求训练稳定",
+      "只按参数总数缩放初始化方差，忽略 fan-in 与激活函数"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "calculation",
+      "scenario",
+      "debugging"
+    ],
+    "courseId": "ai"
+  },
+  {
+    "id": "numerical-stability-deep-nets",
+    "name": "深层网络的数值稳定性",
+    "area": "ai-engineering",
+    "topic": "deep-learning",
+    "priority": "P1",
+    "summary": "深层网络的大量矩阵、指数和梯度连乘受浮点精度影响。稳定计算、合理初始化、梯度裁剪和混合精度策略共同决定训练是否可靠。",
+    "required": [
+      "理解梯度消失与爆炸和局部导数连乘有关",
+      "区分数值稳定实现、梯度裁剪和降低学习率的作用"
+    ],
+    "misconceptions": [
+      "把梯度裁剪当成修复所有训练异常的办法",
+      "认为 float32 不会出现上溢、下溢或 NaN"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "calculation",
+      "scenario",
+      "debugging"
+    ],
+    "courseId": "ai"
+  },
+  {
+    "id": "parameter-sharing-and-state",
+    "name": "参数共享与模型状态",
+    "area": "ai-engineering",
+    "topic": "deep-learning",
+    "priority": "P1",
+    "summary": "模型参数、缓冲状态、优化器状态和临时张量拥有不同生命周期。参数共享和状态保存方式会影响训练、推理与断点恢复。",
+    "required": [
+      "区分参数共享与复制相同初始权重",
+      "区分模型参数、buffer 和优化器状态的保存用途"
+    ],
+    "misconceptions": [
+      "把复制一份相同权重当成真正参数共享",
+      "只保存模型权重却期望恢复 Adam 的动量状态"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "calculation",
+      "scenario",
+      "debugging"
+    ],
+    "courseId": "ai"
+  },
+  {
+    "id": "custom-layers-and-blocks",
+    "name": "自定义层与网络块",
+    "area": "ai-engineering",
+    "topic": "deep-learning",
+    "priority": "P1",
+    "summary": "自定义层把基础算子组合为可复用模块，关键在于参数注册、状态管理和前向输出形状契约。",
+    "required": [
+      "理解 Parameter、buffer 与普通 Tensor 属性的区别",
+      "通过前向形状和反向梯度验证自定义模块"
+    ],
+    "misconceptions": [
+      "用普通 Tensor 保存权重，导致优化器无法更新它",
+      "只验证前向输出，不检查参数是否进入优化器"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "calculation",
+      "scenario",
+      "debugging"
+    ],
+    "courseId": "ai"
+  },
+  {
+    "id": "gpu-computation",
+    "name": "GPU 计算与设备管理",
+    "area": "ai-engineering",
+    "topic": "deep-learning",
+    "priority": "P1",
+    "summary": "GPU 并行执行大批量数值运算，但数据传输、内核启动和同步也会消耗时间。训练性能取决于计算、访存与输入管线的整体配合。",
+    "required": [
+      "理解 CPU/GPU 数据迁移和异步执行的成本",
+      "设计可复现的 GPU 性能测量方法"
+    ],
+    "misconceptions": [
+      "认为模型放到 GPU 后所有张量会自动迁移",
+      "用未同步的 wall-clock 时间比较 GPU 内核执行时间"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "calculation",
+      "scenario",
+      "debugging"
+    ],
+    "courseId": "ai"
+  },
+  {
+    "id": "convolution-operation",
+    "name": "卷积运算与卷积核",
+    "area": "ai-engineering",
+    "topic": "deep-learning",
+    "priority": "P1",
+    "summary": "卷积神经网络用局部窗口提取图像特征，并让同一组权重在不同空间位置重复使用。互相关运算揭示卷积核与特征图的计算过程。",
+    "required": [
+      "理解卷积的局部连接与权值共享",
+      "解释输入通道和输出通道对卷积计算的影响"
+    ],
+    "misconceptions": [
+      "把深度学习框架常用的互相关实现误解为必须翻转卷积核",
+      "认为卷积层在不同图像位置使用不同权重"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "calculation",
+      "scenario",
+      "debugging"
+    ],
+    "courseId": "ai"
+  },
+  {
+    "id": "padding-stride-receptive-field",
+    "name": "填充、步幅与感受野",
+    "area": "ai-engineering",
+    "topic": "deep-learning",
+    "priority": "P1",
+    "summary": "卷积输出尺寸由输入、核大小、填充和步幅决定；多层结构进一步扩大感受野，同时改变分辨率与细节保留情况。",
+    "required": [
+      "计算卷积输出空间尺寸",
+      "理解感受野随层数、核尺寸和步幅累积变化"
+    ],
+    "misconceptions": [
+      "只把 padding 当成尺寸修补，不考虑边缘信息",
+      "认为相同输出尺寸意味着相同感受野"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "calculation",
+      "scenario",
+      "debugging"
+    ],
+    "courseId": "ai"
+  },
+  {
+    "id": "pooling-and-downsampling",
+    "name": "池化与空间下采样",
+    "area": "ai-engineering",
+    "topic": "deep-learning",
+    "priority": "P1",
+    "summary": "池化汇总局部窗口并缩小特征图。最大池化与平均池化保留的信息不同，下采样也会影响定位精度。",
+    "required": [
+      "区分最大池化与平均池化的局部汇总方式",
+      "评估下采样对小目标和空间细节的影响"
+    ],
+    "misconceptions": [
+      "把最大池化当成可学习卷积",
+      "认为局部平移鲁棒性等于任意变换不变性"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "calculation",
+      "scenario",
+      "debugging"
+    ],
+    "courseId": "ai"
+  },
+  {
+    "id": "convolution-channels",
+    "name": "通道、分组卷积与 1×1 卷积",
+    "area": "ai-engineering",
+    "topic": "deep-learning",
+    "priority": "P1",
+    "summary": "通道表示不同特征响应。1×1 卷积在通道维投影，分组和深度卷积通过限制连接降低计算。",
+    "required": [
+      "说明 1×1 卷积如何改变通道表示而不扩大空间感受野",
+      "比较标准、分组和深度卷积的信息混合范围"
+    ],
+    "misconceptions": [
+      "认为 1×1 卷积没有表达能力",
+      "认为分组卷积与标准卷积具有相同的跨通道连接"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "calculation",
+      "scenario",
+      "debugging"
+    ],
+    "courseId": "ai"
+  },
+  {
+    "id": "lenet-architecture",
+    "name": "LeNet：卷积网络的早期设计",
+    "area": "ai-engineering",
+    "topic": "deep-learning",
+    "priority": "P1",
+    "summary": "LeNet 展示卷积、池化和全连接分类器如何组合。理解各层尺寸变化，有助于读懂从局部图像特征到分类结果的过程。",
+    "required": [
+      "解释卷积、池化和全连接层在 LeNet 中的职责",
+      "根据特征图形状计算展平后的输入维度"
+    ],
+    "misconceptions": [
+      "把 LeNet 当成现代视觉任务的通用最优模型",
+      "忽略输入分辨率改变后全连接层的维度变化"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "calculation",
+      "scenario",
+      "debugging"
+    ],
+    "courseId": "ai"
+  },
+  {
+    "id": "alexnet-and-large-scale-vision",
+    "name": "AlexNet 与大规模视觉训练",
+    "area": "ai-engineering",
+    "topic": "deep-learning",
+    "priority": "P1",
+    "summary": "AlexNet 展示深层卷积网络、大规模数据、GPU、ReLU、数据增强和正则化共同推动视觉分类进展的过程。",
+    "required": [
+      "理解视觉模型提升来自结构、数据和算力共同作用",
+      "说明 Dropout 在训练与推理阶段的行为差异"
+    ],
+    "misconceptions": [
+      "把 AlexNet 的进步完全归功于 GPU 或 ReLU 单一因素",
+      "认为 Dropout 能解决训练集与测试集分布不一致"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "calculation",
+      "scenario",
+      "debugging"
+    ],
+    "courseId": "ai"
+  },
+  {
+    "id": "vgg-and-nin",
+    "name": "VGG 与 Network in Network",
+    "area": "ai-engineering",
+    "topic": "deep-learning",
+    "priority": "P1",
+    "summary": "VGG 用小卷积核堆叠扩大感受野并增加非线性，Network in Network 使用 1×1 卷积增强通道映射。",
+    "required": [
+      "比较多个 3×3 卷积与单个大卷积核的差别",
+      "解释 1×1 卷积在通道维执行的映射"
+    ],
+    "misconceptions": [
+      "认为两个 3×3 卷积与一个 5×5 卷积完全等价",
+      "把 1×1 卷积视为恒等映射"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "calculation",
+      "scenario",
+      "debugging"
+    ],
+    "courseId": "ai"
+  },
+  {
+    "id": "googlenet-inception",
+    "name": "GoogLeNet 的 Inception 模块",
+    "area": "ai-engineering",
+    "topic": "deep-learning",
+    "priority": "P1",
+    "summary": "Inception 模块在并行分支提取不同尺度特征，再沿通道维拼接。1×1 降维层用于控制空间卷积成本。",
+    "required": [
+      "理解 Inception 分支如何合并不同尺度特征",
+      "解释 1×1 卷积为何能降低后续空间卷积成本"
+    ],
+    "misconceptions": [
+      "认为空间尺寸不同的分支可以直接拼接",
+      "忽略通道压缩对信息和计算量的双重影响"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "calculation",
+      "scenario",
+      "debugging"
+    ],
+    "courseId": "ai"
+  },
+  {
+    "id": "resnet-densenet",
+    "name": "ResNet 与 DenseNet 的连接方式",
+    "area": "ai-engineering",
+    "topic": "deep-learning",
+    "priority": "P1",
+    "summary": "ResNet 用残差相加让层学习增量修正，DenseNet 用通道拼接复用早期特征。两种连接改善信息传递，但资源代价不同。",
+    "required": [
+      "区分残差相加与密集连接的通道拼接",
+      "理解残差支路尺寸不一致时需要投影或下采样"
+    ],
+    "misconceptions": [
+      "把残差相加与 DenseNet 拼接当成同一种操作",
+      "认为加入捷径后就不再需要考虑训练稳定性"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "calculation",
+      "scenario",
+      "debugging"
+    ],
+    "courseId": "ai"
+  },
+  {
+    "id": "image-augmentation",
+    "name": "图像增强与训练分布",
+    "area": "ai-engineering",
+    "topic": "deep-learning",
+    "priority": "P1",
+    "summary": "图像增强扩大训练数据的外观变化范围。变换必须保持标签语义，并与实际部署时可能遇到的变化相符。",
+    "required": [
+      "判断图像变换是否满足标签保持条件",
+      "区分训练阶段随机增强与评估阶段确定性预处理"
+    ],
+    "misconceptions": [
+      "对所有图像任务统一使用翻转和旋转",
+      "使用随机增强验证集后直接比较不同轮次指标"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "calculation",
+      "scenario",
+      "debugging"
+    ],
+    "courseId": "ai"
+  },
+  {
+    "id": "transfer-learning-finetuning-vision",
+    "name": "迁移学习与视觉模型微调",
+    "area": "ai-engineering",
+    "topic": "deep-learning",
+    "priority": "P1",
+    "summary": "迁移学习使用预训练视觉模型已有的特征表示，在新任务上减少标注数据需求。冻结骨干还是全量微调，取决于数据规模和领域差异。",
+    "required": [
+      "解释冻结预训练骨干与全量微调的差别",
+      "结合数据量和领域差异选择微调范围与学习率"
+    ],
+    "misconceptions": [
+      "把预训练模型分类头直接用于类别集合不同的新任务",
+      "解冻所有层后仍沿用新分类头训练时的大学习率"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "calculation",
+      "scenario",
+      "debugging"
+    ],
+    "courseId": "ai"
+  },
+  {
+    "id": "bounding-box-and-iou",
+    "name": "边界框与交并比",
+    "area": "ai-engineering",
+    "topic": "deep-learning",
+    "priority": "P1",
+    "summary": "目标检测用边界框描述物体位置，IoU 衡量预测框与真实框的重叠程度。坐标格式和图像尺度必须明确。",
+    "required": [
+      "区分左上右下坐标与中心宽高坐标",
+      "计算 IoU 并解释它对框大小与重叠的敏感性"
+    ],
+    "misconceptions": [
+      "混淆中心坐标与左上角坐标",
+      "把 IoU 当成交集面积与真实框面积之比"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "calculation",
+      "scenario",
+      "debugging"
+    ],
+    "courseId": "ai"
+  },
+  {
+    "id": "anchor-and-multiscale-detection",
+    "name": "锚框与多尺度目标检测",
+    "area": "ai-engineering",
+    "topic": "deep-learning",
+    "priority": "P1",
+    "summary": "锚框作为候选参考框覆盖不同尺寸和长宽比。多尺度特征负责覆盖目标大小，NMS 用于抑制同一物体的重复检测。",
+    "required": [
+      "理解锚框与最终预测框的区别及匹配过程",
+      "区分多尺度特征、正负样本分配和 NMS 的职责"
+    ],
+    "misconceptions": [
+      "把锚框当成检测模型最终输出",
+      "认为 NMS 可以找回特征图从未覆盖的小目标"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "calculation",
+      "scenario",
+      "debugging"
+    ],
+    "courseId": "ai"
+  },
+  {
+    "id": "semantic-segmentation",
+    "name": "语义分割与像素级预测",
+    "area": "ai-engineering",
+    "topic": "deep-learning",
+    "priority": "P1",
+    "summary": "语义分割为每个像素分配类别。编码器提取语义特征，解码器恢复空间分辨率，mIoU 用于评估区域重叠。",
+    "required": [
+      "区分语义分割、实例分割和目标检测的输出单位",
+      "解释上采样、跳跃连接和 mIoU 的作用"
+    ],
+    "misconceptions": [
+      "把语义分割与实例分割混为一谈",
+      "只看像素准确率而忽略小类别"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "calculation",
+      "scenario",
+      "debugging"
+    ],
+    "courseId": "ai"
+  },
+  {
+    "id": "sequence-data-and-language-modeling",
+    "name": "序列数据与语言模型",
+    "area": "ai-engineering",
+    "topic": "deep-learning",
+    "priority": "P1",
+    "summary": "序列模型利用元素顺序和上下文关系。语言模型通过预测下一个 Token 学习序列规律，样本切窗和标签移位决定训练目标。",
+    "required": [
+      "解释 next-token 训练中输入与标签的错位关系",
+      "理解困惑度与平均交叉熵的关系及比较边界"
+    ],
+    "misconceptions": [
+      "把序列样本当成相互独立的普通分类样本",
+      "输入与标签未错位，模型直接看到预测目标"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "calculation",
+      "scenario",
+      "debugging"
+    ],
+    "courseId": "ai"
+  },
+  {
+    "id": "recurrent-neural-networks",
+    "name": "循环神经网络",
+    "area": "ai-engineering",
+    "topic": "deep-learning",
+    "priority": "P1",
+    "summary": "RNN 用隐藏状态把历史信息带到当前时间步，同一组参数在所有时间步重复使用。状态重置和时间维依赖决定训练行为。",
+    "required": [
+      "解释隐藏状态如何从前一时间步传到当前时间步",
+      "判断独立序列何时需要重置状态"
+    ],
+    "misconceptions": [
+      "把隐藏状态当成只属于当前 Token 的临时输出",
+      "打乱批次顺序后仍沿用上一批隐藏状态"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "calculation",
+      "scenario",
+      "debugging"
+    ],
+    "courseId": "ai"
+  },
+  {
+    "id": "backprop-through-time",
+    "name": "时间反向传播",
+    "area": "ai-engineering",
+    "topic": "deep-learning",
+    "priority": "P1",
+    "summary": "时间反向传播将循环网络沿时间轴展开，对共享参数汇总各时间步梯度。截断反向传播降低资源开销，也限制直接学习的依赖跨度。",
+    "required": [
+      "理解多个时间步对共享权重的梯度需要汇总",
+      "说明截断时间反向传播的资源收益和学习范围代价"
+    ],
+    "misconceptions": [
+      "把展开后的每个时间步当成独立参数层",
+      "认为截断窗口之外仍存在直接梯度路径"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "calculation",
+      "scenario",
+      "debugging"
+    ],
+    "courseId": "ai"
+  },
+  {
+    "id": "recurrent-gradient-stability",
+    "name": "循环网络的梯度消失与爆炸",
+    "area": "ai-engineering",
+    "topic": "deep-learning",
+    "priority": "P1",
+    "summary": "RNN 在时间轴上重复应用相似变换，梯度需要经过多个矩阵乘积。裁剪限制爆炸更新，门控结构改善信息保留，但不能消除所有长程学习困难。",
+    "required": [
+      "说明长序列梯度消失和爆炸与雅可比连乘有关",
+      "区分梯度裁剪和门控结构解决的问题"
+    ],
+    "misconceptions": [
+      "认为梯度裁剪可以修复梯度消失",
+      "把所有长序列性能差都归因于梯度数值问题"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "calculation",
+      "scenario",
+      "debugging"
+    ],
+    "courseId": "ai"
+  },
+  {
+    "id": "gru-and-lstm",
+    "name": "GRU 与 LSTM 门控结构",
+    "area": "ai-engineering",
+    "topic": "deep-learning",
+    "priority": "P1",
+    "summary": "GRU 和 LSTM 用门控机制控制历史信息保留与新信息写入。LSTM 分开维护细胞状态与隐藏状态，GRU 使用更紧凑的门控结构。",
+    "required": [
+      "解释 LSTM 细胞状态、隐藏状态和主要门的职责",
+      "说明 GRU 相比 LSTM 合并或简化的状态控制"
+    ],
+    "misconceptions": [
+      "把 LSTM 细胞状态和隐藏状态当成同一个变量",
+      "认为 GRU 与 LSTM 的门控数量和计算结构完全相同"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "calculation",
+      "scenario",
+      "debugging"
+    ],
+    "courseId": "ai"
+  },
+  {
+    "id": "seq2seq-encoder-decoder",
+    "name": "编码器—解码器与序列到序列",
+    "area": "ai-engineering",
+    "topic": "deep-learning",
+    "priority": "P1",
+    "summary": "Seq2Seq 编码器读取输入序列，解码器生成长度可变的目标序列。注意力允许解码器在每个输出位置重新访问输入表示。",
+    "required": [
+      "解释编码器、解码器和上下文表示的分工",
+      "理解 Teacher Forcing 造成的训练与推理输入差异"
+    ],
+    "misconceptions": [
+      "认为编码器最后一个状态总能无损表示任意长输入",
+      "把训练时真实前一目标和推理时模型预测混为一谈"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "calculation",
+      "scenario",
+      "debugging"
+    ],
+    "courseId": "ai"
+  },
+  {
+    "id": "beam-search-decoding",
+    "name": "束搜索与序列解码",
+    "area": "ai-engineering",
+    "topic": "deep-learning",
+    "priority": "P1",
+    "summary": "束搜索每一步保留多条部分序列，减少贪心解码过早丢弃候选的风险。束宽、累计对数概率和长度惩罚共同决定候选排序。",
+    "required": [
+      "解释束搜索与贪心解码的候选保留差异",
+      "理解长度惩罚会改变不同长度序列的比较结果"
+    ],
+    "misconceptions": [
+      "认为束搜索一定得到全局概率最高的完整序列",
+      "直接比较不同长度的原始累计 log probability 而忽略长度偏差"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "calculation",
+      "scenario",
+      "debugging"
+    ],
+    "courseId": "ai"
+  },
+  {
+    "id": "attention-pooling",
+    "name": "注意力汇聚与查询—键—值",
+    "area": "ai-engineering",
+    "topic": "deep-learning",
+    "priority": "P1",
+    "summary": "注意力汇聚根据查询与键的匹配分数计算权重，再对值向量加权求和。掩码在 softmax 前应用以排除无效位置。",
+    "required": [
+      "区分 query、key、value 在注意力中的职责",
+      "解释掩码为何影响 softmax 权重分布"
+    ],
+    "misconceptions": [
+      "把 attention score 当成最终输出而不是 value 的权重依据",
+      "softmax 后直接乘 mask 却不重新归一化"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "calculation",
+      "scenario",
+      "debugging"
+    ],
+    "courseId": "ai"
+  },
+  {
+    "id": "additive-attention",
+    "name": "加性注意力与 Bahdanau 机制",
+    "area": "ai-engineering",
+    "topic": "deep-learning",
+    "priority": "P1",
+    "summary": "加性注意力把查询和键投影到共同空间，通过非线性层产生匹配分数，适合原始维度不同的查询和键。",
+    "required": [
+      "理解加性注意力的投影、非线性打分和加权汇总过程",
+      "比较加性注意力与缩放点积注意力的计算差异"
+    ],
+    "misconceptions": [
+      "把加性注意力当成未缩放的点积",
+      "忘记解码器每个输出位置都可以重新计算注意力分布"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "calculation",
+      "scenario",
+      "debugging"
+    ],
+    "courseId": "ai"
+  },
+  {
+    "id": "word2vec-context-windows",
+    "name": "Word2Vec：CBOW 与 Skip-gram",
+    "area": "ai-engineering",
+    "topic": "deep-learning",
+    "priority": "P1",
+    "summary": "Word2Vec 通过上下文预测学习静态词向量。CBOW 用上下文预测中心词，Skip-gram 用中心词预测周围词。",
+    "required": [
+      "准确区分 CBOW 与 Skip-gram 的预测方向",
+      "解释上下文窗口大小对词向量语义的影响"
+    ],
+    "misconceptions": [
+      "把 CBOW 和 Skip-gram 的条件预测方向颠倒",
+      "把静态词向量相似度解释成词语在所有语境中的含义"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "calculation",
+      "scenario",
+      "debugging"
+    ],
+    "courseId": "ai"
+  },
+  {
+    "id": "negative-sampling-and-glove",
+    "name": "负采样与 GloVe 词向量",
+    "area": "ai-engineering",
+    "topic": "deep-learning",
+    "priority": "P1",
+    "summary": "负采样把大词表预测转成少量正负词对的判别训练；GloVe 利用全局词共现计数及加权对数目标学习词向量。",
+    "required": [
+      "解释负采样如何降低每个训练样本的计算量",
+      "说明 GloVe 如何利用全局共现统计拟合词向量"
+    ],
+    "misconceptions": [
+      "把负采样当成完整 softmax 的精确等价计算",
+      "忽略 GloVe 的共现计数与局部窗口之间的关系"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "calculation",
+      "scenario",
+      "debugging"
+    ],
+    "courseId": "ai"
+  },
+  {
+    "id": "bert-pretraining-finetuning",
+    "name": "BERT 预训练与下游微调",
+    "area": "ai-engineering",
+    "topic": "deep-learning",
+    "priority": "P1",
+    "summary": "BERT 用双向 Transformer 编码器进行掩码语言模型预训练，再通过任务头和微调适配分类、抽取等下游任务。",
+    "required": [
+      "区分 BERT 的双向掩码预测与自回归 next-token 训练目标",
+      "说明预训练任务头与下游任务头的职责差异"
+    ],
+    "misconceptions": [
+      "把 BERT 当作只能从左向右生成的自回归模型",
+      "构造掩码语言模型样本时把目标 Token 泄漏给输入"
+    ],
+    "angles": [
+      "mechanism",
+      "comparison",
+      "calculation",
+      "scenario",
+      "debugging"
+    ],
+    "courseId": "ai"
+  }
+]
