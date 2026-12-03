@@ -6,15 +6,14 @@ import {
   Button,
   Card,
   Collapse,
-  Col,
   Divider,
   Drawer,
   Empty,
   Grid,
   Input,
+  Layout,
   List,
   Progress,
-  Row,
   Select,
   Space,
   Tag,
@@ -128,7 +127,8 @@ export default function StudyPage({ trackId, nodes, questions, onGoTrain, onAskT
   const [nodeSearch, setNodeSearch] = useState('');
   const [directoryOpen, setDirectoryOpen] = useState(false);
   const screens = Grid.useBreakpoint();
-  const isCompact = !screens.md;
+  // 992px 以下改用抽屉：336px 固定目录 + 正文会把阅读区挤到 400px 以下。
+  const isCompact = !screens.lg;
 
   const isSnowflake = trackId === 'snowflake';
   const isSap = trackId === 'sap-it-service-consultant';
@@ -251,10 +251,12 @@ export default function StudyPage({ trackId, nodes, questions, onGoTrain, onAskT
       .map(([topicId, topicNodes]) => ({
         key: `topic:${topicId}`,
         title: (
-          <Space size={6}>
-            <Typography.Text strong>{labelForTopic(topicId)}</Typography.Text>
-            <Typography.Text type="secondary">{topicNodes.length}</Typography.Text>
-          </Space>
+          <span className="study-topic-row">
+            <Typography.Text strong ellipsis title={labelForTopic(topicId)}>
+              {labelForTopic(topicId)}
+            </Typography.Text>
+            <Typography.Text type="secondary" className="study-topic-count">{topicNodes.length}</Typography.Text>
+          </span>
         ),
         selectable: false,
         children: topicNodes
@@ -271,16 +273,17 @@ export default function StudyPage({ trackId, nodes, questions, onGoTrain, onAskT
             return {
               key: `node:${node.id}`,
               title: (
-                <Space size={6} wrap>
-                  <Typography.Text>{node.name}</Typography.Text>
-                  <Tag color={node.priority === 'P0' ? 'red' : node.priority === 'P1' ? 'blue' : 'default'}>{knowledgePriorityLabel(node.priority, trackId)}</Tag>
+                <span className="study-node-row">
+                  <Typography.Text ellipsis title={node.name}>{node.name}</Typography.Text>
+                  <Tag className="study-node-priority" color={node.priority === 'P0' ? 'red' : node.priority === 'P1' ? 'blue' : 'default'}>{knowledgePriorityLabel(node.priority, trackId)}</Tag>
                   {done && (
                     <CheckCircleFilled
+                      className="study-node-done"
                       style={{ color: '#389e0d' }}
                       title="已完成学习资料"
                     />
                   )}
-                </Space>
+                </span>
               ),
             };
           }),
@@ -440,17 +443,17 @@ export default function StudyPage({ trackId, nodes, questions, onGoTrain, onAskT
         </Space>
       </div>
 
-      <Row gutter={[16, 16]} align="top" className="study-layout">
+      <Layout className="study-layout">
         {!isCompact && (
-          <Col md={8} xl={5}>
+          <Layout.Sider width={336} theme="light" className="study-directory-sider">
             {directoryContent}
-          </Col>
+          </Layout.Sider>
         )}
         {isCompact && (
           <Drawer
             title="课程目录"
             placement="left"
-            width="min(88vw, 360px)"
+            width="min(90vw, 380px)"
             open={directoryOpen}
             onClose={() => setDirectoryOpen(false)}
             styles={{ body: { padding: 12 } }}
@@ -459,7 +462,7 @@ export default function StudyPage({ trackId, nodes, questions, onGoTrain, onAskT
           </Drawer>
         )}
 
-        <Col xs={24} md={16} xl={19}>
+        <Layout.Content className="study-reader">
           {!selectedNode ? (
             <Card><Empty description="当前课程没有知识节点" /></Card>
           ) : (
@@ -634,8 +637,8 @@ export default function StudyPage({ trackId, nodes, questions, onGoTrain, onAskT
               )}
             </Card>
           )}
-        </Col>
-      </Row>
+        </Layout.Content>
+      </Layout>
     </div>
   );
 }

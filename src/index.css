@@ -166,7 +166,6 @@ body,
   overflow: hidden;
 }
 
-.app-layout > .app-header,
 .app-layout > .app-nav-scroll {
   flex: 0 0 auto;
 }
@@ -182,12 +181,6 @@ body,
   overflow: hidden;
 }
 
-.app-header {
-  display: flex;
-  justify-content: center;
-  padding: 0;
-}
-
 .app-shell-width,
 .app-page-container {
   box-sizing: border-box;
@@ -197,21 +190,13 @@ body,
   padding-inline: 24px;
 }
 
-.app-header-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
-  line-height: normal;
-}
-
 .app-nav-scroll {
   width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
   scrollbar-width: none;
-  border-bottom: 1px solid #f0f0f0;
+  border-bottom: 1px solid #e8edf3;
+  background: #fff;
 }
 
 .app-nav-scroll::-webkit-scrollbar {
@@ -221,7 +206,9 @@ body,
 .app-nav-inner {
   box-sizing: border-box;
   display: flex;
+  align-items: center;
   justify-content: center;
+  gap: 16px;
   width: max-content;
   min-width: 100%;
   max-width: 1440px;
@@ -229,34 +216,59 @@ body,
   padding-inline: 24px;
 }
 
-.app-nav.ant-menu-horizontal {
+.app-nav {
   display: flex;
   flex: 0 0 auto;
-  width: max-content;
-  min-width: max-content;
-  max-width: none;
-  flex-wrap: nowrap;
-  overflow: visible;
+  align-items: stretch;
+  gap: 2px;
   white-space: nowrap;
-  border-bottom: 0;
 }
 
-.app-nav.ant-menu-horizontal > .ant-menu-item {
+.app-nav-item {
   box-sizing: border-box;
   display: inline-flex;
-  flex: 0 0 144px;
+  flex: 0 0 auto;
+  min-width: 104px;
+  height: 46px;
   align-items: center;
   justify-content: center;
-  width: 144px;
-  min-width: 144px;
-  margin-inline: 0;
-  padding-inline: 10px;
-  white-space: nowrap;
+  gap: 6px;
+  padding: 0 12px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 6px 6px 0 0;
+  background: transparent;
+  color: rgba(0, 0, 0, 0.65);
+  font-size: 14px;
+  cursor: pointer;
+  transition: color 160ms ease, background 160ms ease;
 }
 
-.app-nav .ant-menu-title-content {
-  overflow: visible;
-  text-overflow: clip;
+.app-nav-item:hover:not(:disabled) {
+  background: #f5f8ff;
+  color: #1677ff;
+}
+
+.app-nav-item.is-active {
+  border-bottom-color: #1677ff;
+  color: #1677ff;
+  font-weight: 600;
+}
+
+.app-nav-item:disabled {
+  color: rgba(0, 0, 0, 0.25);
+  cursor: not-allowed;
+}
+
+.app-nav-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  margin-inline-start: auto;
+}
+
+.app-nav-remaining {
+  margin-inline-end: 0;
   white-space: nowrap;
 }
 
@@ -295,6 +307,11 @@ body,
   .app-nav-inner {
     justify-content: flex-start;
     margin-inline: 0;
+  }
+
+  .app-nav-item {
+    min-width: 96px;
+    padding-inline: 10px;
   }
 }
 
@@ -435,12 +452,32 @@ body,
 }
 
 .study-layout {
+  display: flex;
   align-items: flex-start;
+  gap: 16px;
+  min-width: 0;
+  background: transparent;
+}
+
+.study-directory-sider {
+  flex: 0 0 336px;
+  max-width: 336px;
+  min-width: 0;
+  background: transparent;
+}
+
+.study-directory-sider .ant-layout-sider-children {
+  position: sticky;
+  top: 8px;
+}
+
+.study-reader {
+  flex: 1 1 0;
+  min-width: 0;
+  background: transparent;
 }
 
 .study-directory {
-  position: sticky;
-  top: 8px;
   min-width: 0;
 }
 
@@ -449,21 +486,28 @@ body,
 }
 
 .study-directory-card .ant-card-head {
-  min-height: 44px;
-  padding-inline: 14px;
+  min-height: 48px;
+  padding-inline: 16px;
 }
 
 .study-directory-card .ant-card-body {
-  padding: 8px 10px;
+  padding: 12px;
 }
 
 .study-directory-card .ant-tree {
   font-size: 13px;
 }
 
+.study-directory-card .ant-tree .ant-tree-treenode {
+  align-items: flex-start;
+  width: 100%;
+  padding-block: 2px;
+}
+
 .study-directory-card .ant-tree .ant-tree-node-content-wrapper {
-  min-height: 30px;
-  padding-block: 4px;
+  min-width: 0;
+  min-height: 32px;
+  padding: 4px 8px;
   line-height: 22px;
 }
 
@@ -475,6 +519,41 @@ body,
   color: #145fc4;
   background: #eaf3ff;
   font-weight: 600;
+}
+
+.study-topic-row,
+.study-node-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  width: 100%;
+}
+
+.study-topic-row .ant-typography:first-child,
+.study-node-row .ant-typography {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.study-topic-count {
+  flex: 0 0 auto;
+  font-size: 12px;
+}
+
+.study-node-priority {
+  flex: 0 0 auto;
+  margin-inline-end: 0;
+  font-size: 11px;
+  line-height: 18px;
+  padding-inline: 6px;
+}
+
+.study-node-done {
+  flex: 0 0 auto;
 }
 
 .study-course-outline {
@@ -652,12 +731,12 @@ body,
 }
 
 @media (max-width: 991px) {
-  .study-directory {
+  .study-directory-sider .ant-layout-sider-children {
     position: static;
   }
 
   .study-directory-card .ant-card-body {
-    max-height: 320px !important;
+    max-height: 320px;
   }
 }
 
@@ -750,32 +829,6 @@ body,
     overflow: hidden;
   }
 
-  .app-header {
-    z-index: 5;
-    min-height: 52px;
-    padding-top: env(safe-area-inset-top);
-    background: #fff;
-    box-shadow: 0 1px 5px rgba(15, 23, 42, 0.05);
-  }
-
-  .app-header-inner {
-    flex-wrap: nowrap;
-    gap: 6px;
-    padding-inline: 12px;
-  }
-
-  .app-header-inner > .ant-typography {
-    min-width: 0;
-    overflow: hidden;
-    font-size: 16px;
-    text-overflow: ellipsis;
-  }
-
-  .app-header-inner > .ant-space {
-    flex: 0 0 auto;
-    flex-wrap: nowrap;
-  }
-
   /* Bottom navigation gives the main learning actions a predictable,
      thumb-reachable position instead of an eight-item horizontal strip
      above the page. It remains horizontally scrollable on narrow phones. */
@@ -805,15 +858,13 @@ body,
     padding: 0 4px;
   }
 
-  .app-nav.ant-menu-horizontal {
+  .app-nav {
     width: max-content;
-    min-width: max-content;
     height: 58px;
     justify-content: flex-start;
-    border: 0;
   }
 
-  .app-nav.ant-menu-horizontal > .ant-menu-item {
+  .app-nav-item {
     display: inline-flex;
     flex: 1 0 72px;
     flex-direction: column;
@@ -824,16 +875,17 @@ body,
     margin: 0;
     padding: 5px 4px 3px;
     line-height: 1.2;
+    border-bottom: 0;
     border-radius: 8px 8px 0 0;
   }
 
-  .app-nav.ant-menu-horizontal > .ant-menu-item .anticon {
+  .app-nav-item .anticon {
     margin: 0;
     font-size: 18px;
     line-height: 22px;
   }
 
-  .app-nav .ant-menu-title-content {
+  .app-nav-item span {
     display: block;
     max-width: 100%;
     overflow: hidden;
@@ -841,6 +893,15 @@ body,
     line-height: 14px;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+
+  .app-nav-actions {
+    align-self: center;
+    padding-inline: 6px;
+  }
+
+  .app-nav-remaining {
+    display: none;
   }
 
   .app-main-row {
@@ -957,20 +1018,13 @@ body,
 }
 
 @media (max-width: 380px) {
-  .app-header-inner {
-    padding-inline: 9px;
-  }
-
-  .app-header-inner > .ant-typography {
-    font-size: 15px;
-  }
-
   .app-page-container,
-  .app-shell-width {
+  .app-shell-width,
+  .app-nav-inner {
     padding-inline: 9px;
   }
 
-  .app-nav.ant-menu-horizontal > .ant-menu-item {
+  .app-nav-item {
     flex-basis: 68px;
     width: 68px;
     min-width: 68px;

@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
-import { Layout, Typography, Button, Space, Spin, App as AntdApp, Progress, Tag, Menu, Alert } from 'antd';
+import { Layout, Typography, Button, Space, Spin, App as AntdApp, Progress, Tag, Alert } from 'antd';
 import {
   SettingOutlined,
   ThunderboltOutlined,
@@ -49,17 +49,6 @@ function pageFromPath(pathname: string): Page {
   const seg = pathname.split('/').filter(Boolean)[0] ?? '';
   return (VALID_PAGES as string[]).includes(seg) ? (seg as Page) : 'train';
 }
-
-const PAGE_TITLES: Record<Page, string> = {
-  learn: '选择课程',
-  study: '知识点学习',
-  train: '课程训练',
-  progress: '学习进度',
-  map: '知识地图',
-  interview: '面试',
-  agent: 'Agent 面试',
-  settings: '设置',
-};
 
 const NAV_ITEMS = [
   { key: 'learn', icon: <BookOutlined />, label: '选择课程' },
@@ -112,8 +101,7 @@ export default function App() {
    */
   const [askCopilotCtx, setAskCopilotCtx] = useState<ActiveInterviewContext | null>(null);
   const [initialLearningPrompt, setInitialLearningPrompt] = useState<{ id: string; text: string } | null>(null);
-  // 窄屏下的结构决策（标题文案、按钮只留图标、header 放开固定高度）由 JS 判定；
-  // 纯数值型样式（内边距）交给 index.css 的 .app-header / .app-content。
+  // 窄屏下的结构决策（按钮只留图标等）由 JS 判定；纯样式交给 index.css。
   const isMobile = useIsMobile();
 
   const {
@@ -399,26 +387,41 @@ export default function App() {
   if (page !== 'learn' && !selectedTrackId) return <Navigate to="/learn" replace />;
   if ((page === 'interview' || page === 'agent') && runtimeTrackId !== 'ai') return <Navigate to={`/train?track=${runtimeTrackId}`} replace />;
 
+  const visibleNavItems = NAV_ITEMS.filter((it) =>
+    selectedTrackId
+      ? runtimeTrackId === 'ai' || (it.key !== 'interview' && it.key !== 'agent')
+      : it.key === 'learn',
+  );
+  const sessionRunning = isTrainingSessionRunning(phase);
+
   return (
     <Layout className="app-layout">
-      <Layout.Header
-        className="app-header"
-        style={{
-          height: isMobile ? 'auto' : 64,
-          minHeight: isMobile ? 56 : 64,
-          lineHeight: isMobile ? 1.4 : '64px',
-          paddingBlock: isMobile ? 'calc(10px + env(safe-area-inset-top)) 10px' : 0,
-        }}
-      >
-        <div className="app-shell-width app-header-inner">
-          <Typography.Title level={4} style={{ margin: 0, whiteSpace: 'nowrap' }}>
-            {selectedTrackId
-              ? `${PAGE_TITLES[page]} · ${activeTrack?.shortTitle ?? getLearningTrack(runtimeTrackId).shortTitle}`
-              : PAGE_TITLES[page]}
-          </Typography.Title>
-          <Space size={8} wrap>
+      {/* 导航常驻：进入训练/面试后也可切 tab 再切回，进行中的会话不会丢失。
+          用原生 button 而非 antd Menu：Menu 的 horizontal overflow 在窄屏会把
+          整排菜单折叠成一个 "..."，导航完全不可见；原生按钮始终可见。 */}
+      <div className="app-nav-scroll">
+        <div className="app-nav-inner">
+          <nav className="app-nav" aria-label="主导航">
+            {visibleNavItems.map((it) => {
+              const disabled = sessionRunning && it.key !== 'train';
+              return (
+                <button
+                  key={it.key}
+                  type="button"
+                  className={`app-nav-item${page === it.key ? ' is-active' : ''}`}
+                  disabled={disabled}
+                  aria-current={page === it.key ? 'page' : undefined}
+                  onClick={() => goPage(it.key as Page)}
+                >
+                  {it.icon}
+                  <span>{it.label}</span>
+                </button>
+              );
+            })}
+          </nav>
+          <Space size={8} className="app-nav-actions">
             {remaining != null && (
-              <Tag color={remaining <= 60 ? 'red' : 'blue'} style={{ fontSize: 14, marginInlineEnd: 0 }}>
+              <Tag color={remaining <= 60 ? 'red' : 'blue'} className="app-nav-remaining">
                 剩余 {fmt(remaining)}
               </Tag>
             )}
@@ -445,22 +448,6 @@ export default function App() {
               </Button>
             )}
           </Space>
-        </div>
-      </Layout.Header>
-
-      {/* 导航菜单常驻：进入训练/面试后也允许切换 tab 再切回，进行中的会话不会丢失。
-          但若训练会话进行中，非 train 的 tab 直接禁用（goPage 仍是兜底，双击/键盘不会漏） */}
-      <div className="app-nav-scroll">
-        <div className="app-nav-inner">
-          <Menu
-            className="app-nav"
-            mode="horizontal"
-            selectedKeys={[page]}
-            items={NAV_ITEMS
-              .filter((it) => selectedTrackId ? ((runtimeTrackId === 'ai' || (it.key !== 'interview' && it.key !== 'agent'))) : it.key === 'learn')
-              .map((it) => ({ ...it, disabled: isTrainingSessionRunning(phase) && it.key !== 'train' }))}
-            onClick={(e) => goPage(e.key as Page)}
-          />
         </div>
       </div>
 
