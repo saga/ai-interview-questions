@@ -110,7 +110,11 @@ for (const node of nodes) {
     articleStats.references += references.length;
   }
 
-  if (!/(例如|比如|假设|举个例子|举例|以.{1,16}为例|场景|实际.{0,8}中|工程上)/.test(markdown)) {
+  const hasInlineExample = /(例如|比如|假设|举个例子|举例|以.{1,16}为例|场景|实际.{0,8}中|工程上)/.test(markdown);
+  const hasSubstantiveExampleSection = [...sections.entries()].some(([name, body]) =>
+    /(示例|例子|排查)/.test(name) && body.replace(/\s/g, '').length >= 80,
+  );
+  if (!hasInlineExample && !hasSubstantiveExampleSection) {
     fail(node.id, path, '文章缺少明确例子或工程场景');
   } else {
     articleStats.examples += 1;
